@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.Scaleform.daapi.view.battle.frontline_battle_carousel_filters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:53Z
+- Last researched (UTC): 2026-12-13T12:17:38Z
 - Symbols: 16
 - Resources: 0
 

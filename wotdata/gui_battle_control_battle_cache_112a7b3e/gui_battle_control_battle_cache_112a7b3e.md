@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.battle_cache
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:59Z
+- Last researched (UTC): 2026-12-13T12:19:08Z
 - Symbols: 21
 - Resources: 0
 

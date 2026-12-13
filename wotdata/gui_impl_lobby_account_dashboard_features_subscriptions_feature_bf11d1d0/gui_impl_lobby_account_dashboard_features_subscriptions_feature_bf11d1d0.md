@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.account_dashboard.features.subscriptions_feature
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:21Z
+- Last researched (UTC): 2026-12-13T12:23:01Z
 - Symbols: 60
 - Resources: 0
 

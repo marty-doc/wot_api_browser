@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.account_dashboard.parental_control_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:30Z
+- Last researched (UTC): 2026-12-13T12:21:03Z
 - Symbols: 43
 - Resources: 0
 

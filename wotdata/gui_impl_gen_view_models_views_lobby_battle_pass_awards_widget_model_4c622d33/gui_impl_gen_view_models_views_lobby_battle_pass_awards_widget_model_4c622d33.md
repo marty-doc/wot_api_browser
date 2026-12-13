@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_pass.awards_widget_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:49Z
+- Last researched (UTC): 2026-12-13T12:21:09Z
 - Symbols: 73
 - Resources: 0
 

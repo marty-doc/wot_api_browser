@@ -2,7 +2,7 @@
 
 - Module: dog_tags_common.components_config
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:12Z
+- Last researched (UTC): 2026-12-13T12:16:59Z
 - Symbols: 35
 - Resources: 0
 

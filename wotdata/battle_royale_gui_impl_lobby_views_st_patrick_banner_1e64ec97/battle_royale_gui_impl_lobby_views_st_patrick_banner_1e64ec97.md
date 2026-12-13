@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.st_patrick_banner
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:08Z
+- Last researched (UTC): 2026-12-13T12:14:51Z
 - Symbols: 64
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.container_vews.quick_training.events
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:55Z
+- Last researched (UTC): 2026-12-13T12:23:34Z
 - Symbols: 5
 - Resources: 0
 

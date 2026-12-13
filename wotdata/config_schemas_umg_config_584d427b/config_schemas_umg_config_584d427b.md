@@ -2,7 +2,7 @@
 
 - Module: config_schemas.umg_config
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:55Z
+- Last researched (UTC): 2026-12-13T12:16:47Z
 - Symbols: 8
 - Resources: 0
 

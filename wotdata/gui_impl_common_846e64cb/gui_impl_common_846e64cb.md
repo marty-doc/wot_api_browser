@@ -2,7 +2,7 @@
 
 - Module: gui.impl.common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:35Z
+- Last researched (UTC): 2026-12-13T12:20:34Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,7 +15,7 @@
 
 Attributes JSON:
 {
-  "attribute_count": 16, 
+  "attribute_count": 15, 
   "attribute_names": [
     "ammunition_panel", 
     "base_sub_model_view", 
@@ -24,7 +24,6 @@ Attributes JSON:
     "fade_manager", 
     "param_tooltip_view", 
     "personal_reserves", 
-    "player_satisfaction_rating", 
     "tabs_controller"
   ]
 }
@@ -55,3 +54,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:35Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 9 relationships.
+- 2026-12-13T12:20:34Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 8 relationships.

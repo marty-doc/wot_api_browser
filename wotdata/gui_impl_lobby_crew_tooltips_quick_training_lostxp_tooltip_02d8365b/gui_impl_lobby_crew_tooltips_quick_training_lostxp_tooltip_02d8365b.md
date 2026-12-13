@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips.quick_training_lostxp_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:12Z
+- Last researched (UTC): 2026-12-13T12:23:43Z
 - Symbols: 63
 - Resources: 0
 

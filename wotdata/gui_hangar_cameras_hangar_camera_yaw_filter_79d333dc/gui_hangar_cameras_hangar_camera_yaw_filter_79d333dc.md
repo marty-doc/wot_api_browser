@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_cameras.hangar_camera_yaw_filter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:09Z
+- Last researched (UTC): 2026-12-13T12:20:26Z
 - Symbols: 7
 - Resources: 0
 

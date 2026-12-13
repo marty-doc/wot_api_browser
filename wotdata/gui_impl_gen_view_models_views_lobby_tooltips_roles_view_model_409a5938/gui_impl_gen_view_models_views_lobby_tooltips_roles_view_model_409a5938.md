@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.tooltips.roles_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:11Z
+- Last researched (UTC): 2026-12-13T12:22:38Z
 - Symbols: 78
 - Resources: 0
 

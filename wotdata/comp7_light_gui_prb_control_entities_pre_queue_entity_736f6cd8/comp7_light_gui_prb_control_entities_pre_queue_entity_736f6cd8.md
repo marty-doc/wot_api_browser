@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.prb_control.entities.pre_queue.entity
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:49Z
+- Last researched (UTC): 2026-12-13T12:16:39Z
 - Symbols: 127
 - Resources: 0
 
@@ -1685,7 +1685,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -1868,3 +1868,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:39:49Z | runtime_introspection | Read-only REPL inventory: 127 symbols and 131 relationships.
+- 2026-12-13T12:16:39Z | runtime_introspection | Read-only REPL inventory: 127 symbols and 131 relationships.

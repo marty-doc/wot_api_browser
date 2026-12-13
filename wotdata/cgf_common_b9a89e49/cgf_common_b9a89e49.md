@@ -2,7 +2,7 @@
 
 - Module: cgf_common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:23Z
+- Last researched (UTC): 2026-12-13T12:15:10Z
 - Symbols: 1
 - Resources: 0
 

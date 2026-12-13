@@ -2,7 +2,7 @@
 
 - Module: ResearchErrors
 - Status: needs_review
-- Last researched (UTC): 2026-12-13T10:23:45Z
+- Last researched (UTC): 2026-12-13T12:38:56Z
 - Symbols: 0
 - Resources: 0
 
@@ -1173,6 +1173,17 @@ No resource paths recorded yet.
 - Research operation REPL_MODULE_INCOMPLETE failed for gui.battle_results.components.operator: The REPL returned no complete module record after an individual retry.
 - Research operation REPL_MODULE_INCOMPLETE failed for gui.impl.lobby.crew.container_vews.quick_training.typing: The REPL returned no complete module record after an individual retry.
 - Research operation REPL_MODULE_INCOMPLETE failed for gui.impl.gen.view_models.views.lobby.tank_setup.sub_views.gui: The REPL returned no complete module record after an individual retry.
+- Research operation REPL failed for runtime_inventory: Traceback (most recent call last):
+  File "D:\Denis\github\wot_api_browser\wot_api_browser\wot_api_browser.py", line 1138, in run
+    self._run_vfs_research(self.full_scan)
+  File "D:\Denis\github\wot_api_browser\wot_api_browser\wot_api_browser.py", line 841, in _run_vfs_research
+    responses = self.client.request_many(commands)
+  File "D:\Denis\github\wot_api_browser\wot_api_browser\include\repl_client.py", line 204, in request_many
+    self.sock.sendall(header.encode('ascii') + payload)
+  File "C:\Python27\lib\socket.py", line 228, in meth
+    return getattr(self._sock,name)(*args)
+error: [Errno 10054] 
+
 - Research operation REPL_MODULE_INCOMPLETE failed for gui.impl.lobby.crew.widget.helpers: The REPL returned no complete module record after an individual retry.
 - Research operation REPL_MODULE_INCOMPLETE failed for fun_random.gui.impl.gen.view_models.views.lobby.feature.battle_results.fun_random: The REPL returned no complete module record after an individual retry.
 - Research operation REPL_MODULE_INCOMPLETE failed for advent_calendar_ho.gui.impl.gen.view_models.views.lobby.components.frameworks: The REPL returned no complete module record after an individual retry.
@@ -4022,3 +4033,4 @@ No relationships recorded yet.
 - 2026-12-13T10:11:13Z | runtime_error | REPL_MODULE_INCOMPLETE failed for gui.impl.gen.view_models.views.lobby.research.enum
 - 2026-12-13T10:11:15Z | runtime_error | REPL_MODULE_INCOMPLETE failed for gui.impl.gen.view_models.views.lobby.research.frameworks
 - 2026-12-13T10:11:17Z | runtime_error | REPL_MODULE_INCOMPLETE failed for gui.impl.gen.view_models.views.lobby.research.gui
+- 2026-12-13T12:38:56Z | runtime_error | REPL failed for runtime_inventory

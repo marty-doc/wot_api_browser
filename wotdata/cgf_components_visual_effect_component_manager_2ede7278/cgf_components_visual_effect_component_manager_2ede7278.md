@@ -2,7 +2,7 @@
 
 - Module: cgf_components.visual_effect_component_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:29Z
+- Last researched (UTC): 2026-12-13T12:15:17Z
 - Symbols: 44
 - Resources: 0
 

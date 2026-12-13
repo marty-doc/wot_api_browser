@@ -2,7 +2,7 @@
 
 - Module: gui.GuiSettings
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:04Z
+- Last researched (UTC): 2026-12-13T12:20:25Z
 - Symbols: 56
 - Resources: 0
 

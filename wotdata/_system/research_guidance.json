@@ -9,17 +9,19 @@
   ], 
   "evidence_rules": [
     "Separate static source findings, runtime REPL observations, documentation, and hypotheses.", 
-    "Complete recursive static analysis of the project res tree before starting runtime REPL research.", 
-    "Full Scan re-analyzes all project res Python files and merges results without deleting prior knowledge.", 
+    "Complete recursive static analysis of .py files in project-local wot_api_browser/res before starting runtime REPL research.", 
+    "Full Scan re-analyzes all project-local res .py files and merges results without deleting prior knowledge.", 
     "Scan resumes static and runtime research from their persisted checkpoints.", 
     "Knowledge files may be .md, .json, or .jsonl; every individual file must remain at or below 99 MiB.", 
     "Never promote a hypothesis or a name-only discovery to a verified behavior claim.", 
     "Record provenance: source, module or resource path, observation method, and timestamp.", 
     "Use DISCOVERED for names, INSPECTED for safe metadata, and BEHAVIOR_VERIFIED only after a safe controlled test.", 
     "When evidence is missing, write UNKNOWN or UNAVAILABLE and state what prevented verification.", 
-    "Do not infer absence from sys.modules alone; a native engine API may be exposed lazily or through C/C++ bindings."
+    "Do not infer absence from sys.modules alone; a native engine API may be exposed lazily or through C/C++ bindings.", 
+    "A sys.modules key whose value is None is an import placeholder, not a loaded module; count it diagnostically but exclude it from deep inspection.", 
+    "If a module disappears between inventory and inspection, record a bounded diagnostic and do not classify its API as absent."
   ], 
-  "generated_utc": "2026-12-13T09:37:15Z", 
+  "generated_utc": "2026-12-13T12:38:34Z", 
   "purpose": "Use complete static analysis of project res as the source map, then verify and deepen findings through the running Python/BigWorld client via safe REPL research.", 
   "resource_research_method": [
     "Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.", 
@@ -34,7 +36,7 @@
     "core_modules": [
       {
         "dependency_count": 1556, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:24Z", 
         "module": "BigWorld", 
         "status": "runtime_inspected", 
         "symbol_count": 2188, 
@@ -244,7 +246,7 @@
       }, 
       {
         "dependency_count": 91, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:25Z", 
         "module": "ResMgr", 
         "status": "runtime_inspected", 
         "symbol_count": 104, 
@@ -454,7 +456,7 @@
       }, 
       {
         "dependency_count": 230, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:25Z", 
         "module": "Math", 
         "status": "runtime_inspected", 
         "symbol_count": 245, 
@@ -664,7 +666,7 @@
       }, 
       {
         "dependency_count": 351, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:25Z", 
         "module": "GUI", 
         "status": "runtime_inspected", 
         "symbol_count": 384, 
@@ -874,7 +876,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "Keys", 
         "status": "runtime_inspected", 
         "symbol_count": 244, 
@@ -1084,7 +1086,7 @@
       }, 
       {
         "dependency_count": 15, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "Physics", 
         "status": "runtime_inspected", 
         "symbol_count": 16, 
@@ -1174,7 +1176,7 @@
       }, 
       {
         "dependency_count": 97, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "SoundGroups", 
         "status": "runtime_inspected", 
         "symbol_count": 105, 
@@ -1384,7 +1386,7 @@
       }, 
       {
         "dependency_count": 9, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "PlayerEvents", 
         "status": "runtime_inspected", 
         "symbol_count": 9, 
@@ -1439,7 +1441,7 @@
       }, 
       {
         "dependency_count": 736, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:29Z", 
         "module": "Account", 
         "status": "runtime_inspected", 
         "symbol_count": 728, 
@@ -1649,7 +1651,7 @@
       }, 
       {
         "dependency_count": 1247, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:29Z", 
         "module": "Avatar", 
         "status": "runtime_inspected", 
         "symbol_count": 1215, 
@@ -1859,7 +1861,7 @@
       }, 
       {
         "dependency_count": 428, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:29Z", 
         "module": "Vehicle", 
         "status": "runtime_inspected", 
         "symbol_count": 420, 
@@ -2069,10 +2071,10 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:45Z", 
+        "last_researched_utc": "2026-12-13T12:13:16Z", 
         "module": "runtime.modules", 
         "status": "runtime_inspected", 
-        "symbol_count": 13090, 
+        "symbol_count": 13147, 
         "symbols": [
           {
             "kind": "loaded_module", 
@@ -2282,7 +2284,7 @@
     "modules": [
       {
         "dependency_count": 1556, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:24Z", 
         "module": "BigWorld", 
         "status": "runtime_inspected", 
         "symbol_count": 2188, 
@@ -2492,7 +2494,7 @@
       }, 
       {
         "dependency_count": 91, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:25Z", 
         "module": "ResMgr", 
         "status": "runtime_inspected", 
         "symbol_count": 104, 
@@ -2702,7 +2704,7 @@
       }, 
       {
         "dependency_count": 230, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:25Z", 
         "module": "Math", 
         "status": "runtime_inspected", 
         "symbol_count": 245, 
@@ -2912,7 +2914,7 @@
       }, 
       {
         "dependency_count": 351, 
-        "last_researched_utc": "2026-12-12T22:36:52Z", 
+        "last_researched_utc": "2026-12-13T12:13:25Z", 
         "module": "GUI", 
         "status": "runtime_inspected", 
         "symbol_count": 384, 
@@ -3122,7 +3124,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "Keys", 
         "status": "runtime_inspected", 
         "symbol_count": 244, 
@@ -3332,7 +3334,7 @@
       }, 
       {
         "dependency_count": 15, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "Physics", 
         "status": "runtime_inspected", 
         "symbol_count": 16, 
@@ -3422,7 +3424,7 @@
       }, 
       {
         "dependency_count": 97, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "SoundGroups", 
         "status": "runtime_inspected", 
         "symbol_count": 105, 
@@ -3632,7 +3634,7 @@
       }, 
       {
         "dependency_count": 9, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:28Z", 
         "module": "PlayerEvents", 
         "status": "runtime_inspected", 
         "symbol_count": 9, 
@@ -3687,7 +3689,7 @@
       }, 
       {
         "dependency_count": 736, 
-        "last_researched_utc": "2026-12-12T22:36:55Z", 
+        "last_researched_utc": "2026-12-13T12:13:29Z", 
         "module": "Account", 
         "status": "runtime_inspected", 
         "symbol_count": 728, 
@@ -3897,7 +3899,7 @@
       }, 
       {
         "dependency_count": 1247, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:29Z", 
         "module": "Avatar", 
         "status": "runtime_inspected", 
         "symbol_count": 1215, 
@@ -4107,7 +4109,7 @@
       }, 
       {
         "dependency_count": 428, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:29Z", 
         "module": "Vehicle", 
         "status": "runtime_inspected", 
         "symbol_count": 420, 
@@ -4317,10 +4319,10 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:45Z", 
+        "last_researched_utc": "2026-12-13T12:13:16Z", 
         "module": "runtime.modules", 
         "status": "runtime_inspected", 
-        "symbol_count": 13090, 
+        "symbol_count": 13147, 
         "symbols": [
           {
             "kind": "loaded_module", 
@@ -4527,7 +4529,7 @@
       }, 
       {
         "dependency_count": 77, 
-        "last_researched_utc": "2026-12-12T22:36:48Z", 
+        "last_researched_utc": "2026-12-13T12:13:19Z", 
         "module": "__builtin__", 
         "status": "runtime_inspected", 
         "symbol_count": 133, 
@@ -4737,7 +4739,7 @@
       }, 
       {
         "dependency_count": 2, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "__future__", 
         "status": "runtime_inspected", 
         "symbol_count": 11, 
@@ -4802,7 +4804,7 @@
       }, 
       {
         "dependency_count": 25, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "__main__", 
         "status": "runtime_inspected", 
         "symbol_count": 1, 
@@ -4817,7 +4819,7 @@
       }, 
       {
         "dependency_count": 59, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_abcoll", 
         "status": "runtime_inspected", 
         "symbol_count": 53, 
@@ -5027,7 +5029,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_bisect", 
         "status": "runtime_inspected", 
         "symbol_count": 7, 
@@ -5072,7 +5074,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:56Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_BWp", 
         "status": "runtime_inspected", 
         "symbol_count": 3, 
@@ -5097,7 +5099,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_codecs", 
         "status": "runtime_inspected", 
         "symbol_count": 44, 
@@ -5307,7 +5309,7 @@
       }, 
       {
         "dependency_count": 2, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_collections", 
         "status": "runtime_inspected", 
         "symbol_count": 3, 
@@ -5332,7 +5334,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_crypto", 
         "status": "runtime_inspected", 
         "symbol_count": 1, 
@@ -5347,7 +5349,7 @@
       }, 
       {
         "dependency_count": 2, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_csv", 
         "status": "runtime_inspected", 
         "symbol_count": 14, 
@@ -5427,7 +5429,7 @@
       }, 
       {
         "dependency_count": 1, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_functools", 
         "status": "runtime_inspected", 
         "symbol_count": 3, 
@@ -5452,7 +5454,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_hashlib", 
         "status": "runtime_inspected", 
         "symbol_count": 9, 
@@ -5507,7 +5509,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:30Z", 
         "module": "_heapq", 
         "status": "runtime_inspected", 
         "symbol_count": 8, 
@@ -5557,7 +5559,7 @@
       }, 
       {
         "dependency_count": 16, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:31Z", 
         "module": "_io", 
         "status": "runtime_inspected", 
         "symbol_count": 18, 
@@ -5657,7 +5659,7 @@
       }, 
       {
         "dependency_count": 2, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:31Z", 
         "module": "_json", 
         "status": "runtime_inspected", 
         "symbol_count": 5, 
@@ -5692,7 +5694,7 @@
       }, 
       {
         "dependency_count": 1, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:31Z", 
         "module": "_locale", 
         "status": "runtime_inspected", 
         "symbol_count": 14, 
@@ -5772,7 +5774,7 @@
       }, 
       {
         "dependency_count": 1, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:31Z", 
         "module": "_random", 
         "status": "runtime_inspected", 
         "symbol_count": 2, 
@@ -5792,7 +5794,7 @@
       }, 
       {
         "dependency_count": 59, 
-        "last_researched_utc": "2026-12-12T22:36:57Z", 
+        "last_researched_utc": "2026-12-13T12:13:31Z", 
         "module": "_Scaleform", 
         "status": "runtime_inspected", 
         "symbol_count": 60, 
@@ -6002,7 +6004,7 @@
       }, 
       {
         "dependency_count": 6, 
-        "last_researched_utc": "2026-12-12T22:36:59Z", 
+        "last_researched_utc": "2026-12-13T12:13:32Z", 
         "module": "_socket", 
         "status": "runtime_inspected", 
         "symbol_count": 142, 
@@ -6212,7 +6214,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:59Z", 
+        "last_researched_utc": "2026-12-13T12:13:33Z", 
         "module": "_sre", 
         "status": "runtime_inspected", 
         "symbol_count": 7, 
@@ -6257,7 +6259,7 @@
       }, 
       {
         "dependency_count": 8, 
-        "last_researched_utc": "2026-12-12T22:36:59Z", 
+        "last_researched_utc": "2026-12-13T12:13:33Z", 
         "module": "_ssl", 
         "status": "runtime_inspected", 
         "symbol_count": 85, 
@@ -6467,7 +6469,7 @@
       }, 
       {
         "dependency_count": 16, 
-        "last_researched_utc": "2026-12-12T22:36:59Z", 
+        "last_researched_utc": "2026-12-13T12:13:33Z", 
         "module": "_strptime", 
         "status": "runtime_inspected", 
         "symbol_count": 23, 
@@ -6592,7 +6594,7 @@
       }, 
       {
         "dependency_count": 2, 
-        "last_researched_utc": "2026-12-12T22:36:59Z", 
+        "last_researched_utc": "2026-12-13T12:13:34Z", 
         "module": "_struct", 
         "status": "runtime_inspected", 
         "symbol_count": 11, 
@@ -6657,7 +6659,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:36:59Z", 
+        "last_researched_utc": "2026-12-13T12:13:34Z", 
         "module": "_subprocess", 
         "status": "runtime_inspected", 
         "symbol_count": 23, 
@@ -6782,7 +6784,7 @@
       }, 
       {
         "dependency_count": 0, 
-        "last_researched_utc": "2026-12-12T22:37:00Z", 
+        "last_researched_utc": "2026-12-13T12:13:34Z", 
         "module": "_warnings", 
         "status": "runtime_inspected", 
         "symbol_count": 4, 
@@ -6812,7 +6814,7 @@
       }, 
       {
         "dependency_count": 4, 
-        "last_researched_utc": "2026-12-12T22:37:00Z", 
+        "last_researched_utc": "2026-12-13T12:13:34Z", 
         "module": "_weakref", 
         "status": "runtime_inspected", 
         "symbol_count": 9, 
@@ -6867,7 +6869,7 @@
       }, 
       {
         "dependency_count": 21, 
-        "last_researched_utc": "2026-12-12T22:37:00Z", 
+        "last_researched_utc": "2026-12-13T12:13:34Z", 
         "module": "_weakrefset", 
         "status": "runtime_inspected", 
         "symbol_count": 22, 
@@ -6987,7 +6989,7 @@
       }, 
       {
         "dependency_count": 8, 
-        "last_researched_utc": "2026-12-12T22:37:00Z", 
+        "last_researched_utc": "2026-12-13T12:13:34Z", 
         "module": "_websocket", 
         "status": "runtime_inspected", 
         "symbol_count": 9, 
@@ -7042,7 +7044,7 @@
       }, 
       {
         "dependency_count": 2, 
-        "last_researched_utc": "2026-12-12T22:37:00Z", 
+        "last_researched_utc": "2026-12-13T12:13:35Z", 
         "module": "_winreg", 
         "status": "runtime_inspected", 
         "symbol_count": 67, 
@@ -7252,7 +7254,7 @@
       }, 
       {
         "dependency_count": 336, 
-        "last_researched_utc": "2026-12-12T22:37:00Z", 
+        "last_researched_utc": "2026-12-13T12:13:35Z", 
         "module": "_wulf", 
         "status": "runtime_inspected", 
         "symbol_count": 352, 
@@ -7462,7 +7464,7 @@
       }, 
       {
         "dependency_count": 29, 
-        "last_researched_utc": "2026-12-12T22:37:01Z", 
+        "last_researched_utc": "2026-12-13T12:13:35Z", 
         "module": "_WWISE", 
         "status": "runtime_inspected", 
         "symbol_count": 70, 
@@ -7672,7 +7674,7 @@
       }, 
       {
         "dependency_count": 25, 
-        "last_researched_utc": "2026-12-12T22:37:01Z", 
+        "last_researched_utc": "2026-12-13T12:13:35Z", 
         "module": "abc", 
         "status": "runtime_inspected", 
         "symbol_count": 27, 
@@ -7817,7 +7819,7 @@
       }, 
       {
         "dependency_count": 15, 
-        "last_researched_utc": "2026-12-12T22:37:01Z", 
+        "last_researched_utc": "2026-12-13T12:13:35Z", 
         "module": "ac_visual_script_client", 
         "status": "runtime_inspected", 
         "symbol_count": 15, 
@@ -7902,7 +7904,7 @@
       }, 
       {
         "dependency_count": 56, 
-        "last_researched_utc": "2026-12-12T22:37:01Z", 
+        "last_researched_utc": "2026-12-13T12:13:36Z", 
         "module": "ac_visual_script_client.blocks", 
         "status": "runtime_inspected", 
         "symbol_count": 49, 
@@ -8112,7 +8114,7 @@
       }, 
       {
         "dependency_count": 103, 
-        "last_researched_utc": "2026-12-12T22:37:01Z", 
+        "last_researched_utc": "2026-12-13T12:13:36Z", 
         "module": "account_helpers", 
         "status": "runtime_inspected", 
         "symbol_count": 70, 
@@ -8322,7 +8324,7 @@
       }, 
       {
         "dependency_count": 25, 
-        "last_researched_utc": "2026-12-12T22:37:01Z", 
+        "last_researched_utc": "2026-12-13T12:13:36Z", 
         "module": "account_helpers.abilities", 
         "status": "runtime_inspected", 
         "symbol_count": 25, 
@@ -8457,7 +8459,7 @@
       }, 
       {
         "dependency_count": 58, 
-        "last_researched_utc": "2026-12-12T22:37:01Z", 
+        "last_researched_utc": "2026-12-13T12:13:36Z", 
         "module": "account_helpers.account_validator", 
         "status": "runtime_inspected", 
         "symbol_count": 53, 
@@ -8667,7 +8669,7 @@
       }, 
       {
         "dependency_count": 137, 
-        "last_researched_utc": "2026-12-12T22:37:04Z", 
+        "last_researched_utc": "2026-12-13T12:13:39Z", 
         "module": "account_helpers.AccountSettings", 
         "status": "runtime_inspected", 
         "symbol_count": 491, 
@@ -8877,7 +8879,7 @@
       }, 
       {
         "dependency_count": 43, 
-        "last_researched_utc": "2026-12-12T22:37:04Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.AccountSyncData", 
         "status": "runtime_inspected", 
         "symbol_count": 51, 
@@ -9087,7 +9089,7 @@
       }, 
       {
         "dependency_count": 11, 
-        "last_researched_utc": "2026-12-12T22:37:04Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.achievements20", 
         "status": "runtime_inspected", 
         "symbol_count": 11, 
@@ -9152,7 +9154,7 @@
       }, 
       {
         "dependency_count": 11, 
-        "last_researched_utc": "2026-12-12T22:37:04Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.battle_pass", 
         "status": "runtime_inspected", 
         "symbol_count": 16, 
@@ -9242,7 +9244,7 @@
       }, 
       {
         "dependency_count": 19, 
-        "last_researched_utc": "2026-12-12T22:37:04Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.challenges", 
         "status": "runtime_inspected", 
         "symbol_count": 21, 
@@ -9357,7 +9359,7 @@
       }, 
       {
         "dependency_count": 13, 
-        "last_researched_utc": "2026-12-12T22:37:05Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.client_anonymizer", 
         "status": "runtime_inspected", 
         "symbol_count": 15, 
@@ -9442,7 +9444,7 @@
       }, 
       {
         "dependency_count": 14, 
-        "last_researched_utc": "2026-12-12T22:37:05Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.client_badges", 
         "status": "runtime_inspected", 
         "symbol_count": 14, 
@@ -9522,7 +9524,7 @@
       }, 
       {
         "dependency_count": 27, 
-        "last_researched_utc": "2026-12-12T22:37:05Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.client_blueprints", 
         "status": "runtime_inspected", 
         "symbol_count": 27, 
@@ -9667,7 +9669,7 @@
       }, 
       {
         "dependency_count": 13, 
-        "last_researched_utc": "2026-12-12T22:37:05Z", 
+        "last_researched_utc": "2026-12-13T12:13:40Z", 
         "module": "account_helpers.client_epic_meta_game", 
         "status": "runtime_inspected", 
         "symbol_count": 16, 
@@ -9757,7 +9759,7 @@
       }, 
       {
         "dependency_count": 16, 
-        "last_researched_utc": "2026-12-12T22:37:05Z", 
+        "last_researched_utc": "2026-12-13T12:13:41Z", 
         "module": "account_helpers.client_ranked", 
         "status": "runtime_inspected", 
         "symbol_count": 17, 
@@ -9852,7 +9854,7 @@
       }, 
       {
         "dependency_count": 12, 
-        "last_researched_utc": "2026-12-12T22:37:05Z", 
+        "last_researched_utc": "2026-12-13T12:13:41Z", 
         "module": "account_helpers.client_recycle_bin", 
         "status": "runtime_inspected", 
         "symbol_count": 13, 
@@ -9940,11 +9942,11 @@
     "BigWorld.player() may be called only as an explicitly reviewed read-only probe to identify the returned object type and non-sensitive attribute names; never persist live values.", 
     "Do not call any other discovered engine function unless a separate probe has been reviewed, justified, bounded, and recorded."
   ], 
-  "schema_version": 4, 
+  "schema_version": 5, 
   "stages": [
     {
-      "goal": "Recursively analyze every .py/.pyc file before any REPL research.", 
-      "name": "Project res static analysis", 
+      "goal": "Recursively analyze every .py source file in project-local wot_api_browser/res before any REPL research.", 
+      "name": "Project-local Python source analysis", 
       "order": 1
     }, 
     {
@@ -9997,12 +9999,12 @@
     }
   ], 
   "static_source_method": [
-    "Recursively inspect every .py and .pyc file beneath the project res root, including files outside scripts/ and mods/ named folders.", 
-    "Parse source without importing or executing client modules; decompile Python 2.7 bytecode only from isolated TEMP copies.", 
-    "Record source-relative path, package provenance, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow, and parse/decompilation errors.", 
-    "Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests.", 
+    "Recursively inspect loose .py source files only beneath project-local wot_api_browser/res, including files outside scripts/ and mods/ named folders.", 
+    "Parse source without importing or executing client modules. Exclude .pyc, archives and every non-.py resource from this static stage.", 
+    "Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors.", 
+    "Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Only loose .py files in project-local res/ are in scope; do not scan .pyc, archives or other resource types in this stage.", 
     "Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.", 
-    "Full Scan re-analyzes all candidates; Scan uses source hashes and checkpoints to resume unfinished work."
+    "Full Scan re-analyzes all project-local .py candidates; Scan uses source hashes and checkpoints to resume unfinished work."
   ], 
   "status_vocabulary": {
     "BEHAVIOR_VERIFIED": "Behavior was confirmed by a reviewed safe test.", 

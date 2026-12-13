@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.achievements
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:30Z
+- Last researched (UTC): 2026-12-13T12:21:03Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,14 +15,11 @@
 
 Attributes JSON:
 {
-  "attribute_count": 14, 
+  "attribute_count": 11, 
   "attribute_names": [
     "achievement_model", 
-    "achievements_constants", 
     "advanced_achievement_model", 
-    "rank_model", 
     "subcategory_advanced_achievement_model", 
-    "tooltips", 
     "views"
   ]
 }
@@ -51,3 +48,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:48:30Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 7 relationships.
+- 2026-12-13T12:21:03Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 4 relationships.

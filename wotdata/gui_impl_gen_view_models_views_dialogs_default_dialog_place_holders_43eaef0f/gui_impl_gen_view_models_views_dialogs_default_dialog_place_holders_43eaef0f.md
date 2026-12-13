@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.dialogs.default_dialog_place_holders
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:18Z
+- Last researched (UTC): 2026-12-13T12:20:57Z
 - Symbols: 41
 - Resources: 0
 

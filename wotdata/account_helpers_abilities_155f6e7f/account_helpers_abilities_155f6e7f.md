@@ -2,7 +2,7 @@
 
 - Module: account_helpers.abilities
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:01Z
+- Last researched (UTC): 2026-12-13T12:13:36Z
 - Symbols: 25
 - Resources: 0
 

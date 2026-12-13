@@ -2,8 +2,8 @@
 
 - Module: gui.armor_flashlight.config
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:48Z
-- Symbols: 42
+- Last researched (UTC): 2026-12-13T12:19:05Z
+- Symbols: 43
 - Resources: 0
 
 ## Runtime symbols
@@ -525,6 +525,16 @@ Attributes JSON:
   "value_type": "__builtin__.int"
 }
 
+### gui.armor_flashlight.config._config
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.NoneType"
+}
+
 ### gui.armor_flashlight.config._validateColorSchemasNames
 
 - Kind: function
@@ -658,3 +668,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:42:48Z | runtime_introspection | Read-only REPL inventory: 42 symbols and 39 relationships.
+- 2026-12-13T12:19:05Z | runtime_introspection | Read-only REPL inventory: 43 symbols and 39 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.winback.winback_reward_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:57Z
+- Last researched (UTC): 2026-12-13T12:22:52Z
 - Symbols: 84
 - Resources: 0
 

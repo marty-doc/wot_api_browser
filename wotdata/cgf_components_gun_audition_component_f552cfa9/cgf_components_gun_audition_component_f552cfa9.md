@@ -2,7 +2,7 @@
 
 - Module: cgf_components.gun_audition_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:25Z
+- Last researched (UTC): 2026-12-13T12:15:12Z
 - Symbols: 152
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: future.builtins.newnext
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:38Z
+- Last researched (UTC): 2026-12-13T12:18:18Z
 - Symbols: 3
 - Resources: 0
 

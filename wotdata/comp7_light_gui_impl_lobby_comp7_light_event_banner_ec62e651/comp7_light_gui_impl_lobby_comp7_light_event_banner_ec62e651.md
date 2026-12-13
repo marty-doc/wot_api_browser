@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.comp7_light_event_banner
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:43Z
+- Last researched (UTC): 2026-12-13T12:16:33Z
 - Symbols: 62
 - Resources: 0
 

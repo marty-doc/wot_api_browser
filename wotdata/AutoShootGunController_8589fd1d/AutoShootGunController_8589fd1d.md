@@ -2,7 +2,7 @@
 
 - Module: AutoShootGunController
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:32Z
+- Last researched (UTC): 2026-12-13T12:14:14Z
 - Symbols: 81
 - Resources: 0
 

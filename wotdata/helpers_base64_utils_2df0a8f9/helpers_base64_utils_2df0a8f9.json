@@ -1,0 +1,309 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "helpers.base64_utils.unicode|INHERITS|__builtin__.basestring", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/helpers.base64_utils", 
+      "source_name": "helpers.base64_utils.unicode", 
+      "target_name": "__builtin__.basestring"
+    }, 
+    {
+      "evidence": "Instance found in module global namespace", 
+      "id": "helpers.base64_utils|EXPOSES_RUNTIME_INSTANCE|BWLogging.BWLogger", 
+      "line_number": 0, 
+      "relation_type": "EXPOSES_RUNTIME_INSTANCE", 
+      "source_file": "REPL://module/helpers.base64_utils", 
+      "source_name": "helpers.base64_utils", 
+      "target_name": "BWLogging.BWLogger"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.base64_utils|IMPORTS|binascii", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.base64_utils", 
+      "source_name": "helpers.base64_utils", 
+      "target_name": "binascii"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.base64_utils|IMPORTS|future.moves.pickle", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.base64_utils", 
+      "source_name": "helpers.base64_utils", 
+      "target_name": "future.moves.pickle"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.base64_utils|IMPORTS|logging", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.base64_utils", 
+      "source_name": "helpers.base64_utils", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.base64_utils|IMPORTS|py2to3.compat.base64compat", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.base64_utils", 
+      "source_name": "helpers.base64_utils", 
+      "target_name": "py2to3.compat.base64compat"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.base64_utils|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.base64_utils", 
+      "source_name": "helpers.base64_utils", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "73a0889bccf7adbe200ad5f2154c0ba6fb9d9b19", 
+      "source": {
+        "path": "scripts/client/helpers/base64_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 6 symbols and 7 relationships.", 
+      "timestamp_utc": "2026-12-13T12:31:14Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:31:14Z", 
+  "module": "helpers.base64_utils", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 6 runtime symbols and 7 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 17, 
+        "attribute_names": [
+          "_logger", 
+          "absolute_import", 
+          "base64UrlDecode", 
+          "base64compat", 
+          "binascii", 
+          "logging", 
+          "pack", 
+          "pickle", 
+          "typing", 
+          "unicode", 
+          "unpack"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.base64_utils", 
+      "kind": "module", 
+      "module": "helpers.base64_utils", 
+      "name": "helpers.base64_utils", 
+      "qualified_name": "helpers.base64_utils", 
+      "representation": "scripts/client/helpers/base64_utils.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.base64_utils", 
+        "path": "scripts/client/helpers/base64_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          {
+            "name": "disabled", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "manager", 
+            "type": "logging.Manager"
+          }, 
+          {
+            "name": "propagate", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "name", 
+            "type": "__builtin__.str"
+          }, 
+          {
+            "name": "filters", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "handlers", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "parent", 
+            "type": "logging.RootLogger"
+          }, 
+          {
+            "name": "level", 
+            "type": "__builtin__.int"
+          }
+        ], 
+        "class": "BWLogging.BWLogger"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.base64_utils._logger", 
+      "kind": "runtime_instance", 
+      "module": "helpers.base64_utils", 
+      "name": "_logger", 
+      "qualified_name": "helpers.base64_utils._logger", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.base64_utils", 
+        "path": "scripts/client/helpers/base64_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.base64_utils.base64UrlDecode", 
+      "kind": "function", 
+      "module": "helpers.base64_utils", 
+      "name": "base64UrlDecode", 
+      "qualified_name": "helpers.base64_utils.base64UrlDecode", 
+      "representation": "", 
+      "signature": "(encodedValue)", 
+      "source": {
+        "module": "helpers.base64_utils", 
+        "path": "scripts/client/helpers/base64_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.base64_utils.pack", 
+      "kind": "function", 
+      "module": "helpers.base64_utils", 
+      "name": "pack", 
+      "qualified_name": "helpers.base64_utils.pack", 
+      "representation": "", 
+      "signature": "(raw)", 
+      "source": {
+        "module": "helpers.base64_utils", 
+        "path": "scripts/client/helpers/base64_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 66, 
+        "attribute_names": [
+          "_formatter_field_name_split", 
+          "_formatter_parser", 
+          "capitalize", 
+          "center", 
+          "count", 
+          "decode", 
+          "encode", 
+          "endswith", 
+          "expandtabs", 
+          "find", 
+          "format", 
+          "index", 
+          "isalnum", 
+          "isalpha", 
+          "isdecimal", 
+          "isdigit", 
+          "islower", 
+          "isnumeric", 
+          "isspace", 
+          "istitle", 
+          "isupper", 
+          "join", 
+          "ljust", 
+          "lower", 
+          "lstrip", 
+          "partition", 
+          "replace", 
+          "rfind", 
+          "rindex", 
+          "rjust", 
+          "rpartition", 
+          "rsplit", 
+          "rstrip", 
+          "split", 
+          "splitlines", 
+          "startswith", 
+          "strip", 
+          "swapcase", 
+          "title", 
+          "translate", 
+          "upper", 
+          "zfill"
+        ], 
+        "bases": [
+          "__builtin__.basestring"
+        ]
+      }, 
+      "doc": "unicode(object='') -> unicode object\nunicode(string[, encoding[, errors]]) -> unicode object\n\nCreate a new Unicode object from the given encoded string.\nencoding defaults to the current default string encoding.\nerrors can be 'strict', 'replace' or 'ignore' and defaults to 'strict'.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.base64_utils.unicode", 
+      "kind": "class", 
+      "module": "helpers.base64_utils", 
+      "name": "unicode", 
+      "qualified_name": "helpers.base64_utils.unicode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.base64_utils", 
+        "path": "scripts/client/helpers/base64_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.base64_utils.unpack", 
+      "kind": "function", 
+      "module": "helpers.base64_utils", 
+      "name": "unpack", 
+      "qualified_name": "helpers.base64_utils.unpack", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.base64_utils", 
+        "path": "scripts/client/helpers/base64_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "helpers.base64_utils runtime API", 
+  "unknowns": []
+}

@@ -2,7 +2,7 @@
 
 - Module: Avatar
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:56Z
+- Last researched (UTC): 2026-12-13T12:13:29Z
 - Symbols: 1215
 - Resources: 0
 
@@ -15688,7 +15688,7 @@ Attributes JSON:
     }, 
     {
       "name": "playerProxy", 
-      "type": "Account.PlayerAccount"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_ChatManager__chatActionCallbacks", 
@@ -17582,3 +17582,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:36:56Z | runtime_introspection | Read-only REPL inventory: 1215 symbols and 1247 relationships.
+- 2026-12-13T12:13:29Z | runtime_introspection | Read-only REPL inventory: 1215 symbols and 1247 relationships.

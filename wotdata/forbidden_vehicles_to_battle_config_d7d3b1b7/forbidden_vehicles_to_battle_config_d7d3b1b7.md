@@ -2,7 +2,7 @@
 
 - Module: forbidden_vehicles_to_battle_config
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:30Z
+- Last researched (UTC): 2026-12-13T12:17:17Z
 - Symbols: 9
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.platoon.player_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:23Z
+- Last researched (UTC): 2026-12-13T12:22:20Z
 - Symbols: 113
 - Resources: 0
 

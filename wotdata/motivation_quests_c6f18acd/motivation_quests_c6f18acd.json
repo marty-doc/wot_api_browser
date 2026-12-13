@@ -1,0 +1,509 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "motivation_quests.MotivationQuest|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/motivation_quests", 
+      "source_name": "motivation_quests.MotivationQuest", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "motivation_quests._QuestsCache|DECLARES_METHOD|motivation_quests._QuestsCache.getAllQuests", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/motivation_quests", 
+      "source_name": "motivation_quests._QuestsCache", 
+      "target_name": "motivation_quests._QuestsCache.getAllQuests"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "motivation_quests._QuestsCache|DECLARES_METHOD|motivation_quests._QuestsCache.getQuestByID", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/motivation_quests", 
+      "source_name": "motivation_quests._QuestsCache", 
+      "target_name": "motivation_quests._QuestsCache.getQuestByID"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "motivation_quests._QuestsCache|DECLARES_METHOD|motivation_quests._QuestsCache.getQuestIDs", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/motivation_quests", 
+      "source_name": "motivation_quests._QuestsCache", 
+      "target_name": "motivation_quests._QuestsCache.getQuestIDs"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "motivation_quests._QuestsCache|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/motivation_quests", 
+      "source_name": "motivation_quests._QuestsCache", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Instance found in module global namespace", 
+      "id": "motivation_quests|EXPOSES_RUNTIME_INSTANCE|motivation_quests._QuestsCache", 
+      "line_number": 0, 
+      "relation_type": "EXPOSES_RUNTIME_INSTANCE", 
+      "source_file": "REPL://module/motivation_quests", 
+      "source_name": "motivation_quests", 
+      "target_name": "motivation_quests._QuestsCache"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "motivation_quests|IMPORTS|os", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/motivation_quests", 
+      "source_name": "motivation_quests", 
+      "target_name": "os"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "2cf64de980914f652d069d2afddf0f5668c6aa95", 
+      "source": {
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 17 symbols and 7 relationships.", 
+      "timestamp_utc": "2026-12-13T12:34:39Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:34:39Z", 
+  "module": "motivation_quests", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 17 runtime symbols and 7 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 22, 
+        "attribute_names": [
+          "EVENT_TYPE", 
+          "ITEM_DEFS_PATH", 
+          "LOG_WARNING", 
+          "MotivationQuest", 
+          "_QUESTS_DIR", 
+          "_QUESTS_FILE", 
+          "_QuestsCache", 
+          "absolute_import", 
+          "g_cache", 
+          "init", 
+          "makeI18nString", 
+          "motivationQuestsFromFile", 
+          "os", 
+          "pformat", 
+          "readQuestsFromFile"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests", 
+      "kind": "module", 
+      "module": "motivation_quests", 
+      "name": "motivation_quests", 
+      "qualified_name": "motivation_quests", 
+      "representation": "scripts/common/motivation_quests.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 30, 
+        "attribute_names": [
+          "ACTION", 
+          "BATTLE_QUEST", 
+          "C11N_PROGRESSION", 
+          "ELEN_QUEST", 
+          "GROUP", 
+          "HANGAR_QUEST", 
+          "LAST", 
+          "LIKE_BATTLE_QUESTS", 
+          "LIKE_TOKEN_QUESTS", 
+          "MISC_DATA_RANGE", 
+          "MOTIVE_QUEST", 
+          "NAME_TO_TYPE", 
+          "NT_QUEST", 
+          "ONE_BONUS_QUEST", 
+          "PERSONAL_MISSION", 
+          "PERSONAL_QUEST", 
+          "POTAPOV_QUEST", 
+          "QUESTS_WITH_SHOP_BUTTON", 
+          "QUEST_RANGE", 
+          "QUEST_USE_FOR_C11N_PROGRESS", 
+          "QUEST_WITHOUT_DYNAMIC_UPDATE", 
+          "QUEST_WITH_DYNAMIC_CLIENT_DATA", 
+          "RANKED_QUEST", 
+          "REF_SYSTEM_QUEST_DEPRECATED", 
+          "SHARED_QUESTS", 
+          "TOKEN_QUEST", 
+          "TUTORIAL", 
+          "TYPE_TO_NAME"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.EVENT_TYPE", 
+      "kind": "class", 
+      "module": "motivation_quests", 
+      "name": "EVENT_TYPE", 
+      "qualified_name": "motivation_quests.EVENT_TYPE", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.ITEM_DEFS_PATH", 
+      "kind": "constant", 
+      "module": "motivation_quests", 
+      "name": "ITEM_DEFS_PATH", 
+      "qualified_name": "motivation_quests.ITEM_DEFS_PATH", 
+      "representation": "scripts/item_defs/", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.LOG_WARNING", 
+      "kind": "function", 
+      "module": "motivation_quests", 
+      "name": "LOG_WARNING", 
+      "qualified_name": "motivation_quests.LOG_WARNING", 
+      "representation": "", 
+      "signature": "(msg, *kargs, **kwargs)", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 11, 
+        "attribute_names": [
+          "advice", 
+          "congratulation", 
+          "questData", 
+          "questDescr", 
+          "questID", 
+          "questName", 
+          "requirements"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.MotivationQuest", 
+      "kind": "class", 
+      "module": "motivation_quests", 
+      "name": "MotivationQuest", 
+      "qualified_name": "motivation_quests.MotivationQuest", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests._QUESTS_DIR", 
+      "kind": "constant", 
+      "module": "motivation_quests", 
+      "name": "_QUESTS_DIR", 
+      "qualified_name": "motivation_quests._QUESTS_DIR", 
+      "representation": "scripts/item_defs/motivation_quests/", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests._QUESTS_FILE", 
+      "kind": "constant", 
+      "module": "motivation_quests", 
+      "name": "_QUESTS_FILE", 
+      "qualified_name": "motivation_quests._QUESTS_FILE", 
+      "representation": "quests.xml", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 9, 
+        "attribute_names": [
+          "getAllQuests", 
+          "getQuestByID", 
+          "getQuestIDs"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests._QuestsCache", 
+      "kind": "class", 
+      "module": "motivation_quests", 
+      "name": "_QuestsCache", 
+      "qualified_name": "motivation_quests._QuestsCache", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "motivation_quests._QuestsCache"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests._QuestsCache.getAllQuests", 
+      "kind": "method", 
+      "module": "motivation_quests", 
+      "name": "getAllQuests", 
+      "qualified_name": "motivation_quests._QuestsCache.getAllQuests", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "motivation_quests._QuestsCache"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests._QuestsCache.getQuestByID", 
+      "kind": "method", 
+      "module": "motivation_quests", 
+      "name": "getQuestByID", 
+      "qualified_name": "motivation_quests._QuestsCache.getQuestByID", 
+      "representation": "", 
+      "signature": "(self, questID)", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "motivation_quests._QuestsCache"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests._QuestsCache.getQuestIDs", 
+      "kind": "method", 
+      "module": "motivation_quests", 
+      "name": "getQuestIDs", 
+      "qualified_name": "motivation_quests._QuestsCache.getQuestIDs", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          {
+            "name": "_QuestsCache__quests", 
+            "type": "__builtin__.dict"
+          }
+        ], 
+        "class": "motivation_quests._QuestsCache"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.g_cache", 
+      "kind": "runtime_instance", 
+      "module": "motivation_quests", 
+      "name": "g_cache", 
+      "qualified_name": "motivation_quests.g_cache", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.init", 
+      "kind": "function", 
+      "module": "motivation_quests", 
+      "name": "init", 
+      "qualified_name": "motivation_quests.init", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.makeI18nString", 
+      "kind": "function", 
+      "module": "motivation_quests", 
+      "name": "makeI18nString", 
+      "qualified_name": "motivation_quests.makeI18nString", 
+      "representation": "", 
+      "signature": "(string)", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.motivationQuestsFromFile", 
+      "kind": "function", 
+      "module": "motivation_quests", 
+      "name": "motivationQuestsFromFile", 
+      "qualified_name": "motivation_quests.motivationQuestsFromFile", 
+      "representation": "", 
+      "signature": "(pathToFile)", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.pformat", 
+      "kind": "function", 
+      "module": "motivation_quests", 
+      "name": "pformat", 
+      "qualified_name": "motivation_quests.pformat", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "motivation_quests.readQuestsFromFile", 
+      "kind": "function", 
+      "module": "motivation_quests", 
+      "name": "readQuestsFromFile", 
+      "qualified_name": "motivation_quests.readQuestsFromFile", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "motivation_quests", 
+        "path": "scripts/common/motivation_quests.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "motivation_quests runtime API", 
+  "unknowns": []
+}

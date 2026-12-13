@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.presenters.currnet_vehicles_filter_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:14Z
+- Last researched (UTC): 2026-12-13T12:23:26Z
 - Symbols: 23
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: future.builtins.misc
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:38Z
+- Last researched (UTC): 2026-12-13T12:18:18Z
 - Symbols: 18
 - Resources: 0
 
@@ -286,7 +286,7 @@ Attributes JSON:
 ### future.builtins.misc.super
 
 - Kind: function
-- Signature: (typ=<object object at 0x0000000044D24BB0>, type_or_obj=<object object at 0x0000000044D24BB0>, framedepth=1)
+- Signature: (typ=<object object at 0x0000000044E7ABB0>, type_or_obj=<object object at 0x0000000044E7ABB0>, framedepth=1)
 - Evidence: RUNTIME_INTROSPECTION
 
 Attributes JSON:
@@ -315,3 +315,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:38Z | runtime_introspection | Read-only REPL inventory: 18 symbols and 4 relationships.
+- 2026-12-13T12:18:18Z | runtime_introspection | Read-only REPL inventory: 18 symbols and 4 relationships.

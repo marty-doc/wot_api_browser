@@ -2,7 +2,7 @@
 
 - Module: advent_calendar_ho.gui.impl.gen.view_models.views.lobby.tooltips.bonus_item_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:25Z
+- Last researched (UTC): 2026-12-13T12:14:02Z
 - Symbols: 72
 - Resources: 0
 

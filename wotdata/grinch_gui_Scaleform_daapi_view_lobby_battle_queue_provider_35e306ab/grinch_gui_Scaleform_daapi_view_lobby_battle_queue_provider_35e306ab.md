@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.Scaleform.daapi.view.lobby.battle_queue_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:12Z
+- Last researched (UTC): 2026-12-13T12:18:44Z
 - Symbols: 48
 - Resources: 0
 

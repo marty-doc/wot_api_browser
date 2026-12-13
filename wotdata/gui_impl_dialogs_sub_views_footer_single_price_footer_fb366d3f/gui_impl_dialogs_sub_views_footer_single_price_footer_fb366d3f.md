@@ -2,7 +2,7 @@
 
 - Module: gui.impl.dialogs.sub_views.footer.single_price_footer
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:40Z
+- Last researched (UTC): 2026-12-13T12:20:39Z
 - Symbols: 12
 - Resources: 0
 

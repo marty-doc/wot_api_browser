@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.bonuses_layout_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:07Z
+- Last researched (UTC): 2026-12-13T12:23:24Z
 - Symbols: 80
 - Resources: 0
 
@@ -478,7 +478,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 16, 
+  "attribute_count": 15, 
   "attribute_names": [
     "_HTML_TEMPLATE", 
     "_getDescription", 
@@ -692,7 +692,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 20, 
+  "attribute_count": 19, 
   "attribute_names": [
     "_HTML_TEMPLATE", 
     "_NationalBlueprintBonus__getNationID", 
@@ -1274,3 +1274,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:55:07Z | runtime_introspection | Read-only REPL inventory: 80 symbols and 74 relationships.
+- 2026-12-13T12:23:24Z | runtime_introspection | Read-only REPL inventory: 80 symbols and 74 relationships.

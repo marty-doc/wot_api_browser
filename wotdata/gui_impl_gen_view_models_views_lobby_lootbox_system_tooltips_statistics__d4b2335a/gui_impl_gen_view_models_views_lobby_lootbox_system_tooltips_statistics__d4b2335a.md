@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.lootbox_system.tooltips.statistics_category_tooltip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:50Z
+- Last researched (UTC): 2026-12-13T12:22:03Z
 - Symbols: 90
 - Resources: 0
 

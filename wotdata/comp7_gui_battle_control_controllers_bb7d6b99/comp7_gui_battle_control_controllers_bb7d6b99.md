@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.battle_control.controllers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:38Z
+- Last researched (UTC): 2026-12-13T12:15:28Z
 - Symbols: 1
 - Resources: 0
 

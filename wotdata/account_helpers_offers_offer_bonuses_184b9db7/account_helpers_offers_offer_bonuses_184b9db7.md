@@ -2,7 +2,7 @@
 
 - Module: account_helpers.offers.offer_bonuses
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:07Z
+- Last researched (UTC): 2026-12-13T12:13:43Z
 - Symbols: 410
 - Resources: 0
 
@@ -406,7 +406,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 11, 
+  "attribute_count": 10, 
   "attribute_names": [
     "_CrewBooksBonus__getCommonAwardsVOs", 
     "_getWrappedBonusList", 
@@ -894,7 +894,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "ALL", 
     "BPCOIN", 
@@ -909,7 +909,6 @@ Attributes JSON:
     "GUI_ALL", 
     "STPCOIN", 
     "TOUR_COIN", 
-    "_CONST_CONTAINER__keyByValue", 
     "_CURRENCY_EXTERNAL_MAP", 
     "_CURRENCY_INTERNAL_MAP", 
     "convertExternal", 
@@ -961,7 +960,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 15, 
+  "attribute_count": 14, 
   "attribute_names": [
     "_CustomizationsBonus__getCommonAwardsVOs", 
     "_CustomizationsBonus__getItemTypeStr", 
@@ -1512,7 +1511,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "GOODIES", 
     "_GoodiesBonus__getCommonAwardsVOs", 
@@ -2361,7 +2360,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 16, 
+  "attribute_count": 15, 
   "attribute_names": [
     "_HTML_TEMPLATE", 
     "_getDescription", 
@@ -2782,7 +2781,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 20, 
+  "attribute_count": 19, 
   "attribute_names": [
     "_HTML_TEMPLATE", 
     "_NationalBlueprintBonus__getNationID", 
@@ -6109,3 +6108,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:07Z | runtime_introspection | Read-only REPL inventory: 410 symbols and 410 relationships.
+- 2026-12-13T12:13:43Z | runtime_introspection | Read-only REPL inventory: 410 symbols and 410 relationships.

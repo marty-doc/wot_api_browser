@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.presenters.loadout_panel_presenter.battle_royale_loadout_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:07Z
+- Last researched (UTC): 2026-12-13T12:14:50Z
 - Symbols: 114
 - Resources: 0
 

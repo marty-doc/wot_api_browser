@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.wot_plus.wot_plus_crew_assist
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:57Z
+- Last researched (UTC): 2026-12-13T12:20:14Z
 - Symbols: 114
 - Resources: 0
 

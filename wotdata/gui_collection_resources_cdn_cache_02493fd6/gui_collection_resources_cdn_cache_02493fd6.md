@@ -2,7 +2,7 @@
 
 - Module: gui.collection.resources.cdn.cache
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:59Z
+- Last researched (UTC): 2026-12-13T12:19:49Z
 - Symbols: 123
 - Resources: 0
 

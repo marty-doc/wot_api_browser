@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.battle_hints
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:56Z
+- Last researched (UTC): 2026-12-13T12:18:32Z
 - Symbols: 1
 - Resources: 0
 

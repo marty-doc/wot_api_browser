@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.view_components
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:19Z
+- Last researched (UTC): 2026-12-13T12:19:28Z
 - Symbols: 30
 - Resources: 0
 

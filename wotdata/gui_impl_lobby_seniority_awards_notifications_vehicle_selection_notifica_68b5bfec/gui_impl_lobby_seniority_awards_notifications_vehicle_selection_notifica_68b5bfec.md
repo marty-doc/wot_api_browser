@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.seniority_awards.notifications.vehicle_selection_notification
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:09Z
+- Last researched (UTC): 2026-12-13T12:24:41Z
 - Symbols: 63
 - Resources: 0
 

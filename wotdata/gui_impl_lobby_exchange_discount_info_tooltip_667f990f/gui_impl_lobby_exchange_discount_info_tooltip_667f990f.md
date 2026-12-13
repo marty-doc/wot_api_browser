@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.exchange.discount_info_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:56Z
+- Last researched (UTC): 2026-12-13T12:24:00Z
 - Symbols: 82
 - Resources: 0
 

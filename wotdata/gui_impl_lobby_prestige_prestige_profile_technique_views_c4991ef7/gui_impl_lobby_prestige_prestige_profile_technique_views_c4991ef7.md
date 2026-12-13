@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.prestige.prestige_profile_technique_views
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:08Z
+- Last researched (UTC): 2026-12-13T12:24:41Z
 - Symbols: 106
 - Resources: 0
 

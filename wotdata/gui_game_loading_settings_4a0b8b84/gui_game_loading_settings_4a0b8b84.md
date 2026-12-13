@@ -2,7 +2,7 @@
 
 - Module: gui.game_loading.settings
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:13Z
+- Last researched (UTC): 2026-12-13T12:20:18Z
 - Symbols: 41
 - Resources: 0
 

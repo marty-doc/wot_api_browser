@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.easy_tank_equip.cards.consumables_card
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:30Z
+- Last researched (UTC): 2026-12-13T12:23:56Z
 - Symbols: 39
 - Resources: 0
 

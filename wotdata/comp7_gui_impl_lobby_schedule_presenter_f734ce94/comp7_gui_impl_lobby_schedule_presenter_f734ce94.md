@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.schedule_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:06Z
+- Last researched (UTC): 2026-12-13T12:15:55Z
 - Symbols: 106
 - Resources: 0
 

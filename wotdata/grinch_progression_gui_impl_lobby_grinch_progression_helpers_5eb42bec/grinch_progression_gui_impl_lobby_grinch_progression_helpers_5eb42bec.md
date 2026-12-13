@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.impl.lobby.grinch_progression_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:25Z
+- Last researched (UTC): 2026-12-13T12:18:54Z
 - Symbols: 6
 - Resources: 0
 

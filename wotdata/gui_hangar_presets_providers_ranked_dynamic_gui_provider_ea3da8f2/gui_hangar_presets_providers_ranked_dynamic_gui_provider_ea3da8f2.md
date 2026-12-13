@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_presets.providers.ranked_dynamic_gui_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:23Z
+- Last researched (UTC): 2026-12-13T12:20:28Z
 - Symbols: 10
 - Resources: 0
 

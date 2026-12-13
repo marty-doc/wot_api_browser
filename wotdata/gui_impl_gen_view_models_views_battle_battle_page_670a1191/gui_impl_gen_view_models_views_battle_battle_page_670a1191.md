@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.battle.battle_page
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:02Z
+- Last researched (UTC): 2026-12-13T12:20:52Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,17 +15,14 @@
 
 Attributes JSON:
 {
-  "attribute_count": 16, 
+  "attribute_count": 13, 
   "attribute_names": [
-    "personal_reserves_tab_view_model", 
-    "player_list_model", 
     "prebattle_ammunition_items_group", 
     "prebattle_ammunition_panel_model", 
     "prebattle_ammunition_panel_view_model", 
     "prebattle_ammunition_setup_selector", 
     "prebattle_shell_ammunition_slot", 
-    "respawn_ammunition_panel_view_model", 
-    "tab_view_model"
+    "respawn_ammunition_panel_view_model"
   ]
 }
 
@@ -55,3 +52,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:48:02Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 9 relationships.
+- 2026-12-13T12:20:52Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 6 relationships.

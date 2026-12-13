@@ -2,7 +2,7 @@
 
 - Module: fun_random_common.fun_battle_mode
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:34Z
+- Last researched (UTC): 2026-12-13T12:18:17Z
 - Symbols: 158
 - Resources: 0
 

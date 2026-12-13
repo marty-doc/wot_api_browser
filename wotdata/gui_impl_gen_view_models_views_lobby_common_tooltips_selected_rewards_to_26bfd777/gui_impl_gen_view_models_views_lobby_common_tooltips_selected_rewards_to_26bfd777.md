@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.common.tooltips.selected_rewards_tooltip_reward_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:33Z
+- Last researched (UTC): 2026-12-13T12:21:31Z
 - Symbols: 45
 - Resources: 0
 

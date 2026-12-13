@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.tooltips.bunks_confirm_discount_tooltip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:54Z
+- Last researched (UTC): 2026-12-13T12:21:41Z
 - Symbols: 49
 - Resources: 0
 

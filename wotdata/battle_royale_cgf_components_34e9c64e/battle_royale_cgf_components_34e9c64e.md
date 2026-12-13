@@ -2,7 +2,7 @@
 
 - Module: battle_royale.cgf_components
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:50Z
+- Last researched (UTC): 2026-12-13T12:14:35Z
 - Symbols: 1
 - Resources: 0
 

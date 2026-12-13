@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.elite_window.elite_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:51Z
+- Last researched (UTC): 2026-12-13T12:23:59Z
 - Symbols: 105
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.dog_tags.dt_grid_section
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:10Z
+- Last researched (UTC): 2026-12-13T12:21:48Z
 - Symbols: 104
 - Resources: 0
 

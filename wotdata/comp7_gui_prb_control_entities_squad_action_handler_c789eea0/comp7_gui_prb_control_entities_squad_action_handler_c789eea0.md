@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.prb_control.entities.squad.action_handler
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:11Z
+- Last researched (UTC): 2026-12-13T12:16:02Z
 - Symbols: 22
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.base.vehicle_playlists_helper
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:07Z
+- Last researched (UTC): 2026-12-13T12:24:02Z
 - Symbols: 9
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_matters.battle_matters_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:56Z
+- Last researched (UTC): 2026-12-13T12:23:03Z
 - Symbols: 6
 - Resources: 0
 

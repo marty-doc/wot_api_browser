@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.battle_results.comp7_weekly_quests_progress_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:43Z
+- Last researched (UTC): 2026-12-13T12:15:33Z
 - Symbols: 87
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.dialogs.vehicle_playlists
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:08Z
+- Last researched (UTC): 2026-12-13T12:24:03Z
 - Symbols: 9
 - Resources: 0
 

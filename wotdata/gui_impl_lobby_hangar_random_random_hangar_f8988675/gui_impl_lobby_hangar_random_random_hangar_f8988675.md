@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.random.random_hangar
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:16Z
+- Last researched (UTC): 2026-12-13T12:24:12Z
 - Symbols: 533
 - Resources: 0
 
@@ -6892,7 +6892,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -7948,3 +7948,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:59:16Z | runtime_introspection | Read-only REPL inventory: 533 symbols and 537 relationships.
+- 2026-12-13T12:24:12Z | runtime_introspection | Read-only REPL inventory: 533 symbols and 537 relationships.

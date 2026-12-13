@@ -2,7 +2,7 @@
 
 - Module: gui.clans.data_wrapper
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:42Z
+- Last researched (UTC): 2026-12-13T12:19:45Z
 - Symbols: 1
 - Resources: 0
 

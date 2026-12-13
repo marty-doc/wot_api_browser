@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.battle_results.submodel_presenters.comp7_sub_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:59Z
+- Last researched (UTC): 2026-12-13T12:15:47Z
 - Symbols: 111
 - Resources: 0
 

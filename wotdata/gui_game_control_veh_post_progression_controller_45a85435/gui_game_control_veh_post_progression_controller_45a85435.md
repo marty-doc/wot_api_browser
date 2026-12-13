@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.veh_post_progression_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:55Z
+- Last researched (UTC): 2026-12-13T12:20:11Z
 - Symbols: 184
 - Resources: 0
 

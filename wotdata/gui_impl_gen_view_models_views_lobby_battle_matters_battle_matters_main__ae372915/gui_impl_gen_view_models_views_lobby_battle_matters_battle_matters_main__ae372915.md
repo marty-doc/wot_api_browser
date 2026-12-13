@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_matters.battle_matters_main_reward_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:43Z
+- Last researched (UTC): 2026-12-13T12:21:07Z
 - Symbols: 94
 - Resources: 0
 

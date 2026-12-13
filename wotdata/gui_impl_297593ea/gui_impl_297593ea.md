@@ -2,7 +2,7 @@
 
 - Module: gui.impl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:27Z
+- Last researched (UTC): 2026-12-13T12:20:29Z
 - Symbols: 35
 - Resources: 0
 

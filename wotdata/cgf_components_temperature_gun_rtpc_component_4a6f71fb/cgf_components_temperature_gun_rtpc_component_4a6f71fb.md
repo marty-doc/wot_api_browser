@@ -2,7 +2,7 @@
 
 - Module: cgf_components.temperature_gun_rtpc_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:28Z
+- Last researched (UTC): 2026-12-13T12:15:16Z
 - Symbols: 29
 - Resources: 0
 

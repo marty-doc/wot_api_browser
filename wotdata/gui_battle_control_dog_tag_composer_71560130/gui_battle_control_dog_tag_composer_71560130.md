@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.dog_tag_composer
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:17Z
+- Last researched (UTC): 2026-12-13T12:19:27Z
 - Symbols: 31
 - Resources: 0
 

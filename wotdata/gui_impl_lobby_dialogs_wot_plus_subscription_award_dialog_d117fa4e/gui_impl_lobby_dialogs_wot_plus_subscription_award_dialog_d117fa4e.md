@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.wot_plus.subscription_award_dialog
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:12Z
+- Last researched (UTC): 2026-12-13T12:23:53Z
 - Symbols: 172
 - Resources: 0
 

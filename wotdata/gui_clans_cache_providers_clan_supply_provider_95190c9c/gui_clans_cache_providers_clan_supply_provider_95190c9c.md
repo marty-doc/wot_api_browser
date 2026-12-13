@@ -2,7 +2,7 @@
 
 - Module: gui.clans.cache_providers.clan_supply_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:33Z
+- Last researched (UTC): 2026-12-13T12:19:44Z
 - Symbols: 54
 - Resources: 0
 
@@ -377,13 +377,12 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 7, 
+  "attribute_count": 6, 
   "attribute_names": [
     "PROGRESSION_PROGRESS", 
     "PROGRESSION_SETTINGS", 
     "QUESTS_INFO", 
-    "QUESTS_INFO_POST", 
-    "_CONST_CONTAINER__keyByValue"
+    "QUESTS_INFO_POST"
   ], 
   "bases": [
     "shared_utils.CONST_CONTAINER"
@@ -874,3 +873,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:44:33Z | runtime_introspection | Read-only REPL inventory: 54 symbols and 52 relationships.
+- 2026-12-13T12:19:44Z | runtime_introspection | Read-only REPL inventory: 54 symbols and 52 relationships.

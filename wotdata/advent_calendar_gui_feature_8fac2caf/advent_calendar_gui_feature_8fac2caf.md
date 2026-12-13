@@ -2,7 +2,7 @@
 
 - Module: advent_calendar.gui.feature
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:14Z
+- Last researched (UTC): 2026-12-13T12:13:53Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,10 +15,9 @@
 
 Attributes JSON:
 {
-  "attribute_count": 9, 
+  "attribute_count": 8, 
   "attribute_names": [
-    "constants", 
-    "processor"
+    "constants"
   ]
 }
 
@@ -41,3 +40,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:14Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 2 relationships.
+- 2026-12-13T12:13:53Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 1 relationships.

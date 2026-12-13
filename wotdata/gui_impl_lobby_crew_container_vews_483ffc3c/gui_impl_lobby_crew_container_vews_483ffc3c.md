@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.container_vews
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:32Z
+- Last researched (UTC): 2026-12-13T12:23:30Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,13 +15,12 @@
 
 Attributes JSON:
 {
-  "attribute_count": 12, 
+  "attribute_count": 11, 
   "attribute_names": [
     "common", 
     "personal_file", 
     "quick_training", 
-    "service_record", 
-    "skills_training"
+    "service_record"
   ]
 }
 
@@ -47,3 +46,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:55:32Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 5 relationships.
+- 2026-12-13T12:23:30Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 4 relationships.

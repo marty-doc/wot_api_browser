@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.array_providers.battle_booster
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:37Z
+- Last researched (UTC): 2026-12-13T12:24:46Z
 - Symbols: 101
 - Resources: 0
 

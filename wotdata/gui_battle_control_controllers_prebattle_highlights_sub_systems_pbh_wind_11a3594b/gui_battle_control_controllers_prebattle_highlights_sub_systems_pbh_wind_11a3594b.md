@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.prebattle_highlights.sub_systems.pbh_window_handler
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:10Z
+- Last researched (UTC): 2026-12-13T12:19:21Z
 - Symbols: 63
 - Resources: 0
 
@@ -460,7 +460,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "ARENA_BORDER_TYPE_CHANGED", 
     "BATTLE_LOADING", 
@@ -1018,3 +1018,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:43:10Z | runtime_introspection | Read-only REPL inventory: 63 symbols and 63 relationships.
+- 2026-12-13T12:19:21Z | runtime_introspection | Read-only REPL inventory: 63 symbols and 63 relationships.

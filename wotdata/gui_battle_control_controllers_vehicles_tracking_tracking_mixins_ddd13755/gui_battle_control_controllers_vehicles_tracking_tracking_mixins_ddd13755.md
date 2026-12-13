@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.vehicles_tracking.tracking_mixins
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:14Z
+- Last researched (UTC): 2026-12-13T12:19:24Z
 - Symbols: 47
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips.experience_stepper_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:10Z
+- Last researched (UTC): 2026-12-13T12:23:43Z
 - Symbols: 63
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.battle.battle_page
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:30Z
+- Last researched (UTC): 2026-12-13T12:20:32Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,11 +15,9 @@
 
 Attributes JSON:
 {
-  "attribute_count": 10, 
+  "attribute_count": 8, 
   "attribute_names": [
-    "ammunition_panel", 
-    "full_stats", 
-    "tab_view"
+    "ammunition_panel"
   ]
 }
 
@@ -43,3 +41,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:30Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 3 relationships.
+- 2026-12-13T12:20:32Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 1 relationships.

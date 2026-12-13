@@ -2,7 +2,7 @@
 
 - Module: gui.doc_loaders.battle_royale_settings_loader
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:18Z
+- Last researched (UTC): 2026-12-13T12:19:51Z
 - Symbols: 165
 - Resources: 0
 

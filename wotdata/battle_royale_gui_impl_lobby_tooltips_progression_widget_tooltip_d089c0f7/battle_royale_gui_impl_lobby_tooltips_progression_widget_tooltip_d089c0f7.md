@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.tooltips.progression_widget_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:05Z
+- Last researched (UTC): 2026-12-13T12:14:48Z
 - Symbols: 105
 - Resources: 0
 

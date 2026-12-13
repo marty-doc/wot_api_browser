@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.spotting_indicators_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:13Z
+- Last researched (UTC): 2026-12-13T12:19:23Z
 - Symbols: 233
 - Resources: 0
 

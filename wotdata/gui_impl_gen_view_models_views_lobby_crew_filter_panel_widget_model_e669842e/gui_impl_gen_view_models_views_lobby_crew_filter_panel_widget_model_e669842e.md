@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.filter_panel_widget_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:45Z
+- Last researched (UTC): 2026-12-13T12:21:36Z
 - Symbols: 93
 - Resources: 0
 

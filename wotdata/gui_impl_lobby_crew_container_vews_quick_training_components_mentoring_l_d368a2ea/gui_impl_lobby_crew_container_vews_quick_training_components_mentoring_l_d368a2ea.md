@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.container_vews.quick_training.components.mentoring_license_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:53Z
+- Last researched (UTC): 2026-12-13T12:23:32Z
 - Symbols: 41
 - Resources: 0
 

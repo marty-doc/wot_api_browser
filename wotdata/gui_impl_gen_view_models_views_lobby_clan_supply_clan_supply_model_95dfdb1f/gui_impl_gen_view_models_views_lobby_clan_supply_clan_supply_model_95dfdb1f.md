@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.clan_supply.clan_supply_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:19Z
+- Last researched (UTC): 2026-12-13T12:21:25Z
 - Symbols: 91
 - Resources: 0
 

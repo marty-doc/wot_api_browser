@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.Scaleform.daapi.view.lobby.hangar.carousel
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:12Z
+- Last researched (UTC): 2026-12-13T12:14:57Z
 - Symbols: 1
 - Resources: 0
 

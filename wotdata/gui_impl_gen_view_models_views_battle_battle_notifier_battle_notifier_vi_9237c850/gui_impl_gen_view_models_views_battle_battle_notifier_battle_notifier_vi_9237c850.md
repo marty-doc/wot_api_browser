@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.battle.battle_notifier.battle_notifier_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:00Z
+- Last researched (UTC): 2026-12-13T12:20:52Z
 - Symbols: 61
 - Resources: 0
 

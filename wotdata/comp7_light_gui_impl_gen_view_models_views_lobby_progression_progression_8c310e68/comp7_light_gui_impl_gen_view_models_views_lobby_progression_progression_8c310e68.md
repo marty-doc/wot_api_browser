@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.gen.view_models.views.lobby.progression.progression_main_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:39Z
+- Last researched (UTC): 2026-12-13T12:16:29Z
 - Symbols: 64
 - Resources: 0
 

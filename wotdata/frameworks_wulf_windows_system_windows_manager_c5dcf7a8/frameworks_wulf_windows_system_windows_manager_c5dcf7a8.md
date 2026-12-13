@@ -2,7 +2,7 @@
 
 - Module: frameworks.wulf.windows_system.windows_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:32Z
+- Last researched (UTC): 2026-12-13T12:17:20Z
 - Symbols: 37
 - Resources: 0
 

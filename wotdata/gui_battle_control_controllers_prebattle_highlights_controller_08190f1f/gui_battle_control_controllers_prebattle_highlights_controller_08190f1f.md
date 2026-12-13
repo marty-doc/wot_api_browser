@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.prebattle_highlights.controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:09Z
+- Last researched (UTC): 2026-12-13T12:19:19Z
 - Symbols: 242
 - Resources: 0
 
@@ -514,7 +514,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "ARENA_BORDER_TYPE_CHANGED", 
     "BATTLE_LOADING", 
@@ -3763,3 +3763,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:43:09Z | runtime_introspection | Read-only REPL inventory: 242 symbols and 245 relationships.
+- 2026-12-13T12:19:19Z | runtime_introspection | Read-only REPL inventory: 242 symbols and 245 relationships.

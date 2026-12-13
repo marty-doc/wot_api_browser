@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.offers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:41Z
+- Last researched (UTC): 2026-12-13T12:24:25Z
 - Symbols: 4
 - Resources: 0
 

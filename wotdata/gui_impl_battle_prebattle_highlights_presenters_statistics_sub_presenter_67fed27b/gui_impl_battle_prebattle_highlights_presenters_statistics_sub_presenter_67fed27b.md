@@ -2,7 +2,7 @@
 
 - Module: gui.impl.battle.prebattle_highlights.presenters.statistics_sub_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:33Z
+- Last researched (UTC): 2026-12-13T12:20:33Z
 - Symbols: 67
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters.vehicle_statistics_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:16Z
+- Last researched (UTC): 2026-12-13T12:24:12Z
 - Symbols: 612
 - Resources: 0
 
@@ -2816,7 +2816,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -8527,3 +8527,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:59:16Z | runtime_introspection | Read-only REPL inventory: 612 symbols and 607 relationships.
+- 2026-12-13T12:24:12Z | runtime_introspection | Read-only REPL inventory: 612 symbols and 607 relationships.

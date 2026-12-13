@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:09Z
+- Last researched (UTC): 2026-12-13T12:22:37Z
 - Symbols: 1
 - Resources: 0
 

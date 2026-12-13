@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.personal_case.personal_file_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:49Z
+- Last researched (UTC): 2026-12-13T12:21:38Z
 - Symbols: 118
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: AreaDestructibles
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:27Z
+- Last researched (UTC): 2026-12-13T12:14:06Z
 - Symbols: 103
 - Resources: 0
 
@@ -1219,7 +1219,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 4, 
+  "attribute_count": 3, 
   "attribute_names": [
     {
       "name": "_DestructiblesAnimator__updateCallbackID", 
@@ -1232,10 +1232,6 @@ Attributes JSON:
     {
       "name": "_DestructiblesAnimator__bodies", 
       "type": "__builtin__.list"
-    }, 
-    {
-      "name": "_DestructiblesAnimator__lastUpdateTime", 
-      "type": "__builtin__.float"
     }
   ], 
   "class": "AreaDestructibles._DestructiblesAnimator"
@@ -1546,3 +1542,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:27Z | runtime_introspection | Read-only REPL inventory: 103 symbols and 90 relationships.
+- 2026-12-13T12:14:06Z | runtime_introspection | Read-only REPL inventory: 103 symbols and 90 relationships.

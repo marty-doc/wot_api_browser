@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.commands.mechanic_controls.stance_dance_control
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:36Z
+- Last researched (UTC): 2026-12-13T12:14:19Z
 - Symbols: 7
 - Resources: 0
 

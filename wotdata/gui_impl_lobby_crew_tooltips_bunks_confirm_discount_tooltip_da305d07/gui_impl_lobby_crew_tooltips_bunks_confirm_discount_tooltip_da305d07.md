@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips.bunks_confirm_discount_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:05Z
+- Last researched (UTC): 2026-12-13T12:23:41Z
 - Symbols: 36
 - Resources: 0
 

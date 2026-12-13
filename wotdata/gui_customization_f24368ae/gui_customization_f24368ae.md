@@ -2,7 +2,7 @@
 
 - Module: gui.customization
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:09Z
+- Last researched (UTC): 2026-12-13T12:19:50Z
 - Symbols: 52
 - Resources: 0
 

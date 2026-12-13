@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.personal_case
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:56:53Z
+- Last researched (UTC): 2026-12-13T12:23:39Z
 - Symbols: 4
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.context
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:43Z
+- Last researched (UTC): 2026-12-13T12:19:35Z
 - Symbols: 22
 - Resources: 0
 

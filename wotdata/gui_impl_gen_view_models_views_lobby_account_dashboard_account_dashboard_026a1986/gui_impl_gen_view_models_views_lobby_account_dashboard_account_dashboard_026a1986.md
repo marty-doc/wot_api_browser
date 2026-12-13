@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.account_dashboard.account_dashboard_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:27Z
+- Last researched (UTC): 2026-12-13T12:21:02Z
 - Symbols: 178
 - Resources: 0
 

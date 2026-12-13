@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.events_notifications
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:45Z
+- Last researched (UTC): 2026-12-13T12:20:02Z
 - Symbols: 20
 - Resources: 0
 

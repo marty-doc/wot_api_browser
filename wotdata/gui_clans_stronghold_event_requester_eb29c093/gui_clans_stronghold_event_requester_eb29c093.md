@@ -2,7 +2,7 @@
 
 - Module: gui.clans.stronghold_event_requester
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:52Z
+- Last researched (UTC): 2026-12-13T12:19:47Z
 - Symbols: 41
 - Resources: 0
 
@@ -596,7 +596,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanDescription", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__providers", 
@@ -612,7 +612,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanMotto", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__clanMembersLen", 
@@ -695,3 +695,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:44:52Z | runtime_introspection | Read-only REPL inventory: 41 symbols and 45 relationships.
+- 2026-12-13T12:19:47Z | runtime_introspection | Read-only REPL inventory: 41 symbols and 45 relationships.

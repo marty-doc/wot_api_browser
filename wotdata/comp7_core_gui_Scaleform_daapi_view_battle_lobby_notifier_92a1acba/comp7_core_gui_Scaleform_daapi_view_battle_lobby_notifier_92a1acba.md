@@ -2,7 +2,7 @@
 
 - Module: comp7_core.gui.Scaleform.daapi.view.battle.lobby_notifier
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:26Z
+- Last researched (UTC): 2026-12-13T12:16:21Z
 - Symbols: 15
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.lobby.presenters.frontline_battle_result_sub_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:47Z
+- Last researched (UTC): 2026-12-13T12:17:32Z
 - Symbols: 56
 - Resources: 0
 

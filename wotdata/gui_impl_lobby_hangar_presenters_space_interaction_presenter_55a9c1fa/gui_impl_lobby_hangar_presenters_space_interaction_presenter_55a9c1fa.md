@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters.space_interaction_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:11Z
+- Last researched (UTC): 2026-12-13T12:24:06Z
 - Symbols: 39
 - Resources: 0
 

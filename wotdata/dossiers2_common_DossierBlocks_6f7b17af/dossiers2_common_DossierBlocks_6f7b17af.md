@@ -2,7 +2,7 @@
 
 - Module: dossiers2.common.DossierBlocks
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:14Z
+- Last researched (UTC): 2026-12-13T12:17:01Z
 - Symbols: 88
 - Resources: 0
 

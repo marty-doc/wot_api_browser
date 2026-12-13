@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.shared.missions.packers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:16Z
+- Last researched (UTC): 2026-12-13T12:16:09Z
 - Symbols: 1
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: grinch_common.grinch_freezer
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:18Z
+- Last researched (UTC): 2026-12-13T12:18:49Z
 - Symbols: 32
 - Resources: 0
 

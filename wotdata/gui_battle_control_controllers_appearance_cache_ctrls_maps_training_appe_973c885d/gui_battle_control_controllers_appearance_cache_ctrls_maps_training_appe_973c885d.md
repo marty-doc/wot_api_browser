@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.appearance_cache_ctrls.maps_training_appearance_cache_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:02Z
+- Last researched (UTC): 2026-12-13T12:19:11Z
 - Symbols: 12
 - Resources: 0
 

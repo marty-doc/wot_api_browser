@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.page.prebattle_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:52Z
+- Last researched (UTC): 2026-12-13T12:24:27Z
 - Symbols: 257
 - Resources: 0
 
@@ -3266,7 +3266,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -4009,3 +4009,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:00:52Z | runtime_introspection | Read-only REPL inventory: 257 symbols and 258 relationships.
+- 2026-12-13T12:24:27Z | runtime_introspection | Read-only REPL inventory: 257 symbols and 258 relationships.

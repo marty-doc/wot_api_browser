@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.dialogs.mentor_assignment_tankman_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:43Z
+- Last researched (UTC): 2026-12-13T12:21:36Z
 - Symbols: 50
 - Resources: 0
 

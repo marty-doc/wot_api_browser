@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.commands.armor_flashlight_control
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:35Z
+- Last researched (UTC): 2026-12-13T12:14:18Z
 - Symbols: 41
 - Resources: 0
 

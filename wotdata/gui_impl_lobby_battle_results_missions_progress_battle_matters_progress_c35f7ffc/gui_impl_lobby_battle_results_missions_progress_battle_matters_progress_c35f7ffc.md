@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.missions_progress.battle_matters_progress
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:14Z
+- Last researched (UTC): 2026-12-13T12:23:13Z
 - Symbols: 204
 - Resources: 0
 

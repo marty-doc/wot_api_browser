@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.feature.battle_results.fun_stats_efficiency_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:15Z
+- Last researched (UTC): 2026-12-13T12:18:00Z
 - Symbols: 61
 - Resources: 0
 

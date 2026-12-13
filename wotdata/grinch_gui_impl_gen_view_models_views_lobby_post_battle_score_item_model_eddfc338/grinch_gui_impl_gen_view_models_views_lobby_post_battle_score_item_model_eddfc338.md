@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.gen.view_models.views.lobby.post_battle.score_item_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:06Z
+- Last researched (UTC): 2026-12-13T12:18:37Z
 - Symbols: 48
 - Resources: 0
 

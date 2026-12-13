@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.backports.tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:49Z
+- Last researched (UTC): 2026-12-13T12:24:48Z
 - Symbols: 391
 - Resources: 0
 
@@ -1742,7 +1742,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -6004,3 +6004,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:02:49Z | runtime_introspection | Read-only REPL inventory: 391 symbols and 386 relationships.
+- 2026-12-13T12:24:48Z | runtime_introspection | Read-only REPL inventory: 391 symbols and 386 relationships.

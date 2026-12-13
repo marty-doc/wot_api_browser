@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_matters.tooltips.battle_matters_token_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:58Z
+- Last researched (UTC): 2026-12-13T12:23:06Z
 - Symbols: 76
 - Resources: 0
 

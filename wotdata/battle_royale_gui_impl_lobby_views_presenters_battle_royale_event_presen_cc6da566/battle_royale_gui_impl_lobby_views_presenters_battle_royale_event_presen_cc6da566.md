@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.presenters.battle_royale_event_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:06Z
+- Last researched (UTC): 2026-12-13T12:14:50Z
 - Symbols: 112
 - Resources: 0
 

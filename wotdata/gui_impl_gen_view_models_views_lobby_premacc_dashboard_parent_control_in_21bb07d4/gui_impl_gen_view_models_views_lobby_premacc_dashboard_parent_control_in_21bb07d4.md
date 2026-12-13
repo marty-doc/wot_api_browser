@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.premacc.dashboard.parent_control_info_popover_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:37Z
+- Last researched (UTC): 2026-12-13T12:22:25Z
 - Symbols: 41
 - Resources: 0
 

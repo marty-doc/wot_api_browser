@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.contents.prices_content
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:54Z
+- Last researched (UTC): 2026-12-13T12:23:52Z
 - Symbols: 26
 - Resources: 0
 

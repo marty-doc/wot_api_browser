@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.server_events
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:16Z
+- Last researched (UTC): 2026-12-13T12:16:08Z
 - Symbols: 1
 - Resources: 0
 

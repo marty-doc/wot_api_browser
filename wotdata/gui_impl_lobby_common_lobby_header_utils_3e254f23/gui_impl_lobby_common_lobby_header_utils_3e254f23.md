@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.lobby_header_utils
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:12Z
+- Last researched (UTC): 2026-12-13T12:23:25Z
 - Symbols: 4
 - Resources: 0
 

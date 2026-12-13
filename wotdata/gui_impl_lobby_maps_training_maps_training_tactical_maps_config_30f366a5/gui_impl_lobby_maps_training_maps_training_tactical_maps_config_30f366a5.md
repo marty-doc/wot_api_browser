@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.maps_training.maps_training_tactical_maps_config
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:06Z
+- Last researched (UTC): 2026-12-13T12:24:19Z
 - Symbols: 35
 - Resources: 0
 

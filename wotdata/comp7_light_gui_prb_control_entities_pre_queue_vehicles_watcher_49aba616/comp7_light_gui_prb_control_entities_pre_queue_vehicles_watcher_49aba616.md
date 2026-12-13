@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.prb_control.entities.pre_queue.vehicles_watcher
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:49Z
+- Last researched (UTC): 2026-12-13T12:16:39Z
 - Symbols: 83
 - Resources: 0
 

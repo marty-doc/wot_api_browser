@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.account_dashboard.features.reserve_stock_feature
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:18Z
+- Last researched (UTC): 2026-12-13T12:23:00Z
 - Symbols: 148
 - Resources: 0
 

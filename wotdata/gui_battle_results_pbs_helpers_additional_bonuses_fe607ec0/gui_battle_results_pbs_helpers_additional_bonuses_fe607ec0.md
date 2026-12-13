@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.pbs_helpers.additional_bonuses
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:47Z
+- Last researched (UTC): 2026-12-13T12:19:35Z
 - Symbols: 127
 - Resources: 0
 

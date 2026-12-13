@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.prebattle_highlights.sub_systems.pbh_vehicle_apperance_mover
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:10Z
+- Last researched (UTC): 2026-12-13T12:19:21Z
 - Symbols: 87
 - Resources: 0
 

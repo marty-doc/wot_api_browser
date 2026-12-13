@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.entitlements_cache
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:39Z
+- Last researched (UTC): 2026-12-13T12:15:30Z
 - Symbols: 148
 - Resources: 0
 

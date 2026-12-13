@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.dialogs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:57Z
+- Last researched (UTC): 2026-12-13T12:24:48Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,15 +15,13 @@
 
 Attributes JSON:
 {
-  "attribute_count": 15, 
+  "attribute_count": 13, 
   "attribute_names": [
     "bottom_content", 
     "confirm_dialog", 
     "dialog_helpers", 
     "main_content", 
-    "module_deconstruct_dialogs", 
     "need_repair", 
-    "opt_device_sell_dialog", 
     "refill_shells"
   ]
 }
@@ -53,3 +51,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:02:57Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 8 relationships.
+- 2026-12-13T12:24:48Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 6 relationships.

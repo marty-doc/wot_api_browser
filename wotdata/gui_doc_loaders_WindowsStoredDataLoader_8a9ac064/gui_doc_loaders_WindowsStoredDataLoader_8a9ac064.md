@@ -2,7 +2,7 @@
 
 - Module: gui.doc_loaders.WindowsStoredDataLoader
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:20Z
+- Last researched (UTC): 2026-12-13T12:19:53Z
 - Symbols: 7
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.fun_account_settings
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:09Z
+- Last researched (UTC): 2026-12-13T12:17:56Z
 - Symbols: 71
 - Resources: 0
 

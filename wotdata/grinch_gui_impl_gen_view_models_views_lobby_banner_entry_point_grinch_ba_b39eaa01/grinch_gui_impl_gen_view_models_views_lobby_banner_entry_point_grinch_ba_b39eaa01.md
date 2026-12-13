@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.gen.view_models.views.lobby.banner_entry_point.grinch_banner_entry_point_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:04Z
+- Last researched (UTC): 2026-12-13T12:18:37Z
 - Symbols: 61
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: dossiers2.custom.cache
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:15Z
+- Last researched (UTC): 2026-12-13T12:17:03Z
 - Symbols: 6
 - Resources: 0
 

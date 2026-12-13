@@ -2,8 +2,8 @@
 
 - Module: account_helpers.CustomFilesCache
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:05Z
-- Symbols: 56
+- Last researched (UTC): 2026-12-13T12:13:41Z
+- Symbols: 57
 - Resources: 0
 
 ## Runtime symbols
@@ -541,6 +541,16 @@ Attributes JSON:
   "value_type": "__builtin__.int"
 }
 
+### account_helpers.CustomFilesCache._CLIENT_VERSION
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.NoneType"
+}
+
 ### account_helpers.CustomFilesCache._DEFAULT_REQUEST_TIMEOUT
 
 - Kind: constant
@@ -783,3 +793,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:05Z | runtime_introspection | Read-only REPL inventory: 56 symbols and 44 relationships.
+- 2026-12-13T12:13:41Z | runtime_introspection | Read-only REPL inventory: 57 symbols and 44 relationships.

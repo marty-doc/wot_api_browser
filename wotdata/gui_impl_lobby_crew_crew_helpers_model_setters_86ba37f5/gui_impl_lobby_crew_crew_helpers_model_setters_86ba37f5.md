@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.crew_helpers.model_setters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:56:22Z
+- Last researched (UTC): 2026-12-13T12:23:35Z
 - Symbols: 86
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.maps_training_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:50Z
+- Last researched (UTC): 2026-12-13T12:20:05Z
 - Symbols: 217
 - Resources: 0
 
@@ -2846,7 +2846,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -3023,7 +3023,7 @@ Attributes JSON:
     }, 
     {
       "name": "_BattleReplay__arenaStartTime", 
-      "type": "__builtin__.str"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_BattleReplay__savedPlaybackSpeedIdx", 
@@ -3385,3 +3385,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:45:50Z | runtime_introspection | Read-only REPL inventory: 217 symbols and 222 relationships.
+- 2026-12-13T12:20:05Z | runtime_introspection | Read-only REPL inventory: 217 symbols and 222 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.winback.popovers.winback_leave_mode_popover_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:54Z
+- Last researched (UTC): 2026-12-13T12:22:51Z
 - Symbols: 43
 - Resources: 0
 

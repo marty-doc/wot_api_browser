@@ -2,7 +2,7 @@
 
 - Module: gui.impl.battle.prebattle_highlights
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:32Z
+- Last researched (UTC): 2026-12-13T12:20:33Z
 - Symbols: 1
 - Resources: 0
 

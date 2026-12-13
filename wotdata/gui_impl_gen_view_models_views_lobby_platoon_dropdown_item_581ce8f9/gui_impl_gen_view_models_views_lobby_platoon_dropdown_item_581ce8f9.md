@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.platoon.dropdown_item
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:22Z
+- Last researched (UTC): 2026-12-13T12:22:19Z
 - Symbols: 17
 - Resources: 0
 

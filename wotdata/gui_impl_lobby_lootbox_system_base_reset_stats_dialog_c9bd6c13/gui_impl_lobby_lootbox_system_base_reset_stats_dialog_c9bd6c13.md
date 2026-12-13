@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.lootbox_system.base.reset_stats_dialog
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:27Z
+- Last researched (UTC): 2026-12-13T12:24:15Z
 - Symbols: 74
 - Resources: 0
 

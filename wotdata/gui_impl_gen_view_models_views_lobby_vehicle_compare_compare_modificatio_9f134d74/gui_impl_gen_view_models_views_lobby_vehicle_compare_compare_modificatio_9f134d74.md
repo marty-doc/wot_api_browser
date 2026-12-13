@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.vehicle_compare.compare_modifications_panel_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:36Z
+- Last researched (UTC): 2026-12-13T12:22:45Z
 - Symbols: 78
 - Resources: 0
 

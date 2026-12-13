@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.br_helpers.account_settings
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:04Z
+- Last researched (UTC): 2026-12-13T12:14:47Z
 - Symbols: 61
 - Resources: 0
 

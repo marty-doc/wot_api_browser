@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.platoon.view.platoon_welcome_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:43Z
+- Last researched (UTC): 2026-12-13T12:24:37Z
 - Symbols: 211
 - Resources: 0
 

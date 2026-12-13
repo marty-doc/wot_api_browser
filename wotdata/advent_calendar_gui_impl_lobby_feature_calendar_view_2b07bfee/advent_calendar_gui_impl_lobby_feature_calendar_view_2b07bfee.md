@@ -2,7 +2,7 @@
 
 - Module: advent_calendar.gui.impl.lobby.feature.calendar_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:19Z
+- Last researched (UTC): 2026-12-13T12:13:57Z
 - Symbols: 297
 - Resources: 0
 

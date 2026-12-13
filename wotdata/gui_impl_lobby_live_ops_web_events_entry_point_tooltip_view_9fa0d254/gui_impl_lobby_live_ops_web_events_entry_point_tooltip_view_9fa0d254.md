@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.live_ops_web_events.entry_point_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:17Z
+- Last researched (UTC): 2026-12-13T12:24:14Z
 - Symbols: 52
 - Resources: 0
 

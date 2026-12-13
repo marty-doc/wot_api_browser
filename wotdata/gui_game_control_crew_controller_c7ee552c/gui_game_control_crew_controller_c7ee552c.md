@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.crew_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:45Z
+- Last researched (UTC): 2026-12-13T12:20:00Z
 - Symbols: 67
 - Resources: 0
 

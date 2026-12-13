@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.impl.gen.view_models.views.lobby.views.ability_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:22Z
+- Last researched (UTC): 2026-12-13T12:18:53Z
 - Symbols: 60
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.Scaleform.daapi.view.lobby.feature.prime_time_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:31Z
+- Last researched (UTC): 2026-12-13T12:18:13Z
 - Symbols: 78
 - Resources: 0
 

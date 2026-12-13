@@ -2,7 +2,7 @@
 
 - Module: battle_modifiers_ext.remapping.remapping_composers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:47Z
+- Last researched (UTC): 2026-12-13T12:14:31Z
 - Symbols: 34
 - Resources: 0
 

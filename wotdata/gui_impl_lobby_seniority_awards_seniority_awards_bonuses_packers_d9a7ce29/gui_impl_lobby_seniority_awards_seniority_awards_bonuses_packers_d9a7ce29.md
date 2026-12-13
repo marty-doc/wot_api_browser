@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.seniority_awards.seniority_awards_bonuses_packers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:09Z
+- Last researched (UTC): 2026-12-13T12:24:42Z
 - Symbols: 90
 - Resources: 0
 

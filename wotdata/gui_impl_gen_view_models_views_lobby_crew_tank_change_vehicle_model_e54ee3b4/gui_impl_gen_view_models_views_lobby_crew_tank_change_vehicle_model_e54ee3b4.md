@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.tank_change_vehicle_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:53Z
+- Last researched (UTC): 2026-12-13T12:21:40Z
 - Symbols: 35
 - Resources: 0
 

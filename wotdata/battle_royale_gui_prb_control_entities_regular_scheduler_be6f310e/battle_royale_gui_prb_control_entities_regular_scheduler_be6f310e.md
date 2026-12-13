@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.prb_control.entities.regular.scheduler
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:09Z
+- Last researched (UTC): 2026-12-13T12:14:54Z
 - Symbols: 47
 - Resources: 0
 
@@ -607,7 +607,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -684,3 +684,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:38:09Z | runtime_introspection | Read-only REPL inventory: 47 symbols and 50 relationships.
+- 2026-12-13T12:14:54Z | runtime_introspection | Read-only REPL inventory: 47 symbols and 50 relationships.

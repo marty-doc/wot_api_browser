@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.reward_product_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:51Z
+- Last researched (UTC): 2026-12-13T12:15:39Z
 - Symbols: 39
 - Resources: 0
 

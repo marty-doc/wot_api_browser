@@ -2,7 +2,7 @@
 
 - Module: cgf_components.cgf_client_module
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:25Z
+- Last researched (UTC): 2026-12-13T12:15:11Z
 - Symbols: 540
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.battle_results.economics.fun_currency_packers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:02Z
+- Last researched (UTC): 2026-12-13T12:17:49Z
 - Symbols: 37
 - Resources: 0
 

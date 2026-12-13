@@ -2,7 +2,7 @@
 
 - Module: Account
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:55Z
+- Last researched (UTC): 2026-12-13T12:13:29Z
 - Symbols: 728
 - Resources: 0
 
@@ -9026,7 +9026,7 @@ Attributes JSON:
     }, 
     {
       "name": "playerProxy", 
-      "type": "Account.PlayerAccount"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_ChatManager__chatActionCallbacks", 
@@ -9398,219 +9398,12 @@ Attributes JSON:
 
 ### Account.g_accountRepository
 
-- Kind: runtime_instance
+- Kind: constant
 - Evidence: RUNTIME_INTROSPECTION
 
 Attributes JSON:
 {
-  "attribute_count": 54, 
-  "attribute_names": [
-    {
-      "name": "shop", 
-      "type": "account_helpers.Shop.Shop"
-    }, 
-    {
-      "name": "eventsData", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "goodies", 
-      "type": "account_helpers.ClientGoodies.ClientGoodies"
-    }, 
-    {
-      "name": "tradeIn", 
-      "type": "account_helpers.trade_in.TradeIn"
-    }, 
-    {
-      "name": "vehicleRotation", 
-      "type": "account_helpers.vehicle_rotation.VehicleRotation"
-    }, 
-    {
-      "name": "challenges", 
-      "type": "account_helpers.challenges.Challenges"
-    }, 
-    {
-      "name": "battlePass", 
-      "type": "account_helpers.battle_pass.BattlePassManager"
-    }, 
-    {
-      "name": "requestID", 
-      "type": "__builtin__.int"
-    }, 
-    {
-      "name": "renewableSubscription", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "contactInfo", 
-      "type": "ContactInfo.ContactInfo"
-    }, 
-    {
-      "name": "badges", 
-      "type": "account_helpers.client_badges.ClientBadges"
-    }, 
-    {
-      "name": "className", 
-      "type": "__builtin__.str"
-    }, 
-    {
-      "name": "questProgress", 
-      "type": "account_helpers.QuestProgress.QuestProgress"
-    }, 
-    {
-      "name": "dossierCache", 
-      "type": "account_helpers.DossierCache.DossierCache"
-    }, 
-    {
-      "name": "stats", 
-      "type": "account_helpers.Stats.Stats"
-    }, 
-    {
-      "name": "gameRestrictions", 
-      "type": "account_helpers.game_restrictions.GameRestrictions"
-    }, 
-    {
-      "name": "petSystem", 
-      "type": "account_helpers.pet_system.PetSystem"
-    }, 
-    {
-      "name": "serverSettings", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "offers", 
-      "type": "account_helpers.offers.sync_data.OffersSyncData"
-    }, 
-    {
-      "name": "inventory", 
-      "type": "account_helpers.Inventory.Inventory"
-    }, 
-    {
-      "name": "dogTags", 
-      "type": "account_helpers.dog_tags.DogTags"
-    }, 
-    {
-      "name": "winback", 
-      "type": "account_helpers.winback.Winback"
-    }, 
-    {
-      "name": "commandProxy", 
-      "type": "Account._ClientCommandProxy"
-    }, 
-    {
-      "name": "achievements20", 
-      "type": "account_helpers.achievements20.Achievements20"
-    }, 
-    {
-      "name": "prebattleAutoInvites", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "prebattleInvites", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "prebattleInvitations", 
-      "type": "shared_utils.account_helpers.ClientInvitations.ClientInvitations"
-    }, 
-    {
-      "name": "intUserSettings", 
-      "type": "account_helpers.settings_core.IntUserSettings.IntUserSettings"
-    }, 
-    {
-      "name": "spaFlags", 
-      "type": "account_helpers.spa_flags.SPAFlags"
-    }, 
-    {
-      "name": "crewAccountController", 
-      "type": "account_helpers.CrewAccountController.CrewAccountController"
-    }, 
-    {
-      "name": "customFilesCache", 
-      "type": "account_helpers.CustomFilesCache.CustomFilesCache"
-    }, 
-    {
-      "name": "ranked", 
-      "type": "account_helpers.client_ranked.ClientRanked"
-    }, 
-    {
-      "name": "blueprints", 
-      "type": "account_helpers.client_blueprints.ClientBlueprints"
-    }, 
-    {
-      "name": "recycleBin", 
-      "type": "account_helpers.client_recycle_bin.ClientRecycleBin"
-    }, 
-    {
-      "name": "epicMetaGame", 
-      "type": "account_helpers.client_epic_meta_game.ClientEpicMetaGame"
-    }, 
-    {
-      "name": "anonymizer", 
-      "type": "account_helpers.client_anonymizer.ClientAnonymizer"
-    }, 
-    {
-      "name": "telecomRentals", 
-      "type": "account_helpers.telecom_rentals.TelecomRentals"
-    }, 
-    {
-      "name": "personalMissionsLock", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "eventNotifications", 
-      "type": "__builtin__.list"
-    }, 
-    {
-      "name": "mapsTraining", 
-      "type": "account_helpers.maps_training.MapsTraining"
-    }, 
-    {
-      "name": "syncData", 
-      "type": "account_helpers.AccountSyncData.AccountSyncData"
-    }, 
-    {
-      "name": "giftSystem", 
-      "type": "account_helpers.gift_system.GiftSystem"
-    }, 
-    {
-      "name": "battleResultsCache", 
-      "type": "shared_utils.account_helpers.BattleResultsCache.BattleResultsCache"
-    }, 
-    {
-      "name": "gMap", 
-      "type": "__builtin__.instance"
-    }, 
-    {
-      "name": "battleRoyale", 
-      "type": "account_helpers.ClientBattleRoyale.ClientBattleRoyale"
-    }, 
-    {
-      "name": "festivities", 
-      "type": "account_helpers.festivity_manager.FestivityManager"
-    }, 
-    {
-      "name": "weeklyQuests", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "freePremiumCrew", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "clanMembers", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "platformBlueprintsConvertSaleLimits", 
-      "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "dailyQuests", 
-      "type": "__builtin__.dict"
-    }
-  ], 
-  "class": "Account._AccountRepository"
+  "value_type": "__builtin__.NoneType"
 }
 
 ### Account.g_clanCache
@@ -9628,7 +9421,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanDescription", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__providers", 
@@ -9644,7 +9437,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanMotto", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__clanMembersLen", 
@@ -10581,3 +10374,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:36:55Z | runtime_introspection | Read-only REPL inventory: 728 symbols and 736 relationships.
+- 2026-12-13T12:13:29Z | runtime_introspection | Read-only REPL inventory: 728 symbols and 735 relationships.

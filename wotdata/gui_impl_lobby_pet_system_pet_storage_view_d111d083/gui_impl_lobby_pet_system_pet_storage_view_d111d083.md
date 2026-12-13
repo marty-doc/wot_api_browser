@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.pet_system.pet_storage_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:18Z
+- Last researched (UTC): 2026-12-13T12:24:35Z
 - Symbols: 280
 - Resources: 0
 

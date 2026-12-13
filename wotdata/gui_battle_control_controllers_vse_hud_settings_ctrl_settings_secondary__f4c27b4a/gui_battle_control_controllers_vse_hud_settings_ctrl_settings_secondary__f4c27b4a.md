@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.vse_hud_settings_ctrl.settings.secondary_objective
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:16Z
+- Last researched (UTC): 2026-12-13T12:19:26Z
 - Symbols: 7
 - Resources: 0
 

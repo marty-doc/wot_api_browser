@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.dialogs.bottom_content.bottom_contents
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:03:03Z
+- Last researched (UTC): 2026-12-13T12:24:49Z
 - Symbols: 83
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.impl.gen.view_models.views.lobby.tooltips.chapters_info_tooltip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:21Z
+- Last researched (UTC): 2026-12-13T12:18:53Z
 - Symbols: 74
 - Resources: 0
 

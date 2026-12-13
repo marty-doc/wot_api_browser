@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.prestige.prestige_emblem_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:40Z
+- Last researched (UTC): 2026-12-13T12:22:26Z
 - Symbols: 50
 - Resources: 0
 

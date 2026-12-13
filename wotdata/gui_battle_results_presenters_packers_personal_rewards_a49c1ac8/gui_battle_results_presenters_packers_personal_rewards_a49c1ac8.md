@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.presenters.packers.personal_rewards
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:01Z
+- Last researched (UTC): 2026-12-13T12:19:38Z
 - Symbols: 16
 - Resources: 0
 

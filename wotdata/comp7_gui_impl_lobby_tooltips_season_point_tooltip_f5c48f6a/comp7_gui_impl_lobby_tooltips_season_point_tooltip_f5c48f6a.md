@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.tooltips.season_point_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:08Z
+- Last researched (UTC): 2026-12-13T12:15:58Z
 - Symbols: 94
 - Resources: 0
 

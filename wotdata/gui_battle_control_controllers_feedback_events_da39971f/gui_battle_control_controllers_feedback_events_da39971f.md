@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.feedback_events
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:07Z
+- Last researched (UTC): 2026-12-13T12:19:16Z
 - Symbols: 127
 - Resources: 0
 

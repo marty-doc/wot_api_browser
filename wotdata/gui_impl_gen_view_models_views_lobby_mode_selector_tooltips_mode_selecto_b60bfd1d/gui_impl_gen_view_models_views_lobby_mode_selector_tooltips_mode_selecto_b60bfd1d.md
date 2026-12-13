@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.mode_selector.tooltips.mode_selector_tooltips_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:00Z
+- Last researched (UTC): 2026-12-13T12:22:08Z
 - Symbols: 41
 - Resources: 0
 

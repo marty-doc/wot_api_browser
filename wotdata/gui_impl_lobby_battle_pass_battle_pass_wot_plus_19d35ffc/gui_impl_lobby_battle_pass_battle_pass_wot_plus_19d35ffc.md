@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_pass.battle_pass_wot_plus
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:59Z
+- Last researched (UTC): 2026-12-13T12:23:08Z
 - Symbols: 158
 - Resources: 0
 

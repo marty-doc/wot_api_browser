@@ -2,7 +2,7 @@
 
 - Module: dossiers2.custom.tankmen_dossier1_updater
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:16Z
+- Last researched (UTC): 2026-12-13T12:17:04Z
 - Symbols: 2
 - Resources: 0
 

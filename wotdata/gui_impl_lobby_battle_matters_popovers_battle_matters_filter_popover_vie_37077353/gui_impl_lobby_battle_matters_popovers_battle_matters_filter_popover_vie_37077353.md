@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_matters.popovers.battle_matters_filter_popover_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:58Z
+- Last researched (UTC): 2026-12-13T12:23:05Z
 - Symbols: 37
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.common.base_sub_model_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:36Z
+- Last researched (UTC): 2026-12-13T12:20:34Z
 - Symbols: 47
 - Resources: 0
 

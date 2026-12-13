@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.reusable.extension_utils
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:20Z
+- Last researched (UTC): 2026-12-13T12:19:40Z
 - Symbols: 19
 - Resources: 0
 

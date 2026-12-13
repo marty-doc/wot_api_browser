@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.game_control.comp7_weekly_quests_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:40Z
+- Last researched (UTC): 2026-12-13T12:15:31Z
 - Symbols: 194
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.constants.fitting_types
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:56Z
+- Last researched (UTC): 2026-12-13T12:20:49Z
 - Symbols: 41
 - Resources: 0
 

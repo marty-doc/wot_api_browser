@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.pet_system.tooltips.synergy_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:23Z
+- Last researched (UTC): 2026-12-13T12:24:35Z
 - Symbols: 49
 - Resources: 0
 

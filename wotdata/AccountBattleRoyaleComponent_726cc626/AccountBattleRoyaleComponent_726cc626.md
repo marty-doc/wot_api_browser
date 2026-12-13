@@ -2,7 +2,7 @@
 
 - Module: AccountBattleRoyaleComponent
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:10Z
+- Last researched (UTC): 2026-12-13T12:13:48Z
 - Symbols: 15
 - Resources: 0
 

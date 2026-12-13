@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters.vehicle_menu_entries.easy_equip_entry_sub_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:14Z
+- Last researched (UTC): 2026-12-13T12:24:09Z
 - Symbols: 85
 - Resources: 0
 

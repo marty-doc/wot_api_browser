@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_pass.battle_pass_widget_3d_style_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:50Z
+- Last researched (UTC): 2026-12-13T12:21:09Z
 - Symbols: 83
 - Resources: 0
 

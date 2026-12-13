@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.prb_control.entities.squad.scheduler
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:29Z
+- Last researched (UTC): 2026-12-13T12:18:11Z
 - Symbols: 72
 - Resources: 0
 

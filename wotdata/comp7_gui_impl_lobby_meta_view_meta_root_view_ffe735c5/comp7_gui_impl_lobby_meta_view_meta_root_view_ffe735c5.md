@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.meta_view.meta_root_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:02Z
+- Last researched (UTC): 2026-12-13T12:15:51Z
 - Symbols: 392
 - Resources: 0
 
@@ -5066,7 +5066,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -5558,3 +5558,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:39:02Z | runtime_introspection | Read-only REPL inventory: 392 symbols and 390 relationships.
+- 2026-12-13T12:15:51Z | runtime_introspection | Read-only REPL inventory: 392 symbols and 390 relationships.

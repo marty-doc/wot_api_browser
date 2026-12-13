@@ -2,7 +2,7 @@
 
 - Module: account_helpers.game_restrictions
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:06Z
+- Last researched (UTC): 2026-12-13T12:13:42Z
 - Symbols: 12
 - Resources: 0
 

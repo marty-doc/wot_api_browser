@@ -2,7 +2,7 @@
 
 - Module: gui.customization.constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:11Z
+- Last researched (UTC): 2026-12-13T12:19:50Z
 - Symbols: 3
 - Resources: 0
 

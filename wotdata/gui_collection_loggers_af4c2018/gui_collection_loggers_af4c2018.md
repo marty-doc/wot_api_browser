@@ -2,7 +2,7 @@
 
 - Module: gui.collection.loggers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:57Z
+- Last researched (UTC): 2026-12-13T12:19:48Z
 - Symbols: 4
 - Resources: 0
 

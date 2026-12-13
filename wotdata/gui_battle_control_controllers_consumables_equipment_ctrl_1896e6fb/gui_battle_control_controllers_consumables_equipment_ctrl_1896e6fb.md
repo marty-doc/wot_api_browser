@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.consumables.equipment_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:05Z
+- Last researched (UTC): 2026-12-13T12:19:14Z
 - Symbols: 416
 - Resources: 0
 
@@ -15,7 +15,7 @@
 
 Attributes JSON:
 {
-  "attribute_count": 137, 
+  "attribute_count": 136, 
   "attribute_names": [
     "ANIMATION_TYPES", 
     "ARENA_BONUS_TYPE", 
@@ -6211,3 +6211,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:43:05Z | runtime_introspection | Read-only REPL inventory: 416 symbols and 410 relationships.
+- 2026-12-13T12:19:14Z | runtime_introspection | Read-only REPL inventory: 416 symbols and 410 relationships.

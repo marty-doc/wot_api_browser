@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.vehicle_hub.views.sub_models.veh_skill_tree
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:45Z
+- Last researched (UTC): 2026-12-13T12:22:48Z
 - Symbols: 1
 - Resources: 0
 

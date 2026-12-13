@@ -2,7 +2,7 @@
 
 - Module: battle_royale.notification
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:13Z
+- Last researched (UTC): 2026-12-13T12:14:59Z
 - Symbols: 7
 - Resources: 0
 

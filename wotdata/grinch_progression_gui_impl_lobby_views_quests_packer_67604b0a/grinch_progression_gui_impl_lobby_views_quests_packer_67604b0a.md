@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.impl.lobby.views.quests_packer
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:26Z
+- Last researched (UTC): 2026-12-13T12:18:56Z
 - Symbols: 85
 - Resources: 0
 
@@ -51,7 +51,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 10, 
+  "attribute_count": 9, 
   "attribute_names": [
     "_getUserName", 
     "eventsCache", 
@@ -1201,3 +1201,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:42:26Z | runtime_introspection | Read-only REPL inventory: 85 symbols and 80 relationships.
+- 2026-12-13T12:18:56Z | runtime_introspection | Read-only REPL inventory: 85 symbols and 80 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.dialogs.sub_views.select_demount_kit_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:23Z
+- Last researched (UTC): 2026-12-13T12:21:00Z
 - Symbols: 17
 - Resources: 0
 

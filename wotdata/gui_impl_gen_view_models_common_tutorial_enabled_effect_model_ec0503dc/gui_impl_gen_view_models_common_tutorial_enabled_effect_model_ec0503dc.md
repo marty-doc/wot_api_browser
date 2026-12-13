@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.common.tutorial.enabled_effect_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:52Z
+- Last researched (UTC): 2026-12-13T12:20:47Z
 - Symbols: 15
 - Resources: 0
 

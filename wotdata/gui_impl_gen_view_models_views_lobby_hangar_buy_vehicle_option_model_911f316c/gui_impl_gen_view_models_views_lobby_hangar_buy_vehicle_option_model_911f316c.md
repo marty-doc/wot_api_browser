@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.hangar.buy_vehicle_option_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:21Z
+- Last researched (UTC): 2026-12-13T12:21:52Z
 - Symbols: 73
 - Resources: 0
 

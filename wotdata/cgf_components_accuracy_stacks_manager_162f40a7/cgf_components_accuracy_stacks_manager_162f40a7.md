@@ -2,7 +2,7 @@
 
 - Module: cgf_components.accuracy_stacks_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:24Z
+- Last researched (UTC): 2026-12-13T12:15:11Z
 - Symbols: 20
 - Resources: 0
 

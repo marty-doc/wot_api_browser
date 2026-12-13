@@ -2,7 +2,7 @@
 
 - Module: game
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:47Z
+- Last researched (UTC): 2026-12-13T12:18:22Z
 - Symbols: 81
 - Resources: 0
 
@@ -909,7 +909,7 @@ Attributes JSON:
     }, 
     {
       "name": "_BattleReplay__arenaStartTime", 
-      "type": "__builtin__.str"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_BattleReplay__savedPlaybackSpeedIdx", 
@@ -1349,3 +1349,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:47Z | runtime_introspection | Read-only REPL inventory: 81 symbols and 74 relationships.
+- 2026-12-13T12:18:22Z | runtime_introspection | Read-only REPL inventory: 81 symbols and 74 relationships.

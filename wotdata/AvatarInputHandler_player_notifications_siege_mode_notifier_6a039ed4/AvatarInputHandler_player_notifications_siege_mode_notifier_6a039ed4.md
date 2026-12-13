@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.player_notifications.siege_mode.notifier
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:39Z
+- Last researched (UTC): 2026-12-13T12:14:23Z
 - Symbols: 38
 - Resources: 0
 

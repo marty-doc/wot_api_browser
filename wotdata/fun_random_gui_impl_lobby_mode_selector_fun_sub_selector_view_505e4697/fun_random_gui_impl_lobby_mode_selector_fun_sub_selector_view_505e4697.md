@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.mode_selector.fun_sub_selector_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:26Z
+- Last researched (UTC): 2026-12-13T12:18:07Z
 - Symbols: 197
 - Resources: 0
 
@@ -2455,7 +2455,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -2812,3 +2812,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:26Z | runtime_introspection | Read-only REPL inventory: 197 symbols and 191 relationships.
+- 2026-12-13T12:18:07Z | runtime_introspection | Read-only REPL inventory: 197 symbols and 191 relationships.

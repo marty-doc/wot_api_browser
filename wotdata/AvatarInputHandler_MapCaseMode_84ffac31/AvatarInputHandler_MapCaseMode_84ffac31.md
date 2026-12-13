@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.MapCaseMode
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:39Z
+- Last researched (UTC): 2026-12-13T12:14:23Z
 - Symbols: 322
 - Resources: 0
 
@@ -110,11 +110,10 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 5, 
+  "attribute_count": 4, 
   "attribute_names": [
     "MODE_NAME", 
-    "_createCamera", 
-    "prevCtlMode"
+    "_createCamera"
   ], 
   "bases": [
     "AvatarInputHandler.MapCaseMode.ArcadeMapCaseControlMode"
@@ -267,14 +266,13 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 8, 
+  "attribute_count": 7, 
   "attribute_names": [
     "MODE_NAME", 
     "_createCamera", 
     "_getCameraDesiredShotPoint", 
     "_getPreferedPositionOnQuit", 
-    "_initCamera", 
-    "prevCtlMode"
+    "_initCamera"
   ], 
   "bases": [
     "AvatarInputHandler.MapCaseMode.MapCaseControlModeBase"
@@ -910,10 +908,9 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 4, 
+  "attribute_count": 3, 
   "attribute_names": [
-    "MODE_NAME", 
-    "prevCtlMode"
+    "MODE_NAME"
   ], 
   "bases": [
     "AvatarInputHandler.MapCaseMode.MapCaseControlMode"
@@ -2044,14 +2041,13 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 8, 
+  "attribute_count": 7, 
   "attribute_names": [
     "MODE_NAME", 
     "_createCamera", 
     "_getCameraDesiredShotPoint", 
     "_getPreferedPositionOnQuit", 
-    "_initCamera", 
-    "prevCtlMode"
+    "_initCamera"
   ], 
   "bases": [
     "AvatarInputHandler.MapCaseMode.MapCaseControlModeBase"
@@ -4824,3 +4820,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:39Z | runtime_introspection | Read-only REPL inventory: 322 symbols and 341 relationships.
+- 2026-12-13T12:14:23Z | runtime_introspection | Read-only REPL inventory: 322 symbols and 341 relationships.

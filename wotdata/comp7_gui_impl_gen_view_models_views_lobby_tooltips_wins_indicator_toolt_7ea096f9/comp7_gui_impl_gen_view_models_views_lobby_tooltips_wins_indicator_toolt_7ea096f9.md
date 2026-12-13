@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.tooltips.wins_indicator_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:55Z
+- Last researched (UTC): 2026-12-13T12:15:43Z
 - Symbols: 52
 - Resources: 0
 

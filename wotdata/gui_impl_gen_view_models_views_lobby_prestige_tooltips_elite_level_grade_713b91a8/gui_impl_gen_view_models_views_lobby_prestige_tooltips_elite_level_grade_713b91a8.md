@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.prestige.tooltips.elite_level_grades_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:42Z
+- Last researched (UTC): 2026-12-13T12:22:26Z
 - Symbols: 78
 - Resources: 0
 

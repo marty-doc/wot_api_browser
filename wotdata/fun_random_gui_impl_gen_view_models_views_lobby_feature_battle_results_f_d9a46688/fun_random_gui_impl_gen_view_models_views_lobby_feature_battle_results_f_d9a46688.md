@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.feature.battle_results.fun_battle_results_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:14Z
+- Last researched (UTC): 2026-12-13T12:17:59Z
 - Symbols: 179
 - Resources: 0
 

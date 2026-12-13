@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.clan_supply.pages.progression_page
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:55Z
+- Last researched (UTC): 2026-12-13T12:23:22Z
 - Symbols: 163
 - Resources: 0
 
@@ -59,7 +59,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "ALL", 
     "BPCOIN", 
@@ -74,7 +74,6 @@ Attributes JSON:
     "GUI_ALL", 
     "STPCOIN", 
     "TOUR_COIN", 
-    "_CONST_CONTAINER__keyByValue", 
     "_CURRENCY_EXTERNAL_MAP", 
     "_CURRENCY_INTERNAL_MAP", 
     "convertExternal", 
@@ -136,13 +135,12 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 7, 
+  "attribute_count": 6, 
   "attribute_names": [
     "PROGRESSION_PROGRESS", 
     "PROGRESSION_SETTINGS", 
     "QUESTS_INFO", 
-    "QUESTS_INFO_POST", 
-    "_CONST_CONTAINER__keyByValue"
+    "QUESTS_INFO_POST"
   ], 
   "bases": [
     "shared_utils.CONST_CONTAINER"
@@ -2144,7 +2142,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanDescription", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__providers", 
@@ -2160,7 +2158,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanMotto", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__clanMembersLen", 
@@ -2383,3 +2381,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:54:55Z | runtime_introspection | Read-only REPL inventory: 163 symbols and 154 relationships.
+- 2026-12-13T12:23:22Z | runtime_introspection | Read-only REPL inventory: 163 symbols and 154 relationships.

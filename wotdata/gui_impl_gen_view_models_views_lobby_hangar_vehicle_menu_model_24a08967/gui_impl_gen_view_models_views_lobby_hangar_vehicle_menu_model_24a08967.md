@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.hangar.vehicle_menu_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:29Z
+- Last researched (UTC): 2026-12-13T12:21:56Z
 - Symbols: 55
 - Resources: 0
 

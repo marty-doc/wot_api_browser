@@ -2,8 +2,8 @@
 
 - Module: runtime.modules
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-13T09:39:50Z
-- Symbols: 13146
+- Last researched (UTC): 2026-12-13T12:13:16Z
+- Symbols: 13147
 - Resources: 0
 
 ## Runtime symbols
@@ -120349,6 +120349,19 @@ Attributes JSON:
   "module_path": "scripts/client/gui/mods/mod_tcpserver.pyc"
 }
 
+### runtime.modules.gui.mods.mod_tcpserver_optimized
+
+- Kind: loaded_module
+- Evidence: RUNTIME_MODULE_INVENTORY
+
+Module present in sys.modules during the REPL inventory.
+
+Attributes JSON:
+{
+  "game_module": true, 
+  "module_path": "scripts/client/gui/mods/mod_tcpserver_optimized.pyc"
+}
+
 ### runtime.modules.gui.mods.os
 
 - Kind: loaded_module
@@ -170925,3 +170938,4 @@ No relationships recorded yet.
 
 - 2026-12-12T22:36:45Z | runtime_introspection | Read-only REPL inventory: 13090 symbols and 0 relationships.
 - 2026-12-13T09:39:50Z | runtime_introspection | Read-only REPL inventory: 13100 symbols and 0 relationships.
+- 2026-12-13T12:13:16Z | runtime_introspection | Read-only REPL inventory: 9602 symbols and 0 relationships.

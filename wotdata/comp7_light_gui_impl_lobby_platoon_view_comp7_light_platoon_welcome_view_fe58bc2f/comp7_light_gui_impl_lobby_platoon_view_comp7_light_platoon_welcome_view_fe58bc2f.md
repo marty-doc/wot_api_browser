@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.platoon.view.comp7_light_platoon_welcome_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:46Z
+- Last researched (UTC): 2026-12-13T12:16:36Z
 - Symbols: 105
 - Resources: 0
 

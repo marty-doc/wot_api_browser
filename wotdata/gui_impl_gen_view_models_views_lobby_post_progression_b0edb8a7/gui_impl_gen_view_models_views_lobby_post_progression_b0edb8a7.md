@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.post_progression
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:28Z
+- Last researched (UTC): 2026-12-13T12:22:22Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,11 +15,10 @@
 
 Attributes JSON:
 {
-  "attribute_count": 22, 
+  "attribute_count": 21, 
   "attribute_names": [
     "base_modification_model", 
     "base_step_model", 
-    "dialogs", 
     "modification_model", 
     "multi_step_model", 
     "post_progression_base_view_model", 
@@ -67,3 +66,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:51:28Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 15 relationships.
+- 2026-12-13T12:22:22Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 14 relationships.

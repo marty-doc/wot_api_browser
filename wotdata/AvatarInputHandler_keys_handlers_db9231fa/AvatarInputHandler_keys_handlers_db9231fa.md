@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.keys_handlers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:39Z
+- Last researched (UTC): 2026-12-13T12:14:22Z
 - Symbols: 40
 - Resources: 0
 

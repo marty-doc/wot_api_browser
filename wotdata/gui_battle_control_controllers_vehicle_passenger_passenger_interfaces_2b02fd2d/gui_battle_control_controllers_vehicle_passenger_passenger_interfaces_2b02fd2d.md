@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.vehicle_passenger.passenger_interfaces
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:14Z
+- Last researched (UTC): 2026-12-13T12:19:23Z
 - Symbols: 14
 - Resources: 0
 

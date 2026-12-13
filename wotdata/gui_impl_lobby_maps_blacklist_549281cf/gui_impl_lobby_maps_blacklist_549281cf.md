@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.maps_blacklist
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:49Z
+- Last researched (UTC): 2026-12-13T12:24:18Z
 - Symbols: 5
 - Resources: 0
 

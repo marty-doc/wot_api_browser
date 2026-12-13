@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.commands.mechanic_controls.simple_activation_control
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:36Z
+- Last researched (UTC): 2026-12-13T12:14:18Z
 - Symbols: 8
 - Resources: 0
 

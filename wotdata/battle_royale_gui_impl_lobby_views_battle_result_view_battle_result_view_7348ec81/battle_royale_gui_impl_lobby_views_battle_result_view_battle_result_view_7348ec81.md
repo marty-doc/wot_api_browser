@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.battle_result_view.battle_result_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:05Z
+- Last researched (UTC): 2026-12-13T12:14:49Z
 - Symbols: 421
 - Resources: 0
 

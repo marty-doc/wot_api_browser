@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.Scaleform.daapi.view.meta.FrontlineDeploymentMapMeta
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:59Z
+- Last researched (UTC): 2026-12-13T12:17:45Z
 - Symbols: 9
 - Resources: 0
 

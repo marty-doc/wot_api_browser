@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.vehicle_playlists_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:55Z
+- Last researched (UTC): 2026-12-13T12:20:12Z
 - Symbols: 63
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.exchange.discount_presentation
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:19Z
+- Last researched (UTC): 2026-12-13T12:21:51Z
 - Symbols: 53
 - Resources: 0
 

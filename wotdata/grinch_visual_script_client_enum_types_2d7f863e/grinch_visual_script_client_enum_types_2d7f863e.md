@@ -2,7 +2,7 @@
 
 - Module: grinch.visual_script_client.enum_types
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:15Z
+- Last researched (UTC): 2026-12-13T12:18:47Z
 - Symbols: 13
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.account_dashboard
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:11Z
+- Last researched (UTC): 2026-12-13T12:22:58Z
 - Symbols: 5
 - Resources: 0
 

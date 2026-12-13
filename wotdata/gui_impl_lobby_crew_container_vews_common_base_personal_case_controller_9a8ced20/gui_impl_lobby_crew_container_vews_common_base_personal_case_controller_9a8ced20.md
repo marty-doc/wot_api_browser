@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.container_vews.common.base_personal_case_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:32Z
+- Last researched (UTC): 2026-12-13T12:23:30Z
 - Symbols: 21
 - Resources: 0
 

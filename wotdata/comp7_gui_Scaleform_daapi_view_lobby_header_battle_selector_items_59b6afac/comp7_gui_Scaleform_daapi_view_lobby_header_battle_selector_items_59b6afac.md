@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.Scaleform.daapi.view.lobby.header.battle_selector_items
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:13Z
+- Last researched (UTC): 2026-12-13T12:16:05Z
 - Symbols: 114
 - Resources: 0
 

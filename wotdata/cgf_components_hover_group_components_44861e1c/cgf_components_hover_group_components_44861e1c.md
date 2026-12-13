@@ -2,7 +2,7 @@
 
 - Module: cgf_components.hover_group_components
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:26Z
+- Last researched (UTC): 2026-12-13T12:15:13Z
 - Symbols: 20
 - Resources: 0
 

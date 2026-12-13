@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.comp7_light_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:30Z
+- Last researched (UTC): 2026-12-13T12:16:24Z
 - Symbols: 12
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: battle_modifiers_ext.remapping.remapping_readers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:48Z
+- Last researched (UTC): 2026-12-13T12:14:32Z
 - Symbols: 89
 - Resources: 0
 

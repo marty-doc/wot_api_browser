@@ -2,7 +2,7 @@
 
 - Module: future.moves.http.server
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:39Z
+- Last researched (UTC): 2026-12-13T12:18:19Z
 - Symbols: 35
 - Resources: 0
 

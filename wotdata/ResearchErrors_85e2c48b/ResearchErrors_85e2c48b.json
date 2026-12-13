@@ -17992,6 +17992,15 @@
       }, 
       "summary": "REPL_MODULE_INCOMPLETE failed for gui.impl.gen.view_models.views.lobby.research.gui", 
       "timestamp_utc": "2026-12-13T10:11:17Z"
+    }, 
+    {
+      "classification": "runtime_error", 
+      "id": "91dfea5cea14438eee7895f7c917b177c6946bc1", 
+      "source": {
+        "type": "browser_diagnostic"
+      }, 
+      "summary": "REPL failed for runtime_inventory", 
+      "timestamp_utc": "2026-12-13T12:38:56Z"
     }
   ], 
   "examples": [], 
@@ -28428,6 +28437,15 @@
       }
     }, 
     {
+      "claim": "Research operation REPL failed for runtime_inventory: Traceback (most recent call last):\n  File \"D:\\Denis\\github\\wot_api_browser\\wot_api_browser\\wot_api_browser.py\", line 1138, in run\n    self._run_vfs_research(self.full_scan)\n  File \"D:\\Denis\\github\\wot_api_browser\\wot_api_browser\\wot_api_browser.py\", line 841, in _run_vfs_research\n    responses = self.client.request_many(commands)\n  File \"D:\\Denis\\github\\wot_api_browser\\wot_api_browser\\include\\repl_client.py\", line 204, in request_many\n    self.sock.sendall(header.encode('ascii') + payload)\n  File \"C:\\Python27\\lib\\socket.py\", line 228, in meth\n    return getattr(self._sock,name)(*args)\nerror: [Errno 10054] \n", 
+      "classification": "runtime_error", 
+      "id": "91dfea5cea14438eee7895f7c917b177c6946bc1", 
+      "source": {
+        "target": "runtime_inventory", 
+        "type": "browser_diagnostic"
+      }
+    }, 
+    {
       "claim": "Research operation REPL_MODULE_INCOMPLETE failed for gui.impl.lobby.crew.widget.helpers: The REPL returned no complete module record after an individual retry.", 
       "classification": "runtime_error", 
       "id": "91e0b4c0150db1dc9cdbefec7be7810224a9b7e7", 
@@ -35989,7 +36007,7 @@
     }
   ], 
   "follow_up_tasks": [], 
-  "last_researched_utc": "2026-12-13T10:23:45Z", 
+  "last_researched_utc": "2026-12-13T12:38:56Z", 
   "module": "ResearchErrors", 
   "resources": [], 
   "schema_version": 2, 

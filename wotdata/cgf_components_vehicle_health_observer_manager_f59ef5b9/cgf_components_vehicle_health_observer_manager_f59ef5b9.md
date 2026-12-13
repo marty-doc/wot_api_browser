@@ -2,7 +2,7 @@
 
 - Module: cgf_components.vehicle_health_observer_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:29Z
+- Last researched (UTC): 2026-12-13T12:15:17Z
 - Symbols: 163
 - Resources: 0
 

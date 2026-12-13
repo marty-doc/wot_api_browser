@@ -2,7 +2,7 @@
 
 - Module: advent_calendar.gui.impl.lobby.feature.reward_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:20Z
+- Last researched (UTC): 2026-12-13T12:13:58Z
 - Symbols: 137
 - Resources: 0
 
@@ -115,7 +115,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 10, 
+  "attribute_count": 9, 
   "attribute_names": [
     "_getUserName", 
     "eventsCache", 
@@ -2077,3 +2077,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:20Z | runtime_introspection | Read-only REPL inventory: 137 symbols and 137 relationships.
+- 2026-12-13T12:13:58Z | runtime_introspection | Read-only REPL inventory: 137 symbols and 137 relationships.

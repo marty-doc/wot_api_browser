@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.ui_kit.button_common_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:56Z
+- Last researched (UTC): 2026-12-13T12:20:50Z
 - Symbols: 57
 - Resources: 0
 

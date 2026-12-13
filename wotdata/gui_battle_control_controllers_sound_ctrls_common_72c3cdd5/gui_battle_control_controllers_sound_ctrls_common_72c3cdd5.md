@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.sound_ctrls.common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:12Z
+- Last researched (UTC): 2026-12-13T12:19:22Z
 - Symbols: 95
 - Resources: 0
 

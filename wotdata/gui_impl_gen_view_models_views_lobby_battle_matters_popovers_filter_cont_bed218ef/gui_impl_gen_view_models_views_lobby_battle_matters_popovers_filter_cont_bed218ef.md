@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_matters.popovers.filter_control_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:47Z
+- Last researched (UTC): 2026-12-13T12:21:08Z
 - Symbols: 45
 - Resources: 0
 

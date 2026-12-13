@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.hangar.presenters.fun_random_vehicle_inventory_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:25Z
+- Last researched (UTC): 2026-12-13T12:18:06Z
 - Symbols: 56
 - Resources: 0
 

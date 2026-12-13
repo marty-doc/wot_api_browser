@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.Scaleform.daapi.view.lobby.battle_queue
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:30Z
+- Last researched (UTC): 2026-12-13T12:18:12Z
 - Symbols: 41
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_results.team_stats_column_types
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:10Z
+- Last researched (UTC): 2026-12-13T12:21:21Z
 - Symbols: 41
 - Resources: 0
 

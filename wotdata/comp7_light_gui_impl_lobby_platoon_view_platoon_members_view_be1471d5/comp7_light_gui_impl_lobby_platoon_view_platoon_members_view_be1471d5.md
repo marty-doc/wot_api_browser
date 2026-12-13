@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.platoon.view.platoon_members_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:46Z
+- Last researched (UTC): 2026-12-13T12:16:37Z
 - Symbols: 181
 - Resources: 0
 
@@ -2311,7 +2311,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -2549,3 +2549,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:39:46Z | runtime_introspection | Read-only REPL inventory: 181 symbols and 186 relationships.
+- 2026-12-13T12:16:37Z | runtime_introspection | Read-only REPL inventory: 181 symbols and 186 relationships.

@@ -2,7 +2,7 @@
 
 - Module: grinch.cgf.grinch_frozen_effect_system
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:52Z
+- Last researched (UTC): 2026-12-13T12:18:27Z
 - Symbols: 36
 - Resources: 0
 

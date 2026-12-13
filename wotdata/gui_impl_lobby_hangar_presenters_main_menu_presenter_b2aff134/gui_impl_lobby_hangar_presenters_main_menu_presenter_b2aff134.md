@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters.main_menu_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:10Z
+- Last researched (UTC): 2026-12-13T12:24:06Z
 - Symbols: 124
 - Resources: 0
 
@@ -1605,7 +1605,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanDescription", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__providers", 
@@ -1621,7 +1621,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanMotto", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__clanMembersLen", 
@@ -2132,3 +2132,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:59:10Z | runtime_introspection | Read-only REPL inventory: 124 symbols and 129 relationships.
+- 2026-12-13T12:24:06Z | runtime_introspection | Read-only REPL inventory: 124 symbols and 129 relationships.

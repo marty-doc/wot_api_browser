@@ -2,7 +2,7 @@
 
 - Module: frameworks_common.state_machine
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:33Z
+- Last researched (UTC): 2026-12-13T12:17:20Z
 - Symbols: 94
 - Resources: 0
 
@@ -800,9 +800,8 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 32, 
+  "attribute_count": 31, 
   "attribute_names": [
-    "_Node__counter", 
     "_StateMachine__acollect", 
     "_StateMachine__collect", 
     "_StateMachine__dcollect", 
@@ -1340,3 +1339,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:33Z | runtime_introspection | Read-only REPL inventory: 94 symbols and 102 relationships.
+- 2026-12-13T12:17:20Z | runtime_introspection | Read-only REPL inventory: 94 symbols and 102 relationships.

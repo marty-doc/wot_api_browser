@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.base_crew_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:31Z
+- Last researched (UTC): 2026-12-13T12:23:29Z
 - Symbols: 81
 - Resources: 0
 

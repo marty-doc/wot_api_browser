@@ -2,7 +2,7 @@
 
 - Module: CommandMapping
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:36Z
+- Last researched (UTC): 2026-12-13T12:15:27Z
 - Symbols: 111
 - Resources: 0
 
@@ -1288,7 +1288,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 3, 
+  "attribute_count": 2, 
   "attribute_names": [
     {
       "name": "_CommandMapping__mapping", 
@@ -1297,10 +1297,6 @@ Attributes JSON:
     {
       "name": "_CommandMapping__dictCommand2CommandName", 
       "type": "__builtin__.dict"
-    }, 
-    {
-      "name": "onMappingChanged", 
-      "type": "Event.Event"
     }
   ], 
   "class": "CommandMapping.CommandMapping"
@@ -1367,3 +1363,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:38:36Z | runtime_introspection | Read-only REPL inventory: 111 symbols and 33 relationships.
+- 2026-12-13T12:15:27Z | runtime_introspection | Read-only REPL inventory: 111 symbols and 33 relationships.

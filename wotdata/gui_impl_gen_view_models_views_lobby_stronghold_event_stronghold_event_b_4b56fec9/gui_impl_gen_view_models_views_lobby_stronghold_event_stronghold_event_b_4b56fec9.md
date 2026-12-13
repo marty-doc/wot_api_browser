@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.stronghold_event.stronghold_event_banner_tooltip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:48Z
+- Last researched (UTC): 2026-12-13T12:22:29Z
 - Symbols: 47
 - Resources: 0
 

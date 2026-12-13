@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.exchange.limited_exchange_discount_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:20Z
+- Last researched (UTC): 2026-12-13T12:21:52Z
 - Symbols: 54
 - Resources: 0
 

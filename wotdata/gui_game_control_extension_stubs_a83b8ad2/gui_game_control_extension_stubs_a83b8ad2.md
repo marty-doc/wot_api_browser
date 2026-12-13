@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.extension_stubs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:46Z
+- Last researched (UTC): 2026-12-13T12:20:02Z
 - Symbols: 1
 - Resources: 0
 

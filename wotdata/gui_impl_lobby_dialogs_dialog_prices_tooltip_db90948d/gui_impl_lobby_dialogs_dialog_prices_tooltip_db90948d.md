@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.dialog_prices_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:55Z
+- Last researched (UTC): 2026-12-13T12:23:52Z
 - Symbols: 44
 - Resources: 0
 

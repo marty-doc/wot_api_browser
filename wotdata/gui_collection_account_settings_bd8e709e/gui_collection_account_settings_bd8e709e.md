@@ -2,7 +2,7 @@
 
 - Module: gui.collection.account_settings
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:53Z
+- Last researched (UTC): 2026-12-13T12:19:48Z
 - Symbols: 121
 - Resources: 0
 

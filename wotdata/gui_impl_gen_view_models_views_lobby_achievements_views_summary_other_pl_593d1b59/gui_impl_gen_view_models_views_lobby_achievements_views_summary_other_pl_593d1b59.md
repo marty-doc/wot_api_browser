@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.achievements.views.summary.other_player_info_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:41Z
+- Last researched (UTC): 2026-12-13T12:21:06Z
 - Symbols: 73
 - Resources: 0
 

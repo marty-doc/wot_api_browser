@@ -2,7 +2,7 @@
 
 - Module: gui.game_loading.state_machine.models
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:15Z
+- Last researched (UTC): 2026-12-13T12:20:18Z
 - Symbols: 8
 - Resources: 0
 

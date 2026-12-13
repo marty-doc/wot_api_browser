@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.common.confirmed_item_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:26Z
+- Last researched (UTC): 2026-12-13T12:21:28Z
 - Symbols: 68
 - Resources: 0
 

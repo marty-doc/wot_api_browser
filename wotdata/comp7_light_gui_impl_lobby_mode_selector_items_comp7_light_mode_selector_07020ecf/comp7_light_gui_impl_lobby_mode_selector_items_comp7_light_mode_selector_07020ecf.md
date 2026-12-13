@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.mode_selector.items.comp7_light_mode_selector_item
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:45Z
+- Last researched (UTC): 2026-12-13T12:16:35Z
 - Symbols: 61
 - Resources: 0
 

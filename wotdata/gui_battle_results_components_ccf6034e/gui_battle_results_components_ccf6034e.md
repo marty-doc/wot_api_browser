@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.components
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:30Z
+- Last researched (UTC): 2026-12-13T12:19:32Z
 - Symbols: 1
 - Resources: 0
 

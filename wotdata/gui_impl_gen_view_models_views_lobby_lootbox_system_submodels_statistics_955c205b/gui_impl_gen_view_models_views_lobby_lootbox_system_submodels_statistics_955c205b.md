@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.lootbox_system.submodels.statistics_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:46Z
+- Last researched (UTC): 2026-12-13T12:22:02Z
 - Symbols: 82
 - Resources: 0
 

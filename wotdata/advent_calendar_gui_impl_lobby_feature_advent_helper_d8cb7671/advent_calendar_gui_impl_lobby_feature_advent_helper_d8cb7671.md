@@ -2,7 +2,7 @@
 
 - Module: advent_calendar.gui.impl.lobby.feature.advent_helper
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:19Z
+- Last researched (UTC): 2026-12-13T12:13:57Z
 - Symbols: 147
 - Resources: 0
 
@@ -760,7 +760,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 15, 
+  "attribute_count": 14, 
   "attribute_names": [
     "_CustomizationsBonus__getCommonAwardsVOs", 
     "_CustomizationsBonus__getItemTypeStr", 
@@ -1587,7 +1587,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 6, 
+  "attribute_count": 5, 
   "attribute_names": [
     "_getWrappedBonusList", 
     "isShowInGUI"
@@ -2099,3 +2099,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:19Z | runtime_introspection | Read-only REPL inventory: 147 symbols and 135 relationships.
+- 2026-12-13T12:13:57Z | runtime_introspection | Read-only REPL inventory: 147 symbols and 135 relationships.

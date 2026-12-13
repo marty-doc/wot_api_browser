@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.dialogs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:08Z
+- Last researched (UTC): 2026-12-13T12:24:03Z
 - Symbols: 12
 - Resources: 0
 

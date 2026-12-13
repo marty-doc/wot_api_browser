@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.prb_control.entities.regular
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:09Z
+- Last researched (UTC): 2026-12-13T12:14:53Z
 - Symbols: 1
 - Resources: 0
 

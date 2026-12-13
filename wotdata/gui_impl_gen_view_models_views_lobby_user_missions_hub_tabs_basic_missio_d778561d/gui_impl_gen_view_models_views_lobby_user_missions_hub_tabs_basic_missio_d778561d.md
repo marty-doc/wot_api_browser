@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.user_missions.hub.tabs.basic_missions.basic_missions_tab_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:15Z
+- Last researched (UTC): 2026-12-13T12:22:40Z
 - Symbols: 47
 - Resources: 0
 

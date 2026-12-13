@@ -2,7 +2,7 @@
 
 - Module: grinch.cgf.snowstorm_hint
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:54Z
+- Last researched (UTC): 2026-12-13T12:18:29Z
 - Symbols: 50
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: battleground.iself_assembler
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:15Z
+- Last researched (UTC): 2026-12-13T12:15:02Z
 - Symbols: 3
 - Resources: 0
 

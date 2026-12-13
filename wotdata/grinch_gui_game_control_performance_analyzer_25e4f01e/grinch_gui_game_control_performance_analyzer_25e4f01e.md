@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.game_control.performance_analyzer
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:57Z
+- Last researched (UTC): 2026-12-13T12:18:32Z
 - Symbols: 35
 - Resources: 0
 

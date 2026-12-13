@@ -2,7 +2,7 @@
 
 - Module: grinch_common.cgf.sonar
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:17Z
+- Last researched (UTC): 2026-12-13T12:18:49Z
 - Symbols: 12
 - Resources: 0
 

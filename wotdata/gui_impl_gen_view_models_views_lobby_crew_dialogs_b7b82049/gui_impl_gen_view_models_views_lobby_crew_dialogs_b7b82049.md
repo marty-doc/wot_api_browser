@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.dialogs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:41Z
+- Last researched (UTC): 2026-12-13T12:21:35Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,21 +15,15 @@
 
 Attributes JSON:
 {
-  "attribute_count": 20, 
+  "attribute_count": 14, 
   "attribute_names": [
     "dialog_tankman_base_model", 
     "dialog_tankman_model", 
-    "dialog_tankman_with_skills_model", 
     "list_price_model", 
     "mentor_assignment_dialog_model", 
     "mentor_assignment_tankman_model", 
     "price_card_model", 
-    "price_list_model", 
-    "retrain_role_model", 
-    "retrain_single_dialog_model", 
-    "role_change_model", 
-    "skills_training_confirm_dialog_model", 
-    "tankman_skills_change_base_dialog_model"
+    "skills_training_confirm_dialog_model"
   ]
 }
 
@@ -63,3 +57,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:49:41Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 13 relationships.
+- 2026-12-13T12:21:35Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 7 relationships.

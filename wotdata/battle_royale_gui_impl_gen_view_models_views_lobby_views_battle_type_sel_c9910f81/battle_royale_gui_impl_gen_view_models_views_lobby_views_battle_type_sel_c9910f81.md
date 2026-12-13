@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.gen.view_models.views.lobby.views.battle_type_selector_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:00Z
+- Last researched (UTC): 2026-12-13T12:14:44Z
 - Symbols: 51
 - Resources: 0
 

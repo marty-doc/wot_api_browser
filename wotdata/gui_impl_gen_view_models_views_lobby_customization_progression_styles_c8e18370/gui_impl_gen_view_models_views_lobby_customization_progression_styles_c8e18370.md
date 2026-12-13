@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.customization.progression_styles
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:05Z
+- Last researched (UTC): 2026-12-13T12:21:46Z
 - Symbols: 1
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: grinch_common.visual_script_common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:18Z
+- Last researched (UTC): 2026-12-13T12:18:50Z
 - Symbols: 15
 - Resources: 0
 

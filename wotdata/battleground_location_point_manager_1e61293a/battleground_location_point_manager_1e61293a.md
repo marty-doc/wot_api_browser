@@ -2,7 +2,7 @@
 
 - Module: battleground.location_point_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:16Z
+- Last researched (UTC): 2026-12-13T12:15:02Z
 - Symbols: 120
 - Resources: 0
 

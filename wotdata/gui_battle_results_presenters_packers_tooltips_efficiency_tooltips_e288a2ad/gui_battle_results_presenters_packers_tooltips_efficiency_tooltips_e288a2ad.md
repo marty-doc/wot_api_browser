@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.presenters.packers.tooltips.efficiency_tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:05Z
+- Last researched (UTC): 2026-12-13T12:19:39Z
 - Symbols: 70
 - Resources: 0
 

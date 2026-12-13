@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips.vehicle_params_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:16Z
+- Last researched (UTC): 2026-12-13T12:23:45Z
 - Symbols: 158
 - Resources: 0
 
@@ -1994,7 +1994,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -2335,3 +2335,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:57:16Z | runtime_introspection | Read-only REPL inventory: 158 symbols and 136 relationships.
+- 2026-12-13T12:23:45Z | runtime_introspection | Read-only REPL inventory: 158 symbols and 136 relationships.

@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.hangar.states
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:25Z
+- Last researched (UTC): 2026-12-13T12:18:07Z
 - Symbols: 101
 - Resources: 0
 

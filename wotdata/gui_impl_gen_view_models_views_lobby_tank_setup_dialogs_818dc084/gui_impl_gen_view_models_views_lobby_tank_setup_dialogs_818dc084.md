@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.tank_setup.dialogs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:53Z
+- Last researched (UTC): 2026-12-13T12:22:32Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,19 +15,14 @@
 
 Attributes JSON:
 {
-  "attribute_count": 19, 
+  "attribute_count": 14, 
   "attribute_names": [
     "ammunition_buy_model", 
-    "confirm_actions_with_equipment_dialog_model", 
     "confirm_bottom_content_type", 
-    "details_device_model", 
-    "details_price_block_model", 
-    "equipment_price_model", 
     "main_content", 
     "need_repair_bottom_content_type", 
     "need_repair_model", 
     "refill_shells_model", 
-    "sell_view_model", 
     "sub_views"
   ]
 }
@@ -61,3 +56,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:51:53Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 12 relationships.
+- 2026-12-13T12:22:32Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 7 relationships.

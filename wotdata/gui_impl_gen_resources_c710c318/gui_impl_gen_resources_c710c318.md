@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.resources
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:41Z
+- Last researched (UTC): 2026-12-13T12:20:40Z
 - Symbols: 14
 - Resources: 0
 

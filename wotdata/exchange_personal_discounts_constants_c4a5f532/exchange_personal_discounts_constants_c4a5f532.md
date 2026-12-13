@@ -2,7 +2,7 @@
 
 - Module: exchange.personal_discounts_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:26Z
+- Last researched (UTC): 2026-12-13T12:17:12Z
 - Symbols: 31
 - Resources: 0
 

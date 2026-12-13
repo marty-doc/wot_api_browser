@@ -2,7 +2,7 @@
 
 - Module: gui.awards.special_achievement_awards
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:55Z
+- Last researched (UTC): 2026-12-13T12:19:06Z
 - Symbols: 276
 - Resources: 0
 

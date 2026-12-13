@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.platoon.no_bonus_placeholder_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:23Z
+- Last researched (UTC): 2026-12-13T12:22:20Z
 - Symbols: 45
 - Resources: 0
 

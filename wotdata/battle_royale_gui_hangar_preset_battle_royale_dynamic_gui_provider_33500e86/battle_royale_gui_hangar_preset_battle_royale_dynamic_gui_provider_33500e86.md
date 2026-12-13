@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.hangar_preset.battle_royale_dynamic_gui_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:54Z
+- Last researched (UTC): 2026-12-13T12:14:40Z
 - Symbols: 59
 - Resources: 0
 

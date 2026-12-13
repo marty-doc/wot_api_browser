@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.wot_plus
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:07Z
+- Last researched (UTC): 2026-12-13T12:23:53Z
 - Symbols: 1
 - Resources: 0
 

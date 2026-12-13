@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.weekly_quests_widget_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:10Z
+- Last researched (UTC): 2026-12-13T12:16:00Z
 - Symbols: 168
 - Resources: 0
 

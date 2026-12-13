@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.submodel_presenters.battle_info
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:24Z
+- Last researched (UTC): 2026-12-13T12:23:17Z
 - Symbols: 28
 - Resources: 0
 

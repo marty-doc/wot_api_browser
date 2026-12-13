@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.Scaleform.daapi.view.lobby.rally
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:15Z
+- Last researched (UTC): 2026-12-13T12:16:07Z
 - Symbols: 1
 - Resources: 0
 

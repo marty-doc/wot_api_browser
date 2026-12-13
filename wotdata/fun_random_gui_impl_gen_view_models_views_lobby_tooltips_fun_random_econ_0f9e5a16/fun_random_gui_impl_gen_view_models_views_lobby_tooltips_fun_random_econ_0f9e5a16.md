@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.tooltips.fun_random_economic_tooltip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:21Z
+- Last researched (UTC): 2026-12-13T12:18:02Z
 - Symbols: 20
 - Resources: 0
 

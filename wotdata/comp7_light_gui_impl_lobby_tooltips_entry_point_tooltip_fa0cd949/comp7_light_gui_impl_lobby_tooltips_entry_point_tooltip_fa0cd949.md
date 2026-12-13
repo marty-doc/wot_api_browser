@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.tooltips.entry_point_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:47Z
+- Last researched (UTC): 2026-12-13T12:16:38Z
 - Symbols: 55
 - Resources: 0
 

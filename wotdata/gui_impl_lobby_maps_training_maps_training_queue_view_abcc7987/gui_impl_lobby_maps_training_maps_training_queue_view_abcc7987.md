@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.maps_training.maps_training_queue_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:04Z
+- Last researched (UTC): 2026-12-13T12:24:19Z
 - Symbols: 73
 - Resources: 0
 

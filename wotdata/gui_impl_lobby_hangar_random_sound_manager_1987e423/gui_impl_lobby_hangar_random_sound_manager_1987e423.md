@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.random.sound_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:16Z
+- Last researched (UTC): 2026-12-13T12:24:12Z
 - Symbols: 24
 - Resources: 0
 

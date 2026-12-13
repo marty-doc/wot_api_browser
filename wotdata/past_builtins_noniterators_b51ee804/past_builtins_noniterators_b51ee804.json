@@ -1,0 +1,320 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.builtins.noniterators.basestring|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.builtins.noniterators", 
+      "source_name": "past.builtins.noniterators.basestring", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.builtins.noniterators.chain|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.builtins.noniterators", 
+      "source_name": "past.builtins.noniterators.chain", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.builtins.noniterators.starmap|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.builtins.noniterators", 
+      "source_name": "past.builtins.noniterators.starmap", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "past.builtins.noniterators|IMPORTS|itertools", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/past.builtins.noniterators", 
+      "source_name": "past.builtins.noniterators", 
+      "target_name": "itertools"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "b2b51e8f7e55b4f67827299f86ad57749553a27c", 
+      "source": {
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 11 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-13T12:35:11Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:35:11Z", 
+  "module": "past.builtins.noniterators", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 11 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 22, 
+        "attribute_names": [
+          "PY3", 
+          "absolute_import", 
+          "basestring", 
+          "chain", 
+          "division", 
+          "filter", 
+          "flatmap", 
+          "itertools", 
+          "map", 
+          "print_function", 
+          "range", 
+          "reduce", 
+          "starmap", 
+          "zip"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators", 
+      "kind": "module", 
+      "module": "past.builtins.noniterators", 
+      "name": "past.builtins.noniterators", 
+      "qualified_name": "past.builtins.noniterators", 
+      "representation": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.PY3", 
+      "kind": "constant", 
+      "module": "past.builtins.noniterators", 
+      "name": "PY3", 
+      "qualified_name": "past.builtins.noniterators.PY3", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 2, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Type basestring cannot be instantiated; it is the base for str and unicode.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.basestring", 
+      "kind": "class", 
+      "module": "past.builtins.noniterators", 
+      "name": "basestring", 
+      "qualified_name": "past.builtins.noniterators.basestring", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "from_iterable", 
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "chain(*iterables) --> chain object\n\nReturn a chain object whose .next() method returns elements from the\nfirst iterable until it is exhausted, then elements from the next\niterable, until all of the iterables are exhausted.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.chain", 
+      "kind": "class", 
+      "module": "past.builtins.noniterators", 
+      "name": "chain", 
+      "qualified_name": "past.builtins.noniterators.chain", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "filter(function or None, iterable) -> list, string or tuple\n\nReturn a sequence yielding those items of iterable for which function(item)\nis true. If function is None, return the items that are true.\nIf iterable is a string or a tuple, the result also has that type; otherwise\nit is always a list.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.filter", 
+      "kind": "function", 
+      "module": "past.builtins.noniterators", 
+      "name": "filter", 
+      "qualified_name": "past.builtins.noniterators.filter", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.flatmap", 
+      "kind": "function", 
+      "module": "past.builtins.noniterators", 
+      "name": "flatmap", 
+      "qualified_name": "past.builtins.noniterators.flatmap", 
+      "representation": "", 
+      "signature": "(f, items)", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "map(function, sequence[, sequence, ...]) -> list\n\nReturn a list of the results of applying the function to the items of\nthe argument sequence(s).  If more than one sequence is given, the\nfunction is called with an argument list consisting of the corresponding\nitem of each sequence, substituting None for missing values when not all\nsequences have the same length.  If the function is None, return a list of\nthe items of the sequence (or a list of tuples if more than one sequence).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.map", 
+      "kind": "function", 
+      "module": "past.builtins.noniterators", 
+      "name": "map", 
+      "qualified_name": "past.builtins.noniterators.map", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "range(stop) -> list of integers\nrange(start, stop[, step]) -> list of integers\n\nReturn a list containing an arithmetic progression of integers.\nrange(i, j) returns [i, i+1, i+2, ..., j-1]; start (!) defaults to 0.\nWhen step is given, it specifies the increment (or decrement).\nFor example, range(4) returns [0, 1, 2, 3].  The end point is omitted!\nThese are exactly the valid indices for a list of 4 elements.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.range", 
+      "kind": "function", 
+      "module": "past.builtins.noniterators", 
+      "name": "range", 
+      "qualified_name": "past.builtins.noniterators.range", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "reduce(function, sequence[, initial]) -> value\n\nApply a function of two arguments cumulatively to the items of a sequence,\nfrom left to right, so as to reduce the sequence to a single value.\nFor example, reduce(lambda x, y: x+y, [1, 2, 3, 4, 5]) calculates\n((((1+2)+3)+4)+5).  If initial is present, it is placed before the items\nof the sequence in the calculation, and serves as a default when the\nsequence is empty.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.reduce", 
+      "kind": "function", 
+      "module": "past.builtins.noniterators", 
+      "name": "reduce", 
+      "qualified_name": "past.builtins.noniterators.reduce", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 5, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "starmap(function, sequence) --> starmap object\n\nReturn an iterator whose values are returned from the function evaluated\nwith an argument tuple taken from the given sequence.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.starmap", 
+      "kind": "class", 
+      "module": "past.builtins.noniterators", 
+      "name": "starmap", 
+      "qualified_name": "past.builtins.noniterators.starmap", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "zip(seq1 [, seq2 [...]]) -> [(seq1[0], seq2[0] ...), (...)]\n\nReturn a list of tuples, where each tuple contains the i-th element\nfrom each of the argument sequences.  The returned list is truncated\nin length to the length of the shortest argument sequence.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.builtins.noniterators.zip", 
+      "kind": "function", 
+      "module": "past.builtins.noniterators", 
+      "name": "zip", 
+      "qualified_name": "past.builtins.noniterators.zip", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.builtins.noniterators", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/builtins/noniterators.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "past.builtins.noniterators runtime API", 
+  "unknowns": []
+}

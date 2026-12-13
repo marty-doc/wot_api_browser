@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.account_helpers.grinch_cache_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:19Z
+- Last researched (UTC): 2026-12-13T12:18:51Z
 - Symbols: 18
 - Resources: 0
 

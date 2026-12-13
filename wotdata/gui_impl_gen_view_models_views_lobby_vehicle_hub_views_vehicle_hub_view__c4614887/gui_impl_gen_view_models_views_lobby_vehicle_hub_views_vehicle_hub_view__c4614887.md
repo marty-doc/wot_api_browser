@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.vehicle_hub.views.vehicle_hub_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:47Z
+- Last researched (UTC): 2026-12-13T12:22:50Z
 - Symbols: 254
 - Resources: 0
 

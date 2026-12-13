@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.submodel_presenters.financial_report
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:27Z
+- Last researched (UTC): 2026-12-13T12:23:18Z
 - Symbols: 233
 - Resources: 0
 

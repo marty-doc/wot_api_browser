@@ -2,7 +2,7 @@
 
 - Module: ChatManager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:33Z
+- Last researched (UTC): 2026-12-13T12:15:21Z
 - Symbols: 18
 - Resources: 0
 
@@ -235,7 +235,7 @@ Attributes JSON:
     }, 
     {
       "name": "playerProxy", 
-      "type": "Account.PlayerAccount"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_ChatManager__chatActionCallbacks", 
@@ -282,3 +282,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:38:33Z | runtime_introspection | Read-only REPL inventory: 18 symbols and 16 relationships.
+- 2026-12-13T12:15:21Z | runtime_introspection | Read-only REPL inventory: 18 symbols and 16 relationships.

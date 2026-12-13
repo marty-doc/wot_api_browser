@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.gen.view_models.views.lobby.intro_screen_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:36Z
+- Last researched (UTC): 2026-12-13T12:16:28Z
 - Symbols: 78
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.dialog_prices_content_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:18Z
+- Last researched (UTC): 2026-12-13T12:20:56Z
 - Symbols: 59
 - Resources: 0
 

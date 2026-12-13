@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.vehicle_model_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:22Z
+- Last researched (UTC): 2026-12-13T12:23:27Z
 - Symbols: 322
 - Resources: 0
 
@@ -125,7 +125,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -4662,3 +4662,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:55:22Z | runtime_introspection | Read-only REPL inventory: 322 symbols and 315 relationships.
+- 2026-12-13T12:23:27Z | runtime_introspection | Read-only REPL inventory: 322 symbols and 315 relationships.

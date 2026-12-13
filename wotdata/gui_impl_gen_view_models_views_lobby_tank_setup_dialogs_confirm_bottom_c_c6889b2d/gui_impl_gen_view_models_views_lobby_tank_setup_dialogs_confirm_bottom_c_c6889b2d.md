@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.tank_setup.dialogs.confirm_bottom_content_type
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:54Z
+- Last researched (UTC): 2026-12-13T12:22:32Z
 - Symbols: 5
 - Resources: 0
 

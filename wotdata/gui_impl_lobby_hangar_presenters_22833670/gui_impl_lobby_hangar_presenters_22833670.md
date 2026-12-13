@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:09Z
+- Last researched (UTC): 2026-12-13T12:24:03Z
 - Symbols: 1
 - Resources: 0
 

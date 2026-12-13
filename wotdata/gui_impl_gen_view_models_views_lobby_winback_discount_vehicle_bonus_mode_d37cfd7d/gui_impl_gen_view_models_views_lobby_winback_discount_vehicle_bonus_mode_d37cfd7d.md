@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.winback.discount_vehicle_bonus_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:53Z
+- Last researched (UTC): 2026-12-13T12:22:51Z
 - Symbols: 33
 - Resources: 0
 

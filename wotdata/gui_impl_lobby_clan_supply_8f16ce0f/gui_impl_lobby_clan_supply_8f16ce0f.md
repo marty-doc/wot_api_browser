@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.clan_supply
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:45Z
+- Last researched (UTC): 2026-12-13T12:23:20Z
 - Symbols: 5
 - Resources: 0
 

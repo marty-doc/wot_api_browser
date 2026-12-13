@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.battle
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:00Z
+- Last researched (UTC): 2026-12-13T12:20:52Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,16 +15,12 @@
 
 Attributes JSON:
 {
-  "attribute_count": 15, 
+  "attribute_count": 11, 
   "attribute_names": [
     "battle_notifier", 
     "battle_page", 
-    "death_cam", 
-    "dog_tags", 
-    "postmorten_panel", 
     "prebattle", 
-    "prebattle_highlights", 
-    "shared"
+    "prebattle_highlights"
   ]
 }
 
@@ -53,3 +49,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:48:00Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 8 relationships.
+- 2026-12-13T12:20:52Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 4 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.loot_box_view.loot_vehicle_compensation_renderer_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:01Z
+- Last researched (UTC): 2026-12-13T12:22:54Z
 - Symbols: 31
 - Resources: 0
 

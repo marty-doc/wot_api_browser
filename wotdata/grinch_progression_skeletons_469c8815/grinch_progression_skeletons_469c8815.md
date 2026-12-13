@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.skeletons
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:28Z
+- Last researched (UTC): 2026-12-13T12:18:57Z
 - Symbols: 1
 - Resources: 0
 

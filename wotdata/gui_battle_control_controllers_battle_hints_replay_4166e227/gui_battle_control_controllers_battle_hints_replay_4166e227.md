@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.battle_hints.replay
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:04Z
+- Last researched (UTC): 2026-12-13T12:19:13Z
 - Symbols: 21
 - Resources: 0
 

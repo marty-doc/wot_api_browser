@@ -2,7 +2,7 @@
 
 - Module: exchange.personal_discounts_helper
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:26Z
+- Last researched (UTC): 2026-12-13T12:17:13Z
 - Symbols: 33
 - Resources: 0
 

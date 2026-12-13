@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.wotlda.constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:58Z
+- Last researched (UTC): 2026-12-13T12:20:15Z
 - Symbols: 11
 - Resources: 0
 

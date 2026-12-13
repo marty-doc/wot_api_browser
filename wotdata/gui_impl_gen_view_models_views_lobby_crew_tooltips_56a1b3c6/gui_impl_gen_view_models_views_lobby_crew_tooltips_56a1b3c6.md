@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:54Z
+- Last researched (UTC): 2026-12-13T12:21:41Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,7 +15,7 @@
 
 Attributes JSON:
 {
-  "attribute_count": 32, 
+  "attribute_count": 31, 
   "attribute_names": [
     "advanced_tooltip_view_model", 
     "bunks_confirm_discount_tooltip_view_model", 
@@ -33,7 +33,6 @@ Attributes JSON:
     "retire_undertrained_tooltip_view_model", 
     "skills_by_role", 
     "skills_efficiency_tooltip_model", 
-    "sorting_dropdown_tooltip_model", 
     "specialization_wot_plus_tooltip_model", 
     "tankman_tooltip_model", 
     "tankman_tooltip_modifier_model", 
@@ -87,3 +86,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:49:54Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 25 relationships.
+- 2026-12-13T12:21:41Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 24 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.platoon.tooltip.platoon_alert_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:32Z
+- Last researched (UTC): 2026-12-13T12:24:36Z
 - Symbols: 32
 - Resources: 0
 

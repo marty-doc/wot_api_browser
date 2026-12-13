@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.maps_training.maps_training_selected_map_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:54Z
+- Last researched (UTC): 2026-12-13T12:22:06Z
 - Symbols: 138
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.mode_selector.mode_selector_data_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:36Z
+- Last researched (UTC): 2026-12-13T12:24:24Z
 - Symbols: 162
 - Resources: 0
 

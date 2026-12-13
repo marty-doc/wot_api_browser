@@ -23,17 +23,28 @@
       "summary": "Read-only REPL inventory: 13100 symbols and 0 relationships.", 
       "timestamp_utc": "2026-12-13T09:39:50Z", 
       "verification_status": "INSPECTED"
+    }, 
+    {
+      "classification": "runtime_introspection", 
+      "id": "05c0056a56a647805a68c19b4b33a818f43983a8", 
+      "source": {
+        "path": "sys.modules", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 9602 symbols and 0 relationships.", 
+      "timestamp_utc": "2026-12-13T12:13:16Z", 
+      "verification_status": "INSPECTED"
     }
   ], 
   "examples": [], 
   "findings": [], 
   "follow_up_tasks": [], 
-  "last_researched_utc": "2026-12-13T09:39:50Z", 
+  "last_researched_utc": "2026-12-13T12:13:16Z", 
   "module": "runtime.modules", 
   "resources": [], 
   "schema_version": 2, 
   "status": "runtime_inspected", 
-  "summary": "Merged 13146 runtime symbols and 0 relationships.", 
+  "summary": "Merged 13147 runtime symbols and 0 relationships.", 
   "symbols": [
     {
       "attributes": {
@@ -194424,6 +194435,27 @@
       "name": "gui.mods.mod_tcpserver", 
       "qualified_name": "runtime.modules.gui.mods.mod_tcpserver", 
       "representation": "scripts/client/gui/mods/mod_tcpserver.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "runtime.modules", 
+        "path": "sys.modules", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "DISCOVERED"
+    }, 
+    {
+      "attributes": {
+        "game_module": true, 
+        "module_path": "scripts/client/gui/mods/mod_tcpserver_optimized.pyc"
+      }, 
+      "doc": "Module present in sys.modules during the REPL inventory.", 
+      "evidence": "RUNTIME_MODULE_INVENTORY", 
+      "id": "runtime.modules.gui.mods.mod_tcpserver_optimized", 
+      "kind": "loaded_module", 
+      "module": "runtime.modules", 
+      "name": "gui.mods.mod_tcpserver_optimized", 
+      "qualified_name": "runtime.modules.gui.mods.mod_tcpserver_optimized", 
+      "representation": "scripts/client/gui/mods/mod_tcpserver_optimized.pyc", 
       "signature": "", 
       "source": {
         "module": "runtime.modules", 

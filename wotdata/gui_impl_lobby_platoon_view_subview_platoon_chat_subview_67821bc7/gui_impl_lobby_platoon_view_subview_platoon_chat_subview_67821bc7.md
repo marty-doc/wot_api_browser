@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.platoon.view.subview.platoon_chat_subview
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:48Z
+- Last researched (UTC): 2026-12-13T12:24:38Z
 - Symbols: 139
 - Resources: 0
 

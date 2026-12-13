@@ -2,7 +2,7 @@
 
 - Module: gui.battle_pass.battle_pass_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:26Z
+- Last researched (UTC): 2026-12-13T12:19:29Z
 - Symbols: 7
 - Resources: 0
 

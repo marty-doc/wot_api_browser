@@ -2,7 +2,7 @@
 
 - Module: gui.game_loading.state_machine.states.login_screen
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:25Z
+- Last researched (UTC): 2026-12-13T12:20:20Z
 - Symbols: 13
 - Resources: 0
 

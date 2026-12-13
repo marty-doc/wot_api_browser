@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.easy_tank_equip.data_providers.styles_data_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:43Z
+- Last researched (UTC): 2026-12-13T12:23:57Z
 - Symbols: 171
 - Resources: 0
 

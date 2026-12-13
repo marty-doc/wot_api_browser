@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.common.tutorial
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:51Z
+- Last researched (UTC): 2026-12-13T12:20:46Z
 - Symbols: 1
 - Resources: 0
 

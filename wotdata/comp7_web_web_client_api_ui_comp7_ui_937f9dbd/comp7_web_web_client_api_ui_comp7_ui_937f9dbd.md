@@ -2,7 +2,7 @@
 
 - Module: comp7.web.web_client_api.ui.comp7_ui
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:19Z
+- Last researched (UTC): 2026-12-13T12:16:12Z
 - Symbols: 64
 - Resources: 0
 

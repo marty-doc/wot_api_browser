@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.kill_cam_modes
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:39Z
+- Last researched (UTC): 2026-12-13T12:14:23Z
 - Symbols: 432
 - Resources: 0
 

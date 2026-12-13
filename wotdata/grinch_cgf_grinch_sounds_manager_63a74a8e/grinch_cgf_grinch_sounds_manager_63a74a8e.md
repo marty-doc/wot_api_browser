@@ -2,7 +2,7 @@
 
 - Module: grinch.cgf.grinch_sounds_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:53Z
+- Last researched (UTC): 2026-12-13T12:18:28Z
 - Symbols: 82
 - Resources: 0
 

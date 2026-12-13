@@ -2,7 +2,7 @@
 
 - Module: dossiers2.custom.collector20
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:15Z
+- Last researched (UTC): 2026-12-13T12:17:03Z
 - Symbols: 9
 - Resources: 0
 

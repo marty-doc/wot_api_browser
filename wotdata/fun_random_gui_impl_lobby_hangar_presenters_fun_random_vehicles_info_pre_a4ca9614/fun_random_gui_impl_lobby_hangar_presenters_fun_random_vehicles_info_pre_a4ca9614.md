@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.hangar.presenters.fun_random_vehicles_info_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:25Z
+- Last researched (UTC): 2026-12-13T12:18:06Z
 - Symbols: 292
 - Resources: 0
 
@@ -62,7 +62,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -4205,3 +4205,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:25Z | runtime_introspection | Read-only REPL inventory: 292 symbols and 291 relationships.
+- 2026-12-13T12:18:06Z | runtime_introspection | Read-only REPL inventory: 292 symbols and 291 relationships.

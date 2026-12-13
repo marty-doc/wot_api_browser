@@ -2,7 +2,7 @@
 
 - Module: gui.game_loading.view.splash_screen
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:34Z
+- Last researched (UTC): 2026-12-13T12:20:20Z
 - Symbols: 67
 - Resources: 0
 

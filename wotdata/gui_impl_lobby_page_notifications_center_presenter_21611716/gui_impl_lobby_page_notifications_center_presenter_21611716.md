@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.page.notifications_center_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:51Z
+- Last researched (UTC): 2026-12-13T12:24:27Z
 - Symbols: 38
 - Resources: 0
 

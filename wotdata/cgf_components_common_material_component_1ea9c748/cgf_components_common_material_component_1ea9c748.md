@@ -2,7 +2,7 @@
 
 - Module: cgf_components_common.material_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:30Z
+- Last researched (UTC): 2026-12-13T12:15:17Z
 - Symbols: 9
 - Resources: 0
 

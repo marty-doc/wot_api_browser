@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.comp7_helpers.comp7_i18n_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:00Z
+- Last researched (UTC): 2026-12-13T12:15:48Z
 - Symbols: 5
 - Resources: 0
 

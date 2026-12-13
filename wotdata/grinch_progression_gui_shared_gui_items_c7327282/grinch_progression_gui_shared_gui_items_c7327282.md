@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.shared.gui_items
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:27Z
+- Last researched (UTC): 2026-12-13T12:18:57Z
 - Symbols: 1
 - Resources: 0
 

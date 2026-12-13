@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.personal_reserves.reserves_entry_point_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:16Z
+- Last researched (UTC): 2026-12-13T12:22:16Z
 - Symbols: 123
 - Resources: 0
 

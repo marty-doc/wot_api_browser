@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_presets.sub_systems.hangar_gui_dynamic_economics
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:25Z
+- Last researched (UTC): 2026-12-13T12:20:29Z
 - Symbols: 54
 - Resources: 0
 

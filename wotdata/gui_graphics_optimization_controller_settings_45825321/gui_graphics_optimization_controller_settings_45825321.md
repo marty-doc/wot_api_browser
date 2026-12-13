@@ -2,7 +2,7 @@
 
 - Module: gui.graphics_optimization_controller.settings
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:02Z
+- Last researched (UTC): 2026-12-13T12:20:24Z
 - Symbols: 8
 - Resources: 0
 

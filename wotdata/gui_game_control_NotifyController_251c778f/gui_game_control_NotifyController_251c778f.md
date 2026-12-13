@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.NotifyController
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:50Z
+- Last researched (UTC): 2026-12-13T12:20:06Z
 - Symbols: 98
 - Resources: 0
 

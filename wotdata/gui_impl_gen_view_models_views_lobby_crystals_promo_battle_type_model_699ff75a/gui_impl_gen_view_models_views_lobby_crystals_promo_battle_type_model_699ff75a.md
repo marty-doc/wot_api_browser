@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crystals_promo.battle_type_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:00Z
+- Last researched (UTC): 2026-12-13T12:21:44Z
 - Symbols: 81
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.ingame_help
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:47Z
+- Last researched (UTC): 2026-12-13T12:16:39Z
 - Symbols: 2
 - Resources: 0
 

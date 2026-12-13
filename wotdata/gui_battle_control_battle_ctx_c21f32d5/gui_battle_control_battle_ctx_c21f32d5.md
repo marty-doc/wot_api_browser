@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.battle_ctx
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:00Z
+- Last researched (UTC): 2026-12-13T12:19:09Z
 - Symbols: 122
 - Resources: 0
 

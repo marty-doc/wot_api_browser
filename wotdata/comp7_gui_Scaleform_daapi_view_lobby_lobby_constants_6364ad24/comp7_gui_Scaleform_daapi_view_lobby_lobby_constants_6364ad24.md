@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.Scaleform.daapi.view.lobby.lobby_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:14Z
+- Last researched (UTC): 2026-12-13T12:16:05Z
 - Symbols: 2
 - Resources: 0
 

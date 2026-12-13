@@ -2,7 +2,7 @@
 
 - Module: battle_modifiers.gui.impl.gen.view_models.views.lobby.feature.limit_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:43Z
+- Last researched (UTC): 2026-12-13T12:14:27Z
 - Symbols: 48
 - Resources: 0
 

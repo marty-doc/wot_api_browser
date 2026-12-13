@@ -2,7 +2,7 @@
 
 - Module: cgf_components.attack_artillery_fort_components
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:24Z
+- Last researched (UTC): 2026-12-13T12:15:11Z
 - Symbols: 52
 - Resources: 0
 

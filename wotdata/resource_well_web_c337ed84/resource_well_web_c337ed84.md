@@ -1,0 +1,41 @@
+# resource_well.web runtime API
+
+- Module: resource_well.web
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:35:45Z
+- Symbols: 1
+- Resources: 0
+
+## Runtime symbols
+
+### resource_well.web
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 8, 
+  "attribute_names": [
+    "resource_well_w2c"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- resource_well.web — IMPORTS → resource_well.web.resource_well_w2c (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:35:45Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 1 relationships.

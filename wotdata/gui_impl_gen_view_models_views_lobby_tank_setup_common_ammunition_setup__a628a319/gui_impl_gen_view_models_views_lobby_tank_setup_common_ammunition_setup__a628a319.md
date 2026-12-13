@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.tank_setup.common.ammunition_setup_selector
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:49Z
+- Last researched (UTC): 2026-12-13T12:22:30Z
 - Symbols: 74
 - Resources: 0
 

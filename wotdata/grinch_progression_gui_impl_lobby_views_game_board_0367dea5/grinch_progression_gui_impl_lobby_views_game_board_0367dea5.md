@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.impl.lobby.views.game_board
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:25Z
+- Last researched (UTC): 2026-12-13T12:18:55Z
 - Symbols: 719
 - Resources: 0
 
@@ -4630,7 +4630,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -9194,7 +9194,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -10179,3 +10179,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:42:25Z | runtime_introspection | Read-only REPL inventory: 719 symbols and 701 relationships.
+- 2026-12-13T12:18:55Z | runtime_introspection | Read-only REPL inventory: 719 symbols and 701 relationships.

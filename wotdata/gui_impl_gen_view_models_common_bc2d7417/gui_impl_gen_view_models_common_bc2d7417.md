@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:42Z
+- Last researched (UTC): 2026-12-13T12:20:41Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,16 +15,14 @@
 
 Attributes JSON:
 {
-  "attribute_count": 31, 
+  "attribute_count": 29, 
   "attribute_names": [
     "account_model", 
     "badge_model", 
-    "battle_player", 
     "bonus_model", 
     "bonus_value_model", 
     "bonuses_model", 
     "browser_model", 
-    "commendationStateModel", 
     "compound_price_model", 
     "exchange_panel_model", 
     "exchange_rate_model", 
@@ -85,3 +83,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:42Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 24 relationships.
+- 2026-12-13T12:20:41Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 22 relationships.

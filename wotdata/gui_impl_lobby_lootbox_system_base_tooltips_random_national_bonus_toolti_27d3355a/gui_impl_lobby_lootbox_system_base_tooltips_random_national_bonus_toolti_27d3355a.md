@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.lootbox_system.base.tooltips.random_national_bonus_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:38Z
+- Last researched (UTC): 2026-12-13T12:24:16Z
 - Symbols: 34
 - Resources: 0
 

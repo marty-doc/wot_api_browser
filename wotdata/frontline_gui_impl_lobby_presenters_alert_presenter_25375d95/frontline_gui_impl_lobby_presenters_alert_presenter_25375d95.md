@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.lobby.presenters.alert_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:46Z
+- Last researched (UTC): 2026-12-13T12:17:31Z
 - Symbols: 142
 - Resources: 0
 
@@ -1850,7 +1850,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -2133,3 +2133,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:46Z | runtime_introspection | Read-only REPL inventory: 142 symbols and 142 relationships.
+- 2026-12-13T12:17:31Z | runtime_introspection | Read-only REPL inventory: 142 symbols and 142 relationships.

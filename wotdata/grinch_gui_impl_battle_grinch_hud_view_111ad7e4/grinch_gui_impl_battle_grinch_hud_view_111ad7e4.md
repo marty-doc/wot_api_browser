@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.battle.grinch_hud_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:58Z
+- Last researched (UTC): 2026-12-13T12:18:34Z
 - Symbols: 311
 - Resources: 0
 

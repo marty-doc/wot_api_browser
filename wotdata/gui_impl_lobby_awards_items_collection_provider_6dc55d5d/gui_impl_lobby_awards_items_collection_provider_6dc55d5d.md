@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.awards.items_collection_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:52Z
+- Last researched (UTC): 2026-12-13T12:23:02Z
 - Symbols: 25
 - Resources: 0
 

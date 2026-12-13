@@ -2,7 +2,7 @@
 
 - Module: account_helpers.persistent_caches
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:07Z
+- Last researched (UTC): 2026-12-13T12:13:43Z
 - Symbols: 16
 - Resources: 0
 

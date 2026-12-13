@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips.skill_untrained_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:14Z
+- Last researched (UTC): 2026-12-13T12:23:44Z
 - Symbols: 62
 - Resources: 0
 

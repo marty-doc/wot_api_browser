@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.collection.collections_main_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:00Z
+- Last researched (UTC): 2026-12-13T12:23:23Z
 - Symbols: 118
 - Resources: 0
 

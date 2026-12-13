@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.Scaleform.daapi.view.lobby.server_events.awards_formatters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:31Z
+- Last researched (UTC): 2026-12-13T12:18:13Z
 - Symbols: 61
 - Resources: 0
 

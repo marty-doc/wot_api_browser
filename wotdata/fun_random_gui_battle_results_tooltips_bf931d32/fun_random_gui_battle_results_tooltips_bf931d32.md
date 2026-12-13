@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.battle_results.tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:04Z
+- Last researched (UTC): 2026-12-13T12:17:51Z
 - Symbols: 1
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.progress.research
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:14Z
+- Last researched (UTC): 2026-12-13T12:19:40Z
 - Symbols: 78
 - Resources: 0
 

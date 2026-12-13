@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.premacc.premacc_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:02Z
+- Last researched (UTC): 2026-12-13T12:24:39Z
 - Symbols: 4
 - Resources: 0
 

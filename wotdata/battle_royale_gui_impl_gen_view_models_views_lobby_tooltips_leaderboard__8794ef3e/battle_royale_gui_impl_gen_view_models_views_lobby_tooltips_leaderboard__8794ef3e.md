@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.gen.view_models.views.lobby.tooltips.leaderboard_reward_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:57Z
+- Last researched (UTC): 2026-12-13T12:14:41Z
 - Symbols: 77
 - Resources: 0
 

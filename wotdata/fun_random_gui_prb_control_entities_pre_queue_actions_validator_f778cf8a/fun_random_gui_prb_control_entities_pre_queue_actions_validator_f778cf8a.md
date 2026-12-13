@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.prb_control.entities.pre_queue.actions_validator
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:28Z
+- Last researched (UTC): 2026-12-13T12:18:09Z
 - Symbols: 45
 - Resources: 0
 

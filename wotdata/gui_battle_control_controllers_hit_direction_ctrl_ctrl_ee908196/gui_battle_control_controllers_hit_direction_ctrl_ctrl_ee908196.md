@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.hit_direction_ctrl.ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:08Z
+- Last researched (UTC): 2026-12-13T12:19:17Z
 - Symbols: 175
 - Resources: 0
 
@@ -359,7 +359,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "ARENA_BORDER_TYPE_CHANGED", 
     "BATTLE_LOADING", 
@@ -2599,3 +2599,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:43:08Z | runtime_introspection | Read-only REPL inventory: 175 symbols and 178 relationships.
+- 2026-12-13T12:19:17Z | runtime_introspection | Read-only REPL inventory: 175 symbols and 178 relationships.

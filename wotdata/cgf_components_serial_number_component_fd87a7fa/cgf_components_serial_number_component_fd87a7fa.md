@@ -2,7 +2,7 @@
 
 - Module: cgf_components.serial_number_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:27Z
+- Last researched (UTC): 2026-12-13T12:15:15Z
 - Symbols: 27
 - Resources: 0
 

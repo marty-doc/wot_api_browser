@@ -2,7 +2,7 @@
 
 - Module: AttackArtilleryFort
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:32Z
+- Last researched (UTC): 2026-12-13T12:14:13Z
 - Symbols: 47
 - Resources: 0
 

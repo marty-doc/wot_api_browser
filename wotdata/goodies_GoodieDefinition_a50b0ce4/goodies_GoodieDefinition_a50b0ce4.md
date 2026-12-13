@@ -2,7 +2,7 @@
 
 - Module: goodies.GoodieDefinition
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:50Z
+- Last researched (UTC): 2026-12-13T12:18:25Z
 - Symbols: 25
 - Resources: 0
 

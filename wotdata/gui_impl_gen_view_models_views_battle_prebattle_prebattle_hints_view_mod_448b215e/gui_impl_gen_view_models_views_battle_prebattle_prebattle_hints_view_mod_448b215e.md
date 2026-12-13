@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.battle.prebattle.prebattle_hints_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:09Z
+- Last researched (UTC): 2026-12-13T12:20:54Z
 - Symbols: 47
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.game_loading.state_machine.const
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:13Z
+- Last researched (UTC): 2026-12-13T12:20:18Z
 - Symbols: 13
 - Resources: 0
 

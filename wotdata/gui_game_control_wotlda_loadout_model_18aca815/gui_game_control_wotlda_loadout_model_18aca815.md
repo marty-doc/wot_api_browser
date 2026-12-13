@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.wotlda.loadout_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:59Z
+- Last researched (UTC): 2026-12-13T12:20:15Z
 - Symbols: 42
 - Resources: 0
 

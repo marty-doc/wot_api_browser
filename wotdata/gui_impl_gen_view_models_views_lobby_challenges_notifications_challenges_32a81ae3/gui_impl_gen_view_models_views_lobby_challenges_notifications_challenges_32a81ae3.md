@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.challenges.notifications.challenges_shield_used_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:18Z
+- Last researched (UTC): 2026-12-13T12:21:24Z
 - Symbols: 11
 - Resources: 0
 

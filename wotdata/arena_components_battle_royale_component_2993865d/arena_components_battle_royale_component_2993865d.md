@@ -2,7 +2,7 @@
 
 - Module: arena_components.battle_royale_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:29Z
+- Last researched (UTC): 2026-12-13T12:14:09Z
 - Symbols: 88
 - Resources: 0
 

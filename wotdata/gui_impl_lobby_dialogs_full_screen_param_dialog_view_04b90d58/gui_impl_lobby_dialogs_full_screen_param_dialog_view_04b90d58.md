@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.full_screen_param_dialog_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:56Z
+- Last researched (UTC): 2026-12-13T12:23:52Z
 - Symbols: 29
 - Resources: 0
 

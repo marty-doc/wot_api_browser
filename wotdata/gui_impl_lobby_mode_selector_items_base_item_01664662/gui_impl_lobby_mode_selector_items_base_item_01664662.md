@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.mode_selector.items.base_item
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:26Z
+- Last researched (UTC): 2026-12-13T12:24:22Z
 - Symbols: 122
 - Resources: 0
 

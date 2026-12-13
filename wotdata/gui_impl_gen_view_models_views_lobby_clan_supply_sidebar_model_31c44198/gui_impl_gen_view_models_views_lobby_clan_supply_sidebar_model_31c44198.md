@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.clan_supply.sidebar_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:22Z
+- Last researched (UTC): 2026-12-13T12:21:25Z
 - Symbols: 74
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.array_providers.opt_device
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:41Z
+- Last researched (UTC): 2026-12-13T12:24:47Z
 - Symbols: 264
 - Resources: 0
 

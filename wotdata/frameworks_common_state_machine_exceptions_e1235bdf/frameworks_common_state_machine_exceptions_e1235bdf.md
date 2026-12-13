@@ -2,7 +2,7 @@
 
 - Module: frameworks_common.state_machine.exceptions
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:33Z
+- Last researched (UTC): 2026-12-13T12:17:21Z
 - Symbols: 6
 - Resources: 0
 

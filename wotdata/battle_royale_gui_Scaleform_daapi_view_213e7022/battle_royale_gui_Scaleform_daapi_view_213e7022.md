@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.Scaleform.daapi.view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:11Z
+- Last researched (UTC): 2026-12-13T12:14:55Z
 - Symbols: 1
 - Resources: 0
 

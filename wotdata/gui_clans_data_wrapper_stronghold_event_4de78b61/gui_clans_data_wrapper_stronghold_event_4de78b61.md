@@ -2,7 +2,7 @@
 
 - Module: gui.clans.data_wrapper.stronghold_event
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:44Z
+- Last researched (UTC): 2026-12-13T12:19:46Z
 - Symbols: 50
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_results.stats_efficiency_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:10Z
+- Last researched (UTC): 2026-12-13T12:21:21Z
 - Symbols: 47
 - Resources: 0
 

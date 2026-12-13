@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters.lootbox_entry_point_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:10Z
+- Last researched (UTC): 2026-12-13T12:24:06Z
 - Symbols: 134
 - Resources: 0
 

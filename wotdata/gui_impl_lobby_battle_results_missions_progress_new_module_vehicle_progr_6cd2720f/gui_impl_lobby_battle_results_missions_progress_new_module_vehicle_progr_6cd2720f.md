@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.missions_progress.new_module_vehicle_progress
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:17Z
+- Last researched (UTC): 2026-12-13T12:23:15Z
 - Symbols: 136
 - Resources: 0
 
@@ -2022,7 +2022,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -2238,3 +2238,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:54:17Z | runtime_introspection | Read-only REPL inventory: 136 symbols and 134 relationships.
+- 2026-12-13T12:23:15Z | runtime_introspection | Read-only REPL inventory: 136 symbols and 134 relationships.

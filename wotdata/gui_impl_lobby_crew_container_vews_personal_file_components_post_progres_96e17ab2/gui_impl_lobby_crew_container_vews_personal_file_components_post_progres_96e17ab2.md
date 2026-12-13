@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.container_vews.personal_file.components.post_progression_widget_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:44Z
+- Last researched (UTC): 2026-12-13T12:23:31Z
 - Symbols: 82
 - Resources: 0
 

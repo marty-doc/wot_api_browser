@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.missions_progress.rewards_helper
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:20Z
+- Last researched (UTC): 2026-12-13T12:23:15Z
 - Symbols: 13
 - Resources: 0
 

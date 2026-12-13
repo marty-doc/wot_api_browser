@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.exchange
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:54Z
+- Last researched (UTC): 2026-12-13T12:23:59Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,11 +15,10 @@
 
 Attributes JSON:
 {
-  "attribute_count": 12, 
+  "attribute_count": 11, 
   "attribute_names": [
     "currency_tab_view", 
     "discount_info_tooltip", 
-    "discount_info_tooltip_decorator", 
     "discount_info_view", 
     "exchange_rates_helper"
   ]
@@ -47,3 +46,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:58:54Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 5 relationships.
+- 2026-12-13T12:23:59Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 4 relationships.

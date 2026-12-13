@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.personal_missions_30
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:53Z
+- Last researched (UTC): 2026-12-13T12:24:29Z
 - Symbols: 26
 - Resources: 0
 

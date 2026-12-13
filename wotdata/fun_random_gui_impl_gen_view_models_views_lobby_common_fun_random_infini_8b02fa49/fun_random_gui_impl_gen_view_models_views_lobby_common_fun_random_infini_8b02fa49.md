@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.common.fun_random_infinite_progression_condition
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:12Z
+- Last researched (UTC): 2026-12-13T12:17:58Z
 - Symbols: 26
 - Resources: 0
 

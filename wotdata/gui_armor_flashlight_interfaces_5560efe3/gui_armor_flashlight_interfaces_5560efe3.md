@@ -2,7 +2,7 @@
 
 - Module: gui.armor_flashlight.interfaces
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:50Z
+- Last researched (UTC): 2026-12-13T12:19:05Z
 - Symbols: 5
 - Resources: 0
 

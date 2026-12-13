@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.dialogs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:56:25Z
+- Last researched (UTC): 2026-12-13T12:23:37Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,13 +15,11 @@
 
 Attributes JSON:
 {
-  "attribute_count": 13, 
+  "attribute_count": 11, 
   "attribute_names": [
     "base_crew_dialog_template_view", 
     "mentor_assignment_dialog", 
-    "price_cards_content", 
     "recruit_window", 
-    "retrain_single_dialog", 
     "skills_training_confirm_dialog"
   ]
 }
@@ -49,3 +47,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:56:25Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 6 relationships.
+- 2026-12-13T12:23:37Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 4 relationships.

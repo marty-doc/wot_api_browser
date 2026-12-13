@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.comp7_light_helpers.comp7_light_mission_packer
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:43Z
+- Last researched (UTC): 2026-12-13T12:16:33Z
 - Symbols: 64
 - Resources: 0
 

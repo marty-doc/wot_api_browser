@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.battle_control.arena_info.arena_descrs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:55Z
+- Last researched (UTC): 2026-12-13T12:18:30Z
 - Symbols: 19
 - Resources: 0
 

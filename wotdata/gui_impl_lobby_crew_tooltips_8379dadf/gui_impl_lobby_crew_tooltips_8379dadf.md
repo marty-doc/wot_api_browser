@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:03Z
+- Last researched (UTC): 2026-12-13T12:23:41Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,7 +15,7 @@
 
 Attributes JSON:
 {
-  "attribute_count": 34, 
+  "attribute_count": 33, 
   "attribute_names": [
     "advanced_tooltip_view", 
     "bonus_perks_tooltip", 
@@ -39,7 +39,6 @@ Attributes JSON:
     "skill_untrained_additional_tooltip", 
     "skill_untrained_tooltip", 
     "skills_efficiency_tooltip", 
-    "sorting_dropdown_tooltip", 
     "specialization_wot_plus_tooltip", 
     "tankman_tooltip", 
     "veh_cmp_skills_tooltip", 
@@ -91,3 +90,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:57:03Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 27 relationships.
+- 2026-12-13T12:23:41Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 26 relationships.

@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.meta_view.pages.yearly_statistics_season_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:48Z
+- Last researched (UTC): 2026-12-13T12:15:37Z
 - Symbols: 77
 - Resources: 0
 

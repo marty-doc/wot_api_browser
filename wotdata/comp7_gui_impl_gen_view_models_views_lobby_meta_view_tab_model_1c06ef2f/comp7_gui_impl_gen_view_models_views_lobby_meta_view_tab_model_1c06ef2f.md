@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.meta_view.tab_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:49Z
+- Last researched (UTC): 2026-12-13T12:15:37Z
 - Symbols: 46
 - Resources: 0
 

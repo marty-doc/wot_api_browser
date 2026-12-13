@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.customization.attachments_preview
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:03Z
+- Last researched (UTC): 2026-12-13T12:21:45Z
 - Symbols: 1
 - Resources: 0
 

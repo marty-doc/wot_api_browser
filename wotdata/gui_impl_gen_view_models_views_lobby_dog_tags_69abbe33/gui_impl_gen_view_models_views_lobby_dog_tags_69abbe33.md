@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.dog_tags
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:08Z
+- Last researched (UTC): 2026-12-13T12:21:47Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,10 +15,9 @@
 
 Attributes JSON:
 {
-  "attribute_count": 20, 
+  "attribute_count": 19, 
   "attribute_names": [
     "animated_dog_tag_component", 
-    "animated_dog_tag_grade_tooltip_model", 
     "animated_dog_tags_view_model", 
     "catalog_animated_dog_tag_tooltip_model", 
     "dedication_tooltip_model", 
@@ -63,3 +62,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:50:08Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 13 relationships.
+- 2026-12-13T12:21:47Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 12 relationships.

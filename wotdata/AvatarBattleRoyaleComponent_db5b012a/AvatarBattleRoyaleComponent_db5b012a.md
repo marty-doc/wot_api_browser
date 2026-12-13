@@ -2,7 +2,7 @@
 
 - Module: AvatarBattleRoyaleComponent
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:34Z
+- Last researched (UTC): 2026-12-13T12:14:16Z
 - Symbols: 48
 - Resources: 0
 

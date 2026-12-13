@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.congrats.common_congrats_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:10Z
+- Last researched (UTC): 2026-12-13T12:23:24Z
 - Symbols: 69
 - Resources: 0
 

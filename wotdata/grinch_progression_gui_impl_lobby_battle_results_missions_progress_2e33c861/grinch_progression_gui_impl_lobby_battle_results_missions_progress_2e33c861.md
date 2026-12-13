@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.impl.lobby.battle_results.missions_progress
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:24Z
+- Last researched (UTC): 2026-12-13T12:18:54Z
 - Symbols: 1
 - Resources: 0
 

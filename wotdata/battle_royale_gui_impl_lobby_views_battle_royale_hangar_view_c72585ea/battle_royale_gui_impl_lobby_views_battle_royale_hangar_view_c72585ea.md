@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.battle_royale_hangar_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:05Z
+- Last researched (UTC): 2026-12-13T12:14:49Z
 - Symbols: 273
 - Resources: 0
 
@@ -3821,7 +3821,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -4253,3 +4253,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:38:05Z | runtime_introspection | Read-only REPL inventory: 273 symbols and 280 relationships.
+- 2026-12-13T12:14:49Z | runtime_introspection | Read-only REPL inventory: 273 symbols and 280 relationships.

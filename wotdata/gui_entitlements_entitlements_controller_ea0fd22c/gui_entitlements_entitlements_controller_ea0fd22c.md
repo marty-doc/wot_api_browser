@@ -2,7 +2,7 @@
 
 - Module: gui.entitlements.entitlements_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:23Z
+- Last researched (UTC): 2026-12-13T12:19:54Z
 - Symbols: 79
 - Resources: 0
 

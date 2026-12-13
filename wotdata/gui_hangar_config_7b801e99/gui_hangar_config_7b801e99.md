@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_config
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:14Z
+- Last researched (UTC): 2026-12-13T12:20:26Z
 - Symbols: 34
 - Resources: 0
 

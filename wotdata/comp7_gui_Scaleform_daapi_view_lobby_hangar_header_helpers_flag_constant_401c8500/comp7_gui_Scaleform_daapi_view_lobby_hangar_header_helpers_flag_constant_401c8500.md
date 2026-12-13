@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.Scaleform.daapi.view.lobby.hangar.header_helpers.flag_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:13Z
+- Last researched (UTC): 2026-12-13T12:16:04Z
 - Symbols: 2
 - Resources: 0
 

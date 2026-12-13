@@ -2,7 +2,7 @@
 
 - Module: battle_royale.abilities.adaptation_restore_health
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:49Z
+- Last researched (UTC): 2026-12-13T12:14:34Z
 - Symbols: 191
 - Resources: 0
 

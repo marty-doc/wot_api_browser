@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.ammunition_panel.hangar_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:22Z
+- Last researched (UTC): 2026-12-13T12:24:45Z
 - Symbols: 351
 - Resources: 0
 
@@ -901,7 +901,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -5109,3 +5109,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:02:22Z | runtime_introspection | Read-only REPL inventory: 351 symbols and 350 relationships.
+- 2026-12-13T12:24:45Z | runtime_introspection | Read-only REPL inventory: 351 symbols and 350 relationships.

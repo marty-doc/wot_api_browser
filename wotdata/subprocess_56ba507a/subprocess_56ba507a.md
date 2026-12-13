@@ -2,7 +2,7 @@
 
 - Module: _subprocess
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:59Z
+- Last researched (UTC): 2026-12-13T12:13:34Z
 - Symbols: 23
 - Resources: 0
 

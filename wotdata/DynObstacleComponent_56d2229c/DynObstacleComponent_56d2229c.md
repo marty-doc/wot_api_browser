@@ -2,7 +2,7 @@
 
 - Module: DynObstacleComponent
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:18Z
+- Last researched (UTC): 2026-12-13T12:17:07Z
 - Symbols: 13
 - Resources: 0
 

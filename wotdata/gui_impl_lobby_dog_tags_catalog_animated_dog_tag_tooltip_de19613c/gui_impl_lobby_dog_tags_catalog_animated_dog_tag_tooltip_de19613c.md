@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dog_tags.catalog_animated_dog_tag_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:17Z
+- Last researched (UTC): 2026-12-13T12:23:54Z
 - Symbols: 95
 - Resources: 0
 

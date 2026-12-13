@@ -1,0 +1,43 @@
+# gui.Scaleform.daapi.view.lobby.hangar.carousels.mapbox runtime API
+
+- Module: gui.Scaleform.daapi.view.lobby.hangar.carousels.mapbox
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:27:10Z
+- Symbols: 1
+- Resources: 0
+
+## Runtime symbols
+
+### gui.Scaleform.daapi.view.lobby.hangar.carousels.mapbox
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "carousel_data_provider", 
+    "tank_carousel"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.Scaleform.daapi.view.lobby.hangar.carousels.mapbox — IMPORTS → gui.Scaleform.daapi.view.lobby.hangar.carousels.mapbox.carousel_data_provider (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.lobby.hangar.carousels.mapbox — IMPORTS → gui.Scaleform.daapi.view.lobby.hangar.carousels.mapbox.tank_carousel (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:27:10Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 2 relationships.

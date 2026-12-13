@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.tooltips.day_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:53Z
+- Last researched (UTC): 2026-12-13T12:15:41Z
 - Symbols: 64
 - Resources: 0
 

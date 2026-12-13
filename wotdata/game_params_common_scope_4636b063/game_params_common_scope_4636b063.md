@@ -2,7 +2,7 @@
 
 - Module: game_params_common.scope
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:48Z
+- Last researched (UTC): 2026-12-13T12:18:22Z
 - Symbols: 7
 - Resources: 0
 

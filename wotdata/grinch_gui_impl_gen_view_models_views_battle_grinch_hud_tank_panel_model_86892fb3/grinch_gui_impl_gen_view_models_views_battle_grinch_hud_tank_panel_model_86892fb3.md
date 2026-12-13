@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.gen.view_models.views.battle.grinch_hud.tank_panel_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:02Z
+- Last researched (UTC): 2026-12-13T12:18:36Z
 - Symbols: 59
 - Resources: 0
 

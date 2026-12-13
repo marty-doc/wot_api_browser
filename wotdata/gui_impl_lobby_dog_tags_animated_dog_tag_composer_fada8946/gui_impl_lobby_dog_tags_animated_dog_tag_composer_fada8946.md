@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dog_tags.animated_dog_tag_composer
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:15Z
+- Last researched (UTC): 2026-12-13T12:23:54Z
 - Symbols: 44
 - Resources: 0
 

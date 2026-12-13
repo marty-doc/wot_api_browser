@@ -2,7 +2,7 @@
 
 - Module: future.backports.misc
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:36Z
+- Last researched (UTC): 2026-12-13T12:18:18Z
 - Symbols: 135
 - Resources: 0
 

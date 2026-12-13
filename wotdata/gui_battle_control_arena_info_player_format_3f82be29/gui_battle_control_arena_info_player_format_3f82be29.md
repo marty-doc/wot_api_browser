@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.arena_info.player_format
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:58Z
+- Last researched (UTC): 2026-12-13T12:19:07Z
 - Symbols: 55
 - Resources: 0
 

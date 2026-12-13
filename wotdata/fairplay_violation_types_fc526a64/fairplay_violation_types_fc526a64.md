@@ -2,7 +2,7 @@
 
 - Module: fairplay_violation_types
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:28Z
+- Last researched (UTC): 2026-12-13T12:17:15Z
 - Symbols: 25
 - Resources: 0
 

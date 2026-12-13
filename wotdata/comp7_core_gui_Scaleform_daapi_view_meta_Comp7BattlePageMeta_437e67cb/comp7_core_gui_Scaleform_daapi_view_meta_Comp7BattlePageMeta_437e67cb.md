@@ -2,7 +2,7 @@
 
 - Module: comp7_core.gui.Scaleform.daapi.view.meta.Comp7BattlePageMeta
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:28Z
+- Last researched (UTC): 2026-12-13T12:16:22Z
 - Symbols: 33
 - Resources: 0
 

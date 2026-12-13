@@ -2,7 +2,7 @@
 
 - Module: grinch.avatar_input_handler.grinch_map_case_mode
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:52Z
+- Last researched (UTC): 2026-12-13T12:18:27Z
 - Symbols: 113
 - Resources: 0
 
@@ -127,7 +127,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 14, 
+  "attribute_count": 13, 
   "attribute_names": [
     "MODE_NAME", 
     "SNIPER_MODE", 
@@ -138,8 +138,7 @@ Attributes JSON:
     "destroy", 
     "disable", 
     "enable", 
-    "handleKeyEvent", 
-    "prevCtlMode"
+    "handleKeyEvent"
   ], 
   "bases": [
     "AvatarInputHandler.MapCaseMode.MapCaseControlModeBase"
@@ -1778,3 +1777,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:52Z | runtime_introspection | Read-only REPL inventory: 113 symbols and 107 relationships.
+- 2026-12-13T12:18:27Z | runtime_introspection | Read-only REPL inventory: 113 symbols and 107 relationships.

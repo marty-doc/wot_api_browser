@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.auxiliary.buy_and_exchange_state_machine
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:41Z
+- Last researched (UTC): 2026-12-13T12:23:49Z
 - Symbols: 80
 - Resources: 0
 
@@ -715,9 +715,8 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 32, 
+  "attribute_count": 31, 
   "attribute_names": [
-    "_Node__counter", 
     "_StateMachine__acollect", 
     "_StateMachine__collect", 
     "_StateMachine__dcollect", 
@@ -1205,3 +1204,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:57:41Z | runtime_introspection | Read-only REPL inventory: 80 symbols and 82 relationships.
+- 2026-12-13T12:23:49Z | runtime_introspection | Read-only REPL inventory: 80 symbols and 82 relationships.

@@ -2,7 +2,7 @@
 
 - Module: avatar_components.triggers_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:33Z
+- Last researched (UTC): 2026-12-13T12:14:15Z
 - Symbols: 6
 - Resources: 0
 

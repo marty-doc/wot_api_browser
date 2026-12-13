@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_cameras.hangar_camera_common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:07Z
+- Last researched (UTC): 2026-12-13T12:20:25Z
 - Symbols: 7
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.personal_missions_30.missions_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:10Z
+- Last researched (UTC): 2026-12-13T12:22:14Z
 - Symbols: 83
 - Resources: 0
 

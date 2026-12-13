@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_results.random.random_team_stats_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:09Z
+- Last researched (UTC): 2026-12-13T12:21:20Z
 - Symbols: 64
 - Resources: 0
 

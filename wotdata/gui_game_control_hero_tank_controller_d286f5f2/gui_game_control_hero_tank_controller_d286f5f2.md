@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.hero_tank_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:47Z
+- Last researched (UTC): 2026-12-13T12:20:04Z
 - Symbols: 159
 - Resources: 0
 

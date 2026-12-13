@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.customization.progressive_items_view.progressive_items_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:34Z
+- Last researched (UTC): 2026-12-13T12:23:49Z
 - Symbols: 277
 - Resources: 0
 

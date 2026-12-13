@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.ui_kit.gf_drop_down_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:59Z
+- Last researched (UTC): 2026-12-13T12:20:51Z
 - Symbols: 81
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.contents.checkbox_content
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:48Z
+- Last researched (UTC): 2026-12-13T12:23:51Z
 - Symbols: 16
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.gui_vehicle_builder
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:17Z
+- Last researched (UTC): 2026-12-13T12:19:27Z
 - Symbols: 79
 - Resources: 0
 

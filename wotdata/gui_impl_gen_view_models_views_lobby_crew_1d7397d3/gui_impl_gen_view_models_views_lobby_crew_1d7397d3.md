@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:34Z
+- Last researched (UTC): 2026-12-13T12:21:31Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,7 +15,7 @@
 
 Attributes JSON:
 {
-  "attribute_count": 32, 
+  "attribute_count": 28, 
   "attribute_names": [
     "barracks_view_model", 
     "common", 
@@ -32,10 +32,6 @@ Attributes JSON:
     "personal_case", 
     "popovers", 
     "quick_training", 
-    "skill_training_model", 
-    "skills_list_model", 
-    "skills_training_view_model", 
-    "sort_dropdown_item_model", 
     "tank_change_vehicle_model", 
     "tank_change_view_model", 
     "tankman_container_tab_model", 
@@ -87,3 +83,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:49:34Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 25 relationships.
+- 2026-12-13T12:21:31Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 21 relationships.

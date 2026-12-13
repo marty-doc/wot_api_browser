@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.dialogs.skills_training_confirm_dialog
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:56:35Z
+- Last researched (UTC): 2026-12-13T12:23:37Z
 - Symbols: 42
 - Resources: 0
 

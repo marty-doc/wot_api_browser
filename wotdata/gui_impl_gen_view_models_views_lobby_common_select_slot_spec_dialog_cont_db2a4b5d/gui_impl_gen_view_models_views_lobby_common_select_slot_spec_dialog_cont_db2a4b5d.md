@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.common.select_slot_spec_dialog_content_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:31Z
+- Last researched (UTC): 2026-12-13T12:21:30Z
 - Symbols: 121
 - Resources: 0
 

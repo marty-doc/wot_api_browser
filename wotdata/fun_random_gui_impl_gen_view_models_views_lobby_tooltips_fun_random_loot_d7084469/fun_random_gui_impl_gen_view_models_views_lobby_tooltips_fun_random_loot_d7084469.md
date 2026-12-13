@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.tooltips.fun_random_loot_box_tooltip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:21Z
+- Last researched (UTC): 2026-12-13T12:18:02Z
 - Symbols: 80
 - Resources: 0
 

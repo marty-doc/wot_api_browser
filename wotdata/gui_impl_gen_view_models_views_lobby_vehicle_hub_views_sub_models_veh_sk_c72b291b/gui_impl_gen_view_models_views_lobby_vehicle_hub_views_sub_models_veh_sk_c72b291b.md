@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.vehicle_hub.views.sub_models.veh_skill_tree.rewards_slot_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:47Z
+- Last researched (UTC): 2026-12-13T12:22:49Z
 - Symbols: 22
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.challenges.notifications.challenges_challenge_completed_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:16Z
+- Last researched (UTC): 2026-12-13T12:21:24Z
 - Symbols: 67
 - Resources: 0
 

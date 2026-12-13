@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.lobby.missions.missions_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:46Z
+- Last researched (UTC): 2026-12-13T12:17:31Z
 - Symbols: 7
 - Resources: 0
 

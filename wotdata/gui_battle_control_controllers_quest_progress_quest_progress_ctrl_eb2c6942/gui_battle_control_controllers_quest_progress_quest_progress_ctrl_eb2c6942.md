@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.quest_progress.quest_progress_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:11Z
+- Last researched (UTC): 2026-12-13T12:19:21Z
 - Symbols: 354
 - Resources: 0
 

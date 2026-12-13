@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.gen.view_models.views.lobby.components.loadout.battle_ability_slot_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:40Z
+- Last researched (UTC): 2026-12-13T12:17:27Z
 - Symbols: 98
 - Resources: 0
 

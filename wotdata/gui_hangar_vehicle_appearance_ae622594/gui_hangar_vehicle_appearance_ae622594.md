@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_vehicle_appearance
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:27Z
+- Last researched (UTC): 2026-12-13T12:20:29Z
 - Symbols: 395
 - Resources: 0
 
@@ -5243,7 +5243,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -5901,3 +5901,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:27Z | runtime_introspection | Read-only REPL inventory: 395 symbols and 391 relationships.
+- 2026-12-13T12:20:29Z | runtime_introspection | Read-only REPL inventory: 395 symbols and 391 relationships.

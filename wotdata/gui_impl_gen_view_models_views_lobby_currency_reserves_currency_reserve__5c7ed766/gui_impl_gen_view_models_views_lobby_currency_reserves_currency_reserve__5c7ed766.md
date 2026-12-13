@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.currency_reserves.currency_reserve_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:02Z
+- Last researched (UTC): 2026-12-13T12:21:45Z
 - Symbols: 54
 - Resources: 0
 

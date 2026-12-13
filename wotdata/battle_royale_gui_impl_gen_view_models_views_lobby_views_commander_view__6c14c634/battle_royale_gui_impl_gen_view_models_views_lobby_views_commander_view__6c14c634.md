@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.gen.view_models.views.lobby.views.commander_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:01Z
+- Last researched (UTC): 2026-12-13T12:14:44Z
 - Symbols: 84
 - Resources: 0
 

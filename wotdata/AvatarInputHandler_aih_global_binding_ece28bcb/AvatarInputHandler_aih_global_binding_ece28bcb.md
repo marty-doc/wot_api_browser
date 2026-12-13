@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.aih_global_binding
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:35Z
+- Last researched (UTC): 2026-12-13T12:14:17Z
 - Symbols: 27
 - Resources: 0
 

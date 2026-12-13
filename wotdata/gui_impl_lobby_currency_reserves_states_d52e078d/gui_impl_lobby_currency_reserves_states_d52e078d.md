@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.currency_reserves.states
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:28Z
+- Last researched (UTC): 2026-12-13T12:23:48Z
 - Symbols: 38
 - Resources: 0
 

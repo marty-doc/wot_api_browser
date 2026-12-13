@@ -2,7 +2,7 @@
 
 - Module: gui.event_boards.listener
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:33Z
+- Last researched (UTC): 2026-12-13T12:19:55Z
 - Symbols: 14
 - Resources: 0
 

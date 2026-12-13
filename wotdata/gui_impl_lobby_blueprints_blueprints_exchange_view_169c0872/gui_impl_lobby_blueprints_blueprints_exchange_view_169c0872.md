@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.blueprints.blueprints_exchange_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:37Z
+- Last researched (UTC): 2026-12-13T12:23:19Z
 - Symbols: 25
 - Resources: 0
 

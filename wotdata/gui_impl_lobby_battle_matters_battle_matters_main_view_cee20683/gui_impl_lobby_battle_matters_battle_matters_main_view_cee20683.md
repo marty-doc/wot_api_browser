@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_matters.battle_matters_main_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:57Z
+- Last researched (UTC): 2026-12-13T12:23:04Z
 - Symbols: 402
 - Resources: 0
 
@@ -5524,7 +5524,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanDescription", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__providers", 
@@ -5540,7 +5540,7 @@ Attributes JSON:
     }, 
     {
       "name": "_ClanCache__clanMotto", 
-      "type": "__builtin__.unicode"
+      "type": "__builtin__.str"
     }, 
     {
       "name": "_ClanCache__clanMembersLen", 
@@ -6032,3 +6032,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:53:57Z | runtime_introspection | Read-only REPL inventory: 402 symbols and 400 relationships.
+- 2026-12-13T12:23:04Z | runtime_introspection | Read-only REPL inventory: 402 symbols and 400 relationships.

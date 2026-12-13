@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.winback.tooltips.main_reward_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:56Z
+- Last researched (UTC): 2026-12-13T12:22:52Z
 - Symbols: 74
 - Resources: 0
 

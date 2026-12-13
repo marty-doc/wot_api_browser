@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.member_change_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:56:50Z
+- Last researched (UTC): 2026-12-13T12:23:39Z
 - Symbols: 227
 - Resources: 0
 

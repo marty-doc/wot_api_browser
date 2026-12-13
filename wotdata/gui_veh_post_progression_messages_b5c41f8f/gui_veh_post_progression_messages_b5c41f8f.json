@@ -1,0 +1,550 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "gui.veh_post_progression.messages.ExtendedCurrency|INHERITS|gui.shared.money.Currency", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/gui.veh_post_progression.messages", 
+      "source_name": "gui.veh_post_progression.messages.ExtendedCurrency", 
+      "target_name": "gui.shared.money.Currency"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "gui.veh_post_progression.messages.NotificationPriorityLevel|DECLARES_METHOD|gui.veh_post_progression.messages.NotificationPriorityLevel.convertFromNC", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/gui.veh_post_progression.messages", 
+      "source_name": "gui.veh_post_progression.messages.NotificationPriorityLevel", 
+      "target_name": "gui.veh_post_progression.messages.NotificationPriorityLevel.convertFromNC"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "gui.veh_post_progression.messages.NotificationPriorityLevel|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/gui.veh_post_progression.messages", 
+      "source_name": "gui.veh_post_progression.messages.NotificationPriorityLevel", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.veh_post_progression.messages|IMPORTS|gui.SystemMessages", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.veh_post_progression.messages", 
+      "source_name": "gui.veh_post_progression.messages", 
+      "target_name": "gui.SystemMessages"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.veh_post_progression.messages|IMPORTS|gui.impl.backport", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.veh_post_progression.messages", 
+      "source_name": "gui.veh_post_progression.messages", 
+      "target_name": "gui.impl.backport"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "b2e149ccbc1c823ff69b433adfd30f2f01090045", 
+      "source": {
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 21 symbols and 5 relationships.", 
+      "timestamp_utc": "2026-12-13T12:30:57Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:30:57Z", 
+  "module": "gui.veh_post_progression.messages", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 21 runtime symbols and 5 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 30, 
+        "attribute_names": [
+          "ACTION_TYPES", 
+          "ExtendedCurrency", 
+          "NotificationPriorityLevel", 
+          "R", 
+          "SM_TYPE", 
+          "SystemMessages", 
+          "_SPENT_MESSAGES", 
+          "_getSlotCategoryName", 
+          "backport", 
+          "formatExtendedCurrencyValue", 
+          "makeAllPairsDiscardMsg", 
+          "makeBuyPairMsg", 
+          "makeChangeSlotCategoryMsg", 
+          "makeDiscardPairsMsg", 
+          "makeError", 
+          "makeModificationErrorMsg", 
+          "makePurchasePerksMsg", 
+          "makePurchaseStepsMsg", 
+          "makeSetSlotCategoryMsg", 
+          "makeSpentString", 
+          "makeSuccess", 
+          "makeUnlockFeatureMessage", 
+          "makeVehiclePostProgressionUnlockMsg", 
+          "showWelcomeUnlockMsg"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages", 
+      "kind": "module", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "gui.veh_post_progression.messages", 
+      "qualified_name": "gui.veh_post_progression.messages", 
+      "representation": "scripts/client/gui/veh_post_progression/messages.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "BIT_PACK", 
+          "FEATURE", 
+          "MODIFICATION", 
+          "PAIR_MODIFICATION"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.ACTION_TYPES", 
+      "kind": "class", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "ACTION_TYPES", 
+      "qualified_name": "gui.veh_post_progression.messages.ACTION_TYPES", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 7, 
+        "attribute_names": [
+          "ALL", 
+          "BY_WEIGHT", 
+          "FREE_XP", 
+          "VEH_XP", 
+          "XP"
+        ], 
+        "bases": [
+          "gui.shared.money.Currency"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.ExtendedCurrency", 
+      "kind": "class", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "ExtendedCurrency", 
+      "qualified_name": "gui.veh_post_progression.messages.ExtendedCurrency", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 10, 
+        "attribute_names": [
+          "HIGH", 
+          "LOW", 
+          "MEDIUM", 
+          "NC_MAPPING", 
+          "RANGE", 
+          "convertFromNC"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.NotificationPriorityLevel", 
+      "kind": "class", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "NotificationPriorityLevel", 
+      "qualified_name": "gui.veh_post_progression.messages.NotificationPriorityLevel", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "gui.veh_post_progression.messages.NotificationPriorityLevel"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.NotificationPriorityLevel.convertFromNC", 
+      "kind": "method", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "convertFromNC", 
+      "qualified_name": "gui.veh_post_progression.messages.NotificationPriorityLevel.convertFromNC", 
+      "representation": "", 
+      "signature": "(cls, priority)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages._getSlotCategoryName", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "_getSlotCategoryName", 
+      "qualified_name": "gui.veh_post_progression.messages._getSlotCategoryName", 
+      "representation": "", 
+      "signature": "(slot)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.formatExtendedCurrencyValue", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "formatExtendedCurrencyValue", 
+      "qualified_name": "gui.veh_post_progression.messages.formatExtendedCurrencyValue", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeAllPairsDiscardMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeAllPairsDiscardMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makeAllPairsDiscardMsg", 
+      "representation": "", 
+      "signature": "(vehicleName)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeBuyPairMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeBuyPairMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makeBuyPairMsg", 
+      "representation": "", 
+      "signature": "(vehicle, stepID, modID)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeChangeSlotCategoryMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeChangeSlotCategoryMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makeChangeSlotCategoryMsg", 
+      "representation": "", 
+      "signature": "(vehicle, slot, price)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeDiscardPairsMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeDiscardPairsMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makeDiscardPairsMsg", 
+      "representation": "", 
+      "signature": "(vehicle, modifications)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeError", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeError", 
+      "qualified_name": "gui.veh_post_progression.messages.makeError", 
+      "representation": "", 
+      "signature": "(userMsg=, msgType=Error, auxData=, msgData=, msgPriority=)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeModificationErrorMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeModificationErrorMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makeModificationErrorMsg", 
+      "representation": "", 
+      "signature": "(msgKey=ResAccessor(resId=111268, path=R.strings.system_messages.vehiclePostProgression.)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makePurchasePerksMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makePurchasePerksMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makePurchasePerksMsg", 
+      "representation": "", 
+      "signature": "(vehicle, stepIDs, price)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makePurchaseStepsMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makePurchaseStepsMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makePurchaseStepsMsg", 
+      "representation": "", 
+      "signature": "(vehicle, stepIDs, price)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeSetSlotCategoryMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeSetSlotCategoryMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makeSetSlotCategoryMsg", 
+      "representation": "", 
+      "signature": "(vehicle, slot)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeSpentString", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeSpentString", 
+      "qualified_name": "gui.veh_post_progression.messages.makeSpentString", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeSuccess", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeSuccess", 
+      "qualified_name": "gui.veh_post_progression.messages.makeSuccess", 
+      "representation": "", 
+      "signature": "(userMsg=, msgType=Information, auxData=, msgData=, msgPriority=)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeUnlockFeatureMessage", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeUnlockFeatureMessage", 
+      "qualified_name": "gui.veh_post_progression.messages.makeUnlockFeatureMessage", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.makeVehiclePostProgressionUnlockMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "makeVehiclePostProgressionUnlockMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.makeVehiclePostProgressionUnlockMsg", 
+      "representation": "", 
+      "signature": "(vehicle)", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.veh_post_progression.messages.showWelcomeUnlockMsg", 
+      "kind": "function", 
+      "module": "gui.veh_post_progression.messages", 
+      "name": "showWelcomeUnlockMsg", 
+      "qualified_name": "gui.veh_post_progression.messages.showWelcomeUnlockMsg", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.veh_post_progression.messages", 
+        "path": "scripts/client/gui/veh_post_progression/messages.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "gui.veh_post_progression.messages runtime API", 
+  "unknowns": []
+}

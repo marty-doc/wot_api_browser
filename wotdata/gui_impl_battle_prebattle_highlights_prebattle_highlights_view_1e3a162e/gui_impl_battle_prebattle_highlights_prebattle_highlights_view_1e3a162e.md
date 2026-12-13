@@ -2,7 +2,7 @@
 
 - Module: gui.impl.battle.prebattle_highlights.prebattle_highlights_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:32Z
+- Last researched (UTC): 2026-12-13T12:20:33Z
 - Symbols: 138
 - Resources: 0
 
@@ -116,7 +116,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "ARENA_BORDER_TYPE_CHANGED", 
     "BATTLE_LOADING", 
@@ -2282,3 +2282,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:32Z | runtime_introspection | Read-only REPL inventory: 138 symbols and 141 relationships.
+- 2026-12-13T12:20:33Z | runtime_introspection | Read-only REPL inventory: 138 symbols and 141 relationships.

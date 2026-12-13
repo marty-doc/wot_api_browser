@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.states
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:22Z
+- Last researched (UTC): 2026-12-13T12:23:16Z
 - Symbols: 346
 - Resources: 0
 
@@ -4707,7 +4707,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -5261,3 +5261,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:54:22Z | runtime_introspection | Read-only REPL inventory: 346 symbols and 345 relationships.
+- 2026-12-13T12:23:16Z | runtime_introspection | Read-only REPL inventory: 346 symbols and 345 relationships.

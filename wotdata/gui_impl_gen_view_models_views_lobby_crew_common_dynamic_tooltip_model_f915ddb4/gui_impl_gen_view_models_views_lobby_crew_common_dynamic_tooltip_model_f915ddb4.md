@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.common.dynamic_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:36Z
+- Last researched (UTC): 2026-12-13T12:21:33Z
 - Symbols: 49
 - Resources: 0
 

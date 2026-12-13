@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.battle_results.states
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:58Z
+- Last researched (UTC): 2026-12-13T12:15:46Z
 - Symbols: 120
 - Resources: 0
 

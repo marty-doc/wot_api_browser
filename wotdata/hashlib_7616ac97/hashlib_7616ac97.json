@@ -1,0 +1,234 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "hashlib|IMPORTS|_hashlib", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/hashlib", 
+      "source_name": "hashlib", 
+      "target_name": "_hashlib"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "b774b6567ffdb4fc88aa8a0ea9c2b5eb55676abe", 
+      "source": {
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 9 symbols and 1 relationships.", 
+      "timestamp_utc": "2026-12-13T12:31:13Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:31:13Z", 
+  "module": "hashlib", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 9 runtime symbols and 1 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 20, 
+        "attribute_names": [
+          "_hashlib", 
+          "algorithms", 
+          "algorithms_available", 
+          "algorithms_guaranteed", 
+          "md5", 
+          "new", 
+          "pbkdf2_hmac", 
+          "sha1", 
+          "sha224", 
+          "sha256", 
+          "sha384", 
+          "sha512"
+        ]
+      }, 
+      "doc": "hashlib module - A common interface to many hash functions.\n\nnew(name, string='') - returns a new hash object implementing the\n                       given hash function; initializing the hash\n                       using the given string data.\n\nNamed constructor functions are also available, these are much faster\nthan using new():\n\nmd5(), sha1(), sha224(), sha256(), sha384(), and sha512()\n\nMore algorithms may be available on your platform but the above are guaranteed\nto exist.  See the algorithms_guaranteed and algorithms_available attributes\nto find out what algorithm names can be passed to new().\n\nNOTE: If you want the adler32 or crc32 hash functions they are available in\nthe zlib module.\n\nChoose your hash function wisely.  Some have known collision weaknesses.\nsha384 and sha512 will be slow on 32 bit platforms.\n\nHash objects have these methods:\n - update(arg): Update the hash object with the string arg. Repeated calls\n                are equivalent to a single call with the concatenation of all\n                the arguments.\n - digest():    Return the digest of the strings passed to the update() method\n                so far. This may contain non-ASCII characters, including\n                NUL bytes.\n - hexdigest(): Like digest() except the digest is returned as a string of\n                double length, containing only hexadecimal digits.\n - copy():      Return a copy (clone) of the hash object. This can be used to\n                efficiently compute the digests of strings that share a common\n                initial substring.\n\nFor example, to obtain the digest of the string 'Nobody inspects the\nspammish repetition':\n\n    >>> import hashlib\n    >>> m = hashlib.md5()\n    >>> m.update(\"Nobody inspects\")\n    >>> m.update(\" the spammish repetition\")\n    >>> m.digest()\n    '\\xbbd\\x9c\\x83\\xdd\\x1e\\xa5\\xc9\\xd9\\xde\\xc9\\xa1\\x8d\\xf0\\xff\\xe9'\n\nMore condensed:\n\n    >>> hashlib.sha224(\"Nobody inspects the spammish repetition\").hexdigest()\n    'a4337bc45a8fc544c03f52dc550cd6e", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib", 
+      "kind": "module", 
+      "module": "hashlib", 
+      "name": "hashlib", 
+      "qualified_name": "hashlib", 
+      "representation": "scripts/common/Lib/hashlib.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Returns a md5 hash object; optionally initialized with a string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.md5", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "md5", 
+      "qualified_name": "hashlib.md5", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.new", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "new", 
+      "qualified_name": "hashlib.new", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "pbkdf2_hmac(hash_name, password, salt, iterations, dklen=None) -> key\n\nPassword based key derivation function 2 (PKCS #5 v2.0) with HMAC as\npseudorandom function.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.pbkdf2_hmac", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "pbkdf2_hmac", 
+      "qualified_name": "hashlib.pbkdf2_hmac", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Returns a sha1 hash object; optionally initialized with a string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.sha1", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "sha1", 
+      "qualified_name": "hashlib.sha1", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Returns a sha224 hash object; optionally initialized with a string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.sha224", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "sha224", 
+      "qualified_name": "hashlib.sha224", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Returns a sha256 hash object; optionally initialized with a string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.sha256", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "sha256", 
+      "qualified_name": "hashlib.sha256", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Returns a sha384 hash object; optionally initialized with a string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.sha384", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "sha384", 
+      "qualified_name": "hashlib.sha384", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Returns a sha512 hash object; optionally initialized with a string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "hashlib.sha512", 
+      "kind": "function", 
+      "module": "hashlib", 
+      "name": "sha512", 
+      "qualified_name": "hashlib.sha512", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "hashlib", 
+        "path": "scripts/common/Lib/hashlib.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "hashlib runtime API", 
+  "unknowns": []
+}

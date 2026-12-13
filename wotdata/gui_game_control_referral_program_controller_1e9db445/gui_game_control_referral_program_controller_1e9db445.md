@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.referral_program_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:52Z
+- Last researched (UTC): 2026-12-13T12:20:08Z
 - Symbols: 216
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.battle.battle_page.prebattle_ammunition_panel_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:02Z
+- Last researched (UTC): 2026-12-13T12:20:53Z
 - Symbols: 32
 - Resources: 0
 

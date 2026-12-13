@@ -2,7 +2,7 @@
 
 - Module: grinch.cgf.ui
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:54Z
+- Last researched (UTC): 2026-12-13T12:18:30Z
 - Symbols: 115
 - Resources: 0
 

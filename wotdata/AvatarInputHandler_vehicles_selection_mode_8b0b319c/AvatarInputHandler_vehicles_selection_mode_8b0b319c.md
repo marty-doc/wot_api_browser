@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.vehicles_selection_mode
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:41Z
+- Last researched (UTC): 2026-12-13T12:14:25Z
 - Symbols: 151
 - Resources: 0
 
@@ -222,7 +222,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "ARENA_BORDER_TYPE_CHANGED", 
     "BATTLE_LOADING", 
@@ -2222,3 +2222,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:41Z | runtime_introspection | Read-only REPL inventory: 151 symbols and 158 relationships.
+- 2026-12-13T12:14:25Z | runtime_introspection | Read-only REPL inventory: 151 symbols and 158 relationships.

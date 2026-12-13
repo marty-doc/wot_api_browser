@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.loot_box_view.blueprint_fragment_renderer_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:58Z
+- Last researched (UTC): 2026-12-13T12:22:53Z
 - Symbols: 41
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.page.footer.session_stats_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:03Z
+- Last researched (UTC): 2026-12-13T12:22:10Z
 - Symbols: 49
 - Resources: 0
 

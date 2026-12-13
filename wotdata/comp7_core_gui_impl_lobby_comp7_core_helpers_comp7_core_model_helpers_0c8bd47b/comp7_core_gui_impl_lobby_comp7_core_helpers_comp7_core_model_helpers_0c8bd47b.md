@@ -2,7 +2,7 @@
 
 - Module: comp7_core.gui.impl.lobby.comp7_core_helpers.comp7_core_model_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:24Z
+- Last researched (UTC): 2026-12-13T12:16:18Z
 - Symbols: 16
 - Resources: 0
 

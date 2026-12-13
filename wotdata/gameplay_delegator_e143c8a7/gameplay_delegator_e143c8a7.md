@@ -2,7 +2,7 @@
 
 - Module: gameplay.delegator
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:48Z
+- Last researched (UTC): 2026-12-13T12:18:23Z
 - Symbols: 126
 - Resources: 0
 
@@ -1314,9 +1314,8 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 32, 
+  "attribute_count": 31, 
   "attribute_names": [
-    "_Node__counter", 
     "_StateMachine__acollect", 
     "_StateMachine__collect", 
     "_StateMachine__dcollect", 
@@ -1776,3 +1775,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:48Z | runtime_introspection | Read-only REPL inventory: 126 symbols and 128 relationships.
+- 2026-12-13T12:18:23Z | runtime_introspection | Read-only REPL inventory: 126 symbols and 128 relationships.

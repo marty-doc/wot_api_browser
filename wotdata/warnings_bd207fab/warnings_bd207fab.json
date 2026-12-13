@@ -1,0 +1,505 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "warnings.WarningMessage|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/warnings", 
+      "source_name": "warnings.WarningMessage", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "warnings._OptionError|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/warnings", 
+      "source_name": "warnings._OptionError", 
+      "target_name": "exceptions.Exception"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "warnings.catch_warnings|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/warnings", 
+      "source_name": "warnings.catch_warnings", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "warnings|IMPORTS|linecache", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/warnings", 
+      "source_name": "warnings", 
+      "target_name": "linecache"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "warnings|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/warnings", 
+      "source_name": "warnings", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "warnings|IMPORTS|types", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/warnings", 
+      "source_name": "warnings", 
+      "target_name": "types"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "0aebefa0f59bfc8c49987dae10c51f19fc98a6a9", 
+      "source": {
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 19 symbols and 6 relationships.", 
+      "timestamp_utc": "2026-12-13T12:38:06Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:38:06Z", 
+  "module": "warnings", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 19 runtime symbols and 6 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 31, 
+        "attribute_names": [
+          "WarningMessage", 
+          "_OptionError", 
+          "_getaction", 
+          "_getcategory", 
+          "_processoptions", 
+          "_setoption", 
+          "_show_warning", 
+          "catch_warnings", 
+          "default_action", 
+          "defaultaction", 
+          "filters", 
+          "filterwarnings", 
+          "formatwarning", 
+          "linecache", 
+          "once_registry", 
+          "onceregistry", 
+          "resetwarnings", 
+          "showwarning", 
+          "simplefilter", 
+          "sys", 
+          "types", 
+          "warn", 
+          "warn_explicit", 
+          "warnpy3k"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings", 
+      "kind": "module", 
+      "module": "warnings", 
+      "name": "warnings", 
+      "qualified_name": "warnings", 
+      "representation": "scripts/common/Lib/warnings.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 7, 
+        "attribute_names": [
+          "_WARNING_DETAILS"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.WarningMessage", 
+      "kind": "class", 
+      "module": "warnings", 
+      "name": "WarningMessage", 
+      "qualified_name": "warnings.WarningMessage", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings._OptionError", 
+      "kind": "class", 
+      "module": "warnings", 
+      "name": "_OptionError", 
+      "qualified_name": "warnings._OptionError", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings._getaction", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "_getaction", 
+      "qualified_name": "warnings._getaction", 
+      "representation": "", 
+      "signature": "(action)", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings._getcategory", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "_getcategory", 
+      "qualified_name": "warnings._getcategory", 
+      "representation": "", 
+      "signature": "(category)", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings._processoptions", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "_processoptions", 
+      "qualified_name": "warnings._processoptions", 
+      "representation": "", 
+      "signature": "(args)", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings._setoption", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "_setoption", 
+      "qualified_name": "warnings._setoption", 
+      "representation": "", 
+      "signature": "(arg)", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings._show_warning", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "_show_warning", 
+      "qualified_name": "warnings._show_warning", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.catch_warnings", 
+      "kind": "class", 
+      "module": "warnings", 
+      "name": "catch_warnings", 
+      "qualified_name": "warnings.catch_warnings", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.default_action", 
+      "kind": "constant", 
+      "module": "warnings", 
+      "name": "default_action", 
+      "qualified_name": "warnings.default_action", 
+      "representation": "default", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.defaultaction", 
+      "kind": "constant", 
+      "module": "warnings", 
+      "name": "defaultaction", 
+      "qualified_name": "warnings.defaultaction", 
+      "representation": "default", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.filterwarnings", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "filterwarnings", 
+      "qualified_name": "warnings.filterwarnings", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.formatwarning", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "formatwarning", 
+      "qualified_name": "warnings.formatwarning", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.resetwarnings", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "resetwarnings", 
+      "qualified_name": "warnings.resetwarnings", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.showwarning", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "showwarning", 
+      "qualified_name": "warnings.showwarning", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.simplefilter", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "simplefilter", 
+      "qualified_name": "warnings.simplefilter", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Issue a warning, or maybe ignore it or raise an exception.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.warn", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "warn", 
+      "qualified_name": "warnings.warn", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "Low-level inferface to warnings functionality.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.warn_explicit", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "warn_explicit", 
+      "qualified_name": "warnings.warn_explicit", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "warnings.warnpy3k", 
+      "kind": "function", 
+      "module": "warnings", 
+      "name": "warnpy3k", 
+      "qualified_name": "warnings.warnpy3k", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "warnings", 
+        "path": "scripts/common/Lib/warnings.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "warnings runtime API", 
+  "unknowns": []
+}

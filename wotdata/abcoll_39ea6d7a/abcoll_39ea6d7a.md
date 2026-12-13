@@ -2,7 +2,7 @@
 
 - Module: _abcoll
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:56Z
+- Last researched (UTC): 2026-12-13T12:13:30Z
 - Symbols: 53
 - Resources: 0
 

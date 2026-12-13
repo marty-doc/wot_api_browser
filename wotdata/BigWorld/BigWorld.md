@@ -2,7 +2,7 @@
 
 - Module: BigWorld
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:52Z
+- Last researched (UTC): 2026-12-13T12:13:24Z
 - Symbols: 2188
 - Resources: 0
 
@@ -12041,7 +12041,7 @@ Attributes JSON:
 - Kind: method
 - Evidence: RUNTIME_INTROSPECTION
 
-reset(self: BigWorld.PyFilter, time: float = 13.9) -> None
+reset(self: BigWorld.PyFilter, time: float = 11.617) -> None
 
 
 Attributes JSON:
@@ -32763,3 +32763,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:36:52Z | runtime_introspection | Read-only REPL inventory: 2188 symbols and 1556 relationships.
+- 2026-12-13T12:13:24Z | runtime_introspection | Read-only REPL inventory: 2023 symbols and 1555 relationships.

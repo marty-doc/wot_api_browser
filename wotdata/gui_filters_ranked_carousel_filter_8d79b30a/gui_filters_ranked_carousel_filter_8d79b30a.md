@@ -2,7 +2,7 @@
 
 - Module: gui.filters.ranked_carousel_filter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:39Z
+- Last researched (UTC): 2026-12-13T12:19:55Z
 - Symbols: 104
 - Resources: 0
 

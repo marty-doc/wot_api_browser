@@ -2,7 +2,7 @@
 
 - Module: comp7_core_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:29Z
+- Last researched (UTC): 2026-12-13T12:16:23Z
 - Symbols: 10
 - Resources: 0
 

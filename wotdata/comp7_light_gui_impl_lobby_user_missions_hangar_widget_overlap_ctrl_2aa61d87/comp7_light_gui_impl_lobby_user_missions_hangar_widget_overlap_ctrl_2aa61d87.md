@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.user_missions.hangar_widget.overlap_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:47Z
+- Last researched (UTC): 2026-12-13T12:16:38Z
 - Symbols: 23
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.prb_control.storages.comp7_light_storage
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:50Z
+- Last researched (UTC): 2026-12-13T12:16:40Z
 - Symbols: 33
 - Resources: 0
 

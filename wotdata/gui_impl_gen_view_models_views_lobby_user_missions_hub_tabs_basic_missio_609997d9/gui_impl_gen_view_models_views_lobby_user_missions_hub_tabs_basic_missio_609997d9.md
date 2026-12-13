@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.user_missions.hub.tabs.basic_missions.weekly.weekly_mission_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:26Z
+- Last researched (UTC): 2026-12-13T12:22:42Z
 - Symbols: 105
 - Resources: 0
 

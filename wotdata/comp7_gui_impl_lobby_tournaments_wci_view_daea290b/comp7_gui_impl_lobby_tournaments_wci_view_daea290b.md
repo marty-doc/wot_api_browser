@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.tournaments.wci_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:09Z
+- Last researched (UTC): 2026-12-13T12:15:59Z
 - Symbols: 25
 - Resources: 0
 

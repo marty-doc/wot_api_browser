@@ -2,7 +2,7 @@
 
 - Module: cgf_components.marker_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:26Z
+- Last researched (UTC): 2026-12-13T12:15:13Z
 - Symbols: 131
 - Resources: 0
 
@@ -2065,7 +2065,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -2283,3 +2283,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:38:26Z | runtime_introspection | Read-only REPL inventory: 131 symbols and 136 relationships.
+- 2026-12-13T12:15:13Z | runtime_introspection | Read-only REPL inventory: 131 symbols and 136 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.user_missions.widget.event_banner_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:32Z
+- Last researched (UTC): 2026-12-13T12:22:44Z
 - Symbols: 75
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.gen.view_models.views.battle.grinch_base_capture_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:01Z
+- Last researched (UTC): 2026-12-13T12:18:35Z
 - Symbols: 71
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.battle.battle_page.respawn_ammunition_panel_inject
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:37Z
+- Last researched (UTC): 2026-12-13T12:17:26Z
 - Symbols: 231
 - Resources: 0
 

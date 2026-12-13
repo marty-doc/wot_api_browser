@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.premacc.dashboard.parent_control_info_popover
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:00Z
+- Last researched (UTC): 2026-12-13T12:24:39Z
 - Symbols: 23
 - Resources: 0
 

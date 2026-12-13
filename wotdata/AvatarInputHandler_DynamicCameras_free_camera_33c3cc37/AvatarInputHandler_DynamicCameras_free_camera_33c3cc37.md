@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.DynamicCameras.free_camera
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:37Z
+- Last researched (UTC): 2026-12-13T12:14:21Z
 - Symbols: 258
 - Resources: 0
 

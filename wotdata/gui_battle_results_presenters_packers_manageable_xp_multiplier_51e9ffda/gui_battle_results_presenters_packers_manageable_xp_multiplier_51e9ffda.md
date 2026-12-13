@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.presenters.packers.manageable_xp_multiplier
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:00Z
+- Last researched (UTC): 2026-12-13T12:19:38Z
 - Symbols: 104
 - Resources: 0
 

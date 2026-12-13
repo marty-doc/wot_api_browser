@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.easy_tank_equip.common.slot_info_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:13Z
+- Last researched (UTC): 2026-12-13T12:21:49Z
 - Symbols: 20
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.mode_selector.mode_selector_rank_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:58Z
+- Last researched (UTC): 2026-12-13T12:22:08Z
 - Symbols: 53
 - Resources: 0
 

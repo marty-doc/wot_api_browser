@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.battle_control.controllers.appearance_cache_ctrls.frontline_appearance_cache_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:35Z
+- Last researched (UTC): 2026-12-13T12:17:23Z
 - Symbols: 20
 - Resources: 0
 

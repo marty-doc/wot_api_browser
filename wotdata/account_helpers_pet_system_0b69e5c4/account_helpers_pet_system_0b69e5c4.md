@@ -2,7 +2,7 @@
 
 - Module: account_helpers.pet_system
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:07Z
+- Last researched (UTC): 2026-12-13T12:13:44Z
 - Symbols: 22
 - Resources: 0
 

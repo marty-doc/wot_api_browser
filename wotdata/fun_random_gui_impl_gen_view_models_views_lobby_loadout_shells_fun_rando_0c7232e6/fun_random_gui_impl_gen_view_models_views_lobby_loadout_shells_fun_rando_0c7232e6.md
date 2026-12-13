@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.loadout.shells.fun_random_custom_ability_slot
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:19Z
+- Last researched (UTC): 2026-12-13T12:18:01Z
 - Symbols: 33
 - Resources: 0
 

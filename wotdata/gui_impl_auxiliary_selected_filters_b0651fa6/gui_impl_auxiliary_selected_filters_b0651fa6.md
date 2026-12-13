@@ -2,7 +2,7 @@
 
 - Module: gui.impl.auxiliary.selected_filters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:28Z
+- Last researched (UTC): 2026-12-13T12:20:30Z
 - Symbols: 53
 - Resources: 0
 

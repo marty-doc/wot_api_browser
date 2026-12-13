@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.prb_control.entities.limits
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:10Z
+- Last researched (UTC): 2026-12-13T12:16:01Z
 - Symbols: 101
 - Resources: 0
 

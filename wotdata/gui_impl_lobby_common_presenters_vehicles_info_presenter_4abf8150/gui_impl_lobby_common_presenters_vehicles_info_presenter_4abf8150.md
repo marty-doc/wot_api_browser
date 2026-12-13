@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.presenters.vehicles_info_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:18Z
+- Last researched (UTC): 2026-12-13T12:23:26Z
 - Symbols: 93
 - Resources: 0
 

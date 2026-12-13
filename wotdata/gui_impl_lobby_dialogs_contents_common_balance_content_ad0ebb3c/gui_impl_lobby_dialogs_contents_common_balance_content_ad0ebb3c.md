@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.contents.common_balance_content
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:49Z
+- Last researched (UTC): 2026-12-13T12:23:51Z
 - Symbols: 84
 - Resources: 0
 
@@ -410,7 +410,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "ALL", 
     "BPCOIN", 
@@ -425,7 +425,6 @@ Attributes JSON:
     "GUI_ALL", 
     "STPCOIN", 
     "TOUR_COIN", 
-    "_CONST_CONTAINER__keyByValue", 
     "_CURRENCY_EXTERNAL_MAP", 
     "_CURRENCY_INTERNAL_MAP", 
     "convertExternal", 
@@ -1589,3 +1588,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:57:49Z | runtime_introspection | Read-only REPL inventory: 84 symbols and 86 relationships.
+- 2026-12-13T12:23:51Z | runtime_introspection | Read-only REPL inventory: 84 symbols and 86 relationships.

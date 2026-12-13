@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.seniority_awards.tooltip.seniority_awards_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:10Z
+- Last researched (UTC): 2026-12-13T12:24:43Z
 - Symbols: 73
 - Resources: 0
 

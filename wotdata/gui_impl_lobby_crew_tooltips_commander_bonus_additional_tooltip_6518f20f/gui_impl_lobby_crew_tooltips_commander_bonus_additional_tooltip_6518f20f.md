@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips.commander_bonus_additional_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:05Z
+- Last researched (UTC): 2026-12-13T12:23:42Z
 - Symbols: 56
 - Resources: 0
 

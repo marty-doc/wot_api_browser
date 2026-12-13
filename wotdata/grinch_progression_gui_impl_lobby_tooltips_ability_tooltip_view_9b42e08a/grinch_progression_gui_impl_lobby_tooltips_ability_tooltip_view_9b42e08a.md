@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.impl.lobby.tooltips.ability_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:25Z
+- Last researched (UTC): 2026-12-13T12:18:55Z
 - Symbols: 58
 - Resources: 0
 
@@ -316,7 +316,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "aimingTime", 
     "animateEmblemSlots", 
@@ -945,3 +945,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:42:25Z | runtime_introspection | Read-only REPL inventory: 58 symbols and 62 relationships.
+- 2026-12-13T12:18:55Z | runtime_introspection | Read-only REPL inventory: 58 symbols and 62 relationships.

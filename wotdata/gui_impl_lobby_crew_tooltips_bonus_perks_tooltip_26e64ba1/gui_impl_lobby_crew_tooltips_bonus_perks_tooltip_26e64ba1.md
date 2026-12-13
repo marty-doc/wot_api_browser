@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.tooltips.bonus_perks_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:03Z
+- Last researched (UTC): 2026-12-13T12:23:41Z
 - Symbols: 62
 - Resources: 0
 

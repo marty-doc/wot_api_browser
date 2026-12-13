@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.tooltips.specialization_wot_plus_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:57Z
+- Last researched (UTC): 2026-12-13T12:21:43Z
 - Symbols: 79
 - Resources: 0
 

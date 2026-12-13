@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.seniority_awards.seniority_awards_vehicles_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:10Z
+- Last researched (UTC): 2026-12-13T12:24:42Z
 - Symbols: 572
 - Resources: 0
 
@@ -3237,7 +3237,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -8449,3 +8449,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:02:10Z | runtime_introspection | Read-only REPL inventory: 572 symbols and 559 relationships.
+- 2026-12-13T12:24:42Z | runtime_introspection | Read-only REPL inventory: 572 symbols and 559 relationships.

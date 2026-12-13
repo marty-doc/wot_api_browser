@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dog_tags.ranked_efficiency_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:25Z
+- Last researched (UTC): 2026-12-13T12:23:55Z
 - Symbols: 132
 - Resources: 0
 

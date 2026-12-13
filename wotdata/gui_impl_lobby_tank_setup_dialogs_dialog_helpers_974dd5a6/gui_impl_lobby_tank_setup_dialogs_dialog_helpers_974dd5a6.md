@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.dialogs.dialog_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:03:04Z
+- Last researched (UTC): 2026-12-13T12:24:49Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,11 +15,10 @@
 
 Attributes JSON:
 {
-  "attribute_count": 10, 
+  "attribute_count": 9, 
   "attribute_names": [
     "ammunition_buy_helper", 
-    "balance", 
-    "model_formatters"
+    "balance"
   ]
 }
 
@@ -43,3 +42,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:03:04Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 3 relationships.
+- 2026-12-13T12:24:49Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 2 relationships.

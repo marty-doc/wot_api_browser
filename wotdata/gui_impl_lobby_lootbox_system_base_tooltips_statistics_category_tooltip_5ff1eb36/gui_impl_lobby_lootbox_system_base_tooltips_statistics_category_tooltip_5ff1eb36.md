@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.lootbox_system.base.tooltips.statistics_category_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:38Z
+- Last researched (UTC): 2026-12-13T12:24:17Z
 - Symbols: 331
 - Resources: 0
 

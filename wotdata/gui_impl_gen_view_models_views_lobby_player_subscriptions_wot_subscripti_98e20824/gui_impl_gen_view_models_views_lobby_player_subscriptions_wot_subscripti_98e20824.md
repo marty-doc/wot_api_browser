@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.player_subscriptions.wot_subscription_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:28Z
+- Last researched (UTC): 2026-12-13T12:22:22Z
 - Symbols: 35
 - Resources: 0
 

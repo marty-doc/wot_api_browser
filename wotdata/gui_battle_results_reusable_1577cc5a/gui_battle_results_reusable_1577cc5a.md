@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.reusable
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:16Z
+- Last researched (UTC): 2026-12-13T12:19:40Z
 - Symbols: 379
 - Resources: 0
 

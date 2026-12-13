@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.common.crew_skill_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:35Z
+- Last researched (UTC): 2026-12-13T12:21:33Z
 - Symbols: 13
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: grinch_progression.gui.server_events
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:26Z
+- Last researched (UTC): 2026-12-13T12:18:56Z
 - Symbols: 1
 - Resources: 0
 

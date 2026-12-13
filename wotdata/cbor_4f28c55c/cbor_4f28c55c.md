@@ -2,7 +2,7 @@
 
 - Module: cbor
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:21Z
+- Last researched (UTC): 2026-12-13T12:15:09Z
 - Symbols: 15
 - Resources: 0
 

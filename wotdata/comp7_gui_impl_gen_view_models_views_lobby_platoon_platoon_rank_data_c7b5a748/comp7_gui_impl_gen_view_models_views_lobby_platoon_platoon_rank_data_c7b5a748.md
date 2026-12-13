@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.platoon.platoon_rank_data
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:51Z
+- Last researched (UTC): 2026-12-13T12:15:38Z
 - Symbols: 53
 - Resources: 0
 

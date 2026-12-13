@@ -2,7 +2,7 @@
 
 - Module: gui.impl.common.personal_reserves.personal_reserves_shared_model_utils
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:37Z
+- Last researched (UTC): 2026-12-13T12:20:35Z
 - Symbols: 136
 - Resources: 0
 
@@ -1941,3 +1941,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:37Z | runtime_introspection | Read-only REPL inventory: 136 symbols and 112 relationships.
+- 2026-12-13T12:20:35Z | runtime_introspection | Read-only REPL inventory: 136 symbols and 112 relationships.

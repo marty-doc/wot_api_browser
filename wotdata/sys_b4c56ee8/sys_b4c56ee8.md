@@ -2,7 +2,7 @@
 
 - Module: sys
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:48Z
+- Last researched (UTC): 2026-12-13T12:13:19Z
 - Symbols: 43
 - Resources: 0
 
@@ -669,7 +669,7 @@ Attributes JSON:
       "type": "__builtin__.str"
     }
   ], 
-  "class": "gui.mods.mod_tcpserver.StreamProxy"
+  "class": "gui.mods.mod_tcpserver_optimized.StreamProxy"
 }
 
 ### sys.stdout
@@ -694,7 +694,7 @@ Attributes JSON:
       "type": "__builtin__.int"
     }
   ], 
-  "class": "gui.mods.mod_tcpserver.StreamProxy"
+  "class": "gui.mods.mod_tcpserver_optimized.StreamProxy"
 }
 
 ### sys.version
@@ -728,6 +728,7 @@ No separate findings recorded yet.
 ## Relationships
 
 - sys — EXPOSES_RUNTIME_INSTANCE → gui.mods.mod_tcpserver.StreamProxy (Instance found in module global namespace)
+- sys — EXPOSES_RUNTIME_INSTANCE → gui.mods.mod_tcpserver_optimized.StreamProxy (Instance found in module global namespace)
 
 ## Unknowns and follow-up
 
@@ -735,3 +736,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:36:48Z | runtime_introspection | Read-only REPL inventory: 43 symbols and 2 relationships.
+- 2026-12-13T12:13:19Z | runtime_introspection | Read-only REPL inventory: 43 symbols and 2 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.dialogs.dialog_template_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:38Z
+- Last researched (UTC): 2026-12-13T12:20:37Z
 - Symbols: 8
 - Resources: 0
 

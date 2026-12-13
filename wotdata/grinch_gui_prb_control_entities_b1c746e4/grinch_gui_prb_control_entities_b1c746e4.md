@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.prb_control.entities
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:08Z
+- Last researched (UTC): 2026-12-13T12:18:39Z
 - Symbols: 1
 - Resources: 0
 

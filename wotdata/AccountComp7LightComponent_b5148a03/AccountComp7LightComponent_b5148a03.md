@@ -2,7 +2,7 @@
 
 - Module: AccountComp7LightComponent
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:13Z
+- Last researched (UTC): 2026-12-13T12:13:51Z
 - Symbols: 10
 - Resources: 0
 

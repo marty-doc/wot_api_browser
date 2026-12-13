@@ -2,7 +2,7 @@
 
 - Module: gui.clans.clan_account_profile
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:40Z
+- Last researched (UTC): 2026-12-13T12:19:45Z
 - Symbols: 121
 - Resources: 0
 

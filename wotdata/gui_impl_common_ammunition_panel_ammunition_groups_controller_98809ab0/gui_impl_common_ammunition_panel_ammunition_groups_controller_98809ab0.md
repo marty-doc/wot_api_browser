@@ -2,7 +2,7 @@
 
 - Module: gui.impl.common.ammunition_panel.ammunition_groups_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:35Z
+- Last researched (UTC): 2026-12-13T12:20:34Z
 - Symbols: 52
 - Resources: 0
 

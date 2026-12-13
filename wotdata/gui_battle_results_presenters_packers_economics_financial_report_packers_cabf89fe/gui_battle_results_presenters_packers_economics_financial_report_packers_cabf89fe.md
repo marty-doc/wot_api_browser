@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.presenters.packers.economics.financial_report_packers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:56Z
+- Last researched (UTC): 2026-12-13T12:19:37Z
 - Symbols: 33
 - Resources: 0
 

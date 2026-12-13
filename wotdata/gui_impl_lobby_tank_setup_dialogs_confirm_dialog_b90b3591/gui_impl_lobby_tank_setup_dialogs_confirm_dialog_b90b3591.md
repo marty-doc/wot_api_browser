@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.dialogs.confirm_dialog
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:03:03Z
+- Last researched (UTC): 2026-12-13T12:24:49Z
 - Symbols: 88
 - Resources: 0
 

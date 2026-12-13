@@ -2,7 +2,7 @@
 
 - Module: gui.battle_pass.state_machine.machine
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:27Z
+- Last researched (UTC): 2026-12-13T12:19:31Z
 - Symbols: 58
 - Resources: 0
 
@@ -410,9 +410,8 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 32, 
+  "attribute_count": 31, 
   "attribute_names": [
-    "_Node__counter", 
     "_StateMachine__acollect", 
     "_StateMachine__collect", 
     "_StateMachine__dcollect", 
@@ -849,3 +848,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:43:27Z | runtime_introspection | Read-only REPL inventory: 58 symbols and 57 relationships.
+- 2026-12-13T12:19:31Z | runtime_introspection | Read-only REPL inventory: 58 symbols and 57 relationships.

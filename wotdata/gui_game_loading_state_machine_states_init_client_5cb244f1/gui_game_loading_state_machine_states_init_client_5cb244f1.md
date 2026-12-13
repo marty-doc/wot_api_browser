@@ -2,7 +2,7 @@
 
 - Module: gui.game_loading.state_machine.states.init_client
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:22Z
+- Last researched (UTC): 2026-12-13T12:20:19Z
 - Symbols: 32
 - Resources: 0
 

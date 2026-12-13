@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.feature.mode_selector
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:17Z
+- Last researched (UTC): 2026-12-13T12:18:01Z
 - Symbols: 1
 - Resources: 0
 

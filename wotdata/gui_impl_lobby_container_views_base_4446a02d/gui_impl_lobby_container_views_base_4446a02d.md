@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.container_views.base
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:23Z
+- Last researched (UTC): 2026-12-13T12:23:28Z
 - Symbols: 1
 - Resources: 0
 

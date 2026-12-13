@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.tooltips.veh_cmp_skills_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:58Z
+- Last researched (UTC): 2026-12-13T12:21:43Z
 - Symbols: 75
 - Resources: 0
 

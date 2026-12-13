@@ -2,7 +2,7 @@
 
 - Module: gui.impl.auxiliary.collections_helper
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:28Z
+- Last researched (UTC): 2026-12-13T12:20:29Z
 - Symbols: 156
 - Resources: 0
 
@@ -1086,7 +1086,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "ALL", 
     "BPCOIN", 
@@ -1101,7 +1101,6 @@ Attributes JSON:
     "GUI_ALL", 
     "STPCOIN", 
     "TOUR_COIN", 
-    "_CONST_CONTAINER__keyByValue", 
     "_CURRENCY_EXTERNAL_MAP", 
     "_CURRENCY_INTERNAL_MAP", 
     "convertExternal", 
@@ -2424,3 +2423,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:28Z | runtime_introspection | Read-only REPL inventory: 156 symbols and 147 relationships.
+- 2026-12-13T12:20:29Z | runtime_introspection | Read-only REPL inventory: 156 symbols and 147 relationships.

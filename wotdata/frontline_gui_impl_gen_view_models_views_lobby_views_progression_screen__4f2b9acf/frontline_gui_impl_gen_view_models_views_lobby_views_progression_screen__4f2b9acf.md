@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.gen.view_models.views.lobby.views.progression_screen.tiers_section_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:45Z
+- Last researched (UTC): 2026-12-13T12:17:30Z
 - Symbols: 82
 - Resources: 0
 

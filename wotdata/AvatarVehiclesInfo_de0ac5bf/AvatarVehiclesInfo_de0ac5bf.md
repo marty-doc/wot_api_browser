@@ -2,7 +2,7 @@
 
 - Module: AvatarVehiclesInfo
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:41Z
+- Last researched (UTC): 2026-12-13T12:14:25Z
 - Symbols: 160
 - Resources: 0
 

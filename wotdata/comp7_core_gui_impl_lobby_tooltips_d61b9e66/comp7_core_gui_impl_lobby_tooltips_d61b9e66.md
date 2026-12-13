@@ -2,7 +2,7 @@
 
 - Module: comp7_core.gui.impl.lobby.tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:26Z
+- Last researched (UTC): 2026-12-13T12:16:19Z
 - Symbols: 1
 - Resources: 0
 

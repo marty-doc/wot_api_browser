@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.page.contacts_list_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:50Z
+- Last researched (UTC): 2026-12-13T12:24:25Z
 - Symbols: 74
 - Resources: 0
 

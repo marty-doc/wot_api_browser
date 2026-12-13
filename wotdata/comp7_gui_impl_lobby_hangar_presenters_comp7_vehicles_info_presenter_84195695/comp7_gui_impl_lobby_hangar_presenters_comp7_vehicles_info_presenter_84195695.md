@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.hangar.presenters.comp7_vehicles_info_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:02Z
+- Last researched (UTC): 2026-12-13T12:15:51Z
 - Symbols: 66
 - Resources: 0
 

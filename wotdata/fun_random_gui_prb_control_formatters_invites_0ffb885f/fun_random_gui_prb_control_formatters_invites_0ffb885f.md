@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.prb_control.formatters.invites
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:29Z
+- Last researched (UTC): 2026-12-13T12:18:11Z
 - Symbols: 67
 - Resources: 0
 

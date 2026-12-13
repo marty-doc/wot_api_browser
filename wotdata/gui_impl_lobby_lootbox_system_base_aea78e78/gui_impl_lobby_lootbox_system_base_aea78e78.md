@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.lootbox_system.base
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:23Z
+- Last researched (UTC): 2026-12-13T12:24:14Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,7 +15,7 @@
 
 Attributes JSON:
 {
-  "attribute_count": 15, 
+  "attribute_count": 14, 
   "attribute_names": [
     "auto_open_view", 
     "common", 
@@ -23,7 +23,6 @@ Attributes JSON:
     "intro_browser_view", 
     "main_view", 
     "reset_stats_dialog", 
-    "submodels", 
     "tooltips"
   ]
 }
@@ -53,3 +52,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:59:23Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 8 relationships.
+- 2026-12-13T12:24:14Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 7 relationships.

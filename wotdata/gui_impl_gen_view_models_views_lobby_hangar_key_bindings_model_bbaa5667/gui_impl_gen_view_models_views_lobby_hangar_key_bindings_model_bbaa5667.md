@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.hangar.key_bindings_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:24Z
+- Last researched (UTC): 2026-12-13T12:21:53Z
 - Symbols: 31
 - Resources: 0
 

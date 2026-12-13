@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.season_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:52Z
+- Last researched (UTC): 2026-12-13T12:15:40Z
 - Symbols: 56
 - Resources: 0
 

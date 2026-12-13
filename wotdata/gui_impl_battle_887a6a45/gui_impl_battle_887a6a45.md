@@ -2,7 +2,7 @@
 
 - Module: gui.impl.battle
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:30Z
+- Last researched (UTC): 2026-12-13T12:20:31Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,16 +15,11 @@
 
 Attributes JSON:
 {
-  "attribute_count": 15, 
+  "attribute_count": 10, 
   "attribute_names": [
     "battle_notifier", 
     "battle_page", 
-    "death_cam", 
-    "dog_tags", 
-    "postmortem_panel", 
-    "prebattle_highlights", 
-    "random", 
-    "shared"
+    "prebattle_highlights"
   ]
 }
 
@@ -53,3 +48,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:30Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 8 relationships.
+- 2026-12-13T12:20:31Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 3 relationships.

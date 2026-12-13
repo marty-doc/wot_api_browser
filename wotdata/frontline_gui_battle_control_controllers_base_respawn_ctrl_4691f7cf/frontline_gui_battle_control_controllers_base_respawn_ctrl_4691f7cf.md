@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.battle_control.controllers.base_respawn_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:35Z
+- Last researched (UTC): 2026-12-13T12:17:23Z
 - Symbols: 128
 - Resources: 0
 

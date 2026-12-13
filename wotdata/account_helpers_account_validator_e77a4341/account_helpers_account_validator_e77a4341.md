@@ -2,7 +2,7 @@
 
 - Module: account_helpers.account_validator
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:01Z
+- Last researched (UTC): 2026-12-13T12:13:36Z
 - Symbols: 53
 - Resources: 0
 

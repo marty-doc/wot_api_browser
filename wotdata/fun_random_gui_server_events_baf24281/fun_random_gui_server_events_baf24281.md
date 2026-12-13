@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.server_events
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:31Z
+- Last researched (UTC): 2026-12-13T12:18:14Z
 - Symbols: 9
 - Resources: 0
 

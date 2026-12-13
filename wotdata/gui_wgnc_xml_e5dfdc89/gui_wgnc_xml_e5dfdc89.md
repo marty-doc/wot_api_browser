@@ -1,0 +1,150 @@
+# gui.wgnc.xml runtime API
+
+- Module: gui.wgnc.xml
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:31:11Z
+- Symbols: 8
+- Resources: 0
+
+## Runtime symbols
+
+### gui.wgnc.xml
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 19, 
+  "attribute_names": [
+    "ParseError", 
+    "ResMgr", 
+    "_NotificationParser", 
+    "_PARSER_BY_VER", 
+    "_parse", 
+    "actions_parsers", 
+    "format_by_tags", 
+    "fromSection", 
+    "fromString", 
+    "gui_parsers", 
+    "proxy_data_parsers", 
+    "shared_parsers"
+  ]
+}
+
+### gui.wgnc.xml.ParseError
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 2, 
+  "attribute_names": [], 
+  "bases": [
+    "soft_exception.SoftException"
+  ]
+}
+
+### gui.wgnc.xml._NotificationParser
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 9, 
+  "attribute_names": [
+    "_actionsParser", 
+    "_guiParser", 
+    "_proxyDataParser", 
+    "getTagName", 
+    "parse"
+  ], 
+  "bases": [
+    "gui.wgnc.xml.shared_parsers.SectionParser"
+  ]
+}
+
+### gui.wgnc.xml._NotificationParser.getTagName
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.wgnc.xml._NotificationParser"
+}
+
+### gui.wgnc.xml._NotificationParser.parse
+
+- Kind: method
+- Signature: (self, section)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.wgnc.xml._NotificationParser"
+}
+
+### gui.wgnc.xml._parse
+
+- Kind: function
+- Signature: (section)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.wgnc.xml.fromSection
+
+- Kind: function
+- Signature: (section)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.wgnc.xml.fromString
+
+- Kind: function
+- Signature: (xml)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.wgnc.xml.ParseError — INHERITS → soft_exception.SoftException (Runtime class __bases__)
+- gui.wgnc.xml._NotificationParser — DECLARES_METHOD → gui.wgnc.xml._NotificationParser.getTagName (Runtime class dictionary)
+- gui.wgnc.xml._NotificationParser — DECLARES_METHOD → gui.wgnc.xml._NotificationParser.parse (Runtime class dictionary)
+- gui.wgnc.xml._NotificationParser — INHERITS → gui.wgnc.xml.shared_parsers.SectionParser (Runtime class __bases__)
+- gui.wgnc.xml — IMPORTS → ResMgr (Runtime module namespace reference)
+- gui.wgnc.xml — IMPORTS → gui.wgnc.xml.actions_parsers (Runtime module namespace reference)
+- gui.wgnc.xml — IMPORTS → gui.wgnc.xml.format_by_tags (Runtime module namespace reference)
+- gui.wgnc.xml — IMPORTS → gui.wgnc.xml.gui_parsers (Runtime module namespace reference)
+- gui.wgnc.xml — IMPORTS → gui.wgnc.xml.proxy_data_parsers (Runtime module namespace reference)
+- gui.wgnc.xml — IMPORTS → gui.wgnc.xml.shared_parsers (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:31:11Z | runtime_introspection | Read-only REPL inventory: 8 symbols and 10 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.user_missions.tooltips.daily_reroll_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:30Z
+- Last researched (UTC): 2026-12-13T12:22:44Z
 - Symbols: 45
 - Resources: 0
 

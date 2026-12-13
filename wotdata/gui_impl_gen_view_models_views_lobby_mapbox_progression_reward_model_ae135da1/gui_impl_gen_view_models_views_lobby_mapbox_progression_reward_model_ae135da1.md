@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.mapbox.progression_reward_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:53Z
+- Last researched (UTC): 2026-12-13T12:22:05Z
 - Symbols: 74
 - Resources: 0
 

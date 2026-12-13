@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.ranked_battles_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:51Z
+- Last researched (UTC): 2026-12-13T12:20:07Z
 - Symbols: 989
 - Resources: 0
 
@@ -1106,7 +1106,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "ALL", 
     "BPCOIN", 
@@ -1121,7 +1121,6 @@ Attributes JSON:
     "GUI_ALL", 
     "STPCOIN", 
     "TOUR_COIN", 
-    "_CONST_CONTAINER__keyByValue", 
     "_CURRENCY_EXTERNAL_MAP", 
     "_CURRENCY_INTERNAL_MAP", 
     "convertExternal", 
@@ -9127,7 +9126,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -13083,7 +13082,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -14287,3 +14286,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:45:51Z | runtime_introspection | Read-only REPL inventory: 989 symbols and 974 relationships.
+- 2026-12-13T12:20:07Z | runtime_introspection | Read-only REPL inventory: 989 symbols and 974 relationships.

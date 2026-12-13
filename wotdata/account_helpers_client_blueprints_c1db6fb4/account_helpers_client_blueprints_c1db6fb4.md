@@ -2,7 +2,7 @@
 
 - Module: account_helpers.client_blueprints
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:05Z
+- Last researched (UTC): 2026-12-13T12:13:40Z
 - Symbols: 27
 - Resources: 0
 

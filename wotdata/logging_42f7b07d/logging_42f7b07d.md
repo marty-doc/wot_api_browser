@@ -2,7 +2,7 @@
 
 - Module: logging
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:51Z
+- Last researched (UTC): 2026-12-13T12:13:23Z
 - Symbols: 134
 - Resources: 0
 
@@ -1707,7 +1707,7 @@ Attributes JSON:
 ### logging.shutdown
 
 - Kind: function
-- Signature: (handlerList=[<weakref at 00000000455E3138; to 'BWLogRedirectionHandler' at 00000000455E4548>)
+- Signature: (handlerList=[<weakref at 00000000456F3138; to 'BWLogRedirectionHandler' at 00000000456F4548>)
 - Evidence: RUNTIME_INTROSPECTION
 
 Attributes JSON:
@@ -1858,3 +1858,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:36:51Z | runtime_introspection | Read-only REPL inventory: 134 symbols and 104 relationships.
+- 2026-12-13T12:13:23Z | runtime_introspection | Read-only REPL inventory: 134 symbols and 104 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.page.prem_shop_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:52Z
+- Last researched (UTC): 2026-12-13T12:24:27Z
 - Symbols: 57
 - Resources: 0
 

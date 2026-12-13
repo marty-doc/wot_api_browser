@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.pet_system
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:09Z
+- Last researched (UTC): 2026-12-13T12:24:34Z
 - Symbols: 31
 - Resources: 0
 

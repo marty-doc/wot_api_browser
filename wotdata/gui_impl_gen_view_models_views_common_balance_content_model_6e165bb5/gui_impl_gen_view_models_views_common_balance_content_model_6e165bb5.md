@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.common_balance_content_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:17Z
+- Last researched (UTC): 2026-12-13T12:20:56Z
 - Symbols: 66
 - Resources: 0
 

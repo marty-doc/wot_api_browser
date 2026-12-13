@@ -2,7 +2,7 @@
 
 - Module: gui.challenges.challenges_award_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:29Z
+- Last researched (UTC): 2026-12-13T12:19:43Z
 - Symbols: 27
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: future.moves.urllib.parse
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:40Z
+- Last researched (UTC): 2026-12-13T12:18:20Z
 - Symbols: 21
 - Resources: 0
 

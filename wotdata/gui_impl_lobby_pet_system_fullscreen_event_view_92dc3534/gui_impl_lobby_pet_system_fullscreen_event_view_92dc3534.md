@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.pet_system.fullscreen_event_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:16Z
+- Last researched (UTC): 2026-12-13T12:24:34Z
 - Symbols: 38
 - Resources: 0
 

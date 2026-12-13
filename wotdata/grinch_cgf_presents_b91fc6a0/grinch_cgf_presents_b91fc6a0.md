@@ -2,7 +2,7 @@
 
 - Module: grinch.cgf.presents
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:53Z
+- Last researched (UTC): 2026-12-13T12:18:29Z
 - Symbols: 22
 - Resources: 0
 

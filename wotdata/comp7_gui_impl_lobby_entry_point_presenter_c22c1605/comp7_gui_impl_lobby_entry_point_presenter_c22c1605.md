@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.entry_point_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:01Z
+- Last researched (UTC): 2026-12-13T12:15:50Z
 - Symbols: 200
 - Resources: 0
 

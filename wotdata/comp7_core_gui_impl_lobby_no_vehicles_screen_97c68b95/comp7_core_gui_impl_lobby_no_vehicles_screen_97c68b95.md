@@ -2,7 +2,7 @@
 
 - Module: comp7_core.gui.impl.lobby.no_vehicles_screen
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:25Z
+- Last researched (UTC): 2026-12-13T12:16:19Z
 - Symbols: 54
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.gen.view_models.views.lobby.views.post_battle_results_view.battle_team_stats_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:43Z
+- Last researched (UTC): 2026-12-13T12:17:29Z
 - Symbols: 79
 - Resources: 0
 

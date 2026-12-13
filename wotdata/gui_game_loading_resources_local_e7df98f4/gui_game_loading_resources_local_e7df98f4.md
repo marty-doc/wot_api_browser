@@ -2,7 +2,7 @@
 
 - Module: gui.game_loading.resources.local
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:11Z
+- Last researched (UTC): 2026-12-13T12:20:17Z
 - Symbols: 1
 - Resources: 0
 

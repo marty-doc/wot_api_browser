@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.anonymizer_fakes_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:02Z
+- Last researched (UTC): 2026-12-13T12:19:10Z
 - Symbols: 116
 - Resources: 0
 

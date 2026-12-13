@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_pass.tooltips.battle_pass_no_chapter_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:02Z
+- Last researched (UTC): 2026-12-13T12:23:12Z
 - Symbols: 130
 - Resources: 0
 

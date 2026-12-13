@@ -2,7 +2,7 @@
 
 - Module: comp7_core.gui.Scaleform.daapi.view.battle.markers2d.manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:27Z
+- Last researched (UTC): 2026-12-13T12:16:21Z
 - Symbols: 48
 - Resources: 0
 

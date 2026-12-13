@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.premacc.squad_bonus_tooltip_content
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:02Z
+- Last researched (UTC): 2026-12-13T12:24:40Z
 - Symbols: 137
 - Resources: 0
 

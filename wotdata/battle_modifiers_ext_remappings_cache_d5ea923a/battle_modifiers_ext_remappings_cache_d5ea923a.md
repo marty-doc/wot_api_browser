@@ -2,7 +2,7 @@
 
 - Module: battle_modifiers_ext.remappings_cache
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:48Z
+- Last researched (UTC): 2026-12-13T12:14:32Z
 - Symbols: 94
 - Resources: 0
 

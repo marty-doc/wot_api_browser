@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.lobby.presenters.frontline_ability_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:47Z
+- Last researched (UTC): 2026-12-13T12:17:31Z
 - Symbols: 322
 - Resources: 0
 

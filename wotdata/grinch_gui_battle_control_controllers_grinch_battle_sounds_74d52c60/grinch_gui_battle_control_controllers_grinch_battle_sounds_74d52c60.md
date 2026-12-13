@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.battle_control.controllers.grinch_battle_sounds
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:56Z
+- Last researched (UTC): 2026-12-13T12:18:31Z
 - Symbols: 14
 - Resources: 0
 

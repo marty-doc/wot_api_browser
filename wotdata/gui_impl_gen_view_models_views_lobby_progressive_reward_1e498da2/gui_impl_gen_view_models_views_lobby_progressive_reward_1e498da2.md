@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.progressive_reward
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:43Z
+- Last researched (UTC): 2026-12-13T12:22:27Z
 - Symbols: 1
 - Resources: 0
 

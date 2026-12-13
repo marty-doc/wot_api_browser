@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.kill_cam_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:08Z
+- Last researched (UTC): 2026-12-13T12:19:17Z
 - Symbols: 92
 - Resources: 0
 

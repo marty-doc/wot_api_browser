@@ -2,7 +2,7 @@
 
 - Module: advent_calendar.messenger.formatters.token_quest_subformatters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:21Z
+- Last researched (UTC): 2026-12-13T12:14:00Z
 - Symbols: 54
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.platoon.platoon_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:29Z
+- Last researched (UTC): 2026-12-13T12:24:35Z
 - Symbols: 153
 - Resources: 0
 

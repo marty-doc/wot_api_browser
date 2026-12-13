@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.gf_notifications.cache
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:01Z
+- Last researched (UTC): 2026-12-13T12:24:00Z
 - Symbols: 8
 - Resources: 0
 

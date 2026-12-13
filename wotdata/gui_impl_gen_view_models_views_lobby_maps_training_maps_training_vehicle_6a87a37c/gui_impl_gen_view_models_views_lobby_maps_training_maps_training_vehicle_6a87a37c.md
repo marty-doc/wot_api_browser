@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.maps_training.maps_training_vehicle_marker_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:55Z
+- Last researched (UTC): 2026-12-13T12:22:06Z
 - Symbols: 43
 - Resources: 0
 

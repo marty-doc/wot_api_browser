@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.gen.view_models.views.lobby.battle_results.comp7_battle_info_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:41Z
+- Last researched (UTC): 2026-12-13T12:15:32Z
 - Symbols: 15
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.prb_control.entities.pre_queue.ctx
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:08Z
+- Last researched (UTC): 2026-12-13T12:18:40Z
 - Symbols: 9
 - Resources: 0
 

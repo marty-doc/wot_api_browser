@@ -2,7 +2,7 @@
 
 - Module: GpuDecals
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:51Z
+- Last researched (UTC): 2026-12-13T12:18:26Z
 - Symbols: 48
 - Resources: 0
 

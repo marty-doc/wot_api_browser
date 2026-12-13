@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crystals_promo.crystals_promo_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:24Z
+- Last researched (UTC): 2026-12-13T12:23:46Z
 - Symbols: 197
 - Resources: 0
 

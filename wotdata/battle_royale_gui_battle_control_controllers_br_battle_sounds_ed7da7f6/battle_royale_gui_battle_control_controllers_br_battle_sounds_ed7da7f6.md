@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.battle_control.controllers.br_battle_sounds
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:51Z
+- Last researched (UTC): 2026-12-13T12:14:36Z
 - Symbols: 301
 - Resources: 0
 

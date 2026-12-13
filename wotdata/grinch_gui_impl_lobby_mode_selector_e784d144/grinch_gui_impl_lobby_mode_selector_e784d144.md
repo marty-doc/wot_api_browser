@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.lobby.mode_selector
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:07Z
+- Last researched (UTC): 2026-12-13T12:18:38Z
 - Symbols: 1
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.lootbox_system.tooltips.tankman_info_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:50Z
+- Last researched (UTC): 2026-12-13T12:22:04Z
 - Symbols: 68
 - Resources: 0
 

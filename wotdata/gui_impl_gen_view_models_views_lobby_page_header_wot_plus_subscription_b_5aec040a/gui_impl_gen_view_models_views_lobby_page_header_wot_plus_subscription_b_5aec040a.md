@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.page.header.wot_plus_subscription_bonus_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:07Z
+- Last researched (UTC): 2026-12-13T12:22:12Z
 - Symbols: 45
 - Resources: 0
 

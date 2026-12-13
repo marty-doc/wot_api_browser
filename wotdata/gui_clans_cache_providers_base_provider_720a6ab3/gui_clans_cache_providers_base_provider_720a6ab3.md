@@ -2,7 +2,7 @@
 
 - Module: gui.clans.cache_providers.base_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:33Z
+- Last researched (UTC): 2026-12-13T12:19:44Z
 - Symbols: 84
 - Resources: 0
 

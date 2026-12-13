@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.container_vews.service_record.controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:56:00Z
+- Last researched (UTC): 2026-12-13T12:23:34Z
 - Symbols: 15
 - Resources: 0
 

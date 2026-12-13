@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.progression_quests_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:46Z
+- Last researched (UTC): 2026-12-13T12:16:37Z
 - Symbols: 206
 - Resources: 0
 

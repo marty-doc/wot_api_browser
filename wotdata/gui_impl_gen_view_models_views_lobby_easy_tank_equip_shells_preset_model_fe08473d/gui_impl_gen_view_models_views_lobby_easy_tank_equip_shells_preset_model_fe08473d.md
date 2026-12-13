@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.easy_tank_equip.shells_preset_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:16Z
+- Last researched (UTC): 2026-12-13T12:21:50Z
 - Symbols: 51
 - Resources: 0
 

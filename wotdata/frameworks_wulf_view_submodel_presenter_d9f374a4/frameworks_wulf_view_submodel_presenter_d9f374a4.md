@@ -2,7 +2,7 @@
 
 - Module: frameworks.wulf.view.submodel_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:32Z
+- Last researched (UTC): 2026-12-13T12:17:19Z
 - Symbols: 23
 - Resources: 0
 

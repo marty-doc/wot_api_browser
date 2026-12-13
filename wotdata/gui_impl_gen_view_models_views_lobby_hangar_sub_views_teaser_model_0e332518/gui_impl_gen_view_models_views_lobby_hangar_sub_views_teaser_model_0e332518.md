@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.hangar.sub_views.teaser_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:26Z
+- Last researched (UTC): 2026-12-13T12:21:54Z
 - Symbols: 58
 - Resources: 0
 

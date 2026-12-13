@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.gen.view_models.views.lobby.battle_results.comp7_light_player_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:33Z
+- Last researched (UTC): 2026-12-13T12:16:27Z
 - Symbols: 20
 - Resources: 0
 

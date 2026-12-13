@@ -2,7 +2,7 @@
 
 - Module: battle_royale.abilities.influence_zones
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:50Z
+- Last researched (UTC): 2026-12-13T12:14:34Z
 - Symbols: 66
 - Resources: 0
 

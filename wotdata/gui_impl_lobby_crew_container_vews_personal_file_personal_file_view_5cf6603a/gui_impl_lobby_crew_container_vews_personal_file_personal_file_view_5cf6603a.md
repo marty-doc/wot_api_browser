@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.container_vews.personal_file.personal_file_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:49Z
+- Last researched (UTC): 2026-12-13T12:23:31Z
 - Symbols: 182
 - Resources: 0
 

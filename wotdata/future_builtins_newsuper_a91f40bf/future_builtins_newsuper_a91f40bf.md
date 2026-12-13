@@ -2,7 +2,7 @@
 
 - Module: future.builtins.newsuper
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:38Z
+- Last researched (UTC): 2026-12-13T12:18:19Z
 - Symbols: 8
 - Resources: 0
 
@@ -115,7 +115,7 @@ Attributes JSON:
 ### future.builtins.newsuper.newsuper
 
 - Kind: function
-- Signature: (typ=<object object at 0x0000000044D24BB0>, type_or_obj=<object object at 0x0000000044D24BB0>, framedepth=1)
+- Signature: (typ=<object object at 0x0000000044E7ABB0>, type_or_obj=<object object at 0x0000000044E7ABB0>, framedepth=1)
 - Evidence: RUNTIME_INTROSPECTION
 
 Attributes JSON:
@@ -154,3 +154,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:38Z | runtime_introspection | Read-only REPL inventory: 8 symbols and 3 relationships.
+- 2026-12-13T12:18:19Z | runtime_introspection | Read-only REPL inventory: 8 symbols and 3 relationships.

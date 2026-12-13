@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.gen.view_models.views.lobby.views.battle_result_view.user_battle_info_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:59Z
+- Last researched (UTC): 2026-12-13T12:14:44Z
 - Symbols: 35
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.premacc.dashboard
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:57Z
+- Last researched (UTC): 2026-12-13T12:24:39Z
 - Symbols: 1
 - Resources: 0
 

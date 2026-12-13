@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.ingame_tournament_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:48Z
+- Last researched (UTC): 2026-12-13T12:20:04Z
 - Symbols: 263
 - Resources: 0
 

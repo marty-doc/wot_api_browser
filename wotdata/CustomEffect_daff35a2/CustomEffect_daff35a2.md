@@ -2,7 +2,7 @@
 
 - Module: CustomEffect
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:08Z
+- Last researched (UTC): 2026-12-13T12:16:54Z
 - Symbols: 83
 - Resources: 0
 

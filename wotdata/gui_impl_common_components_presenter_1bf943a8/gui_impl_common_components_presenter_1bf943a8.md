@@ -2,7 +2,7 @@
 
 - Module: gui.impl.common.components_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:36Z
+- Last researched (UTC): 2026-12-13T12:20:35Z
 - Symbols: 35
 - Resources: 0
 

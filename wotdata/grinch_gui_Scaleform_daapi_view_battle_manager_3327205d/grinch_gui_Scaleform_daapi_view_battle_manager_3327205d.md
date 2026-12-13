@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.Scaleform.daapi.view.battle.manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:11Z
+- Last researched (UTC): 2026-12-13T12:18:42Z
 - Symbols: 72
 - Resources: 0
 

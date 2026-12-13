@@ -2,7 +2,7 @@
 
 - Module: common_tank_structure
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:37Z
+- Last researched (UTC): 2026-12-13T12:15:27Z
 - Symbols: 15
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.prb_control.entities.epic.squad.components
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:51Z
+- Last researched (UTC): 2026-12-13T12:17:36Z
 - Symbols: 13
 - Resources: 0
 

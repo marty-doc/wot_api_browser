@@ -2,7 +2,7 @@
 
 - Module: dossiers2.custom.account_layout
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:14Z
+- Last researched (UTC): 2026-12-13T12:17:02Z
 - Symbols: 209
 - Resources: 0
 
@@ -6395,7 +6395,7 @@ Attributes JSON:
     }, 
     {
       "name": "_DictBlockBuilder__popUpRecords", 
-      "type": "__builtin__.set"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_DictBlockBuilder__valueFormat", 
@@ -6407,7 +6407,7 @@ Attributes JSON:
     }, 
     {
       "name": "_DictBlockBuilder__logRecords", 
-      "type": "__builtin__.set"
+      "type": "__builtin__.NoneType"
     }
   ], 
   "class": "dossiers2.common.DossierBlockBuilders.DictBlockBuilder"
@@ -6849,3 +6849,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:14Z | runtime_introspection | Read-only REPL inventory: 209 symbols and 210 relationships.
+- 2026-12-13T12:17:02Z | runtime_introspection | Read-only REPL inventory: 209 symbols and 210 relationships.

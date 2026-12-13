@@ -2,7 +2,7 @@
 
 - Module: Compound
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:54Z
+- Last researched (UTC): 2026-12-13T12:16:46Z
 - Symbols: 51
 - Resources: 0
 

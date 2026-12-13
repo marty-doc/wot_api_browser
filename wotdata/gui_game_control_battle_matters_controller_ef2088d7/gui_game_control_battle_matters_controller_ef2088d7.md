@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.battle_matters_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:42Z
+- Last researched (UTC): 2026-12-13T12:19:58Z
 - Symbols: 372
 - Resources: 0
 

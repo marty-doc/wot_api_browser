@@ -1,0 +1,2652 @@
+# gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover runtime API
+
+- Module: gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:27:55Z
+- Symbols: 177
+- Resources: 0
+
+## Runtime symbols
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 33, 
+  "attribute_names": [
+    "EVENT_BUS_SCOPE", 
+    "GUI_NATIONS_ORDER_INDEX_REVERSED", 
+    "IItemsCache", 
+    "REQ_CRITERIA", 
+    "RES_ICONS", 
+    "STORAGE", 
+    "SortableDAAPIDataProvider", 
+    "StorageVehicleSelectPopoverMeta", 
+    "TANK_CAROUSEL_FILTER", 
+    "VEHICLE_TABLE_TYPES_ORDER_INDICES_REVERSED", 
+    "VehicleSelectPopover", 
+    "VehicleSelectPopoverStorage", 
+    "VehicleSelectorBase", 
+    "VehiclesDataProvider", 
+    "_SEARCH_INPUT_MAX_CHARS", 
+    "_makeVehicleCmpVO", 
+    "_ms", 
+    "absolute_import", 
+    "dependency", 
+    "events", 
+    "getSmallIconPath", 
+    "getTypeSmallIconPath", 
+    "makeTooltip", 
+    "nations", 
+    "packHeaderColumnData", 
+    "sortByFields", 
+    "text_styles"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.EVENT_BUS_SCOPE
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 11, 
+  "attribute_names": [
+    "ALL", 
+    "BATTLE", 
+    "DEFAULT", 
+    "GLOBAL", 
+    "LOBBY", 
+    "STATS", 
+    "STRONGHOLD"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 12, 
+  "attribute_names": [
+    "compatVehiclesCache", 
+    "fini", 
+    "init", 
+    "items", 
+    "onDisconnected", 
+    "onPMSyncCompleted", 
+    "onSyncCompleted", 
+    "onSyncStarted", 
+    "update", 
+    "waitForSync"
+  ], 
+  "bases": [
+    "skeletons.gui.shared.utils.requesters.IRequester"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.compatVehiclesCache
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.fini
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.init
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.items
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.onDisconnected
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.update
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.waitForSync
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 41, 
+  "attribute_names": [
+    "ALL", 
+    "ARTEFACT", 
+    "BADGE", 
+    "BATTLE_BOOSTER", 
+    "BOOSTER", 
+    "COLLECTIBLE", 
+    "CREW_ITEM", 
+    "CREW_SKINS", 
+    "CUSTOM", 
+    "CUSTOMIZATION", 
+    "DEMOUNT_KIT", 
+    "DISCLOSABLE", 
+    "DISCOUNT_BUY", 
+    "DISCOUNT_SELL", 
+    "EMPTY", 
+    "EQUIPMENT", 
+    "HIDDEN", 
+    "INNATION_IDS", 
+    "INVENTORY", 
+    "INVENTORY_OR_UNLOCKED", 
+    "IN_CD_LIST", 
+    "IN_OWNERSHIP", 
+    "ITEM_TYPES", 
+    "ITEM_TYPES_NAMES", 
+    "MENTORING_LICENSE", 
+    "NATIONS", 
+    "NONE", 
+    "OPTIONAL_DEVICE", 
+    "RECERTIFICATION_FORM", 
+    "RECRUIT", 
+    "REMOVABLE", 
+    "SECRET", 
+    "SHELL", 
+    "TANKMAN", 
+    "TYPE_CRITERIA", 
+    "UNLOCKED", 
+    "VEHICLE"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.CUSTOM
+
+- Kind: method
+- Signature: (predicate)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.INNATION_IDS
+
+- Kind: method
+- Signature: (innationIDs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.IN_CD_LIST
+
+- Kind: method
+- Signature: (itemsList)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.ITEM_TYPES
+
+- Kind: method
+- Signature: (*args)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.ITEM_TYPES_NAMES
+
+- Kind: method
+- Signature: (*args)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.NATIONS
+
+- Kind: method
+- Signature: (nationIDs=['sweden', 'ussr', 'china', 'usa', 'uk', 'czech', 'japan', 'poland', 'italy', 'g)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.TYPE_CRITERIA
+
+- Kind: method
+- Signature: (itemsTypeID, condition)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 29672, 
+  "attribute_names": [
+    "MAPS_ICONS_ACCOUNT_COMPLETION_CURTAIN_BG", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_CURTAIN_TOP_BG", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_CURTAIN_TOP_BG_SMALL", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_RECTANGLE", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_RECTANGLE_SMALL", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_REWARDS_BACK", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_REWARDS_BACKGROUND", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_REWARDS_BACK_SMALL", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_REWARDS_LINES", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_REWARDS_RIBBONREGULAR_LARGE", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_REWARDS_RIBBONREGULAR_MEDIUM", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_REWARDS_RIBBONREGULAR_SMALL", 
+    "MAPS_ICONS_ACCOUNT_COMPLETION_TOOLTIPS_RIBBON", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BADGE_OVERLAY", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BADGE_OVERLAY_HIGHLIGHTED", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BADGE_PLUS", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X1_340", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X1_360", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X2_340", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X2_360", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X3_340", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X3_360", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X4_340", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X4_360", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X5_340", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BACKGROUND_X5_360", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_440_X1", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_440_X2", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_440_X3", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_440_X3_WOTPLUS", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_440_X4", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_440_X5", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_600_X1", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_600_X2", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_600_X3", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_600_X4", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_600_X5", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_BONUS_DISABLED_340", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_BONUS_XP_LOCK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_CARDS_DISABLED_PATTERN", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DAILY_EXPERIENCE_BACKGROUND", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DAILY_EXPERIENCE_DIVIDERDOTTY", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DAILY_EXPERIENCE_ITEM_RECIEVED", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DAILY_EXPERIENCE_LOCK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DAILY_EXPERIENCE_NOPREMIUM", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DAILY_EXPERIENCE_PLUS", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DAILY_EXPERIENCE_WOTPLUS_ACTIVE", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_DASHBOARD", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_BG", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_BG_SMALL", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_ICON_COOLDOWN_SLOT", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_LOCK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_LOCK_BIG", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_ACTIVE", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_CHANGE", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_COOLDOWN", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_DISABLED", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_PREMIUM_LOCKED", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_PREMIUM_LOCKED_BIG", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_WOTPLUS_LOCKED", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_EXCLUDED_MAPS_SLOT_WOTPLUS_LOCKED_BIG", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_ICON_LOCK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PARENTAL_CONTROL_FLASH", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PARENTAL_CONTROL_PARENTAL_ICON", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PERSONAL_DOG_TAG_BACKGROUND_365", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PERSONAL_DOG_TAG_BACKGROUND_520", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PERSONAL_DOG_TAG_CHECK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PERSONAL_DOG_TAG_GLOW_ORANGE", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PLAYER_SUBSCRIPTIONS_BACKGROUND_250X65", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PLAYER_SUBSCRIPTIONS_BACKGROUND_360X80", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_ICON_CREDITS_32", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_ICON_CREDITS_48", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_ICON_EXP_32", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_ICON_EXP_48", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_ICON_SQUAD_32", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_ICON_SQUAD_48", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BACKGROUND_366", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BACKGROUND_520", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BACKGROUND_GLOW_366", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BACKGROUND_GLOW_520", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BADGE_218X206", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BADGE_256X242", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BADGE_325X292", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BADGE_360X330", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BADGE_GLOW_325X292", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_BADGE_GLOW_360X330", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_PREMIUM_SEPARATOR", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_UPGRADE_CREDIT_RESERVE", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_UPGRADE_EXCLUDE_MAP_SLOT", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_UPGRADE_EXPERIENCE", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_UPGRADE_PLATOON_BONUS_CREDITS", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_ACCOUNT_UPGRADE_PREMIUM_MISSIONS", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_MISSIONS_BACKGROUND_250", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_MISSIONS_BACKGROUND_360", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_MISSIONS_LOCK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_MISSIONS_MISSION_COMPLETED", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_MISSIONS_MISSION_DISABLED", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_PREMIUM_MISSIONS_MISSION_INPROGRESS", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_BG_DEFAULT_LARGE", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_BG_DEFAULT_SMALL", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_CARD_CORNER", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_DISABLED_GLOW", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_DIVIDER_BIG", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_DIVIDER_SMALL", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_ERROR_ICON", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_FREEXP_ICON", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_GOLD_RESERVE_250X340_OFF02", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_GOLD_RESERVE_250X340_OFF03", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_GOLD_RESERVE_360X398_0FF2", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_GOLD_RESERVE_360X398_0FF3", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_HOVER_OVERLAY", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_ICON_CHECK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_ICON_LOCK", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_ICON_LOCK_BIG", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_ICON_LOCK_SMALL", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_LOCKED_GLOW", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_WOTPLUS_ICON", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_RESERVE_STOCK_WOTPREMIUM_ICON", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_SPINNER", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_SUFFIX_SHADOW", 
+    "MAPS_ICONS_ACCOUNT_DASHBOARD_SUFFIX_SHADOW_SMALL", 
+    "MAPS_ICONS_ACHIEVEMENTS_ACHIEVEMENTSPAGE_ACHIEVEMENTS_POINT", 
+    "MAPS_ICONS_ACHIEVEMENTS_ACH
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterBigIconPath
+
+- Kind: method
+- Signature: (cls, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterIconPath
+
+- Kind: method
+- Signature: (cls, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterQualitySourcePath
+
+- Kind: method
+- Signature: (cls, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterTTBigIconPath
+
+- Kind: method
+- Signature: (cls, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.get128ConditionIcon
+
+- Kind: method
+- Signature: (cls, key)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.get128DecorConditionIcon
+
+- Kind: method
+- Signature: (cls, key)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.get90ConditionIcon
+
+- Kind: method
+- Signature: (cls, key)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance17x19Icon
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance32x32Icon
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance32x32InactiveIcon
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance54x54Icon
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAllianceGoldIcon
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAllianceIcon
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAwardBadgeIcon
+
+- Kind: method
+- Signature: (cls, size, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAwardsCarouselIcon
+
+- Kind: method
+- Signature: (cls, bonus)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBadgeHighlightIcon
+
+- Kind: method
+- Signature: (cls, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBadgeIcon
+
+- Kind: method
+- Signature: (cls, size, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBadgeStripIcon
+
+- Kind: method
+- Signature: (cls, size, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBlueprintFragment
+
+- Kind: method
+- Signature: (cls, size, iconName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBlueprintTooltipLayout
+
+- Kind: method
+- Signature: (cls, totalParts)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBonusHighlight
+
+- Kind: method
+- Signature: (cls, size, name)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBonusIcon
+
+- Kind: method
+- Signature: (cls, size, name)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBonusOverlay
+
+- Kind: method
+- Signature: (cls, size, name)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBusterSmallIcon
+
+- Kind: method
+- Signature: (cls, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getColorSettingsFilterImage
+
+- Kind: method
+- Signature: (cls, filterName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getContactStatusIcon
+
+- Kind: method
+- Signature: (cls, size, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getCrewBookIcon
+
+- Kind: method
+- Signature: (cls, size, iconName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getCustomActionImage
+
+- Kind: method
+- Signature: (cls, itemTypeName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getCustomizationIcon
+
+- Kind: method
+- Signature: (cls, type)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getDefaultLeagueIcon
+
+- Kind: method
+- Signature: (cls, level)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEpicAchievementIcon
+
+- Kind: method
+- Signature: (cls, size, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEpicRandomBattleLoadingTipImage
+
+- Kind: method
+- Signature: (cls, tipNum)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardBadgesGroup
+
+- Kind: method
+- Signature: (cls, groupNumber)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardBattleNum
+
+- Kind: method
+- Signature: (cls, cardinality)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardBg
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardGroup
+
+- Kind: method
+- Signature: (cls, groupNumber)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardIcon
+
+- Kind: method
+- Signature: (cls, icon)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardNationFlagIcon
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardNationTankFlagIcon
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardPlace
+
+- Kind: method
+- Signature: (cls, number)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardRating
+
+- Kind: method
+- Signature: (cls, type)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardSignificative
+
+- Kind: method
+- Signature: (cls, param, method)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardTank
+
+- Kind: method
+- Signature: (cls, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardVehicleClass
+
+- Kind: method
+- Signature: (cls, type)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardVehicleLevel
+
+- Kind: method
+- Signature: (cls, type)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getExchangeRateBonusIcon
+
+- Kind: method
+- Signature: (cls, size, name)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFilterLevel
+
+- Kind: method
+- Signature: (cls, level)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFilterNation
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFilterVehicleType
+
+- Kind: method
+- Signature: (cls, vehType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFreesSheetImg
+
+- Kind: method
+- Signature: (cls, branchID, size)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getItemBonus16x16
+
+- Kind: method
+- Signature: (cls, bonusType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getItemBonus42x42
+
+- Kind: method
+- Signature: (cls, bonusType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getLevelIcon
+
+- Kind: method
+- Signature: (cls, level)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getLootBoxBonusIcon
+
+- Kind: method
+- Signature: (cls, size, lootBoxType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getMapPath
+
+- Kind: method
+- Signature: (cls, geometryName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getMasteryLevel
+
+- Kind: method
+- Signature: (cls, masteryLevel)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getNationEmblemIcon
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getNationFlag
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getParamsTooltipIcon
+
+- Kind: method
+- Signature: (cls, iconType, iconName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPawnedSheetImg
+
+- Kind: method
+- Signature: (cls, branchID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperation
+
+- Kind: method
+- Signature: (cls, id, state)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperationImage
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperationState
+
+- Kind: method
+- Signature: (cls, state)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperationTile
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehicleAwardImage
+
+- Kind: method
+- Signature: (cls, size, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehicleImg
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehiclePathsImg
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehiclePathsSmallImg
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehicleSmallImg
+
+- Kind: method
+- Signature: (cls, id)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPrebattleConditionIcon
+
+- Kind: method
+- Signature: (cls, conditionName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPremiumBonusesSmallIcon
+
+- Kind: method
+- Signature: (cls, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPremiumDaysAwardIcon
+
+- Kind: method
+- Signature: (cls, size, type, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getQuestDecoration
+
+- Kind: method
+- Signature: (cls, decorationId)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getRentVehicleAwardIcon
+
+- Kind: method
+- Signature: (cls, size)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getResource
+
+- Kind: method
+- Signature: (cls, size, style)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSeasonBGImage
+
+- Kind: method
+- Signature: (cls, season)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSeasonImage
+
+- Kind: method
+- Signature: (cls, season)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSeasonShineImage
+
+- Kind: method
+- Signature: (cls, season)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSpecialIcon
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTokenImage
+
+- Kind: method
+- Signature: (cls, size, style)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTokenUndefinedImage
+
+- Kind: method
+- Signature: (cls, size)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTooltipFlag
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTradeInNationFlag
+
+- Kind: method
+- Signature: (cls, nation)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getUniqueVehicleAwardIcon
+
+- Kind: method
+- Signature: (cls, size, vehName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getVehicleAwardIcon
+
+- Kind: method
+- Signature: (cls, size)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getVehicleTypeBigIcon
+
+- Kind: method
+- Signature: (cls, type, isElite)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getVehicleTypeVPanelIconPath
+
+- Kind: method
+- Signature: (cls, type)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.hasPremiumDaysAwardIcon
+
+- Kind: method
+- Signature: (cls, size, type, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_battleloading_tips
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_quests_tiles
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_vehicletypes_all_png
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_vehicletypes_elite_all_png
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_vehicletypes_gold
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.pingStatusIcon
+
+- Kind: method
+- Signature: (cls, status, color_blind)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.questsStateIconOutline
+
+- Kind: method
+- Signature: (cls, state)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.vehicleTypeInactiveOutline
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.vehicleTypeOutline
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.vehicleTypeSilverOutline
+
+- Kind: method
+- Signature: (cls, key0)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.STORAGE
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 125, 
+  "attribute_names": [
+    "BLUEPRINTS_BUTTONLABEL_GOTOBLUEPRINTS", 
+    "BLUEPRINTS_CARD_ADDITIONAL", 
+    "BLUEPRINTS_CARD_CONVERTAVAILABLE", 
+    "BLUEPRINTS_CARD_CONVERTREQUIRED", 
+    "BLUEPRINTS_CARD_PLUS", 
+    "BLUEPRINTS_CAROUSEL_TITLE", 
+    "BLUEPRINTS_CHECKBOX_LABEL", 
+    "BLUEPRINTS_NATIONBAR_TITLE", 
+    "BLUEPRINTS_NOITEMS_DISCOUNT_BODY", 
+    "BLUEPRINTS_NOITEMS_DISCOUNT_HEADER", 
+    "BLUEPRINTS_NOITEMS_FILL_BODY", 
+    "BLUEPRINTS_NOITEMS_FILL_HEADER", 
+    "BLUEPRINTS_NOITEMS_RECEIVE_BODY", 
+    "BLUEPRINTS_NOITEMS_RECEIVE_HEADER", 
+    "BLUEPRINTS_TITLE", 
+    "BUTTONDECONSTRUCT_TOOLTIP_BODY", 
+    "BUTTONDECONSTRUCT_TOOLTIP_HEADER", 
+    "BUTTONLABEL_ACTIVATE", 
+    "BUTTONLABEL_PREVIEW", 
+    "BUTTONLABEL_REMOVE", 
+    "BUTTONLABEL_RESTORE", 
+    "BUTTONLABEL_SELECT", 
+    "BUTTONLABEL_SELL", 
+    "BUTTONSELL_TOOLTIP_BODY", 
+    "BUTTONSELL_TOOLTIP_HEADER", 
+    "BUTTONUPGRADE_TOOLTIP_BODY", 
+    "CARD_ATTACHMENT_HOVER_PARTOFBUNDLE_LABEL", 
+    "CARD_CANNOTSELLTITLE", 
+    "CARD_VEHICLE_HOVER_MAXADDITIONALPRICELABEL", 
+    "CARD_VEHICLE_HOVER_RESTOREAVAILABLELABEL", 
+    "CARD_VEHICLE_TRADEOFFPRICELABEL", 
+    "CREWBOOKS_FILTERS_NATION", 
+    "CREWBOOKS_FILTERS_NATION_ALL", 
+    "CREWBOOKS_FILTERS_TITLE", 
+    "CREWBOOKS_NOITEMS_INFO", 
+    "CUSTOMIZATIONSUITABLEFORALL_LABEL", 
+    "CUSTOMIZATIONSUITABLE_LABEL", 
+    "CUSTOMIZATION_NOITEMS_NAVIGATIONBUTTON", 
+    "CUSTOMIZATION_NOITEMS_TITLE", 
+    "CUSTOMIZATION_SECTIONTITLE", 
+    "DEVICES_FILTERS_ALL", 
+    "DEVICES_FILTERS_DELUXE", 
+    "DEVICES_FILTERS_MODERNIZED", 
+    "DEVICES_FILTERS_SIMPLE", 
+    "DEVICES_FILTERS_TROPHY", 
+    "EQUIPMENT_COOLDOWN", 
+    "EQUIPMENT_EXTENDEDDESCRIPTION", 
+    "FILTER_NORESULTSBTN_LABEL", 
+    "FILTER_SOMETIERSONLYMESSAGE", 
+    "FILTER_WARNINGMESSAGE", 
+    "FORSELL_NOITEMS_TITLE", 
+    "FORSELL_SECTIONTITLE", 
+    "INHANGAR_FILTERTITLE", 
+    "INHANGAR_NOIMAGE", 
+    "INHANGAR_NOITEMS_ALLTAB_TITLE", 
+    "INHANGAR_NOITEMS_RENTTAB_TITLE", 
+    "INHANGAR_NOITEMS_RESTORETAB_TITLE", 
+    "INHANGAR_SECTIONTITLE", 
+    "INHANGAR_TABS_ALL", 
+    "INHANGAR_TABS_RENT", 
+    "INHANGAR_TABS_RESTORE", 
+    "INVENTORY_FILTERTYPE_CONSUMABLES", 
+    "INVENTORY_FILTERTYPE_INSTRUCTIONS", 
+    "INVENTORY_FILTERTYPE_OTHER", 
+    "MARKEVERYTHING", 
+    "MODULECOMPATIBLE_LABEL", 
+    "MODULECOMPATIBLE_MOREVEHICLES", 
+    "NOTAVAILABLE_NAVIGATIONBUTTON", 
+    "NOTAVAILABLE_TITLE", 
+    "OFFERS_EXPIRATION", 
+    "OFFERS_GIFTAMOUNT", 
+    "OFFERS_GIFTSTITLE", 
+    "OFFERS_NOITEMS_TITLE", 
+    "OFFERS_SECTIONTITLE", 
+    "OPTDEVICE_HOVER_EFFECT", 
+    "PERSONALRESERVES_ACTIVECOUNTLABEL", 
+    "PERSONALRESERVES_CARD_ACTIVATED", 
+    "PERSONALRESERVES_CARD_NOTAVAILABLE", 
+    "PERSONALRESERVES_DURATIONFILTER_BTN_LABEL", 
+    "PERSONALRESERVES_DURATIONFILTER_LABEL", 
+    "PERSONALRESERVES_FILTERTITLE", 
+    "PERSONALRESERVES_NAVIGATETOSHOPLABEL", 
+    "PERSONALRESERVES_NOITEMS_TITLE", 
+    "PERSONALRESERVES_SECTIONTITLE", 
+    "PERSONALRESERVES_TYPEFILTER_LABEL", 
+    "RESTORETIMELEFT_TIMELESS", 
+    "SHELLCOMPATIBLE_LABEL", 
+    "SHELLCOMPATIBLE_MOREGUNS", 
+    "STORAGE_BALANCELABEL", 
+    "STORAGE_FILTERTITLE", 
+    "STORAGE_NOITEMS_NAVIGATIONBUTTON", 
+    "STORAGE_NOITEMS_TITLE", 
+    "STORAGE_NOITEMS_TITLESHORT", 
+    "STORAGE_SECTIONTITLE", 
+    "STORAGE_TABS_ALL", 
+    "STORAGE_TABS_CONSUMABLE", 
+    "STORAGE_TABS_CREWBOOKS", 
+    "STORAGE_TABS_DEVICES_FILTER_TYPE_LABEL", 
+    "STORAGE_TABS_EQUIPMENT", 
+    "STORAGE_TABS_MODULES", 
+    "STORAGE_TABS_MODULES_FILTER_APPROPRIATE_LABEL", 
+    "STORAGE_TABS_MODULES_FILTER_TYPE_LABEL", 
+    "STORAGE_TABS_SHELLS", 
+    "STORAGE_TABS_SHELLS_FILTER_APPROPRIATE_LABEL", 
+    "STORAGE_TABS_SHELLS_FILTER_TYPE_LABEL", 
+    "STORAGE_VEHICLESELECTPOPOVER_LABEL", 
+    "STYLEPREVIEW_TOOLTIP", 
+    "VEHICLESELECTPOPOVER_NOVEHICLES", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_LEVEL", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_LEVEL_BODY", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_LEVEL_HEADER", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_NATION", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_NATION_BODY", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_NATION_HEADER", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_TITLE", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_TITLE_BODY", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_TITLE_HEADER", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_TYPE", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_TYPE_BODY", 
+    "VEHICLESELECTPOPOVER_TOOLTIPS_TYPE_HEADER", 
+    "VEHICLESELECTPOPOVER_VEHICLENAME"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "getSelectedIdxHandler", 
+    "pyGetSelectedIdx", 
+    "pyRequestItemAt", 
+    "pyRequestItemRange", 
+    "pySortOn", 
+    "sortOnHandler", 
+    "sortedCollection"
+  ], 
+  "bases": [
+    "gui.Scaleform.framework.entities.DAAPIDataProvider.DAAPIDataProvider"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.getSelectedIdxHandler
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pyGetSelectedIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pyRequestItemAt
+
+- Kind: method
+- Signature: (self, idx)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pyRequestItemRange
+
+- Kind: method
+- Signature: (self, startIndex, endIndex)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pySortOn
+
+- Kind: method
+- Signature: (self, fields, order)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.sortOnHandler
+
+- Kind: method
+- Signature: (self, fieldName, options)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.sortedCollection
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "applyFilters", 
+    "as_getTableDPS", 
+    "as_setInitDataS", 
+    "as_showDummyS", 
+    "as_updateSearchS", 
+    "as_updateTableSortFieldS", 
+    "changeSearchNameVehicle", 
+    "setVehicleSelected"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.lobby.popover.SmartPopOverView.SmartPopOverView"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.applyFilters
+
+- Kind: method
+- Signature: (self, nation, vehicleType, level, isMain)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_getTableDPS
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_setInitDataS
+
+- Kind: method
+- Signature: (self, data)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_showDummyS
+
+- Kind: method
+- Signature: (self, show)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_updateSearchS
+
+- Kind: method
+- Signature: (self, searchInputLabel, searchInputName, searchInputTooltip, searchInputMaxChars)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_updateTableSortFieldS
+
+- Kind: method
+- Signature: (self, sortField, sortDirection)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.changeSearchNameVehicle
+
+- Kind: method
+- Signature: (self, inputText)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.setVehicleSelected
+
+- Kind: method
+- Signature: (self, intCD, autoClose)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.TANK_CAROUSEL_FILTER
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 91, 
+  "attribute_names": [
+    "CHECKBOX_INVENTORY", 
+    "INFOTIP_COUNTER", 
+    "INFOTIP_EVENT", 
+    "INFOTIP_HEADER_DESCRIPTION", 
+    "INFOTIP_HEADER_TITLE", 
+    "INFOTIP_LEVELS", 
+    "INFOTIP_NATIONS", 
+    "INFOTIP_ONLY", 
+    "INFOTIP_ONLY_ELITE", 
+    "INFOTIP_ONLY_FAVORITE", 
+    "INFOTIP_ONLY_PREMIUM", 
+    "INFOTIP_RENT", 
+    "INFOTIP_SEARCHNAMEVEHICLE", 
+    "INFOTIP_VEHICLETYPES", 
+    "POPOVER_CHECKBOX_BATTLEROYALE", 
+    "POPOVER_CHECKBOX_ELITE", 
+    "POPOVER_CHECKBOX_EVENT", 
+    "POPOVER_CHECKBOX_FAVORITE", 
+    "POPOVER_CHECKBOX_PREMIUM", 
+    "POPOVER_CHECKBOX_RENTED", 
+    "POPOVER_CHECKBOX_UNLOCK_AVAILABLE", 
+    "POPOVER_COUNTER", 
+    "POPOVER_LABEL_CUSTOMIZATION", 
+    "POPOVER_LABEL_HIDDEN", 
+    "POPOVER_LABEL_LEVELS", 
+    "POPOVER_LABEL_NATIONS", 
+    "POPOVER_LABEL_PROGRESSIONS", 
+    "POPOVER_LABEL_ROLES_AT_SPG", 
+    "POPOVER_LABEL_ROLES_ENUM", 
+    "POPOVER_LABEL_ROLES_HEAVYTANK", 
+    "POPOVER_LABEL_ROLES_LIGHTTANK", 
+    "POPOVER_LABEL_ROLES_MEDIUMTANK", 
+    "POPOVER_LABEL_SEARCHNAMEVEHICLE", 
+    "POPOVER_LABEL_SPECIALS", 
+    "POPOVER_LABEL_VEHICLEROLE", 
+    "POPOVER_LABEL_VEHICLETYPES", 
+    "POPOVER_TITLE", 
+    "TOOLTIP_BATTLEROYALE_BODY", 
+    "TOOLTIP_BATTLEROYALE_HEADER", 
+    "TOOLTIP_BONUS_BODY", 
+    "TOOLTIP_BONUS_HEADER", 
+    "TOOLTIP_BROKEN_BODY", 
+    "TOOLTIP_BROKEN_HEADER", 
+    "TOOLTIP_CLANRENTED_BODY", 
+    "TOOLTIP_CLANRENTED_HEADER", 
+    "TOOLTIP_CRYSTALS_BODY", 
+    "TOOLTIP_CRYSTALS_HEADER", 
+    "TOOLTIP_CUSTOMIZATION_CANINSTALLATTACHMENTS_BODY", 
+    "TOOLTIP_CUSTOMIZATION_OWN3DSTYLE_BODY", 
+    "TOOLTIP_ELITE_BODY", 
+    "TOOLTIP_ELITE_HEADER", 
+    "TOOLTIP_EVENT_BODY", 
+    "TOOLTIP_EVENT_HEADER", 
+    "TOOLTIP_FAVORITE_BODY", 
+    "TOOLTIP_FAVORITE_HEADER", 
+    "TOOLTIP_FREEXPRESERVE_BODY", 
+    "TOOLTIP_FREEXPRESERVE_HEADER", 
+    "TOOLTIP_GAMEMODE_BODY", 
+    "TOOLTIP_GAMEMODE_HEADER", 
+    "TOOLTIP_IGR_BODY", 
+    "TOOLTIP_IGR_HEADER", 
+    "TOOLTIP_INVENTORY", 
+    "TOOLTIP_INVENTORY_BODY", 
+    "TOOLTIP_INVENTORY_HEADER", 
+    "TOOLTIP_ISCOMMONPROGRESSION_BODY", 
+    "TOOLTIP_ISCOMMONPROGRESSION_HEADER", 
+    "TOOLTIP_ISCOMPETITIVEPROGRESSION_BODY", 
+    "TOOLTIP_ISCOMPETITIVEPROGRESSION_HEADER", 
+    "TOOLTIP_NATIONS_BODY", 
+    "TOOLTIP_PARAMS", 
+    "TOOLTIP_PARAMS_BODY", 
+    "TOOLTIP_PARAMS_HEADER", 
+    "TOOLTIP_PREMIUM_BODY", 
+    "TOOLTIP_PREMIUM_HEADER", 
+    "TOOLTIP_RANKED_BODY", 
+    "TOOLTIP_RANKED_HEADER", 
+    "TOOLTIP_RENTED_BODY", 
+    "TOOLTIP_RENTED_HEADER", 
+    "TOOLTIP_ROLE_BODY", 
+    "TOOLTIP_RTSBATTLES_BODY", 
+    "TOOLTIP_RTSBATTLES_HEADER", 
+    "TOOLTIP_SEARCHINPUT_BODY", 
+    "TOOLTIP_SEARCHINPUT_HEADER", 
+    "TOOLTIP_TOGGLESWITCHCAROUSEL_BODY", 
+    "TOOLTIP_TOGGLESWITCHCAROUSEL_HEADER", 
+    "TOOLTIP_VEHICLETYPES_BODY", 
+    "getRolesLabel"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.TANK_CAROUSEL_FILTER.getRolesLabel
+
+- Kind: method
+- Signature: (cls, vehType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.TANK_CAROUSEL_FILTER"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 13, 
+  "attribute_names": [
+    "_VehicleSelectPopover__initControls", 
+    "_VehicleSelectPopover__updateSearchInput", 
+    "_itemsCache", 
+    "_makeVehicleVOAction", 
+    "_populate", 
+    "applyFilters", 
+    "changeSearchNameVehicle", 
+    "initFilters", 
+    "setVehicleSelected", 
+    "updateData"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage", 
+    "gui.Scaleform.daapi.view.lobby.vehicle_selector_base.VehicleSelectorBase"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._VehicleSelectPopover__initControls
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._VehicleSelectPopover__updateSearchInput
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._makeVehicleVOAction
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._populate
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.applyFilters
+
+- Kind: method
+- Signature: (self, nation, vehicleType, level, isMain)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.changeSearchNameVehicle
+
+- Kind: method
+- Signature: (self, inputText)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.initFilters
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.setVehicleSelected
+
+- Kind: method
+- Signature: (self, intCD, autoClose)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.updateData
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_dispose", 
+    "_initDP", 
+    "_updateSortField", 
+    "onWindowClose"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.meta.StorageVehicleSelectPopoverMeta.StorageVehicleSelectPopoverMeta"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage._dispose
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage._initDP
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage._updateSortField
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage.onWindowClose
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 11, 
+  "attribute_names": [
+    "_initFilter", 
+    "_makeVehicleVOAction", 
+    "_parseFilters", 
+    "_updateData", 
+    "_updateFilter", 
+    "getFilters"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._initFilter
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._makeVehicleVOAction
+
+- Kind: method
+- Signature: (self, vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._parseFilters
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._updateData
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._updateFilter
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase.getFilters
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 12, 
+  "attribute_names": [
+    "_VehiclesDataProvider__sortingMethod", 
+    "buildList", 
+    "clear", 
+    "collection", 
+    "emptyItem", 
+    "fini", 
+    "getLastSortMethod", 
+    "pySortOn", 
+    "sortedCollection"
+  ], 
+  "bases": [
+    "gui.Scaleform.framework.entities.DAAPIDataProvider.SortableDAAPIDataProvider"
+  ]
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider._VehiclesDataProvider__sortingMethod
+
+- Kind: method
+- Signature: (self, item, field)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.buildList
+
+- Kind: method
+- Signature: (self, vehicleVOs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.clear
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.collection
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.emptyItem
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.fini
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.getLastSortMethod
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.pySortOn
+
+- Kind: method
+- Signature: (self, fields, order)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.sortedCollection
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover._SEARCH_INPUT_MAX_CHARS
+
+- Kind: constant
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "value_type": "__builtin__.int"
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover._makeVehicleCmpVO
+
+- Kind: function
+- Signature: (vehicle)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover._ms
+
+- Kind: function
+- Signature: (key, *args, **kwargs)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.getSmallIconPath
+
+- Kind: function
+- Signature: (vehicleName)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.getTypeSmallIconPath
+
+- Kind: function
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.makeTooltip
+
+- Kind: function
+- Signature: (header=, body=, note=, attention=)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.packHeaderColumnData
+
+- Kind: function
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+### gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.sortByFields
+
+- Kind: function
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "callable": true
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.EVENT_BUS_SCOPE — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.fini (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.init (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.onDisconnected (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.update (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — DECLARES_PROPERTY → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.compatVehiclesCache (Runtime property descriptor)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — DECLARES_PROPERTY → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.items (Runtime property descriptor)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — DECLARES_PROPERTY → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache.waitForSync (Runtime property descriptor)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.IItemsCache — INHERITS → skeletons.gui.shared.utils.requesters.IRequester (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.CUSTOM (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.INNATION_IDS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.IN_CD_LIST (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.ITEM_TYPES (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.ITEM_TYPES_NAMES (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.NATIONS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA.TYPE_CRITERIA (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.REQ_CRITERIA — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterBigIconPath (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterIconPath (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterQualitySourcePath (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.boosterTTBigIconPath (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.get128ConditionIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.get128DecorConditionIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.get90ConditionIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance17x19Icon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance32x32Icon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance32x32InactiveIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAlliance54x54Icon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAllianceGoldIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAllianceIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAwardBadgeIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getAwardsCarouselIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBadgeHighlightIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBadgeIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBadgeStripIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBlueprintFragment (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBlueprintTooltipLayout (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBonusHighlight (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBonusIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBonusOverlay (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getBusterSmallIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getColorSettingsFilterImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getContactStatusIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getCrewBookIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getCustomActionImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getCustomizationIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getDefaultLeagueIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEpicAchievementIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEpicRandomBattleLoadingTipImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardBadgesGroup (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardBattleNum (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardBg (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardGroup (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardNationFlagIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardNationTankFlagIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardPlace (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardRating (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardSignificative (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardTank (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardVehicleClass (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getEventBoardVehicleLevel (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getExchangeRateBonusIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFilterLevel (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFilterNation (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFilterVehicleType (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getFreesSheetImg (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getItemBonus16x16 (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getItemBonus42x42 (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getLevelIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getLootBoxBonusIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getMapPath (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getMasteryLevel (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getNationEmblemIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getNationFlag (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getParamsTooltipIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPawnedSheetImg (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperation (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperationImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperationState (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionOperationTile (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehicleAwardImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehicleImg (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehiclePathsImg (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehiclePathsSmallImg (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPersonalMissionVehicleSmallImg (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPrebattleConditionIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPremiumBonusesSmallIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getPremiumDaysAwardIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getQuestDecoration (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getRentVehicleAwardIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getResource (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSeasonBGImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSeasonImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSeasonShineImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getSpecialIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTokenImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTokenUndefinedImage (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTooltipFlag (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getTradeInNationFlag (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getUniqueVehicleAwardIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getVehicleAwardIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getVehicleTypeBigIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.getVehicleTypeVPanelIconPath (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.hasPremiumDaysAwardIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_battleloading_tips (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_quests_tiles (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_vehicletypes_all_png (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_vehicletypes_elite_all_png (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.maps_icons_vehicletypes_gold (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.pingStatusIcon (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.questsStateIconOutline (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.vehicleTypeInactiveOutline (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.vehicleTypeOutline (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS.vehicleTypeSilverOutline (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.RES_ICONS — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.STORAGE — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.getSelectedIdxHandler (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pyGetSelectedIdx (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pyRequestItemAt (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pyRequestItemRange (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.pySortOn (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.sortOnHandler (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — DECLARES_PROPERTY → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider.sortedCollection (Runtime property descriptor)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.SortableDAAPIDataProvider — INHERITS → gui.Scaleform.framework.entities.DAAPIDataProvider.DAAPIDataProvider (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.applyFilters (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_getTableDPS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_setInitDataS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_showDummyS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_updateSearchS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.as_updateTableSortFieldS (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.changeSearchNameVehicle (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta.setVehicleSelected (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.StorageVehicleSelectPopoverMeta — INHERITS → gui.Scaleform.daapi.view.lobby.popover.SmartPopOverView.SmartPopOverView (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.TANK_CAROUSEL_FILTER — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.TANK_CAROUSEL_FILTER.getRolesLabel (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.TANK_CAROUSEL_FILTER — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage._dispose (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage._initDP (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage._updateSortField (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage.onWindowClose (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage — INHERITS → gui.Scaleform.daapi.view.meta.StorageVehicleSelectPopoverMeta.StorageVehicleSelectPopoverMeta (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._VehicleSelectPopover__initControls (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._VehicleSelectPopover__updateSearchInput (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._makeVehicleVOAction (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover._populate (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.applyFilters (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.changeSearchNameVehicle (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.initFilters (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.setVehicleSelected (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover.updateData (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — INHERITS → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopoverStorage (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectPopover — INHERITS → gui.Scaleform.daapi.view.lobby.vehicle_selector_base.VehicleSelectorBase (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._initFilter (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._makeVehicleVOAction (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._parseFilters (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._updateData (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase._updateFilter (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase.getFilters (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehicleSelectorBase — INHERITS → __builtin__.object (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider._VehiclesDataProvider__sortingMethod (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.buildList (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.clear (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.emptyItem (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.fini (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.getLastSortMethod (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_METHOD → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.pySortOn (Runtime class dictionary)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_PROPERTY → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.collection (Runtime property descriptor)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — DECLARES_PROPERTY → gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider.sortedCollection (Runtime property descriptor)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover.VehiclesDataProvider — INHERITS → gui.Scaleform.framework.entities.DAAPIDataProvider.SortableDAAPIDataProvider (Runtime class __bases__)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover — IMPORTS → gui.shared.events (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover — IMPORTS → gui.shared.formatters.text_styles (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover — IMPORTS → helpers.dependency (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.lobby.storage.inventory.select_vehicle_popover — IMPORTS → nations (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:27:55Z | runtime_introspection | Read-only REPL inventory: 177 symbols and 173 relationships.

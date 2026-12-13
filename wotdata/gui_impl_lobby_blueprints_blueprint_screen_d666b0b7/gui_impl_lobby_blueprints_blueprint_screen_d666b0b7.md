@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.blueprints.blueprint_screen
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:37Z
+- Last researched (UTC): 2026-12-13T12:23:18Z
 - Symbols: 244
 - Resources: 0
 
@@ -3319,7 +3319,7 @@ Attributes JSON:
     }, 
     {
       "name": "_BlueprintGenerator__layouts", 
-      "type": "__builtin__.dict"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_BlueprintGenerator__inProgress", 
@@ -3682,3 +3682,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:54:37Z | runtime_introspection | Read-only REPL inventory: 244 symbols and 240 relationships.
+- 2026-12-13T12:23:18Z | runtime_introspection | Read-only REPL inventory: 244 symbols and 240 relationships.

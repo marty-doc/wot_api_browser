@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dialogs.exchange_with_items
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:57:55Z
+- Last researched (UTC): 2026-12-13T12:23:52Z
 - Symbols: 65
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_cameras.hangar_camera_parallax
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:08Z
+- Last researched (UTC): 2026-12-13T12:20:26Z
 - Symbols: 69
 - Resources: 0
 

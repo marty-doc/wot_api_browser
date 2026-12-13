@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.Scaleform.daapi.view.lobby.epicBattleTraining
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:57Z
+- Last researched (UTC): 2026-12-13T12:17:43Z
 - Symbols: 31
 - Resources: 0
 

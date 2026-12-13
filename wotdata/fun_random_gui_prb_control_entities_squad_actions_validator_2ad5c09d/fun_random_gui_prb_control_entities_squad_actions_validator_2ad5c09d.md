@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.prb_control.entities.squad.actions_validator
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:29Z
+- Last researched (UTC): 2026-12-13T12:18:10Z
 - Symbols: 47
 - Resources: 0
 

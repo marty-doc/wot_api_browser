@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.common.missions.challenge_mission_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:46Z
+- Last researched (UTC): 2026-12-13T12:20:44Z
 - Symbols: 70
 - Resources: 0
 

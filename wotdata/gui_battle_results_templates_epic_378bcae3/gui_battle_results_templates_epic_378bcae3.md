@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.templates.epic
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:27Z
+- Last researched (UTC): 2026-12-13T12:19:42Z
 - Symbols: 38
 - Resources: 0
 

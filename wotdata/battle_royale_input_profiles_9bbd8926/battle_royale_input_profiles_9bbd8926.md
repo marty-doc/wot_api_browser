@@ -2,7 +2,7 @@
 
 - Module: battle_royale.input_profiles
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:13Z
+- Last researched (UTC): 2026-12-13T12:14:58Z
 - Symbols: 12
 - Resources: 0
 

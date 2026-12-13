@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.battle_results.missions_progress.progress_presenter_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:42Z
+- Last researched (UTC): 2026-12-13T12:16:32Z
 - Symbols: 75
 - Resources: 0
 

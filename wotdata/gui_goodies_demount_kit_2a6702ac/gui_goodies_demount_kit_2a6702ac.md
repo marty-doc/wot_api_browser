@@ -2,7 +2,7 @@
 
 - Module: gui.goodies.demount_kit
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:54Z
+- Last researched (UTC): 2026-12-13T12:20:23Z
 - Symbols: 49
 - Resources: 0
 

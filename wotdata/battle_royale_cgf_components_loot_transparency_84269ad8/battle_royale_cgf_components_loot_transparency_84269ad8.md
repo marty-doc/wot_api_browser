@@ -2,7 +2,7 @@
 
 - Module: battle_royale.cgf_components.loot_transparency
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:50Z
+- Last researched (UTC): 2026-12-13T12:14:35Z
 - Symbols: 294
 - Resources: 0
 

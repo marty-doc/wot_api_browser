@@ -2,7 +2,7 @@
 
 - Module: gui.clans.cache_providers.stronghold_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:38Z
+- Last researched (UTC): 2026-12-13T12:19:45Z
 - Symbols: 77
 - Resources: 0
 

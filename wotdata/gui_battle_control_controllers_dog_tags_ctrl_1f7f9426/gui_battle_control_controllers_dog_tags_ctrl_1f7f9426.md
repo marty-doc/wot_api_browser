@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.dog_tags_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:06Z
+- Last researched (UTC): 2026-12-13T12:19:15Z
 - Symbols: 159
 - Resources: 0
 

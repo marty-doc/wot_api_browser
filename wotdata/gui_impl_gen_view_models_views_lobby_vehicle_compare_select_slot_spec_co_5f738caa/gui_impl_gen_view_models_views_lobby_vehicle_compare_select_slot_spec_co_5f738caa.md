@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.vehicle_compare.select_slot_spec_compare_dialog_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:38Z
+- Last researched (UTC): 2026-12-13T12:22:46Z
 - Symbols: 43
 - Resources: 0
 

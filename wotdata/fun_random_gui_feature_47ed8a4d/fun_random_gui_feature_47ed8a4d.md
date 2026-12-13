@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.feature
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:04Z
+- Last researched (UTC): 2026-12-13T12:17:51Z
 - Symbols: 4
 - Resources: 0
 

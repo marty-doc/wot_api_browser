@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.presenters.packers.user_info
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:07Z
+- Last researched (UTC): 2026-12-13T12:19:39Z
 - Symbols: 47
 - Resources: 0
 

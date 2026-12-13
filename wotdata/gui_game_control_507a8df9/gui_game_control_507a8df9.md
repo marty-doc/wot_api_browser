@@ -2,7 +2,7 @@
 
 - Module: gui.game_control
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:40Z
+- Last researched (UTC): 2026-12-13T12:19:56Z
 - Symbols: 38
 - Resources: 0
 

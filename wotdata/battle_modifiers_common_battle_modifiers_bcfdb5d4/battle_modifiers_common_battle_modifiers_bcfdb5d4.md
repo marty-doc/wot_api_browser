@@ -2,7 +2,7 @@
 
 - Module: battle_modifiers_common.battle_modifiers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:46Z
+- Last researched (UTC): 2026-12-13T12:14:29Z
 - Symbols: 108
 - Resources: 0
 

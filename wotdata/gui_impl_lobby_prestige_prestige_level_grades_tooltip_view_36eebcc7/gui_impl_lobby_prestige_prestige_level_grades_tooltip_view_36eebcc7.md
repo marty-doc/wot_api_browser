@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.prestige.prestige_level_grades_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:08Z
+- Last researched (UTC): 2026-12-13T12:24:40Z
 - Symbols: 44
 - Resources: 0
 

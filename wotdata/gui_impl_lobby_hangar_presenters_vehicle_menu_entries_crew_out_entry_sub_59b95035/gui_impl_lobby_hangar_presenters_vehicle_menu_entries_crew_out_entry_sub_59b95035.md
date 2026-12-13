@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters.vehicle_menu_entries.crew_out_entry_sub_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:13Z
+- Last researched (UTC): 2026-12-13T12:24:09Z
 - Symbols: 87
 - Resources: 0
 

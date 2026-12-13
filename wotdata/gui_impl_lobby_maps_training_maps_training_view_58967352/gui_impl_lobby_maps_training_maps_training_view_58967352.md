@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.maps_training.maps_training_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:06Z
+- Last researched (UTC): 2026-12-13T12:24:19Z
 - Symbols: 594
 - Resources: 0
 
@@ -4097,7 +4097,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -8075,7 +8075,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -8798,3 +8798,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:00:06Z | runtime_introspection | Read-only REPL inventory: 594 symbols and 598 relationships.
+- 2026-12-13T12:24:19Z | runtime_introspection | Read-only REPL inventory: 594 symbols and 598 relationships.

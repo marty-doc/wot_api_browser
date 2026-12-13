@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.common.fun_random_progression_stage
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:13Z
+- Last researched (UTC): 2026-12-13T12:17:58Z
 - Symbols: 87
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.seniority_awards.notifications.available_tokens_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:46Z
+- Last researched (UTC): 2026-12-13T12:22:27Z
 - Symbols: 13
 - Resources: 0
 

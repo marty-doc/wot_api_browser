@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.sub_views.vehicle_params_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:17Z
+- Last researched (UTC): 2026-12-13T12:24:14Z
 - Symbols: 254
 - Resources: 0
 

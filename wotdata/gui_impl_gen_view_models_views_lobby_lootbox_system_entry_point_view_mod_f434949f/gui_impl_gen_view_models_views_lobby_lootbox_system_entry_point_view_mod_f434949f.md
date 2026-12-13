@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.lootbox_system.entry_point_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:43Z
+- Last researched (UTC): 2026-12-13T12:22:01Z
 - Symbols: 51
 - Resources: 0
 

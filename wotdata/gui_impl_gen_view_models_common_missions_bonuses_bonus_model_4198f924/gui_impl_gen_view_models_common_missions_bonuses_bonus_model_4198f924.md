@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.common.missions.bonuses.bonus_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:45Z
+- Last researched (UTC): 2026-12-13T12:20:43Z
 - Symbols: 57
 - Resources: 0
 

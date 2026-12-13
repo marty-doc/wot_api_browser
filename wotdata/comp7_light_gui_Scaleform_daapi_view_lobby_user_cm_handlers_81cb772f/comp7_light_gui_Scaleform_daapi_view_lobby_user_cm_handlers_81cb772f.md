@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.Scaleform.daapi.view.lobby.user_cm_handlers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:51Z
+- Last researched (UTC): 2026-12-13T12:16:42Z
 - Symbols: 69
 - Resources: 0
 

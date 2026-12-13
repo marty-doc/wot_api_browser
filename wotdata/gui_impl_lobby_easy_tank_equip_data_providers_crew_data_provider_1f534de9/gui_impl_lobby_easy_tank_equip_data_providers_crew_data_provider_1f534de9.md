@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.easy_tank_equip.data_providers.crew_data_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:38Z
+- Last researched (UTC): 2026-12-13T12:23:57Z
 - Symbols: 109
 - Resources: 0
 

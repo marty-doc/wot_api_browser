@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.gen.view_models.views.lobby.views
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:41Z
+- Last researched (UTC): 2026-12-13T12:17:28Z
 - Symbols: 1
 - Resources: 0
 

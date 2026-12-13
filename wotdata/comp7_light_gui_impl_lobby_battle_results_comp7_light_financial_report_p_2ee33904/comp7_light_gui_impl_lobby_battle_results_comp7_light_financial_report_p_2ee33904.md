@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.impl.lobby.battle_results.comp7_light_financial_report_packers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:41Z
+- Last researched (UTC): 2026-12-13T12:16:31Z
 - Symbols: 49
 - Resources: 0
 

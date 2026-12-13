@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.battle_control.controllers.equipment_key_binder
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:55Z
+- Last researched (UTC): 2026-12-13T12:18:31Z
 - Symbols: 58
 - Resources: 0
 
@@ -62,7 +62,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "ARENA_BORDER_TYPE_CHANGED", 
     "BATTLE_LOADING", 
@@ -917,3 +917,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:55Z | runtime_introspection | Read-only REPL inventory: 58 symbols and 61 relationships.
+- 2026-12-13T12:18:31Z | runtime_introspection | Read-only REPL inventory: 58 symbols and 61 relationships.

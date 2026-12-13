@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.battle_results
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:35Z
+- Last researched (UTC): 2026-12-13T12:17:24Z
 - Symbols: 4
 - Resources: 0
 

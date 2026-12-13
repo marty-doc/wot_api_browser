@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.prb_control.storages.fun_random_storage
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:30Z
+- Last researched (UTC): 2026-12-13T12:18:11Z
 - Symbols: 25
 - Resources: 0
 

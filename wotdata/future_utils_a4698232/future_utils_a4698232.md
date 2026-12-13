@@ -2,7 +2,7 @@
 
 - Module: future.utils
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:46Z
+- Last researched (UTC): 2026-12-13T12:18:21Z
 - Symbols: 59
 - Resources: 0
 

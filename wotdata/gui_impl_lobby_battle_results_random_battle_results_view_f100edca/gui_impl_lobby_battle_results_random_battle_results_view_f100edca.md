@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.random_battle_results_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:20Z
+- Last researched (UTC): 2026-12-13T12:23:16Z
 - Symbols: 229
 - Resources: 0
 

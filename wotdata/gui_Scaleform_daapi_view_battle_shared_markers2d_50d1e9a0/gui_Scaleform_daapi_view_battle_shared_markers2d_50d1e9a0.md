@@ -1,0 +1,689 @@
+# gui.Scaleform.daapi.view.battle.shared.markers2d runtime API
+
+- Module: gui.Scaleform.daapi.view.battle.shared.markers2d
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:26:23Z
+- Symbols: 48
+- Resources: 0
+
+## Runtime symbols
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 17, 
+  "attribute_names": [
+    "KillCamMarkersManager", 
+    "MarkersManager", 
+    "absolute_import", 
+    "manager", 
+    "markers", 
+    "plugins", 
+    "settings", 
+    "timer", 
+    "vehicle_plugins"
+  ]
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.KillCamMarkersManager
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 4, 
+  "attribute_names": [
+    "_setupPlugins"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.battle.shared.markers2d.manager.MarkersManager"
+  ]
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.KillCamMarkersManager._setupPlugins
+
+- Kind: method
+- Signature: (self, arenaVisitor)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.KillCamMarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 52, 
+  "attribute_names": [
+    "MARKERS_MANAGER_SWF", 
+    "_MarkersManager__addCanvas", 
+    "_MarkersManager__createPlugins", 
+    "_MarkersManager__destroyPlugins", 
+    "_MarkersManager__markerWasHovered", 
+    "_MarkersManager__onBattleCommunicationSettingsChanged", 
+    "_MarkersManager__removeCanvas", 
+    "_MarkersManager__setMarkerDuration", 
+    "_MarkersManager__setPlugin", 
+    "_createCanvas", 
+    "_dispose", 
+    "_isMarkerHoveringEnabled", 
+    "_populate", 
+    "_setupPlugins", 
+    "_updateMarkerStickyState", 
+    "battleCommunications", 
+    "canvas", 
+    "createExternalComponent", 
+    "createMarker", 
+    "destroyMarker", 
+    "gameplayLogic", 
+    "getCurrentlyAimedAtMarkerIDAndType", 
+    "getPlugin", 
+    "guiSessionProvider", 
+    "invokeMarker", 
+    "isIBCEnabled", 
+    "isStickyEnabled", 
+    "markerIds", 
+    "onMarkerBeingHovered", 
+    "setActiveCameraAimOffset", 
+    "setColorBlindFlag", 
+    "setColorsSchemes", 
+    "setIsPivotAtCameraForMarkers", 
+    "setMarkerActive", 
+    "setMarkerBoundCheckEnabled", 
+    "setMarkerCullPlanarEnabled", 
+    "setMarkerLocationOffset", 
+    "setMarkerMatrix", 
+    "setMarkerMinScale", 
+    "setMarkerObjectInFocus", 
+    "setMarkerRenderInfo", 
+    "setMarkerSettings", 
+    "setMarkerSticky", 
+    "setScaleProps", 
+    "setShowExInfoFlag", 
+    "setablePluginsDict", 
+    "startPlugins", 
+    "stopPlugins", 
+    "updateCameraAimOffset"
+  ], 
+  "bases": [
+    "gui.Scaleform.daapi.view.external_components.ExternalFlashComponent", 
+    "gui.Scaleform.daapi.view.meta.VehicleMarkersManagerMeta.VehicleMarkersManagerMeta", 
+    "gui.Scaleform.daapi.view.battle.shared.markers2d.plugins.IMarkersManager", 
+    "helpers.CallbackDelayer.CallbackDelayer"
+  ]
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__addCanvas
+
+- Kind: method
+- Signature: (self, sessionProvider, arenaVisitor)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__createPlugins
+
+- Kind: method
+- Signature: (self, arenaVisitor)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__destroyPlugins
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__markerWasHovered
+
+- Kind: method
+- Signature: (self, isHovered)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__onBattleCommunicationSettingsChanged
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__removeCanvas
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__setMarkerDuration
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__setPlugin
+
+- Kind: method
+- Signature: (self, pluginName, startPlugin)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._createCanvas
+
+- Kind: method
+- Signature: (self, arenaVisitor)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._dispose
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._isMarkerHoveringEnabled
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._populate
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._setupPlugins
+
+- Kind: method
+- Signature: (self, arenaVisitor)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._updateMarkerStickyState
+
+- Kind: method
+- Signature: (self, isSticky)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.canvas
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.createExternalComponent
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.createMarker
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.destroyMarker
+
+- Kind: method
+- Signature: (self, markerID)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.getCurrentlyAimedAtMarkerIDAndType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.getPlugin
+
+- Kind: method
+- Signature: (self, name)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.invokeMarker
+
+- Kind: method
+- Signature: (self, markerID, *signature)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.isIBCEnabled
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.isStickyEnabled
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.markerIds
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.onMarkerBeingHovered
+
+- Kind: method
+- Signature: (self, isHovered)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setActiveCameraAimOffset
+
+- Kind: method
+- Signature: (self, aimOffset)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setColorBlindFlag
+
+- Kind: method
+- Signature: (self, isColorBlind)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setColorsSchemes
+
+- Kind: method
+- Signature: (self, defaultSchemes, colorBlindSchemes)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setIsPivotAtCameraForMarkers
+
+- Kind: method
+- Signature: (self, isPivotAtCamera)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerActive
+
+- Kind: method
+- Signature: (self, markerID, active)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerBoundCheckEnabled
+
+- Kind: method
+- Signature: (self, markerID, enabled)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerCullPlanarEnabled
+
+- Kind: method
+- Signature: (self, markerID, enabled)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerLocationOffset
+
+- Kind: method
+- Signature: (self, markerID, minYOffset, maxYOffset, distanceForMinYOffset, maxBoost, boostStart)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerMatrix
+
+- Kind: method
+- Signature: (self, markerID, matrix)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerMinScale
+
+- Kind: method
+- Signature: (self, markerID, minScale)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerObjectInFocus
+
+- Kind: method
+- Signature: (self, markerID, inFocus)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerRenderInfo
+
+- Kind: method
+- Signature: (self, markerID, minScale, bounds, innerBounds, cullDistance, markerBoundsScale)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerSettings
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerSticky
+
+- Kind: method
+- Signature: (self, markerID, isSticky)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setScaleProps
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setShowExInfoFlag
+
+- Kind: method
+- Signature: (self, flag)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.startPlugins
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.stopPlugins
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+### gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.updateCameraAimOffset
+
+- Kind: method
+- Signature: (self, offset)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.Scaleform.daapi.view.battle.shared.markers2d.KillCamMarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.KillCamMarkersManager._setupPlugins (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.KillCamMarkersManager — INHERITS → gui.Scaleform.daapi.view.battle.shared.markers2d.manager.MarkersManager (Runtime class __bases__)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__addCanvas (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__createPlugins (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__destroyPlugins (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__markerWasHovered (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__onBattleCommunicationSettingsChanged (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__removeCanvas (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__setMarkerDuration (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._MarkersManager__setPlugin (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._createCanvas (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._dispose (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._populate (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._setupPlugins (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._updateMarkerStickyState (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.createExternalComponent (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.createMarker (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.destroyMarker (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.getCurrentlyAimedAtMarkerIDAndType (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.getPlugin (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.invokeMarker (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.onMarkerBeingHovered (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setActiveCameraAimOffset (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setColorBlindFlag (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setColorsSchemes (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setIsPivotAtCameraForMarkers (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerActive (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerBoundCheckEnabled (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerCullPlanarEnabled (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerLocationOffset (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerMatrix (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerMinScale (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerObjectInFocus (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerRenderInfo (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerSettings (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setMarkerSticky (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setScaleProps (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.setShowExInfoFlag (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.startPlugins (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.stopPlugins (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_METHOD → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.updateCameraAimOffset (Runtime class dictionary)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_PROPERTY → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager._isMarkerHoveringEnabled (Runtime property descriptor)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_PROPERTY → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.canvas (Runtime property descriptor)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_PROPERTY → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.isIBCEnabled (Runtime property descriptor)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_PROPERTY → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.isStickyEnabled (Runtime property descriptor)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — DECLARES_PROPERTY → gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager.markerIds (Runtime property descriptor)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — INHERITS → gui.Scaleform.daapi.view.battle.shared.markers2d.plugins.IMarkersManager (Runtime class __bases__)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — INHERITS → gui.Scaleform.daapi.view.external_components.ExternalFlashComponent (Runtime class __bases__)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — INHERITS → gui.Scaleform.daapi.view.meta.VehicleMarkersManagerMeta.VehicleMarkersManagerMeta (Runtime class __bases__)
+- gui.Scaleform.daapi.view.battle.shared.markers2d.MarkersManager — INHERITS → helpers.CallbackDelayer.CallbackDelayer (Runtime class __bases__)
+- gui.Scaleform.daapi.view.battle.shared.markers2d — IMPORTS → gui.Scaleform.daapi.view.battle.shared.markers2d.manager (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.battle.shared.markers2d — IMPORTS → gui.Scaleform.daapi.view.battle.shared.markers2d.markers (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.battle.shared.markers2d — IMPORTS → gui.Scaleform.daapi.view.battle.shared.markers2d.plugins (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.battle.shared.markers2d — IMPORTS → gui.Scaleform.daapi.view.battle.shared.markers2d.settings (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.battle.shared.markers2d — IMPORTS → gui.Scaleform.daapi.view.battle.shared.markers2d.timer (Runtime module namespace reference)
+- gui.Scaleform.daapi.view.battle.shared.markers2d — IMPORTS → gui.Scaleform.daapi.view.battle.shared.markers2d.vehicle_plugins (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:26:23Z | runtime_introspection | Read-only REPL inventory: 48 symbols and 56 relationships.

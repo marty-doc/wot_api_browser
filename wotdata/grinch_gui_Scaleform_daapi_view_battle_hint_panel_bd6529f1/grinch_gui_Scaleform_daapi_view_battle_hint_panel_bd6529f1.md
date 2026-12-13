@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.Scaleform.daapi.view.battle.hint_panel
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:10Z
+- Last researched (UTC): 2026-12-13T12:18:42Z
 - Symbols: 1
 - Resources: 0
 

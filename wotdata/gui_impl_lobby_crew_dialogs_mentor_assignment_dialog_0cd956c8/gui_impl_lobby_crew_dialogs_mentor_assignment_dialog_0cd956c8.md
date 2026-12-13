@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.crew.dialogs.mentor_assignment_dialog
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:56:28Z
+- Last researched (UTC): 2026-12-13T12:23:37Z
 - Symbols: 103
 - Resources: 0
 

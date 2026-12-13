@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_pass.tooltips.crew_member_skill_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:03Z
+- Last researched (UTC): 2026-12-13T12:23:12Z
 - Symbols: 34
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.easy_tank_equip.easy_tank_equip_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:45Z
+- Last researched (UTC): 2026-12-13T12:23:59Z
 - Symbols: 365
 - Resources: 0
 
@@ -1205,7 +1205,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "ALL", 
     "BPCOIN", 
@@ -1220,7 +1220,6 @@ Attributes JSON:
     "GUI_ALL", 
     "STPCOIN", 
     "TOUR_COIN", 
-    "_CONST_CONTAINER__keyByValue", 
     "_CURRENCY_EXTERNAL_MAP", 
     "_CURRENCY_INTERNAL_MAP", 
     "convertExternal", 
@@ -5166,3 +5165,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:58:45Z | runtime_introspection | Read-only REPL inventory: 365 symbols and 362 relationships.
+- 2026-12-13T12:23:59Z | runtime_introspection | Read-only REPL inventory: 365 symbols and 362 relationships.

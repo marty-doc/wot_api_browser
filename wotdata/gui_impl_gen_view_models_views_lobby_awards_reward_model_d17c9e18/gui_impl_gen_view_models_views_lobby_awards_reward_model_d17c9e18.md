@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.awards.reward_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:43Z
+- Last researched (UTC): 2026-12-13T12:21:06Z
 - Symbols: 35
 - Resources: 0
 

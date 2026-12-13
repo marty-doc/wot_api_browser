@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.royale_models
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:10Z
+- Last researched (UTC): 2026-12-13T12:14:55Z
 - Symbols: 35
 - Resources: 0
 

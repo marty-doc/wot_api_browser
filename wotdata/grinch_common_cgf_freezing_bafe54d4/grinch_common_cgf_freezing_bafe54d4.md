@@ -2,7 +2,7 @@
 
 - Module: grinch_common.cgf.freezing
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:16Z
+- Last researched (UTC): 2026-12-13T12:18:48Z
 - Symbols: 38
 - Resources: 0
 

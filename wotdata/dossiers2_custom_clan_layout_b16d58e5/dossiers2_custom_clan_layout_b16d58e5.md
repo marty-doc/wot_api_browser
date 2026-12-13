@@ -2,7 +2,7 @@
 
 - Module: dossiers2.custom.clan_layout
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:15Z
+- Last researched (UTC): 2026-12-13T12:17:03Z
 - Symbols: 103
 - Resources: 0
 

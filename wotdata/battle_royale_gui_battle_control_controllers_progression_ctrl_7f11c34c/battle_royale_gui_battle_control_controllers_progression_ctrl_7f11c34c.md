@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.battle_control.controllers.progression_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:51Z
+- Last researched (UTC): 2026-12-13T12:14:37Z
 - Symbols: 514
 - Resources: 0
 
@@ -2224,7 +2224,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -7538,3 +7538,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:37:51Z | runtime_introspection | Read-only REPL inventory: 514 symbols and 511 relationships.
+- 2026-12-13T12:14:37Z | runtime_introspection | Read-only REPL inventory: 514 symbols and 511 relationships.

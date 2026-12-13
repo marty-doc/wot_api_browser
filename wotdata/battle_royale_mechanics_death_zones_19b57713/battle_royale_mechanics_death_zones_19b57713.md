@@ -2,7 +2,7 @@
 
 - Module: battle_royale.mechanics.death_zones
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:13Z
+- Last researched (UTC): 2026-12-13T12:14:59Z
 - Symbols: 48
 - Resources: 0
 

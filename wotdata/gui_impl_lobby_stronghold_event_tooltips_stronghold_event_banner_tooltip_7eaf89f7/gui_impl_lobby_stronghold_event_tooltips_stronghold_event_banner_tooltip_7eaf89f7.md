@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.stronghold_event.tooltips.stronghold_event_banner_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:18Z
+- Last researched (UTC): 2026-12-13T12:24:44Z
 - Symbols: 34
 - Resources: 0
 

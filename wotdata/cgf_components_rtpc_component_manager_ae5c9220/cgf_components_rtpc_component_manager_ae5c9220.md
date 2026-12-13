@@ -2,7 +2,7 @@
 
 - Module: cgf_components.rtpc_component_manager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:27Z
+- Last researched (UTC): 2026-12-13T12:15:15Z
 - Symbols: 196
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.gen.view_models.views.lobby.views.info_page_scroll_to_section
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:42Z
+- Last researched (UTC): 2026-12-13T12:17:28Z
 - Symbols: 41
 - Resources: 0
 

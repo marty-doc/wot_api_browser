@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.user_missions.hub.tabs.basic_missions.reward_progress.reward_progress_block_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:24Z
+- Last researched (UTC): 2026-12-13T12:22:42Z
 - Symbols: 68
 - Resources: 0
 

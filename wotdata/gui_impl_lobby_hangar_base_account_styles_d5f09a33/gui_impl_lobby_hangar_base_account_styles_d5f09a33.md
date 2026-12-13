@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.base.account_styles
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:07Z
+- Last researched (UTC): 2026-12-13T12:24:01Z
 - Symbols: 87
 - Resources: 0
 

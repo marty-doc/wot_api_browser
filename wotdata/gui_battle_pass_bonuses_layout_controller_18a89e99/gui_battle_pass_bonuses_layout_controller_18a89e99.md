@@ -2,7 +2,7 @@
 
 - Module: gui.battle_pass.bonuses_layout_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:27Z
+- Last researched (UTC): 2026-12-13T12:19:30Z
 - Symbols: 21
 - Resources: 0
 

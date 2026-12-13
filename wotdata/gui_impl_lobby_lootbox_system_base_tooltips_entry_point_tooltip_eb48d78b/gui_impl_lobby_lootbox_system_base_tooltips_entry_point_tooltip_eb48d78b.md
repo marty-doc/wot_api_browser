@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.lootbox_system.base.tooltips.entry_point_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:35Z
+- Last researched (UTC): 2026-12-13T12:24:16Z
 - Symbols: 65
 - Resources: 0
 

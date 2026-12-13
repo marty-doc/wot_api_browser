@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.prb_control.entities.epic.pre_queue.vehicles_watcher
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:51Z
+- Last researched (UTC): 2026-12-13T12:17:36Z
 - Symbols: 348
 - Resources: 0
 
@@ -863,7 +863,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -4988,3 +4988,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:51Z | runtime_introspection | Read-only REPL inventory: 348 symbols and 347 relationships.
+- 2026-12-13T12:17:36Z | runtime_introspection | Read-only REPL inventory: 348 symbols and 347 relationships.

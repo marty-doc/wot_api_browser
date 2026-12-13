@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.Scaleform.daapi.view.lobby.hangar
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:50Z
+- Last researched (UTC): 2026-12-13T12:16:41Z
 - Symbols: 1
 - Resources: 0
 

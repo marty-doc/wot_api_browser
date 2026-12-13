@@ -2,7 +2,7 @@
 
 - Module: future.types.newobject
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:43Z
+- Last researched (UTC): 2026-12-13T12:18:21Z
 - Symbols: 3
 - Resources: 0
 

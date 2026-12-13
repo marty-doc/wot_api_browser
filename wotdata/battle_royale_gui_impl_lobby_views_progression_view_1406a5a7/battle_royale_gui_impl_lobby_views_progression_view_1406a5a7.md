@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.progression_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:07Z
+- Last researched (UTC): 2026-12-13T12:14:51Z
 - Symbols: 208
 - Resources: 0
 

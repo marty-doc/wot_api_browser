@@ -2,7 +2,7 @@
 
 - Module: account_helpers.client_badges
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:05Z
+- Last researched (UTC): 2026-12-13T12:13:40Z
 - Symbols: 14
 - Resources: 0
 

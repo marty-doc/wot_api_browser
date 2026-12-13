@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.loadout.base_loadout_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:32Z
+- Last researched (UTC): 2026-12-13T12:21:57Z
 - Symbols: 63
 - Resources: 0
 

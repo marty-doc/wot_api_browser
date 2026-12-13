@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.feature.sub_systems.fun_sub_modes_holder
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:08Z
+- Last researched (UTC): 2026-12-13T12:17:55Z
 - Symbols: 47
 - Resources: 0
 

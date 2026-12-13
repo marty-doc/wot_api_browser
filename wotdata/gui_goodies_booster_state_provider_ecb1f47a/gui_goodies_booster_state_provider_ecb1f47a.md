@@ -2,7 +2,7 @@
 
 - Module: gui.goodies.booster_state_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:52Z
+- Last researched (UTC): 2026-12-13T12:20:23Z
 - Symbols: 138
 - Resources: 0
 

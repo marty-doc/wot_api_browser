@@ -1,0 +1,376 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "unicodedata.UCD|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/unicodedata", 
+      "source_name": "unicodedata.UCD", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "2f7a38d8587f51062fe50acbc86e35e8fedc5a72", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 15 symbols and 1 relationships.", 
+      "timestamp_utc": "2026-12-13T12:37:17Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:37:17Z", 
+  "module": "unicodedata", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 15 runtime symbols and 1 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 19, 
+        "attribute_names": [
+          "UCD", 
+          "bidirectional", 
+          "category", 
+          "combining", 
+          "decimal", 
+          "decomposition", 
+          "digit", 
+          "east_asian_width", 
+          "lookup", 
+          "mirrored", 
+          "name", 
+          "normalize", 
+          "numeric", 
+          "ucd_3_2_0", 
+          "ucnhash_CAPI", 
+          "unidata_version"
+        ]
+      }, 
+      "doc": "This module provides access to the Unicode Character Database which\ndefines character properties for all Unicode characters. The data in\nthis database is based on the UnicodeData.txt file version\n5.2.0 which is publically available from ftp://ftp.unicode.org/.\n\nThe module uses the same names and symbols as defined by the\nUnicodeData File Format 5.2.0 (see\nhttp://www.unicode.org/reports/tr44/tr44-4.html).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata", 
+      "kind": "module", 
+      "module": "unicodedata", 
+      "name": "unicodedata", 
+      "qualified_name": "unicodedata", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 15, 
+        "attribute_names": [
+          "bidirectional", 
+          "category", 
+          "combining", 
+          "decimal", 
+          "decomposition", 
+          "digit", 
+          "east_asian_width", 
+          "lookup", 
+          "mirrored", 
+          "name", 
+          "normalize", 
+          "numeric", 
+          "unidata_version"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.UCD", 
+      "kind": "class", 
+      "module": "unicodedata", 
+      "name": "UCD", 
+      "qualified_name": "unicodedata.UCD", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "bidirectional(unichr)\n\nReturns the bidirectional class assigned to the Unicode character\nunichr as string. If no such value is defined, an empty string is\nreturned.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.bidirectional", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "bidirectional", 
+      "qualified_name": "unicodedata.bidirectional", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "category(unichr)\n\nReturns the general category assigned to the Unicode character\nunichr as string.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.category", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "category", 
+      "qualified_name": "unicodedata.category", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "combining(unichr)\n\nReturns the canonical combining class assigned to the Unicode\ncharacter unichr as integer. Returns 0 if no combining class is\ndefined.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.combining", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "combining", 
+      "qualified_name": "unicodedata.combining", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "decimal(unichr[, default])\n\nReturns the decimal value assigned to the Unicode character unichr\nas integer. If no such value is defined, default is returned, or, if\nnot given, ValueError is raised.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.decimal", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "decimal", 
+      "qualified_name": "unicodedata.decimal", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "decomposition(unichr)\n\nReturns the character decomposition mapping assigned to the Unicode\ncharacter unichr as string. An empty string is returned in case no\nsuch mapping is defined.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.decomposition", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "decomposition", 
+      "qualified_name": "unicodedata.decomposition", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "digit(unichr[, default])\n\nReturns the digit value assigned to the Unicode character unichr as\ninteger. If no such value is defined, default is returned, or, if\nnot given, ValueError is raised.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.digit", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "digit", 
+      "qualified_name": "unicodedata.digit", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "east_asian_width(unichr)\n\nReturns the east asian width assigned to the Unicode character\nunichr as string.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.east_asian_width", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "east_asian_width", 
+      "qualified_name": "unicodedata.east_asian_width", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "lookup(name)\n\nLook up character by name.  If a character with the\ngiven name is found, return the corresponding Unicode\ncharacter.  If not found, KeyError is raised.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.lookup", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "lookup", 
+      "qualified_name": "unicodedata.lookup", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "mirrored(unichr)\n\nReturns the mirrored property assigned to the Unicode character\nunichr as integer. Returns 1 if the character has been identified as\na \"mirrored\" character in bidirectional text, 0 otherwise.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.mirrored", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "mirrored", 
+      "qualified_name": "unicodedata.mirrored", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "name(unichr[, default])\nReturns the name assigned to the Unicode character unichr as a\nstring. If no name is defined, default is returned, or, if not\ngiven, ValueError is raised.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.name", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "name", 
+      "qualified_name": "unicodedata.name", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "normalize(form, unistr)\n\nReturn the normal form 'form' for the Unicode string unistr.  Valid\nvalues for form are 'NFC', 'NFKC', 'NFD', and 'NFKD'.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.normalize", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "normalize", 
+      "qualified_name": "unicodedata.normalize", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "numeric(unichr[, default])\n\nReturns the numeric value assigned to the Unicode character unichr\nas float. If no such value is defined, default is returned, or, if\nnot given, ValueError is raised.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.numeric", 
+      "kind": "function", 
+      "module": "unicodedata", 
+      "name": "numeric", 
+      "qualified_name": "unicodedata.numeric", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "unicodedata.unidata_version", 
+      "kind": "constant", 
+      "module": "unicodedata", 
+      "name": "unidata_version", 
+      "qualified_name": "unicodedata.unidata_version", 
+      "representation": "5.2.0", 
+      "signature": "", 
+      "source": {
+        "module": "unicodedata", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "unicodedata runtime API", 
+  "unknowns": []
+}

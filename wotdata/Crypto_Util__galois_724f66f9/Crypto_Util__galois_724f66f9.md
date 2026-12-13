@@ -2,7 +2,7 @@
 
 - Module: Crypto.Util._galois
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:04Z
+- Last researched (UTC): 2026-12-13T12:16:53Z
 - Symbols: 3
 - Resources: 0
 

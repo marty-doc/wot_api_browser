@@ -2,7 +2,7 @@
 
 - Module: cgf_components.power_mode_components
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:27Z
+- Last researched (UTC): 2026-12-13T12:15:14Z
 - Symbols: 69
 - Resources: 0
 

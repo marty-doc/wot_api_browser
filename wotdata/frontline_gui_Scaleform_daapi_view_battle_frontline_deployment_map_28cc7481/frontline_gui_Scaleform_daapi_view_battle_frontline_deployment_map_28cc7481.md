@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.Scaleform.daapi.view.battle.frontline_deployment_map
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:54Z
+- Last researched (UTC): 2026-12-13T12:17:39Z
 - Symbols: 100
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.AOGAS
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:42Z
+- Last researched (UTC): 2026-12-13T12:19:57Z
 - Symbols: 42
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.common.buy_and_exchange_bottom_content_type
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:26Z
+- Last researched (UTC): 2026-12-13T12:21:28Z
 - Symbols: 41
 - Resources: 0
 

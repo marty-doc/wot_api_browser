@@ -1,0 +1,639 @@
+# holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip runtime API
+
+- Module: holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:31:44Z
+- Symbols: 47
+- Resources: 0
+
+## Runtime symbols
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 8, 
+  "attribute_names": [
+    "HoFriendsTooltip", 
+    "ViewModel"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 11, 
+  "attribute_names": [
+    "_initialize", 
+    "getCooldown", 
+    "getPayload", 
+    "getType", 
+    "setCooldown", 
+    "setPayload", 
+    "setType"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.getCooldown
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.getPayload
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.getType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.setCooldown
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.setPayload
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.setType
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 47, 
+  "attribute_names": [
+    "_addArrayProperty", 
+    "_addBoolProperty", 
+    "_addCommand", 
+    "_addMapProperty", 
+    "_addNumberProperty", 
+    "_addProperty", 
+    "_addPropertyAsPyObjectEntity", 
+    "_addRealProperty", 
+    "_addResourceProperty", 
+    "_addStringProperty", 
+    "_addViewModelProperty", 
+    "_addViewProperty", 
+    "_getArray", 
+    "_getBool", 
+    "_getMap", 
+    "_getNumber", 
+    "_getReal", 
+    "_getResource", 
+    "_getString", 
+    "_getValue", 
+    "_getView", 
+    "_getViewModel", 
+    "_initialize", 
+    "_setArray", 
+    "_setBool", 
+    "_setMap", 
+    "_setNumber", 
+    "_setReal", 
+    "_setResource", 
+    "_setString", 
+    "_setValue", 
+    "_setView", 
+    "_setViewModel", 
+    "commit", 
+    "hold", 
+    "proxy", 
+    "rollback", 
+    "transaction"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addArrayProperty
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addBoolProperty
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addCommand
+
+- Kind: method
+- Signature: (self, name)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addMapProperty
+
+- Kind: method
+- Signature: (self, name, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addNumberProperty
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addProperty
+
+- Kind: method
+- Signature: (self, name, propertyType, defaultValue)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addPropertyAsPyObjectEntity
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addRealProperty
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addResourceProperty
+
+- Kind: method
+- Signature: (self, name, defaultValue)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addStringProperty
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addViewModelProperty
+
+- Kind: method
+- Signature: (self, name, defaultValue)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addViewProperty
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getArray
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getBool
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getMap
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getNumber
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getReal
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getResource
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getString
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getValue
+
+- Kind: method
+- Signature: (self, index, propertyType)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getView
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getViewModel
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setArray
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setBool
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setMap
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setNumber
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setReal
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setResource
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setString
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setValue
+
+- Kind: method
+- Signature: (self, index, propertyType, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setView
+
+- Kind: method
+- Signature: (self, index, pyValue)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setViewModel
+
+- Kind: method
+- Signature: (self, index, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.commit
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.hold
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.rollback
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.transaction
+
+- Kind: method
+- Signature: (*args, **kwds)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip._initialize (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.getCooldown (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.getPayload (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.getType (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.setCooldown (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.setPayload (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip.setType (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.HoFriendsTooltip — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addArrayProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addBoolProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addCommand (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addMapProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addNumberProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addPropertyAsPyObjectEntity (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addRealProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addResourceProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addStringProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addViewModelProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._addViewProperty (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getArray (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getBool (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getMap (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getNumber (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getReal (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getResource (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getString (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getValue (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getView (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._getViewModel (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._initialize (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setArray (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setBool (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setMap (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setNumber (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setReal (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setResource (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setString (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setValue (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setView (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel._setViewModel (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.commit (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.hold (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.rollback (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel.transaction (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.tooltips.ho_friends_tooltip.ViewModel — INHERITS → __builtin__.object (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:31:44Z | runtime_introspection | Read-only REPL inventory: 47 symbols and 46 relationships.

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_pass.tooltips.crew_member_skill_tooltip_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:57Z
+- Last researched (UTC): 2026-12-13T12:21:13Z
 - Symbols: 47
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.player_subscriptions.subscription_reward_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:27Z
+- Last researched (UTC): 2026-12-13T12:22:22Z
 - Symbols: 101
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.gift_system.hubs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:38Z
+- Last researched (UTC): 2026-12-13T12:20:21Z
 - Symbols: 40
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.page.vehicle_compare_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:53Z
+- Last researched (UTC): 2026-12-13T12:24:28Z
 - Symbols: 87
 - Resources: 0
 

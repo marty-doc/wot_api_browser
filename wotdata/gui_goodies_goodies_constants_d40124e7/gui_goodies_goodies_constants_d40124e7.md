@@ -2,7 +2,7 @@
 
 - Module: gui.goodies.goodies_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:56Z
+- Last researched (UTC): 2026-12-13T12:20:24Z
 - Symbols: 4
 - Resources: 0
 

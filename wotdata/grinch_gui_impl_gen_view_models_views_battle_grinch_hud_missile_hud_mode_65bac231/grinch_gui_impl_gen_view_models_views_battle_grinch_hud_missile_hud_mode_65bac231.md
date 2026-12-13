@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.gen.view_models.views.battle.grinch_hud.missile_hud_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:02Z
+- Last researched (UTC): 2026-12-13T12:18:36Z
 - Symbols: 69
 - Resources: 0
 

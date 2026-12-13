@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.tooltips.vehicle_params_item
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:58Z
+- Last researched (UTC): 2026-12-13T12:21:44Z
 - Symbols: 54
 - Resources: 0
 

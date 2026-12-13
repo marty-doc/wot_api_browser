@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.prb_control.entities.epic.pre_queue.entity
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:50Z
+- Last researched (UTC): 2026-12-13T12:17:35Z
 - Symbols: 228
 - Resources: 0
 
@@ -3186,7 +3186,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -3468,3 +3468,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:50Z | runtime_introspection | Read-only REPL inventory: 228 symbols and 230 relationships.
+- 2026-12-13T12:17:35Z | runtime_introspection | Read-only REPL inventory: 228 symbols and 230 relationships.

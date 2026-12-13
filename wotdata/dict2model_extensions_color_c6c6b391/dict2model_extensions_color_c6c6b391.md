@@ -2,7 +2,7 @@
 
 - Module: dict2model.extensions.color
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:11Z
+- Last researched (UTC): 2026-12-13T12:16:58Z
 - Symbols: 36
 - Resources: 0
 

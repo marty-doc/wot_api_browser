@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.presenters.packers.economics.value_extractors
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:59Z
+- Last researched (UTC): 2026-12-13T12:19:37Z
 - Symbols: 81
 - Resources: 0
 

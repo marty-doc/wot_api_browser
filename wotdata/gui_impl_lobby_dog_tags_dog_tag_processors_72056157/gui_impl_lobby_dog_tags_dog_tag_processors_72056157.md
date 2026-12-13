@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dog_tags.dog_tag_processors
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:19Z
+- Last researched (UTC): 2026-12-13T12:23:55Z
 - Symbols: 10
 - Resources: 0
 

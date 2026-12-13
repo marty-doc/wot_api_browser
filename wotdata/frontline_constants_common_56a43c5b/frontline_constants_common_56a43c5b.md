@@ -2,7 +2,7 @@
 
 - Module: frontline.constants.common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:34Z
+- Last researched (UTC): 2026-12-13T12:17:22Z
 - Symbols: 15
 - Resources: 0
 

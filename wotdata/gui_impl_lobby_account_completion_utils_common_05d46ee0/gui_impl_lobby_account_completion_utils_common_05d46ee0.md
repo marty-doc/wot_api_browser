@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.account_completion.utils.common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:07Z
+- Last researched (UTC): 2026-12-13T12:22:58Z
 - Symbols: 81
 - Resources: 0
 
@@ -53,7 +53,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "ALL", 
     "BPCOIN", 
@@ -68,7 +68,6 @@ Attributes JSON:
     "GUI_ALL", 
     "STPCOIN", 
     "TOUR_COIN", 
-    "_CONST_CONTAINER__keyByValue", 
     "_CURRENCY_EXTERNAL_MAP", 
     "_CURRENCY_INTERNAL_MAP", 
     "convertExternal", 
@@ -1340,3 +1339,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:53:07Z | runtime_introspection | Read-only REPL inventory: 81 symbols and 68 relationships.
+- 2026-12-13T12:22:58Z | runtime_introspection | Read-only REPL inventory: 81 symbols and 68 relationships.

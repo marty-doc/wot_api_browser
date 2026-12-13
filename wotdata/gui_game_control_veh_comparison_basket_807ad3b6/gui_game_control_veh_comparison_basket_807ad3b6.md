@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.veh_comparison_basket
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:55Z
+- Last researched (UTC): 2026-12-13T12:20:11Z
 - Symbols: 640
 - Resources: 0
 
@@ -3170,7 +3170,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -9070,3 +9070,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:45:55Z | runtime_introspection | Read-only REPL inventory: 640 symbols and 620 relationships.
+- 2026-12-13T12:20:11Z | runtime_introspection | Read-only REPL inventory: 640 symbols and 620 relationships.

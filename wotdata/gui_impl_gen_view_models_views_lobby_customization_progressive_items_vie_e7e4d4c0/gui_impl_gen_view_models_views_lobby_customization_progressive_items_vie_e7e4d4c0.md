@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.customization.progressive_items_view.item_level_info_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:07Z
+- Last researched (UTC): 2026-12-13T12:21:46Z
 - Symbols: 69
 - Resources: 0
 

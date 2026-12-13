@@ -2,7 +2,7 @@
 
 - Module: dyn_components_groups
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:17Z
+- Last researched (UTC): 2026-12-13T12:17:06Z
 - Symbols: 28
 - Resources: 0
 

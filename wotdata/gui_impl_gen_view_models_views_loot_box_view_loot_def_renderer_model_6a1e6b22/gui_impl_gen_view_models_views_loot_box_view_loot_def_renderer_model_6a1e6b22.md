@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.loot_box_view.loot_def_renderer_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:00Z
+- Last researched (UTC): 2026-12-13T12:22:53Z
 - Symbols: 67
 - Resources: 0
 

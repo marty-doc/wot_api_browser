@@ -2,7 +2,7 @@
 
 - Module: gui.clans.items
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:48Z
+- Last researched (UTC): 2026-12-13T12:19:46Z
 - Symbols: 522
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_results.currency_records_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:59Z
+- Last researched (UTC): 2026-12-13T12:21:16Z
 - Symbols: 87
 - Resources: 0
 

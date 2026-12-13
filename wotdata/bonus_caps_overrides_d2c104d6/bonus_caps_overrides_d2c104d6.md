@@ -2,7 +2,7 @@
 
 - Module: bonus_caps_overrides
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:19Z
+- Last researched (UTC): 2026-12-13T12:15:07Z
 - Symbols: 9
 - Resources: 0
 

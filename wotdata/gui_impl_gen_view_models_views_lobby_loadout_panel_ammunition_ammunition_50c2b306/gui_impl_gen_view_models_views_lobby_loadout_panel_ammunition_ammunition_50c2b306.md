@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.loadout.panel.ammunition.ammunition_panel_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:40Z
+- Last researched (UTC): 2026-12-13T12:21:59Z
 - Symbols: 91
 - Resources: 0
 

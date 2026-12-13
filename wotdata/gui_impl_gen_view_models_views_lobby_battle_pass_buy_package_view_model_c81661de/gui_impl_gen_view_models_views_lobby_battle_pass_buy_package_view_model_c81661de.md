@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.battle_pass.buy_package_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:50Z
+- Last researched (UTC): 2026-12-13T12:21:10Z
 - Symbols: 98
 - Resources: 0
 

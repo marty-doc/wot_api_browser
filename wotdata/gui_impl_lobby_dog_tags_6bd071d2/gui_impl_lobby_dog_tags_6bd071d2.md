@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.dog_tags
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:58:15Z
+- Last researched (UTC): 2026-12-13T12:23:54Z
 - Symbols: 5
 - Resources: 0
 
@@ -15,10 +15,9 @@
 
 Attributes JSON:
 {
-  "attribute_count": 20, 
+  "attribute_count": 19, 
   "attribute_names": [
     "animated_dog_tag_composer", 
-    "animated_dog_tag_grade_tooltip", 
     "animated_dog_tags_view", 
     "catalog_animated_dog_tag_tooltip", 
     "dog_tag_composer", 
@@ -103,3 +102,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:58:15Z | runtime_introspection | Read-only REPL inventory: 5 symbols and 9 relationships.
+- 2026-12-13T12:23:54Z | runtime_introspection | Read-only REPL inventory: 5 symbols and 8 relationships.

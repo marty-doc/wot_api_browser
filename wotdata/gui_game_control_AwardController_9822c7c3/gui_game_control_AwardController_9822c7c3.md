@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.AwardController
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:42Z
+- Last researched (UTC): 2026-12-13T12:19:57Z
 - Symbols: 1201
 - Resources: 0
 
@@ -3004,7 +3004,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "GOODIES", 
     "_GoodiesBonus__getCommonAwardsVOs", 
@@ -17776,3 +17776,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:45:42Z | runtime_introspection | Read-only REPL inventory: 1201 symbols and 1127 relationships.
+- 2026-12-13T12:19:57Z | runtime_introspection | Read-only REPL inventory: 1201 symbols and 1127 relationships.

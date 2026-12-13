@@ -2,7 +2,7 @@
 
 - Module: gui.impl.battle.battle_page.ammunition_panel.prebattle_ammunition_panel_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:31Z
+- Last researched (UTC): 2026-12-13T12:20:33Z
 - Symbols: 96
 - Resources: 0
 
@@ -180,7 +180,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 53, 
+  "attribute_count": 52, 
   "attribute_names": [
     "ARENA_BORDER_TYPE_CHANGED", 
     "BATTLE_LOADING", 
@@ -1489,3 +1489,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:47:31Z | runtime_introspection | Read-only REPL inventory: 96 symbols and 96 relationships.
+- 2026-12-13T12:20:33Z | runtime_introspection | Read-only REPL inventory: 96 symbols and 96 relationships.

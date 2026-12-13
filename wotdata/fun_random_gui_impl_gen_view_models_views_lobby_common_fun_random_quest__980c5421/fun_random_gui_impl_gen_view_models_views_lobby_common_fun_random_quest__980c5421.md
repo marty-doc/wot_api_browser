@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby.common.fun_random_quest_card_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:13Z
+- Last researched (UTC): 2026-12-13T12:17:59Z
 - Symbols: 64
 - Resources: 0
 

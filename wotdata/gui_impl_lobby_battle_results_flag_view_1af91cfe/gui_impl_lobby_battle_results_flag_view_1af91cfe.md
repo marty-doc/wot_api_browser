@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_results.flag_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:10Z
+- Last researched (UTC): 2026-12-13T12:23:13Z
 - Symbols: 59
 - Resources: 0
 

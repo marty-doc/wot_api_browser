@@ -2,7 +2,7 @@
 
 - Module: grinch.cgf.capturable_point
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:52Z
+- Last researched (UTC): 2026-12-13T12:18:27Z
 - Symbols: 75
 - Resources: 0
 

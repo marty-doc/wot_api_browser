@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.prb_control.entities.epic_battle_training.entity
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:52Z
+- Last researched (UTC): 2026-12-13T12:17:37Z
 - Symbols: 178
 - Resources: 0
 
@@ -2736,7 +2736,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -3006,3 +3006,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:52Z | runtime_introspection | Read-only REPL inventory: 178 symbols and 177 relationships.
+- 2026-12-13T12:17:37Z | runtime_introspection | Read-only REPL inventory: 178 symbols and 177 relationships.

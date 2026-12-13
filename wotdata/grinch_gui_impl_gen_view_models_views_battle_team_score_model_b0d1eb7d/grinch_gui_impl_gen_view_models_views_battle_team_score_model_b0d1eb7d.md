@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.gen.view_models.views.battle.team_score_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:03Z
+- Last researched (UTC): 2026-12-13T12:18:37Z
 - Symbols: 87
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: battle_royale.abilities.thunder_strike
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:50Z
+- Last researched (UTC): 2026-12-13T12:14:35Z
 - Symbols: 69
 - Resources: 0
 

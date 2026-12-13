@@ -2,7 +2,7 @@
 
 - Module: cgf_components.shot_color_transmission_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:28Z
+- Last researched (UTC): 2026-12-13T12:15:15Z
 - Symbols: 9
 - Resources: 0
 

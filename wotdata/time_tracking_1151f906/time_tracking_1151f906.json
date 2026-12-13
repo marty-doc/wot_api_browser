@@ -1,0 +1,403 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "time_tracking.TimeTracker|DECLARES_METHOD|time_tracking.TimeTracker.checkpoint", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/time_tracking", 
+      "source_name": "time_tracking.TimeTracker", 
+      "target_name": "time_tracking.TimeTracker.checkpoint"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "time_tracking.TimeTracker|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/time_tracking", 
+      "source_name": "time_tracking.TimeTracker", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "time_tracking|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/time_tracking", 
+      "source_name": "time_tracking", 
+      "target_name": "sys"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "09fabfcefc8beaedb05416748738ea42bfa524dc", 
+      "source": {
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 16 symbols and 3 relationships.", 
+      "timestamp_utc": "2026-12-13T12:36:54Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:36:54Z", 
+  "module": "time_tracking", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 16 runtime symbols and 3 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 23, 
+        "attribute_names": [
+          "DEFAULT_TICK_LENGTH", 
+          "DEFAULT_TIME_LIMIT", 
+          "IS_BASEAPP", 
+          "IS_CELLAPP", 
+          "LOG_TIME_WARNING", 
+          "LOG_WARNING", 
+          "SERVER_TICK_LENGTH", 
+          "TimeTracker", 
+          "absolute_import", 
+          "division", 
+          "incrTickOverspends", 
+          "logTimeTracker", 
+          "round_py2_style", 
+          "sys", 
+          "time", 
+          "timetracked", 
+          "wraps"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking", 
+      "kind": "module", 
+      "module": "time_tracking", 
+      "name": "time_tracking", 
+      "qualified_name": "time_tracking", 
+      "representation": "scripts/common/time_tracking.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.DEFAULT_TICK_LENGTH", 
+      "kind": "constant", 
+      "module": "time_tracking", 
+      "name": "DEFAULT_TICK_LENGTH", 
+      "qualified_name": "time_tracking.DEFAULT_TICK_LENGTH", 
+      "representation": "0.1", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.DEFAULT_TIME_LIMIT", 
+      "kind": "constant", 
+      "module": "time_tracking", 
+      "name": "DEFAULT_TIME_LIMIT", 
+      "qualified_name": "time_tracking.DEFAULT_TIME_LIMIT", 
+      "representation": "0.02", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.IS_BASEAPP", 
+      "kind": "constant", 
+      "module": "time_tracking", 
+      "name": "IS_BASEAPP", 
+      "qualified_name": "time_tracking.IS_BASEAPP", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.IS_CELLAPP", 
+      "kind": "constant", 
+      "module": "time_tracking", 
+      "name": "IS_CELLAPP", 
+      "qualified_name": "time_tracking.IS_CELLAPP", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.LOG_TIME_WARNING", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "LOG_TIME_WARNING", 
+      "qualified_name": "time_tracking.LOG_TIME_WARNING", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.LOG_WARNING", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "LOG_WARNING", 
+      "qualified_name": "time_tracking.LOG_WARNING", 
+      "representation": "", 
+      "signature": "(msg, *kargs, **kwargs)", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.SERVER_TICK_LENGTH", 
+      "kind": "constant", 
+      "module": "time_tracking", 
+      "name": "SERVER_TICK_LENGTH", 
+      "qualified_name": "time_tracking.SERVER_TICK_LENGTH", 
+      "representation": "0.1", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          "checkpoint"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.TimeTracker", 
+      "kind": "class", 
+      "module": "time_tracking", 
+      "name": "TimeTracker", 
+      "qualified_name": "time_tracking.TimeTracker", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "time_tracking.TimeTracker"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.TimeTracker.checkpoint", 
+      "kind": "method", 
+      "module": "time_tracking", 
+      "name": "checkpoint", 
+      "qualified_name": "time_tracking.TimeTracker.checkpoint", 
+      "representation": "", 
+      "signature": "(self, name)", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.incrTickOverspends", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "incrTickOverspends", 
+      "qualified_name": "time_tracking.incrTickOverspends", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.logTimeTracker", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "logTimeTracker", 
+      "qualified_name": "time_tracking.logTimeTracker", 
+      "representation": "", 
+      "signature": "(func)", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.round_py2_style", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "round_py2_style", 
+      "qualified_name": "time_tracking.round_py2_style", 
+      "representation": "", 
+      "signature": "(number)", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "time() -> floating point number\n\nReturn the current time in seconds since the Epoch.\nFractions of a second may be present if the system clock provides them.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.time", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "time", 
+      "qualified_name": "time_tracking.time", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.timetracked", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "timetracked", 
+      "qualified_name": "time_tracking.timetracked", 
+      "representation": "", 
+      "signature": "(func=, context=, timeLimit=0.02, tickLength=0.1)", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "time_tracking.wraps", 
+      "kind": "function", 
+      "module": "time_tracking", 
+      "name": "wraps", 
+      "qualified_name": "time_tracking.wraps", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "time_tracking", 
+        "path": "scripts/common/time_tracking.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "time_tracking runtime API", 
+  "unknowns": []
+}

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.hangar
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:21Z
+- Last researched (UTC): 2026-12-13T12:21:52Z
 - Symbols: 1
 - Resources: 0
 

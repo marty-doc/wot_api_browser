@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.prb_control.entities.tournament.pre_queue.entity
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:10Z
+- Last researched (UTC): 2026-12-13T12:14:55Z
 - Symbols: 106
 - Resources: 0
 
@@ -1490,7 +1490,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -1592,7 +1592,7 @@ Attributes JSON:
   "attribute_names": [
     {
       "name": "_EventDispatcher__prbDispatcher", 
-      "type": "__builtin__.weakproxy"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "_EventDispatcher__loadingEvent", 
@@ -1739,3 +1739,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:38:10Z | runtime_introspection | Read-only REPL inventory: 106 symbols and 106 relationships.
+- 2026-12-13T12:14:55Z | runtime_introspection | Read-only REPL inventory: 106 symbols and 106 relationships.

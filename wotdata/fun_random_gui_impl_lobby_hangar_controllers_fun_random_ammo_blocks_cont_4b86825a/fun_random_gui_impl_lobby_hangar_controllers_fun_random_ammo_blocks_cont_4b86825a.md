@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.hangar.controllers.fun_random_ammo_blocks_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:23Z
+- Last researched (UTC): 2026-12-13T12:18:04Z
 - Symbols: 91
 - Resources: 0
 

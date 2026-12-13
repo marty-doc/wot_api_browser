@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.prebattle_highlights.pbh_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:10Z
+- Last researched (UTC): 2026-12-13T12:19:20Z
 - Symbols: 13
 - Resources: 0
 

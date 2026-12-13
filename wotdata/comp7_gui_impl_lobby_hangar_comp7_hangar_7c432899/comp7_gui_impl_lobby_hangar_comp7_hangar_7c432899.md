@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.hangar.comp7_hangar
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:01Z
+- Last researched (UTC): 2026-12-13T12:15:50Z
 - Symbols: 416
 - Resources: 0
 
@@ -5484,7 +5484,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -6411,3 +6411,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:39:01Z | runtime_introspection | Read-only REPL inventory: 416 symbols and 419 relationships.
+- 2026-12-13T12:15:50Z | runtime_introspection | Read-only REPL inventory: 416 symbols and 419 relationships.

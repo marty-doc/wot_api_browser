@@ -2,7 +2,7 @@
 
 - Module: gui.impl.dialogs
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:38Z
+- Last researched (UTC): 2026-12-13T12:20:36Z
 - Symbols: 1
 - Resources: 0
 

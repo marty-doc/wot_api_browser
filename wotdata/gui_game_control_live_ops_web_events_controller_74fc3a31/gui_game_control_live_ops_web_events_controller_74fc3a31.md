@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.live_ops_web_events_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:48Z
+- Last researched (UTC): 2026-12-13T12:20:05Z
 - Symbols: 163
 - Resources: 0
 

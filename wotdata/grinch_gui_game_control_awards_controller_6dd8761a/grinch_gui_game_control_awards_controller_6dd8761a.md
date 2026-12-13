@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.game_control.awards_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:56Z
+- Last researched (UTC): 2026-12-13T12:18:32Z
 - Symbols: 26
 - Resources: 0
 

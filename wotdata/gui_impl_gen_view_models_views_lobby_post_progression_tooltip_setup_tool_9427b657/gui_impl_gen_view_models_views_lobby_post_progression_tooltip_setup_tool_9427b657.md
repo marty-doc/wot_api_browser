@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.post_progression.tooltip.setup_tooltip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:35Z
+- Last researched (UTC): 2026-12-13T12:22:25Z
 - Symbols: 20
 - Resources: 0
 

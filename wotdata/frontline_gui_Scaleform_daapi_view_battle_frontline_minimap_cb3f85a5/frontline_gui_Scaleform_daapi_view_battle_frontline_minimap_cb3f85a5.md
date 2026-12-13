@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.Scaleform.daapi.view.battle.frontline_minimap
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:55Z
+- Last researched (UTC): 2026-12-13T12:17:41Z
 - Symbols: 395
 - Resources: 0
 

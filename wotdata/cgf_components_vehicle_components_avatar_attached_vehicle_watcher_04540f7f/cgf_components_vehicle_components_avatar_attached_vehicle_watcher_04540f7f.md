@@ -2,7 +2,7 @@
 
 - Module: cgf_components.vehicle_components.avatar_attached_vehicle_watcher
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:29Z
+- Last researched (UTC): 2026-12-13T12:15:16Z
 - Symbols: 173
 - Resources: 0
 

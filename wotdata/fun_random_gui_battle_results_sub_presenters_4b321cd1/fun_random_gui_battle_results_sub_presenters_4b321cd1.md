@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.battle_results.sub_presenters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:04Z
+- Last researched (UTC): 2026-12-13T12:17:50Z
 - Symbols: 1
 - Resources: 0
 

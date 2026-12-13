@@ -1,0 +1,133 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "zipimport.ZipImportError|INHERITS|exceptions.ImportError", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/zipimport", 
+      "source_name": "zipimport.ZipImportError", 
+      "target_name": "exceptions.ImportError"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "zipimport.zipimporter|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/zipimport", 
+      "source_name": "zipimport.zipimporter", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "936a88683c022c345801148534cba917b6922040", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 3 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-13T12:38:33Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:38:33Z", 
+  "module": "zipimport", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 3 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "ZipImportError", 
+          "_zip_directory_cache", 
+          "zipimporter"
+        ]
+      }, 
+      "doc": "zipimport provides support for importing Python modules from Zip archives.\n\nThis module exports three objects:\n- zipimporter: a class; its constructor takes a path to a Zip archive.\n- ZipImportError: exception raised by zipimporter objects. It's a\n  subclass of ImportError, so it can be caught as ImportError, too.\n- _zip_directory_cache: a dict, mapping archive paths to zip directory\n  info dicts, as used in zipimporter._files.\n\nIt is usually not needed to use the zipimport module explicitly; it is\nused by the builtin import mechanism for sys.path items that are paths\nto Zip archives.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "zipimport", 
+      "kind": "module", 
+      "module": "zipimport", 
+      "name": "zipimport", 
+      "qualified_name": "zipimport", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "zipimport", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.ImportError"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "zipimport.ZipImportError", 
+      "kind": "class", 
+      "module": "zipimport", 
+      "name": "ZipImportError", 
+      "qualified_name": "zipimport.ZipImportError", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "zipimport", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 15, 
+        "attribute_names": [
+          "_files", 
+          "archive", 
+          "find_module", 
+          "get_code", 
+          "get_data", 
+          "get_filename", 
+          "get_source", 
+          "is_package", 
+          "load_module", 
+          "prefix"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "zipimporter(archivepath) -> zipimporter object\n\nCreate a new zipimporter instance. 'archivepath' must be a path to\na zipfile, or to a specific path inside a zipfile. For example, it can be\n'/tmp/myimport.zip', or '/tmp/myimport.zip/mydirectory', if mydirectory is a\nvalid directory inside the archive.\n\n'ZipImportError is raised if 'archivepath' doesn't point to a valid Zip\narchive.\n\nThe 'archive' attribute of zipimporter objects contains the name of the\nzipfile targeted.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "zipimport.zipimporter", 
+      "kind": "class", 
+      "module": "zipimport", 
+      "name": "zipimporter", 
+      "qualified_name": "zipimport.zipimporter", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "zipimport", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "zipimport runtime API", 
+  "unknowns": []
+}

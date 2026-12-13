@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.hangar.base.fun_vehicles_filter_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:23Z
+- Last researched (UTC): 2026-12-13T12:18:04Z
 - Symbols: 41
 - Resources: 0
 

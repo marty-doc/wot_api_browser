@@ -2,7 +2,7 @@
 
 - Module: gui.achievements
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:33Z
+- Last researched (UTC): 2026-12-13T12:19:03Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,10 +15,9 @@
 
 Attributes JSON:
 {
-  "attribute_count": 9, 
+  "attribute_count": 8, 
   "attribute_names": [
-    "achievements_constants", 
-    "achievements_helper"
+    "achievements_constants"
   ]
 }
 
@@ -41,3 +40,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:42:33Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 2 relationships.
+- 2026-12-13T12:19:03Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 1 relationships.

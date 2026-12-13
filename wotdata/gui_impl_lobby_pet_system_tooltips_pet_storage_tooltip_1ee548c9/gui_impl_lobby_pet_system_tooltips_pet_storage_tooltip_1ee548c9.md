@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.pet_system.tooltips.pet_storage_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:21Z
+- Last researched (UTC): 2026-12-13T12:24:35Z
 - Symbols: 105
 - Resources: 0
 

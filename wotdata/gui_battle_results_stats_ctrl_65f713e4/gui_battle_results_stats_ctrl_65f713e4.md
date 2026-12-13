@@ -2,7 +2,7 @@
 
 - Module: gui.battle_results.stats_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:26Z
+- Last researched (UTC): 2026-12-13T12:19:41Z
 - Symbols: 55
 - Resources: 0
 

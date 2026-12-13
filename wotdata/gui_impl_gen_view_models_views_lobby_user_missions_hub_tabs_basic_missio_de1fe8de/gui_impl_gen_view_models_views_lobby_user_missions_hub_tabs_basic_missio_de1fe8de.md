@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.user_missions.hub.tabs.basic_missions.reward_progress.epic_quest_progress
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:23Z
+- Last researched (UTC): 2026-12-13T12:22:41Z
 - Symbols: 46
 - Resources: 0
 

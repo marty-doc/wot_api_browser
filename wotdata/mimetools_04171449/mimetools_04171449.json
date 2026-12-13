@@ -1,0 +1,708 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.getencoding", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.getencoding"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.getmaintype", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.getmaintype"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.getparam", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.getparam"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.getparamnames", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.getparamnames"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.getplist", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.getplist"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.getsubtype", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.getsubtype"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.gettype", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.gettype"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.parseplist", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.parseplist"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "mimetools.Message|DECLARES_METHOD|mimetools.Message.parsetype", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "mimetools.Message.parsetype"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "mimetools.Message|INHERITS|rfc822.Message", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.Message", 
+      "target_name": "rfc822.Message"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "mimetools.catch_warnings|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools.catch_warnings", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "mimetools|IMPORTS|os", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools", 
+      "target_name": "os"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "mimetools|IMPORTS|rfc822", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools", 
+      "target_name": "rfc822"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "mimetools|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "mimetools|IMPORTS|tempfile", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/mimetools", 
+      "source_name": "mimetools", 
+      "target_name": "tempfile"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "75a78fd8980af6e9fd0e4ca6bdd6fba48b039785", 
+      "source": {
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 25 symbols and 15 relationships.", 
+      "timestamp_utc": "2026-12-13T12:34:37Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:34:37Z", 
+  "module": "mimetools", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 25 runtime symbols and 15 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 29, 
+        "attribute_names": [
+          "Message", 
+          "_counter", 
+          "_counter_lock", 
+          "_get_next_counter", 
+          "_prefix", 
+          "catch_warnings", 
+          "choose_boundary", 
+          "copybinary", 
+          "copyliteral", 
+          "decode", 
+          "decodetab", 
+          "encode", 
+          "encodetab", 
+          "filterwarnings", 
+          "os", 
+          "pipethrough", 
+          "pipeto", 
+          "rfc822", 
+          "sys", 
+          "tempfile", 
+          "uudecode_pipe", 
+          "warnpy3k"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools", 
+      "kind": "module", 
+      "module": "mimetools", 
+      "name": "mimetools", 
+      "qualified_name": "mimetools", 
+      "representation": "scripts/common/Lib/mimetools.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 12, 
+        "attribute_names": [
+          "getencoding", 
+          "getmaintype", 
+          "getparam", 
+          "getparamnames", 
+          "getplist", 
+          "getsubtype", 
+          "gettype", 
+          "parseplist", 
+          "parsetype"
+        ], 
+        "bases": [
+          "rfc822.Message"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message", 
+      "kind": "class", 
+      "module": "mimetools", 
+      "name": "Message", 
+      "qualified_name": "mimetools.Message", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.getencoding", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "getencoding", 
+      "qualified_name": "mimetools.Message.getencoding", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.getmaintype", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "getmaintype", 
+      "qualified_name": "mimetools.Message.getmaintype", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.getparam", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "getparam", 
+      "qualified_name": "mimetools.Message.getparam", 
+      "representation": "", 
+      "signature": "(self, name)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.getparamnames", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "getparamnames", 
+      "qualified_name": "mimetools.Message.getparamnames", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.getplist", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "getplist", 
+      "qualified_name": "mimetools.Message.getplist", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.getsubtype", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "getsubtype", 
+      "qualified_name": "mimetools.Message.getsubtype", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.gettype", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "gettype", 
+      "qualified_name": "mimetools.Message.gettype", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.parseplist", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "parseplist", 
+      "qualified_name": "mimetools.Message.parseplist", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "mimetools.Message"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.Message.parsetype", 
+      "kind": "method", 
+      "module": "mimetools", 
+      "name": "parsetype", 
+      "qualified_name": "mimetools.Message.parsetype", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools._counter", 
+      "kind": "constant", 
+      "module": "mimetools", 
+      "name": "_counter", 
+      "qualified_name": "mimetools._counter", 
+      "representation": "0", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools._get_next_counter", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "_get_next_counter", 
+      "qualified_name": "mimetools._get_next_counter", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools._prefix", 
+      "kind": "constant", 
+      "module": "mimetools", 
+      "name": "_prefix", 
+      "qualified_name": "mimetools._prefix", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.catch_warnings", 
+      "kind": "class", 
+      "module": "mimetools", 
+      "name": "catch_warnings", 
+      "qualified_name": "mimetools.catch_warnings", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.choose_boundary", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "choose_boundary", 
+      "qualified_name": "mimetools.choose_boundary", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.copybinary", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "copybinary", 
+      "qualified_name": "mimetools.copybinary", 
+      "representation": "", 
+      "signature": "(input, output)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.copyliteral", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "copyliteral", 
+      "qualified_name": "mimetools.copyliteral", 
+      "representation": "", 
+      "signature": "(input, output)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.decode", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "decode", 
+      "qualified_name": "mimetools.decode", 
+      "representation": "", 
+      "signature": "(input, output, encoding)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.encode", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "encode", 
+      "qualified_name": "mimetools.encode", 
+      "representation": "", 
+      "signature": "(input, output, encoding)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.filterwarnings", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "filterwarnings", 
+      "qualified_name": "mimetools.filterwarnings", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.pipethrough", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "pipethrough", 
+      "qualified_name": "mimetools.pipethrough", 
+      "representation": "", 
+      "signature": "(input, command, output)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.pipeto", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "pipeto", 
+      "qualified_name": "mimetools.pipeto", 
+      "representation": "", 
+      "signature": "(input, command)", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.uudecode_pipe", 
+      "kind": "constant", 
+      "module": "mimetools", 
+      "name": "uudecode_pipe", 
+      "qualified_name": "mimetools.uudecode_pipe", 
+      "representation": "(\nTEMP=/tmp/@uu.$$\nsed \"s%^begin [0-7][0-7]* .*%begin 600 $TEMP%\" | uudecode\ncat $TEMP\nrm $TEMP\n)", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "mimetools.warnpy3k", 
+      "kind": "function", 
+      "module": "mimetools", 
+      "name": "warnpy3k", 
+      "qualified_name": "mimetools.warnpy3k", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "mimetools", 
+        "path": "scripts/common/Lib/mimetools.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "mimetools runtime API", 
+  "unknowns": []
+}

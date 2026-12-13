@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.tooltips.fun_random_no_quests_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:27Z
+- Last researched (UTC): 2026-12-13T12:18:08Z
 - Symbols: 67
 - Resources: 0
 

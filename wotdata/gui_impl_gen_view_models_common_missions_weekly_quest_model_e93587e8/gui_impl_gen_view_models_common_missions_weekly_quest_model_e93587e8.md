@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.common.missions.weekly_quest_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:49Z
+- Last researched (UTC): 2026-12-13T12:20:45Z
 - Symbols: 16
 - Resources: 0
 

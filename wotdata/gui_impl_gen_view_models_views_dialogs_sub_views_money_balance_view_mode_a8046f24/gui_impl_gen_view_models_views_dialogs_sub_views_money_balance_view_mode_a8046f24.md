@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.dialogs.sub_views.money_balance_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:22Z
+- Last researched (UTC): 2026-12-13T12:20:58Z
 - Symbols: 67
 - Resources: 0
 

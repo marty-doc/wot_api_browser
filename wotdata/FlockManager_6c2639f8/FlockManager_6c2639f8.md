@@ -2,7 +2,7 @@
 
 - Module: FlockManager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:29Z
+- Last researched (UTC): 2026-12-13T12:17:16Z
 - Symbols: 13
 - Resources: 0
 
@@ -150,23 +150,12 @@ Attributes JSON:
 
 ### FlockManager.g_FlockManager
 
-- Kind: runtime_instance
+- Kind: constant
 - Evidence: RUNTIME_INTROSPECTION
 
 Attributes JSON:
 {
-  "attribute_count": 2, 
-  "attribute_names": [
-    {
-      "name": "_FlockManager__flocks", 
-      "type": "__builtin__.list"
-    }, 
-    {
-      "name": "_FlockManager__flockManager", 
-      "type": "BigWorld.WGFlockManager"
-    }
-  ], 
-  "class": "FlockManager.FlockManager"
+  "value_type": "__builtin__.NoneType"
 }
 
 ### FlockManager.getManager
@@ -209,3 +198,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:29Z | runtime_introspection | Read-only REPL inventory: 13 symbols and 12 relationships.
+- 2026-12-13T12:17:16Z | runtime_introspection | Read-only REPL inventory: 13 symbols and 11 relationships.

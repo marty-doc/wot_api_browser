@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.easy_tank_equip.easy_tank_equip_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:15Z
+- Last researched (UTC): 2026-12-13T12:21:50Z
 - Symbols: 124
 - Resources: 0
 

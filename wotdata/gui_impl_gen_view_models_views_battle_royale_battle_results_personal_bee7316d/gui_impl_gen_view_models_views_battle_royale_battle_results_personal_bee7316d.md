@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.battle_royale.battle_results.personal
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:16Z
+- Last researched (UTC): 2026-12-13T12:20:55Z
 - Symbols: 1
 - Resources: 0
 

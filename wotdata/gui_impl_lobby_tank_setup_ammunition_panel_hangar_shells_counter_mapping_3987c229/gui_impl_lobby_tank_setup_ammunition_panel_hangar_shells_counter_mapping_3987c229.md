@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.ammunition_panel.hangar_shells_counter_mapping
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:22Z
+- Last researched (UTC): 2026-12-13T12:24:45Z
 - Symbols: 3
 - Resources: 0
 

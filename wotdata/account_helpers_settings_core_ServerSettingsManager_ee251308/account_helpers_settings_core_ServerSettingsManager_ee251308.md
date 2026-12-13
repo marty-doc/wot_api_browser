@@ -2,7 +2,7 @@
 
 - Module: account_helpers.settings_core.ServerSettingsManager
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:09Z
+- Last researched (UTC): 2026-12-13T12:13:46Z
 - Symbols: 124
 - Resources: 0
 

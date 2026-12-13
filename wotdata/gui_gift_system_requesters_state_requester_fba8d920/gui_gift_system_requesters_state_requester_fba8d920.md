@@ -2,7 +2,7 @@
 
 - Module: gui.gift_system.requesters.state_requester
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:46:50Z
+- Last researched (UTC): 2026-12-13T12:20:22Z
 - Symbols: 53
 - Resources: 0
 

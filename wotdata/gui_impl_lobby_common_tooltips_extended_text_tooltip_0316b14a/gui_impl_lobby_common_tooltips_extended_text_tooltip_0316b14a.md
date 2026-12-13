@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.tooltips.extended_text_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:21Z
+- Last researched (UTC): 2026-12-13T12:23:27Z
 - Symbols: 32
 - Resources: 0
 

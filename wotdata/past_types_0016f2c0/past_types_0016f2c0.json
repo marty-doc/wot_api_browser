@@ -1,0 +1,343 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.types.basestring|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.types", 
+      "source_name": "past.types.basestring", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.types.dict|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.types", 
+      "source_name": "past.types.dict", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.types.long|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.types", 
+      "source_name": "past.types.long", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.types.str|INHERITS|__builtin__.basestring", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.types", 
+      "source_name": "past.types.str", 
+      "target_name": "__builtin__.basestring"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "past.types.unicode|INHERITS|__builtin__.basestring", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/past.types", 
+      "source_name": "past.types.unicode", 
+      "target_name": "__builtin__.basestring"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "past.types|IMPORTS|past.utils", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/past.types", 
+      "source_name": "past.types", 
+      "target_name": "past.utils"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "87b2e1bd4d61a99b583f42f5a87e7a9d056e147b", 
+      "source": {
+        "path": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 6 symbols and 6 relationships.", 
+      "timestamp_utc": "2026-12-13T12:35:11Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-13T12:35:11Z", 
+  "module": "past.types", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 6 runtime symbols and 6 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 15, 
+        "attribute_names": [
+          "basestring", 
+          "dict", 
+          "long", 
+          "str", 
+          "unicode", 
+          "utils"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.types", 
+      "kind": "module", 
+      "module": "past.types", 
+      "name": "past.types", 
+      "qualified_name": "past.types", 
+      "representation": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "past.types", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 2, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Type basestring cannot be instantiated; it is the base for str and unicode.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.types.basestring", 
+      "kind": "class", 
+      "module": "past.types", 
+      "name": "basestring", 
+      "qualified_name": "past.types.basestring", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.types", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 38, 
+        "attribute_names": [
+          "clear", 
+          "copy", 
+          "fromkeys", 
+          "get", 
+          "has_key", 
+          "items", 
+          "iteritems", 
+          "iterkeys", 
+          "itervalues", 
+          "keys", 
+          "pop", 
+          "popitem", 
+          "setdefault", 
+          "update", 
+          "values", 
+          "viewitems", 
+          "viewkeys", 
+          "viewvalues"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "dict() -> new empty dictionary\ndict(mapping) -> new dictionary initialized from a mapping object's\n    (key, value) pairs\ndict(iterable) -> new dictionary initialized as if via:\n    d = {}\n    for k, v in iterable:\n        d[k] = v\ndict(**kwargs) -> new dictionary initialized with the name=value pairs\n    in the keyword argument list.  For example:  dict(one=1, two=2)", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.types.dict", 
+      "kind": "class", 
+      "module": "past.types", 
+      "name": "dict", 
+      "qualified_name": "past.types.dict", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.types", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 57, 
+        "attribute_names": [
+          "bit_length", 
+          "conjugate", 
+          "denominator", 
+          "imag", 
+          "numerator", 
+          "real"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "long(x=0) -> long\nlong(x, base=10) -> long\n\nConvert a number or string to a long integer, or return 0L if no arguments\nare given.  If x is floating point, the conversion truncates towards zero.\n\nIf x is not a number or if base is given, then x must be a string or\nUnicode object representing an integer literal in the given base.  The\nliteral can be preceded by '+' or '-' and be surrounded by whitespace.\nThe base defaults to 10.  Valid bases are 0 and 2-36.  Base 0 means to\ninterpret the base from the string as an integer literal.\n>>> int('0b100', base=0)\n4L", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.types.long", 
+      "kind": "class", 
+      "module": "past.types", 
+      "name": "long", 
+      "qualified_name": "past.types.long", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.types", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 64, 
+        "attribute_names": [
+          "_formatter_field_name_split", 
+          "_formatter_parser", 
+          "capitalize", 
+          "center", 
+          "count", 
+          "decode", 
+          "encode", 
+          "endswith", 
+          "expandtabs", 
+          "find", 
+          "format", 
+          "index", 
+          "isalnum", 
+          "isalpha", 
+          "isdigit", 
+          "islower", 
+          "isspace", 
+          "istitle", 
+          "isupper", 
+          "join", 
+          "ljust", 
+          "lower", 
+          "lstrip", 
+          "partition", 
+          "replace", 
+          "rfind", 
+          "rindex", 
+          "rjust", 
+          "rpartition", 
+          "rsplit", 
+          "rstrip", 
+          "split", 
+          "splitlines", 
+          "startswith", 
+          "strip", 
+          "swapcase", 
+          "title", 
+          "translate", 
+          "upper", 
+          "zfill"
+        ], 
+        "bases": [
+          "__builtin__.basestring"
+        ]
+      }, 
+      "doc": "str(object='') -> string\n\nReturn a nice string representation of the object.\nIf the argument is a string, the return value is the same object.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.types.str", 
+      "kind": "class", 
+      "module": "past.types", 
+      "name": "str", 
+      "qualified_name": "past.types.str", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.types", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 66, 
+        "attribute_names": [
+          "_formatter_field_name_split", 
+          "_formatter_parser", 
+          "capitalize", 
+          "center", 
+          "count", 
+          "decode", 
+          "encode", 
+          "endswith", 
+          "expandtabs", 
+          "find", 
+          "format", 
+          "index", 
+          "isalnum", 
+          "isalpha", 
+          "isdecimal", 
+          "isdigit", 
+          "islower", 
+          "isnumeric", 
+          "isspace", 
+          "istitle", 
+          "isupper", 
+          "join", 
+          "ljust", 
+          "lower", 
+          "lstrip", 
+          "partition", 
+          "replace", 
+          "rfind", 
+          "rindex", 
+          "rjust", 
+          "rpartition", 
+          "rsplit", 
+          "rstrip", 
+          "split", 
+          "splitlines", 
+          "startswith", 
+          "strip", 
+          "swapcase", 
+          "title", 
+          "translate", 
+          "upper", 
+          "zfill"
+        ], 
+        "bases": [
+          "__builtin__.basestring"
+        ]
+      }, 
+      "doc": "unicode(object='') -> unicode object\nunicode(string[, encoding[, errors]]) -> unicode object\n\nCreate a new Unicode object from the given encoded string.\nencoding defaults to the current default string encoding.\nerrors can be 'strict', 'replace' or 'ignore' and defaults to 'strict'.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "past.types.unicode", 
+      "kind": "class", 
+      "module": "past.types", 
+      "name": "unicode", 
+      "qualified_name": "past.types.unicode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "past.types", 
+        "path": "scripts/common/site-packages/future-1.0.0/past/types/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "past.types runtime API", 
+  "unknowns": []
+}

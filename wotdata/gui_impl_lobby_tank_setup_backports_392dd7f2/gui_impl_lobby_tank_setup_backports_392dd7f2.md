@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.backports
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:47Z
+- Last researched (UTC): 2026-12-13T12:24:47Z
 - Symbols: 1
 - Resources: 0
 

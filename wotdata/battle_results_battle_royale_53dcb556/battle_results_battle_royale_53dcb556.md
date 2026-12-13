@@ -2,7 +2,7 @@
 
 - Module: battle_results.battle_royale
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:49Z
+- Last researched (UTC): 2026-12-13T12:14:33Z
 - Symbols: 10
 - Resources: 0
 

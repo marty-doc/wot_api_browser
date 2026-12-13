@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.challenges.views_helpers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:45Z
+- Last researched (UTC): 2026-12-13T12:23:20Z
 - Symbols: 90
 - Resources: 0
 

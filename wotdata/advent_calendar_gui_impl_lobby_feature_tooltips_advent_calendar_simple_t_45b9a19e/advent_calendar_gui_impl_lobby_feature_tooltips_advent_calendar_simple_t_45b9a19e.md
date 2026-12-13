@@ -2,7 +2,7 @@
 
 - Module: advent_calendar.gui.impl.lobby.feature.tooltips.advent_calendar_simple_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:20Z
+- Last researched (UTC): 2026-12-13T12:13:59Z
 - Symbols: 30
 - Resources: 0
 

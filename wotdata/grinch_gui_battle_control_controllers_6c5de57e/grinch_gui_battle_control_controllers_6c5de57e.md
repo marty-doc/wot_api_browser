@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.battle_control.controllers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:55Z
+- Last researched (UTC): 2026-12-13T12:18:30Z
 - Symbols: 1
 - Resources: 0
 
@@ -15,12 +15,11 @@
 
 Attributes JSON:
 {
-  "attribute_count": 16, 
+  "attribute_count": 15, 
   "attribute_names": [
     "callout_ctrl", 
     "equipment_ctrl", 
     "equipment_key_binder", 
-    "grinch_area_markers_controller", 
     "grinch_battle_sounds", 
     "hit_direction_control", 
     "ingame_help_ctrl", 
@@ -55,3 +54,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:55Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 9 relationships.
+- 2026-12-13T12:18:30Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 8 relationships.

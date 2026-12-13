@@ -2,7 +2,7 @@
 
 - Module: gui.clans.data_wrapper.clan_supply
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:42Z
+- Last researched (UTC): 2026-12-13T12:19:46Z
 - Symbols: 107
 - Resources: 0
 
@@ -379,13 +379,12 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 7, 
+  "attribute_count": 6, 
   "attribute_names": [
     "PROGRESSION_PROGRESS", 
     "PROGRESSION_SETTINGS", 
     "QUESTS_INFO", 
-    "QUESTS_INFO_POST", 
-    "_CONST_CONTAINER__keyByValue"
+    "QUESTS_INFO_POST"
   ], 
   "bases": [
     "shared_utils.CONST_CONTAINER"
@@ -1792,3 +1791,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:44:42Z | runtime_introspection | Read-only REPL inventory: 107 symbols and 104 relationships.
+- 2026-12-13T12:19:46Z | runtime_introspection | Read-only REPL inventory: 107 symbols and 104 relationships.

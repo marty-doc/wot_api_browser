@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.prb_control.entities.epic
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:50Z
+- Last researched (UTC): 2026-12-13T12:17:35Z
 - Symbols: 1
 - Resources: 0
 

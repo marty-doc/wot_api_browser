@@ -2,7 +2,7 @@
 
 - Module: Flock
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:29Z
+- Last researched (UTC): 2026-12-13T12:17:16Z
 - Symbols: 62
 - Resources: 0
 

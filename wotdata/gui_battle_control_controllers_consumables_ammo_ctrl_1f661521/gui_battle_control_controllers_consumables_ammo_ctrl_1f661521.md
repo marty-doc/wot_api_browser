@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.consumables.ammo_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:05Z
+- Last researched (UTC): 2026-12-13T12:19:14Z
 - Symbols: 334
 - Resources: 0
 
@@ -4143,7 +4143,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 17, 
+  "attribute_count": 13, 
   "attribute_names": [
     {
       "name": "reloadEffect", 
@@ -4190,24 +4190,8 @@ Attributes JSON:
       "type": "__builtin__.dict"
     }, 
     {
-      "name": "isTwinGun", 
-      "type": "__builtin__.bool"
-    }, 
-    {
-      "name": "isUnlimitedClip", 
-      "type": "__builtin__.bool"
-    }, 
-    {
       "name": "twinGunFactor", 
       "type": "__builtin__.float"
-    }, 
-    {
-      "name": "isDualGun", 
-      "type": "__builtin__.bool"
-    }, 
-    {
-      "name": "isMagazineClip", 
-      "type": "__builtin__.bool"
     }, 
     {
       "name": "autoShoot", 
@@ -5130,3 +5114,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:43:05Z | runtime_introspection | Read-only REPL inventory: 334 symbols and 322 relationships.
+- 2026-12-13T12:19:14Z | runtime_introspection | Read-only REPL inventory: 334 symbols and 322 relationships.

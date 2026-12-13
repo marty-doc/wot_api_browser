@@ -2,7 +2,7 @@
 
 - Module: advent_calendar_ho.gui.impl.lobby.feature.progression_reward_packers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:26Z
+- Last researched (UTC): 2026-12-13T12:14:04Z
 - Symbols: 23
 - Resources: 0
 

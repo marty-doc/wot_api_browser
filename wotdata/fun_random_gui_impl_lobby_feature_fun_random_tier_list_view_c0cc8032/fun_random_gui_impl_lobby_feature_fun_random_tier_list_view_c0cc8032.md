@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.lobby.feature.fun_random_tier_list_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:23Z
+- Last researched (UTC): 2026-12-13T12:18:03Z
 - Symbols: 122
 - Resources: 0
 

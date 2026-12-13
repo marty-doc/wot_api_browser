@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.common.settings_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:31Z
+- Last researched (UTC): 2026-12-13T12:21:31Z
 - Symbols: 43
 - Resources: 0
 

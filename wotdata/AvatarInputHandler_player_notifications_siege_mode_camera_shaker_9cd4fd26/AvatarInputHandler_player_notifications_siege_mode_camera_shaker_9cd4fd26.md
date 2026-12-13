@@ -2,7 +2,7 @@
 
 - Module: AvatarInputHandler.player_notifications.siege_mode.camera_shaker
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:39Z
+- Last researched (UTC): 2026-12-13T12:14:23Z
 - Symbols: 8
 - Resources: 0
 

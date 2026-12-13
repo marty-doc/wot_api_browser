@@ -2,7 +2,7 @@
 
 - Module: gui.impl.dialogs.sub_views.common.single_price
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:39Z
+- Last researched (UTC): 2026-12-13T12:20:38Z
 - Symbols: 57
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.epic_missions_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:06Z
+- Last researched (UTC): 2026-12-13T12:19:16Z
 - Symbols: 179
 - Resources: 0
 

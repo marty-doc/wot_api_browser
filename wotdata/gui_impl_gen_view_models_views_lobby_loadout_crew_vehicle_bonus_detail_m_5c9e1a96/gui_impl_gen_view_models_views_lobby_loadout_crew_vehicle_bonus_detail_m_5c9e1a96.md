@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.loadout.crew.vehicle_bonus_detail_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:35Z
+- Last researched (UTC): 2026-12-13T12:21:59Z
 - Symbols: 47
 - Resources: 0
 

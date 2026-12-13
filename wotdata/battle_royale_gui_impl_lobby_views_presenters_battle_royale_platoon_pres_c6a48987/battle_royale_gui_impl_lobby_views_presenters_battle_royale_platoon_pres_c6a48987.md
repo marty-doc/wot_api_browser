@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.presenters.battle_royale_platoon_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:07Z
+- Last researched (UTC): 2026-12-13T12:14:50Z
 - Symbols: 63
 - Resources: 0
 

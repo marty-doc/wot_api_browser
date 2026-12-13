@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.meta_view.pages.shop_page
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:03Z
+- Last researched (UTC): 2026-12-13T12:15:52Z
 - Symbols: 386
 - Resources: 0
 
@@ -5519,7 +5519,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -6134,3 +6134,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:39:03Z | runtime_introspection | Read-only REPL inventory: 386 symbols and 377 relationships.
+- 2026-12-13T12:15:52Z | runtime_introspection | Read-only REPL inventory: 386 symbols and 377 relationships.

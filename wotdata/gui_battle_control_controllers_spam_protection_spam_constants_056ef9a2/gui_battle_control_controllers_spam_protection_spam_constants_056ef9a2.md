@@ -2,7 +2,7 @@
 
 - Module: gui.battle_control.controllers.spam_protection.spam_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:13Z
+- Last researched (UTC): 2026-12-13T12:19:23Z
 - Symbols: 4
 - Resources: 0
 

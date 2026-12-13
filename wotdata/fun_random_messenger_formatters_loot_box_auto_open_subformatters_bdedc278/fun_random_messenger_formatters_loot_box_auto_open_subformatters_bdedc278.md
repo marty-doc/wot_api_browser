@@ -2,7 +2,7 @@
 
 - Module: fun_random.messenger.formatters.loot_box_auto_open_subformatters
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:33Z
+- Last researched (UTC): 2026-12-13T12:18:16Z
 - Symbols: 109
 - Resources: 0
 

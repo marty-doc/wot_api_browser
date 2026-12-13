@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.hangar.presenters.hangar_vehicle_params_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:09Z
+- Last researched (UTC): 2026-12-13T12:24:04Z
 - Symbols: 22
 - Resources: 0
 

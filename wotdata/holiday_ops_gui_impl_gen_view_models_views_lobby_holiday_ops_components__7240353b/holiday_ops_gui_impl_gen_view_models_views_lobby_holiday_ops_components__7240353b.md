@@ -1,0 +1,615 @@
+# holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model runtime API
+
+- Module: holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:31:37Z
+- Symbols: 44
+- Resources: 0
+
+## Runtime symbols
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "HoRewardsRendererModel", 
+    "HoWithRomanNumbersModel", 
+    "LevelRewardsGroupModel", 
+    "UserListModel"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 15, 
+  "attribute_names": [
+    "_initialize", 
+    "getIdx", 
+    "getIsCurrentLevel", 
+    "getIsLevelAchieved", 
+    "getLevelText", 
+    "getRewardsGroupType", 
+    "rewardsGroup", 
+    "setIdx", 
+    "setIsCurrentLevel", 
+    "setIsLevelAchieved", 
+    "setLevelText"
+  ], 
+  "bases": [
+    "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_with_roman_numbers_model.HoWithRomanNumbersModel"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getIdx
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getIsCurrentLevel
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getIsLevelAchieved
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getLevelText
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getRewardsGroupType
+
+- Kind: method
+- Signature: ()
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.rewardsGroup
+
+- Kind: property
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "has_deleter": false, 
+  "has_getter": true, 
+  "has_setter": false, 
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setIdx
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setIsCurrentLevel
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setIsLevelAchieved
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setLevelText
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_initialize", 
+    "getIsRomanNumbersAllowed", 
+    "setIsRomanNumbersAllowed"
+  ], 
+  "bases": [
+    "frameworks.wulf.view.view_model.ViewModel"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel.getIsRomanNumbersAllowed
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel.setIsRomanNumbersAllowed
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 7, 
+  "attribute_names": [
+    "_initialize", 
+    "getOverlayType", 
+    "setOverlayType"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.common.missions.bonuses.icon_bonus_model.IconBonusModel"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel.getOverlayType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel.setOverlayType
+
+- Kind: method
+- Signature: (self, value)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 41, 
+  "attribute_names": [
+    "_UserListModel__onItemClicked", 
+    "_UserListModel__onSelectionChanged", 
+    "_abc_cache", 
+    "_abc_generic_negative_cache", 
+    "_abc_generic_negative_cache_version", 
+    "_abc_registry", 
+    "_gorg", 
+    "_initialize", 
+    "addArray", 
+    "addBool", 
+    "addNumber", 
+    "addReal", 
+    "addSelectedIndex", 
+    "addString", 
+    "addViewModel", 
+    "clearItems", 
+    "findIndexes", 
+    "findItems", 
+    "getItem", 
+    "getItemsLength", 
+    "getSelectedItem", 
+    "getSelectedItems", 
+    "invalidate", 
+    "onUserItemClicked", 
+    "onUserSelectionChanged", 
+    "removeItemByIndex", 
+    "removeItemByIndexes", 
+    "removeSelectedIndexes", 
+    "reserve"
+  ], 
+  "bases": [
+    "gui.impl.gen.view_models.ui_kit.list_model.ListModel"
+  ]
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel._UserListModel__onItemClicked
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel._UserListModel__onSelectionChanged
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel._initialize
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addArray
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addBool
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addNumber
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addReal
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addSelectedIndex
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addString
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addViewModel
+
+- Kind: method
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.clearItems
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.findIndexes
+
+- Kind: method
+- Signature: (self, predicate)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.findItems
+
+- Kind: method
+- Signature: (self, predicate)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getItem
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getItemsLength
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getSelectedItem
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getSelectedItems
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.invalidate
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.removeItemByIndex
+
+- Kind: method
+- Signature: (self, index)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.removeItemByIndexes
+
+- Kind: method
+- Signature: (self, indexes)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.removeSelectedIndexes
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+### holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.reserve
+
+- Kind: method
+- Signature: (self, capacity)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel._initialize (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getIdx (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getIsCurrentLevel (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getIsLevelAchieved (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getLevelText (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.getRewardsGroupType (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setIdx (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setIsCurrentLevel (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setIsLevelAchieved (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.setLevelText (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — DECLARES_PROPERTY → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel.rewardsGroup (Runtime property descriptor)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoRewardsRendererModel — INHERITS → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_with_roman_numbers_model.HoWithRomanNumbersModel (Runtime class __bases__)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel._initialize (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel.getIsRomanNumbersAllowed (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel.setIsRomanNumbersAllowed (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.HoWithRomanNumbersModel — INHERITS → frameworks.wulf.view.view_model.ViewModel (Runtime class __bases__)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel._initialize (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel.getOverlayType (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel.setOverlayType (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.LevelRewardsGroupModel — INHERITS → gui.impl.gen.view_models.common.missions.bonuses.icon_bonus_model.IconBonusModel (Runtime class __bases__)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel._UserListModel__onItemClicked (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel._UserListModel__onSelectionChanged (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel._initialize (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addArray (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addBool (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addNumber (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addReal (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addSelectedIndex (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addString (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.addViewModel (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.clearItems (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.findIndexes (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.findItems (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getItem (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getItemsLength (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getSelectedItem (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.getSelectedItems (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.invalidate (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.removeItemByIndex (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.removeItemByIndexes (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.removeSelectedIndexes (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — DECLARES_METHOD → holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel.reserve (Runtime class dictionary)
+- holiday_ops.gui.impl.gen.view_models.views.lobby.holiday_ops.components.ho_rewards_renderer_model.UserListModel — INHERITS → gui.impl.gen.view_models.ui_kit.list_model.ListModel (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:31:37Z | runtime_introspection | Read-only REPL inventory: 44 symbols and 43 relationships.

@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.feature.sub_modes.base_sub_mode
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:07Z
+- Last researched (UTC): 2026-12-13T12:17:54Z
 - Symbols: 476
 - Resources: 0
 
@@ -2587,7 +2587,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 351, 
+  "attribute_count": 350, 
   "attribute_names": [
     "CAN_SELL_STATES", 
     "GROUP_STATES", 
@@ -6811,3 +6811,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:41:07Z | runtime_introspection | Read-only REPL inventory: 476 symbols and 480 relationships.
+- 2026-12-13T12:17:54Z | runtime_introspection | Read-only REPL inventory: 476 symbols and 480 relationships.

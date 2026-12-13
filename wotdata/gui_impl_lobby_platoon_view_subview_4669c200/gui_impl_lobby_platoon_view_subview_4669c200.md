@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.platoon.view.subview
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:43Z
+- Last researched (UTC): 2026-12-13T12:24:38Z
 - Symbols: 1
 - Resources: 0
 

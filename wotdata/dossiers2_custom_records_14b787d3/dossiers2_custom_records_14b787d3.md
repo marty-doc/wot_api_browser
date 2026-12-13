@@ -2,7 +2,7 @@
 
 - Module: dossiers2.custom.records
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:16Z
+- Last researched (UTC): 2026-12-13T12:17:04Z
 - Symbols: 3
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: _locale
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:57Z
+- Last researched (UTC): 2026-12-13T12:13:31Z
 - Symbols: 14
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.hangar_presets
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:40Z
+- Last researched (UTC): 2026-12-13T12:15:31Z
 - Symbols: 1
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: avatar_components.avatar_postmortem_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:33Z
+- Last researched (UTC): 2026-12-13T12:14:15Z
 - Symbols: 145
 - Resources: 0
 

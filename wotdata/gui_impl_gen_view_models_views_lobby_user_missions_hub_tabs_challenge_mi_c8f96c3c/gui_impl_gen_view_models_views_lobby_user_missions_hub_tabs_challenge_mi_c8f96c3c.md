@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.user_missions.hub.tabs.challenge_missions.challenge_quest_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:52:28Z
+- Last researched (UTC): 2026-12-13T12:22:43Z
 - Symbols: 112
 - Resources: 0
 

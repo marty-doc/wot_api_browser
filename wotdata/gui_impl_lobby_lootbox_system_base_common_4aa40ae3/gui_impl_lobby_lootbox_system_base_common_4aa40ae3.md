@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.lootbox_system.base.common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:26Z
+- Last researched (UTC): 2026-12-13T12:24:15Z
 - Symbols: 172
 - Resources: 0
 

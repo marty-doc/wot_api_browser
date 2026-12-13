@@ -2,7 +2,7 @@
 
 - Module: EntityVisualScriptRunner
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:23Z
+- Last researched (UTC): 2026-12-13T12:17:08Z
 - Symbols: 19
 - Resources: 0
 

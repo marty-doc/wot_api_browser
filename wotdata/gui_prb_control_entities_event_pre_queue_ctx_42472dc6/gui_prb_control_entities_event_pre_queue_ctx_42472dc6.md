@@ -1,0 +1,192 @@
+# gui.prb_control.entities.event.pre_queue.ctx runtime API
+
+- Module: gui.prb_control.entities.event.pre_queue.ctx
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-13T12:25:52Z
+- Symbols: 9
+- Resources: 0
+
+## Runtime symbols
+
+### gui.prb_control.entities.event.pre_queue.ctx
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 10, 
+  "attribute_names": [
+    "EventBattleQueueCtx", 
+    "QUEUE_TYPE", 
+    "QueueCtx", 
+    "ReprInjector"
+  ]
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.EventBattleQueueCtx
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 6, 
+  "attribute_names": [
+    "getVehicleInventoryID"
+  ], 
+  "bases": [
+    "gui.prb_control.entities.base.pre_queue.ctx.QueueCtx"
+  ]
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.EventBattleQueueCtx.getVehicleInventoryID
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.event.pre_queue.ctx.EventBattleQueueCtx"
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.QUEUE_TYPE
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 38, 
+  "attribute_names": [
+    "ALL", 
+    "BASE_ON_DEQUEUE", 
+    "BATTLE_ROYALE", 
+    "BATTLE_ROYALE_TOURNAMENT", 
+    "COMP7", 
+    "COMP7_LIGHT", 
+    "COMPANIES", 
+    "EPIC", 
+    "EVENT_BATTLES", 
+    "FALLOUT", 
+    "FALLOUT_CLASSIC", 
+    "FALLOUT_MULTITEAM", 
+    "FUN_RANDOM", 
+    "FUN_RANDOM_RANGE", 
+    "GRINCH", 
+    "LAST_STAND", 
+    "LAST_STAND_HARD", 
+    "LAST_STAND_MEDIUM", 
+    "MAPBOX", 
+    "MAPS_TRAINING", 
+    "RANDOMS", 
+    "RANDOM_NP2", 
+    "RANKED", 
+    "REMOVED", 
+    "RTS", 
+    "RTS_1x1", 
+    "RTS_BOOTCAMP", 
+    "SPEC_BATTLE", 
+    "STORY_MODE", 
+    "STRONGHOLD_UNITS", 
+    "TOURNAMENT_UNITS", 
+    "UNITS", 
+    "UNIT_ASSEMBLER", 
+    "UNKNOWN", 
+    "VOLUNTEERS", 
+    "WINBACK"
+  ], 
+  "bases": []
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.QueueCtx
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 3, 
+  "attribute_names": [
+    "getRequestType"
+  ], 
+  "bases": [
+    "gui.prb_control.entities.base.pre_queue.ctx._PreQueueRequestCtx"
+  ]
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.QueueCtx.getRequestType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.event.pre_queue.ctx.QueueCtx"
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.ReprInjector
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 6, 
+  "attribute_names": [
+    "simple", 
+    "withParent"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.ReprInjector.simple
+
+- Kind: method
+- Signature: (cls, *argNames)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.event.pre_queue.ctx.ReprInjector"
+}
+
+### gui.prb_control.entities.event.pre_queue.ctx.ReprInjector.withParent
+
+- Kind: method
+- Signature: (cls, *argNames)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.event.pre_queue.ctx.ReprInjector"
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.prb_control.entities.event.pre_queue.ctx.EventBattleQueueCtx — DECLARES_METHOD → gui.prb_control.entities.event.pre_queue.ctx.EventBattleQueueCtx.getVehicleInventoryID (Runtime class dictionary)
+- gui.prb_control.entities.event.pre_queue.ctx.EventBattleQueueCtx — INHERITS → gui.prb_control.entities.base.pre_queue.ctx.QueueCtx (Runtime class __bases__)
+- gui.prb_control.entities.event.pre_queue.ctx.QueueCtx — DECLARES_METHOD → gui.prb_control.entities.event.pre_queue.ctx.QueueCtx.getRequestType (Runtime class dictionary)
+- gui.prb_control.entities.event.pre_queue.ctx.QueueCtx — INHERITS → gui.prb_control.entities.base.pre_queue.ctx._PreQueueRequestCtx (Runtime class __bases__)
+- gui.prb_control.entities.event.pre_queue.ctx.ReprInjector — DECLARES_METHOD → gui.prb_control.entities.event.pre_queue.ctx.ReprInjector.simple (Runtime class dictionary)
+- gui.prb_control.entities.event.pre_queue.ctx.ReprInjector — DECLARES_METHOD → gui.prb_control.entities.event.pre_queue.ctx.ReprInjector.withParent (Runtime class dictionary)
+- gui.prb_control.entities.event.pre_queue.ctx.ReprInjector — INHERITS → __builtin__.object (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-13T12:25:52Z | runtime_introspection | Read-only REPL inventory: 9 symbols and 7 relationships.

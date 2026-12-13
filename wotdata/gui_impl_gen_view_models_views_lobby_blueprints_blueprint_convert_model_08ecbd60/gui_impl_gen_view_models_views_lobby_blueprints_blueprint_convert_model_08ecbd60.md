@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.blueprints.blueprint_convert_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:12Z
+- Last researched (UTC): 2026-12-13T12:21:22Z
 - Symbols: 83
 - Resources: 0
 

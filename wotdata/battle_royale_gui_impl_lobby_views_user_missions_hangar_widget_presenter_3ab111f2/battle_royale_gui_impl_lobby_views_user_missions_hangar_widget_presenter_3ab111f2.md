@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.impl.lobby.views.user_missions.hangar_widget.presenters.event_shop_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:08Z
+- Last researched (UTC): 2026-12-13T12:14:52Z
 - Symbols: 94
 - Resources: 0
 

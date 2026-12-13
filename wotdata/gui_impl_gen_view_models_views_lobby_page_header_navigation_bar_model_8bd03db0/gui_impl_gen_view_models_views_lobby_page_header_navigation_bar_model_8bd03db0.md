@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.page.header.navigation_bar_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:06Z
+- Last researched (UTC): 2026-12-13T12:22:11Z
 - Symbols: 84
 - Resources: 0
 

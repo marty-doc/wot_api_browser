@@ -2,7 +2,7 @@
 
 - Module: comp7_core.gui.battle_control.controllers.comp7_vehicle_ban_ctrl
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:21Z
+- Last researched (UTC): 2026-12-13T12:16:14Z
 - Symbols: 31
 - Resources: 0
 

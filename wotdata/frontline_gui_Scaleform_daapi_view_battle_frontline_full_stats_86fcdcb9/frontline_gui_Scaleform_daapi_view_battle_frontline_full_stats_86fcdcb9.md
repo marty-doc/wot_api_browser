@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.Scaleform.daapi.view.battle.frontline_full_stats
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:54Z
+- Last researched (UTC): 2026-12-13T12:17:40Z
 - Symbols: 48
 - Resources: 0
 

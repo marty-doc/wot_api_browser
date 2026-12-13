@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.Scaleform.daapi.view.meta.FrontlineCarouselFilterPopoverMeta
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:59Z
+- Last researched (UTC): 2026-12-13T12:17:45Z
 - Symbols: 14
 - Resources: 0
 

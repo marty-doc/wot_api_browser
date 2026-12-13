@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.impl.lobby.user_missions.hangar_widget.event_banners.comp7_ols_entry_point
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:09Z
+- Last researched (UTC): 2026-12-13T12:15:59Z
 - Symbols: 87
 - Resources: 0
 

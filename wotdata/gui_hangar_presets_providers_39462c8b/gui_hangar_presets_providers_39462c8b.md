@@ -2,7 +2,7 @@
 
 - Module: gui.hangar_presets.providers
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:21Z
+- Last researched (UTC): 2026-12-13T12:20:27Z
 - Symbols: 22
 - Resources: 0
 

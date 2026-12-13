@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.common.format_resource_string_arg_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:47:44Z
+- Last researched (UTC): 2026-12-13T12:20:42Z
 - Symbols: 45
 - Resources: 0
 

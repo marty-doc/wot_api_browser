@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.fading_cover_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:48:26Z
+- Last researched (UTC): 2026-12-13T12:21:01Z
 - Symbols: 49
 - Resources: 0
 

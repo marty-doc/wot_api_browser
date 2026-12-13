@@ -2,7 +2,7 @@
 
 - Module: comp7.gui.prb_control.entities.squad.entity
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:11Z
+- Last researched (UTC): 2026-12-13T12:16:02Z
 - Symbols: 170
 - Resources: 0
 
@@ -2251,7 +2251,7 @@ Attributes JSON:
     }, 
     {
       "name": "_CurrentPreviewVehicle__vehAppearance", 
-      "type": "CurrentVehicle._RegularPreviewAppearance"
+      "type": "__builtin__.NoneType"
     }, 
     {
       "name": "onVehicleUnlocked", 
@@ -2521,3 +2521,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:39:11Z | runtime_introspection | Read-only REPL inventory: 170 symbols and 174 relationships.
+- 2026-12-13T12:16:02Z | runtime_introspection | Read-only REPL inventory: 170 symbols and 174 relationships.

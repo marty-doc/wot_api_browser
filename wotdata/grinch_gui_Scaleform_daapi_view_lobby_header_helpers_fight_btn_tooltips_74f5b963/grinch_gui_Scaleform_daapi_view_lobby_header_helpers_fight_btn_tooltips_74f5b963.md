@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.Scaleform.daapi.view.lobby.header.helpers.fight_btn_tooltips
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:13Z
+- Last researched (UTC): 2026-12-13T12:18:44Z
 - Symbols: 6
 - Resources: 0
 

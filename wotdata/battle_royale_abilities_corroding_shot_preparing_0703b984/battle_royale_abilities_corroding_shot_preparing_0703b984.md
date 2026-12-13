@@ -2,7 +2,7 @@
 
 - Module: battle_royale.abilities.corroding_shot_preparing
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:49Z
+- Last researched (UTC): 2026-12-13T12:14:34Z
 - Symbols: 59
 - Resources: 0
 

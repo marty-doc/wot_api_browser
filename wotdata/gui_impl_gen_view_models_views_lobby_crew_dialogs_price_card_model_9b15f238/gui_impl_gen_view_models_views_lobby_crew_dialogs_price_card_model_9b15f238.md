@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.crew.dialogs.price_card_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:49:44Z
+- Last researched (UTC): 2026-12-13T12:21:36Z
 - Symbols: 132
 - Resources: 0
 

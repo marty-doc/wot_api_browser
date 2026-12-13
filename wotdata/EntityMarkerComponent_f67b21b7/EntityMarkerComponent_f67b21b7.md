@@ -2,7 +2,7 @@
 
 - Module: EntityMarkerComponent
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:22Z
+- Last researched (UTC): 2026-12-13T12:17:08Z
 - Symbols: 57
 - Resources: 0
 

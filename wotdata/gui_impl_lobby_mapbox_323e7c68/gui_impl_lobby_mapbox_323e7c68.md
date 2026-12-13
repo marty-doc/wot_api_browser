@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.mapbox
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:40Z
+- Last researched (UTC): 2026-12-13T12:24:17Z
 - Symbols: 1
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.prb_control.entities.squad.vehicles_watcher
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:09Z
+- Last researched (UTC): 2026-12-13T12:18:41Z
 - Symbols: 63
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.ranked.ranked_qualification_rewards_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:51:45Z
+- Last researched (UTC): 2026-12-13T12:22:27Z
 - Symbols: 79
 - Resources: 0
 

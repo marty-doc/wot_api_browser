@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.lobby.tooltips.carousel_vehicle_tooltip
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:49Z
+- Last researched (UTC): 2026-12-13T12:17:34Z
 - Symbols: 18
 - Resources: 0
 

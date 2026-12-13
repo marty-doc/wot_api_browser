@@ -2,7 +2,7 @@
 
 - Module: decimal
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:09Z
+- Last researched (UTC): 2026-12-13T12:16:57Z
 - Symbols: 229
 - Resources: 0
 
@@ -2909,7 +2909,7 @@ Attributes JSON:
 ### decimal.getcontext
 
 - Kind: function
-- Signature: (_local=<thread._local object at 0x0000000045D589A8>)
+- Signature: (_local=<thread._local object at 0x0000000045DE1A68>)
 - Evidence: RUNTIME_INTROSPECTION
 
 Attributes JSON:
@@ -3152,3 +3152,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T22:40:09Z | runtime_introspection | Read-only REPL inventory: 229 symbols and 199 relationships.
+- 2026-12-13T12:16:57Z | runtime_introspection | Read-only REPL inventory: 229 symbols and 199 relationships.

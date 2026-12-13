@@ -2,7 +2,7 @@
 
 - Module: comp7.arena_components.comp7_equipment_component
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:37Z
+- Last researched (UTC): 2026-12-13T12:15:27Z
 - Symbols: 73
 - Resources: 0
 

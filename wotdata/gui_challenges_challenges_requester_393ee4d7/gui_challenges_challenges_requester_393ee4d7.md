@@ -2,7 +2,7 @@
 
 - Module: gui.challenges.challenges_requester
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:44:31Z
+- Last researched (UTC): 2026-12-13T12:19:43Z
 - Symbols: 13
 - Resources: 0
 

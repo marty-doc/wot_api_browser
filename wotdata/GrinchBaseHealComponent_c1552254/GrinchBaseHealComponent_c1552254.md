@@ -2,7 +2,7 @@
 
 - Module: GrinchBaseHealComponent
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:29Z
+- Last researched (UTC): 2026-12-13T12:18:59Z
 - Symbols: 11
 - Resources: 0
 

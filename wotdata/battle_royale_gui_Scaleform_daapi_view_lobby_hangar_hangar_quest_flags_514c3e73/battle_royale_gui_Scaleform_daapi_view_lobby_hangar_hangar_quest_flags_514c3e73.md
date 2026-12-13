@@ -2,7 +2,7 @@
 
 - Module: battle_royale.gui.Scaleform.daapi.view.lobby.hangar.hangar_quest_flags
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:12Z
+- Last researched (UTC): 2026-12-13T12:14:58Z
 - Symbols: 60
 - Resources: 0
 

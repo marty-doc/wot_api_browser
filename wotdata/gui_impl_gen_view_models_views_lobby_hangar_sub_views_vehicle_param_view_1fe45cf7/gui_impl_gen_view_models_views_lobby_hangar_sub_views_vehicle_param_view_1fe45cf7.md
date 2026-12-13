@@ -2,7 +2,7 @@
 
 - Module: gui.impl.gen.view_models.views.lobby.hangar.sub_views.vehicle_param_view_model
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:50:27Z
+- Last researched (UTC): 2026-12-13T12:21:55Z
 - Symbols: 19
 - Resources: 0
 

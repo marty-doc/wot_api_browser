@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_pass.battle_pass_buy_levels_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:53:59Z
+- Last researched (UTC): 2026-12-13T12:23:07Z
 - Symbols: 209
 - Resources: 0
 

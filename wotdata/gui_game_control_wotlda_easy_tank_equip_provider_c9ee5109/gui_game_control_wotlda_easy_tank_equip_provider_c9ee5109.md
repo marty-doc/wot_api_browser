@@ -2,7 +2,7 @@
 
 - Module: gui.game_control.wotlda.easy_tank_equip_provider
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:45:58Z
+- Last researched (UTC): 2026-12-13T12:20:15Z
 - Symbols: 33
 - Resources: 0
 

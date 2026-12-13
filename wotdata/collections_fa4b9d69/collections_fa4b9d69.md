@@ -2,7 +2,7 @@
 
 - Module: collections
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:36:49Z
+- Last researched (UTC): 2026-12-13T12:13:20Z
 - Symbols: 84
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.pet_system.event_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:01:12Z
+- Last researched (UTC): 2026-12-13T12:24:34Z
 - Symbols: 181
 - Resources: 0
 
@@ -333,7 +333,7 @@ Attributes JSON:
 
 Attributes JSON:
 {
-  "attribute_count": 21, 
+  "attribute_count": 20, 
   "attribute_names": [
     "GOODIES", 
     "_GoodiesBonus__getCommonAwardsVOs", 
@@ -2556,3 +2556,4 @@ No separate findings recorded yet.
 ## Evidence
 
 - 2026-12-12T23:01:12Z | runtime_introspection | Read-only REPL inventory: 181 symbols and 182 relationships.
+- 2026-12-13T12:24:34Z | runtime_introspection | Read-only REPL inventory: 181 symbols and 182 relationships.

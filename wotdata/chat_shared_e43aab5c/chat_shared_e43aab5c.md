@@ -2,7 +2,7 @@
 
 - Module: chat_shared
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:38:32Z
+- Last researched (UTC): 2026-12-13T12:15:21Z
 - Symbols: 182
 - Resources: 0
 

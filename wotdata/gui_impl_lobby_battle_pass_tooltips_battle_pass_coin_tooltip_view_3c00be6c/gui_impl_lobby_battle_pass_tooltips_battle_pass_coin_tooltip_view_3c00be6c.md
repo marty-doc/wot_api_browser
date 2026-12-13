@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_pass.tooltips.battle_pass_coin_tooltip_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:01Z
+- Last researched (UTC): 2026-12-13T12:23:10Z
 - Symbols: 27
 - Resources: 0
 

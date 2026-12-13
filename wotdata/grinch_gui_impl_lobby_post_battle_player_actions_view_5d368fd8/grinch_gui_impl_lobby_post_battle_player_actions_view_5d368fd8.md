@@ -2,7 +2,7 @@
 
 - Module: grinch.gui.impl.lobby.post_battle.player_actions_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:07Z
+- Last researched (UTC): 2026-12-13T12:18:39Z
 - Symbols: 170
 - Resources: 0
 

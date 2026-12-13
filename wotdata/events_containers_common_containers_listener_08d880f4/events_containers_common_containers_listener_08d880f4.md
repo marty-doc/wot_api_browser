@@ -2,7 +2,7 @@
 
 - Module: events_containers.common.containers.listener
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:25Z
+- Last researched (UTC): 2026-12-13T12:17:11Z
 - Symbols: 14
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: auto_shoot_guns.auto_shoot_guns_common
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:37:32Z
+- Last researched (UTC): 2026-12-13T12:14:13Z
 - Symbols: 13
 - Resources: 0
 

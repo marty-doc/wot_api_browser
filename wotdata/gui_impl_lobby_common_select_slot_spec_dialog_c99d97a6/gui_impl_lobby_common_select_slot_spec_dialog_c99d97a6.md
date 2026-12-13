@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.select_slot_spec_dialog
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:18Z
+- Last researched (UTC): 2026-12-13T12:23:26Z
 - Symbols: 186
 - Resources: 0
 

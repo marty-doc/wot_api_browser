@@ -2,7 +2,7 @@
 
 - Module: GrinchPersonality
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:42:31Z
+- Last researched (UTC): 2026-12-13T12:19:01Z
 - Symbols: 144
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: fun_random.gui.impl.gen.view_models.views.lobby
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:41:11Z
+- Last researched (UTC): 2026-12-13T12:17:58Z
 - Symbols: 1
 - Resources: 0
 

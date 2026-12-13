@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.Scaleform.genConsts.TOOLTIPS_CONSTANTS
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:52Z
+- Last researched (UTC): 2026-12-13T12:16:43Z
 - Symbols: 2
 - Resources: 0
 

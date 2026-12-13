@@ -2,7 +2,7 @@
 
 - Module: frontline.gui.impl.lobby.tank_setup
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:40:48Z
+- Last researched (UTC): 2026-12-13T12:17:33Z
 - Symbols: 1
 - Resources: 0
 

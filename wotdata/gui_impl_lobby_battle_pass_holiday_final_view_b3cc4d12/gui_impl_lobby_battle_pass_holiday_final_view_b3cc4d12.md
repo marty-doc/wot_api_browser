@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.battle_pass.holiday_final_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:54:00Z
+- Last researched (UTC): 2026-12-13T12:23:08Z
 - Symbols: 205
 - Resources: 0
 

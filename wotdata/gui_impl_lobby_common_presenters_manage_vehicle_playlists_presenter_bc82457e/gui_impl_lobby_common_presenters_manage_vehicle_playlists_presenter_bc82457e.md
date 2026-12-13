@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.common.presenters.manage_vehicle_playlists_presenter
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:55:16Z
+- Last researched (UTC): 2026-12-13T12:23:26Z
 - Symbols: 63
 - Resources: 0
 

@@ -2,7 +2,7 @@
 
 - Module: gui.battle_hints.battle_hints_overlap_controller
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:43:19Z
+- Last researched (UTC): 2026-12-13T12:19:29Z
 - Symbols: 139
 - Resources: 0
 

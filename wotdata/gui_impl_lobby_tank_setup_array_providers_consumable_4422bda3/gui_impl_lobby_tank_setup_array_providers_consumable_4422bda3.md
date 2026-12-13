@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.tank_setup.array_providers.consumable
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:38Z
+- Last researched (UTC): 2026-12-13T12:24:46Z
 - Symbols: 52
 - Resources: 0
 

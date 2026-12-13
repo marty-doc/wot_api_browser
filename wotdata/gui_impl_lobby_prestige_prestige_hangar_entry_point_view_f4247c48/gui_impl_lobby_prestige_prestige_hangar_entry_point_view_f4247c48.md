@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.prestige.prestige_hangar_entry_point_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:02:06Z
+- Last researched (UTC): 2026-12-13T12:24:40Z
 - Symbols: 86
 - Resources: 0
 

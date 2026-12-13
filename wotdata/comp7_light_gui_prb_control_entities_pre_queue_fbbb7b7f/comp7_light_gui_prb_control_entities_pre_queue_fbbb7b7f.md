@@ -2,7 +2,7 @@
 
 - Module: comp7_light.gui.prb_control.entities.pre_queue
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:48Z
+- Last researched (UTC): 2026-12-13T12:16:39Z
 - Symbols: 1
 - Resources: 0
 

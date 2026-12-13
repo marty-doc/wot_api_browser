@@ -2,7 +2,7 @@
 
 - Module: comp7.skeletons.gui.game_control
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:39:18Z
+- Last researched (UTC): 2026-12-13T12:16:11Z
 - Symbols: 22
 - Resources: 0
 

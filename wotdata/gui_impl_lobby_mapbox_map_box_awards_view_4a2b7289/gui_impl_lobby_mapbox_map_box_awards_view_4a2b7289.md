@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.mapbox.map_box_awards_view
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T22:59:44Z
+- Last researched (UTC): 2026-12-13T12:24:17Z
 - Symbols: 44
 - Resources: 0
 

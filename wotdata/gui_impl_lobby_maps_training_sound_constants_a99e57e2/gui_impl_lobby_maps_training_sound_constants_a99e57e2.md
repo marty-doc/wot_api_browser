@@ -2,7 +2,7 @@
 
 - Module: gui.impl.lobby.maps_training.sound_constants
 - Status: runtime_inspected
-- Last researched (UTC): 2026-12-12T23:00:09Z
+- Last researched (UTC): 2026-12-13T12:24:20Z
 - Symbols: 25
 - Resources: 0
 
