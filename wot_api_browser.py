@@ -1291,7 +1291,7 @@ class WoTApiBrowser(object):
             client_frame, text=u'View res map', command=self.show_client_maps,
             state=tk.DISABLED)
         self.view_res_map_button.pack(side=tk.LEFT, padx=2)
-        self.export_scripts_button = ttk.Button(client_frame, text=u'Export .py to project res', command=self.export_python_scripts, state=tk.DISABLED)
+        self.export_scripts_button = ttk.Button(client_frame, text=u'Export Python to project res', command=self.export_python_scripts, state=tk.DISABLED)
         self.export_scripts_button.pack(side=tk.LEFT, padx=2)
         python_frame = ttk.LabelFrame(self.root, text=u'Python 2.7', padding=5)
         python_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
@@ -1678,7 +1678,7 @@ class WoTApiBrowser(object):
             self.settings.client_root = os.path.dirname(os.path.normpath(selected))
             self.settings.res_root = selected
             self.settings.save()
-            self.status_var.set(u'Game res source saved. Run Scan res, then export .py scripts into the project res folder.')
+            self.status_var.set(u'Game res source saved. Run Scan res, then export .py/.pyc files into the project res folder.')
 
     def start_client_map_scan(self):
         if self.client_map_active or self.resource_export_active:
@@ -2271,12 +2271,13 @@ class WoTApiBrowser(object):
             return
         python_sources = 0
         for current, _dirs, names in os.walk(RES_DIR):
-            python_sources += sum(1 for name in names if name.lower().endswith('.py'))
+            python_sources += sum(1 for name in names
+                                  if name.lower().endswith(('.py', '.pyc', '.pkg')))
         if not python_sources:
             tkMessageBox.showwarning(
                 APP_TITLE,
                 u'No .py scripts were found in the project-local wot_api_browser\\res folder. '
-                u'Select the original Game res folder, run Scan res, then click Export .py to project res.')
+                u'Select the original Game res folder, run Scan res, then click Export Python to project res.')
             return
         if scan_static_scripts is None:
             tkMessageBox.showerror(APP_TITLE,
@@ -2533,10 +2534,10 @@ class WoTApiBrowser(object):
                     result, error = item[1], to_unicode(item[2])
                     if result is not None:
                         self.status_var.set(
-                            u'Python export completed: %d copied, %d replaced, %d errors.' % (
+                            u'Python source/bytecode export completed: %d copied, %d replaced, %d errors.' % (
                                 result.get('copied', 0), result.get('replaced', 0),
                                 result.get('errors', 0)))
-                        self.scan_stage_var.set(u'Python script export completed')
+                        self.scan_stage_var.set(u'Python source/bytecode export completed')
                         self.scan_detail_var.set(
                             u'Project-local res now contains exported .py/.pyc files. Press Scan to analyze them.')
                         log_message(u'PYTHON_SCRIPT_EXPORT: %s' % to_unicode(result))
@@ -2555,7 +2556,7 @@ class WoTApiBrowser(object):
                     final_status = item[1] if len(item) > 1 else 'complete'
                     self.progress_var.set('')
                     if final_status == 'awaiting_repl':
-                        self.status_var.set(u'Static .py analysis completed; REPL research is waiting.')
+                        self.status_var.set(u'Static Python source/bytecode analysis completed; REPL research is waiting.')
                         self.scan_stage_var.set(u'Static analysis completed')
                         self.scan_detail_var.set(u'Connect to the running WoT client through REPL, then press Scan to continue with runtime research.')
                     elif final_status == 'paused':
