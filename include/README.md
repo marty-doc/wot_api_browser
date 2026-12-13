@@ -44,14 +44,11 @@ The selected **Game res folder** is the original client `res` directory and is a
 
 The **Full Scan** and **Scan** buttons use a strictly sequential top-down research plan: live runtime baseline, native engine API, VFS inventory, project-local Python implementation, network contracts/resource details, cross-layer references and reviewed signature probes. A later phase does not start until its prerequisite phase has completed. **Full Scan** re-examines all source and resource candidates but merges knowledge; it never deletes existing findings.
 
-1. **Static Python research** reads loose `.py` and `.pyc` files recursively from
-   the project-local `../res/` directory (`wot_api_browser\\res`), plus `.py`
-   and `.pyc` members of `.pkg` ZIP archives. Source is parsed and supported
-   Python 2.7 bytecode is decompiled only from TEMP copies. Client scripts are
-   never imported, evaluated or executed.
-2. **Runtime REPL research** starts after static analysis when the REPL is connected. If it is not connected, mapped offline resource research can still run before the browser waits for the REPL. It inspects the already-running client using one serialized, read-only REPL
-   session. Runtime findings are merged with static findings while retaining
-   their separate evidence provenance.
+1. **Runtime baseline and native API discovery** start first and require the existing REPL connection. The scanner inventories the current Python runtime, loaded modules, native engine modules and their metadata without importing unloaded modules or invoking arbitrary callables.
+2. **VFS inventory** follows native discovery and recursively enumerates reachable virtual roots/directories through the serialized read-only REPL. The client-root `mods/` and `res_mods/` trees remain excluded.
+3. **Static Python research** then reads the exported `wot_api_browser\\res\\scripts` tree first, followed by all other loose `.py`/`.pyc` files under project-local `res/` and Python members of `.pkg` archives. Source is parsed and supported Python 2.7 bytecode is decompiled only from TEMP copies. Client scripts are never imported, evaluated or executed.
+4. **Network contracts and resource research** process `.def`, `entities.xml`, XML/DataSection and supported binary resource families from a current **Scan res** map. Python source/bytecode remains in the static-analysis layer.
+5. **Cross-layer and signature work** links static/runtime/resource provenance and performs only the reviewed read-only native signature probes described below.
 
 - **Full Scan** re-analyzes every discovered `.py`/`.pyc` file and Python member
   of `.pkg` archives under project-local `res/`, even when its hash and prior
@@ -95,21 +92,22 @@ artifacts and VFS directory observations register their canonical artifact
 paths in the appropriate topic. The browser's knowledge tree exposes these
 domain folders.
 
-The hierarchy is intentionally distinct from execution order. Static Python
-analysis remains an offline prerequisite before deep REPL research; the
-taxonomy itself guides coverage from process/runtime and engine architecture
-down to individual symbols and behavior.
+The hierarchy is the stable knowledge layout; the ordered execution plan is stored in `wotdata/_index/research_plan.json`. The scan begins with the live runtime/native/VFS layers and only then analyzes `res/scripts`, contracts and resource contents. Empty topics remain explicit coverage gaps.
 
 ### Signature and traceback research
 
 Python function signatures are collected from Python 2.7 `func_code` metadata
 when available, with defaults and varargs distinguished. Native C/C++ signatures
-are first taken from docstrings and binding metadata. A Boost.Python
-`TypeError` may expose overload signatures when argument binding rejects a
-call. Such probes are never run across arbitrary APIs: an incomplete call is
-allowed only for a separately reviewed, explicitly read-only target whose
-binding failure is known to happen before native code executes. Otherwise the
-candidate remains an unresolved task.
+are first taken from docstrings and binding metadata. After runtime, VFS, source
+and resource phases, the scanner may issue a zero-argument call only to this
+explicit read-only allowlist: `ResMgr.isFile`, `ResMgr.isDir`,
+`ResMgr.openSection`, `ResMgr.resolveToAbsolutePath`, `BigWorld.isKeyDown`,
+`BigWorld.wg_getHardPointMatrix`, `BigWorld.wg_collideSegment` and
+`BigWorld.getGraphicsSetting`. Targets must already be loaded native
+callables; Python functions, methods and constructors are skipped. No dummy
+argument values are supplied. A binding-level `TypeError` may expose arity,
+accepted types or Boost.Python overload signatures. Generic exceptions are not
+accepted as signatures.
 
 Traceback records retain exception type/message and stack file/line/function
 metadata. Frame locals are not dumped wholesale: only approved non-sensitive
