@@ -634,7 +634,7 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                     if callable(save_contract):
                         try:
                             contract_artifact = os.path.relpath(
-                                output_path, wotdata_root).replace('\\\\', '/')
+                                output_path, wotdata_root).replace('\\', '/')
                             save_contract(source_rel, contract_analysis,
                                           contract_artifact, digest)
                         except Exception:
