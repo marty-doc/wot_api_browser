@@ -20,7 +20,7 @@ def run():
     </root>'''
     parsed = analyze_entity_definition(definition, 'scripts/entity_defs/Vehicle.def')
     assert parsed['parse_status'] == 'parsed', parsed
-    assert parsed['parser_version'] == 2, parsed
+    assert parsed['parser_version'] == 3, parsed
     assert len(parsed['structure_index']) >= 10, parsed
     try:
         _unicode_type = unicode
