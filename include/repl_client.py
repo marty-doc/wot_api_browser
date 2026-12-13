@@ -200,7 +200,7 @@ class REPLClient(object):
                         raise ValueError('REPL command exceeds the 1 MiB server limit.')
                     self.sequence += 1
                     sequence = self.sequence
-                    header = 'COMMAND %d %d\\n' % (sequence, len(payload))
+                    header = 'COMMAND %d %d\n' % (sequence, len(payload))
                     self.sock.sendall(header.encode('ascii') + payload)
                     sequences.append(sequence)
 
