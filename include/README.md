@@ -196,3 +196,12 @@ Structured results are stored in the `NetworkContracts` knowledge record (with J
 The client resource inventory is stored as compact JSONL shards. Each shard is rotated before it would exceed 80 MiB (MAX_JSONL_SHARD_BYTES). The client_map_manifest.json file lists every local_maps and virtual_maps part, byte sizes, record counts, and the shard limit. The legacy singular local_map and virtual_map fields point to the first shard for compatibility.
 
 Readers for the logical resource tree and file-type catalog process every listed shard sequentially. Paused scans retain .building shards and the checkpoint lists all parts so a later scan can resume. JSONL rows use compact separators and omit duplicate path/extension fields where the path itself is sufficient. Package members remain separate occurrences when they exist in different PKG archives.
+
+
+### Complete runtime VFS discovery
+
+- VFS discovery is inventory-only: one `ResMgr.readDirectory` request per REPL round trip. Requests are not pipelined into the game client.
+- The VFS queue is checkpointed every 10 completed directories. A disconnect preserves completed paths and pending work for **Scan**.
+- The root is discovered dynamically, with known-root fallbacks. Client-root `mods/` and `res_mods/` paths are excluded before queueing and before persistence.
+- `.py`, `.pyc`, `.pyd`, `.dll`, `.so` and `.dylib` paths are recorded as `DISCOVERED_PATH_ONLY` module candidates, not as proof that a module is loaded or importable.
+- Detailed resource decoding is deferred to the separate resource pipeline; VFS enumeration does not open every resource as a DataSection.
