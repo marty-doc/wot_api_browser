@@ -115,12 +115,16 @@ def main():
             unsafe_rejected = True
         assert unsafe_rejected, 'Resource pipeline must reject TEMP inside the original client.'
 
+        project_res = os.path.join(base, 'project_res')
+        os.makedirs(project_res)
         result = run_resource_pipeline(
             client, maps, temp_root, wotdata, include_dir, store,
-            sys.executable)
+            sys.executable, project_res_root=project_res)
         assert result['status'] in ('complete', 'complete_with_warnings'), result
         assert result['processed'] == 7, result
         assert result['pending'] == 0, result
+        assert os.path.isfile(os.path.join(project_res, 'loose', 'Vehicle.def'))
+        assert os.path.isfile(os.path.join(project_res, 'loose', 'entities.xml'))
         catalog_path = os.path.join(wotdata, 'Models', 'catalog.json')
         assert os.path.isfile(catalog_path), catalog_path
         with open(catalog_path, 'rb') as catalog_stream:
