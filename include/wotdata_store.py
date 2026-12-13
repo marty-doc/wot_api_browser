@@ -1057,7 +1057,7 @@ class WotDataStore(object):
                 })
             data['title'] = 'Native API signature evidence'
             data['status'] = ('needs_review' if
-                item.get('verification_status') == 'SIGNATURE_CANDIDATE'
+                item.get('verification_status') in ('SIGNATURE_CANDIDATE', 'UNKNOWN')
                 else 'inspected')
             data['last_researched_utc'] = _now()
             data['summary'] = 'Bounded signature metadata and read-only TypeError probe observations.'
