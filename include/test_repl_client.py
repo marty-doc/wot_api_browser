@@ -107,10 +107,24 @@ def run():
     # with the same Python 2.7 interpreter used by the game/browser.
     inventory_source = inspect.getsource(wot_api_browser.LiveScanner._get_module_inventory)
     assert inventory_source.index('if len(_rows) >= _limit:') < inventory_source.index('_rows.append({')
+    assert 'if _module is None:' in inventory_source
+    assert "'none_module_entries': int(none_module_entries or 0)" in inspect.getsource(
+        wot_api_browser.LiveScanner._save_core_discovery)
 
     scanner = wot_api_browser.LiveScanner(
         None, None, threading.Event(), wot_api_browser.Queue.Queue(),
         wotdata_store=object())
+    captured = {}
+    def capture_inventory(source):
+        captured['source'] = source
+        return {'modules': [], 'truncated': False, 'none_module_entries': 7}
+    scanner._remote_exec = capture_inventory
+    inventory = scanner._get_module_inventory()
+    assert inventory.get('none_module_entries') == 7
+    assert 'if _module is None:' in captured['source']
+    assert '_none_count += 1' in captured['source']
+    assert compile(captured['source'], '<module-inventory-script>', 'exec')
+
     module_script = scanner._build_module_scan_script(['BigWorld', 'ResMgr'])
     assert '_instance_attr_names = []' in module_script
     assert 'if len(_instance_attr_names) >= 100:' in module_script
