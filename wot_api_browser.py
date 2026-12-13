@@ -626,10 +626,10 @@ class LiveScanner(threading.Thread):
         raise ValueError('REPL did not return valid JSON: %s' % text[:500])
 
     def _get_module_inventory(self):
-        script = '\nimport sys, types, json\n_core_imports = %s\nfor _core_name in _core_imports:\n    try:\n        __import__(_core_name)\n    except Exception:\n        pass\n_rows = []\n_seen = set()\n_truncated = False\n_prefixes = %s\n_limit = %d\nfor _name, _module in list(sys.modules.items()):\n    try:\n        if isinstance(_name, unicode):\n            _name = _name.encode("utf-8", "replace")\n        else:\n            _name = str(_name)\n    except Exception:\n        continue\n    if not _name or _name in _seen:\n        continue\n    _seen.add(_name)\n    try:\n        _path = getattr(_module, "__file__", "") or ""\n    except Exception:\n        _path = ""\n    try:\n        if isinstance(_path, unicode):\n            _path_text = _path.encode("utf-8", "replace")\n        else:\n            _path_text = str(_path)\n    except Exception:\n        _path_text = ""\n    _lower_path = _path_text.lower()\n    _lower_name = _name.lower()\n    _game = (\n        "scripts" in _lower_path or\n        "res/scripts" in _lower_path or\n        any(_lower_name == p or _lower_name.startswith(p + ".") or\n            _lower_name.startswith(p + "_") for p in _prefixes) or\n        _lower_name in ("bigworld", "resmgr", "math", "keys", "gui")\n    )\n    if _limit and len(_rows) >= _limit:\n        _truncated = True\n        break\n    _rows.append({\n        "name": _name,\n        "path": _path_text[:1000],\n        "game": bool(_game)\n    })\n_rows.sort(key=lambda x: x["name"].lower())\nprint(json.dumps({\n    "modules": _rows,\n    "truncated": _truncated\n}, ensure_ascii=True))\n' % (repr(['__builtin__', 'exceptions', 'gc', 'inspect', 'operator', 'collections', 'weakref', 'copy', 'math', 'struct', 'itertools', 'functools', 'thread', 'threading', 'Queue', 'marshal', 'imp', 'array', 'StringIO', 'cStringIO', 'time', 'datetime', 're', 'os', 'io', 'logging', 'traceback']), repr(list(self.GAME_MODULE_PREFIXES)), int(MAX_REPL_MODULES))
+        script = '\nimport sys, types, json\n_none_count = 0\n_core_imports = %s\nfor _core_name in _core_imports:\n    try:\n        __import__(_core_name)\n    except Exception:\n        pass\n_rows = []\n_seen = set()\n_truncated = False\n_prefixes = %s\n_limit = %d\nfor _name, _module in list(sys.modules.items()):\n    try:\n        if isinstance(_name, unicode):\n            _name = _name.encode("utf-8", "replace")\n        else:\n            _name = str(_name)\n    except Exception:\n        continue\n    if not _name or _name in _seen:\n        continue\n    _seen.add(_name)\n    if _module is None:\n        _none_count += 1\n        continue\n    try:\n        _path = getattr(_module, "__file__", "") or ""\n    except Exception:\n        _path = ""\n    try:\n        if isinstance(_path, unicode):\n            _path_text = _path.encode("utf-8", "replace")\n        else:\n            _path_text = str(_path)\n    except Exception:\n        _path_text = ""\n    _lower_path = _path_text.lower()\n    _lower_name = _name.lower()\n    _game = (\n        "scripts" in _lower_path or\n        "res/scripts" in _lower_path or\n        any(_lower_name == p or _lower_name.startswith(p + ".") or\n            _lower_name.startswith(p + "_") for p in _prefixes) or\n        _lower_name in ("bigworld", "resmgr", "math", "keys", "gui")\n    )\n    if _limit and len(_rows) >= _limit:\n        _truncated = True\n        break\n    _rows.append({\n        "name": _name,\n        "path": _path_text[:1000],\n        "game": bool(_game)\n    })\n_rows.sort(key=lambda x: x["name"].lower())\nprint(json.dumps({\n    "modules": _rows,\n    "truncated": _truncated,\n    "none_module_entries": _none_count\n}, ensure_ascii=True))\n' % (repr(['__builtin__', 'exceptions', 'gc', 'inspect', 'operator', 'collections', 'weakref', 'copy', 'math', 'struct', 'itertools', 'functools', 'thread', 'threading', 'Queue', 'marshal', 'imp', 'array', 'StringIO', 'cStringIO', 'time', 'datetime', 're', 'os', 'io', 'logging', 'traceback']), repr(list(self.GAME_MODULE_PREFIXES)), int(MAX_REPL_MODULES))
         return self._remote_exec(script)
 
-    def _save_core_discovery(self, modules, truncated=False):
+    def _save_core_discovery(self, modules, truncated=False, none_module_entries=0):
         """Persist core availability without treating unloaded modules as absent."""
         directory = os.path.join(WOTDATA_DIR, '_system', 'runtime_discovery')
         if not os.path.isdir(directory):
@@ -665,6 +665,8 @@ class LiveScanner(threading.Thread):
             'captured_at': now_string(),
             'source': 'live_REPL_sys.modules',
             'inventory_truncated': bool(truncated),
+            'none_module_entries': int(none_module_entries or 0),
+            'loaded_module_entries': len(modules),
             'core_modules': core_rows,
             'python_runtime_modules': runtime_rows,
             'interpretation': (
@@ -984,7 +986,7 @@ class LiveScanner(threading.Thread):
                     raise ValueError('Unexpected module inventory format')
                 modules = inventory.get('modules', [])
                 try:
-                    self._save_core_discovery(modules, inventory.get('truncated', False))
+                    self._save_core_discovery(modules, inventory.get('truncated', False), inventory.get('none_module_entries', 0))
                 except Exception:
                     self.emit(u'WARNING: core module inventory could not be saved: %s' % to_unicode(traceback.format_exc()[-500:]))
                 inventory_truncated = bool(inventory.get('truncated'))
