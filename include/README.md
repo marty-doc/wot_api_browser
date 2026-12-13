@@ -80,18 +80,29 @@ folder taxonomy beneath `wotdata/` and writes:
 - `wotdata/<domain>/<topic>/topic.json` and `topic.md` — topic status and shard manifest.
 - `wotdata/<domain>/<topic>/records.NNNN.jsonl` — bounded, deduplicated observations and links to canonical detailed artifacts.
 
-Domains separate runtime environment, native engine, Python architecture,
-static resources, network contracts, live runtime states, execution flows,
-symbol-level API reference, memory diagnostics, external documentation and
-unknowns/coverage gaps. A topic folder is created even before it has findings:
-an empty topic means not yet researched, not that the client has no such feature.
+Domains are ordered from high-level runtime to lower-level implementation:
+00 runtime environment, 01 native C/C++ engine, 02 VFS and package topology,
+03 Python 2.7 scripts, 04 entity/network contracts, 05 static resource formats,
+06 state-specific live objects, 07 execution flows, 08 symbol-level API,
+09 bounded memory diagnostics, 10 external documentation and 11 unknowns/
+coverage gaps. Each domain contains focused topic folders. A topic exists before
+it has findings: empty means not researched, not absent from the client.
 
-The taxonomy is a navigation/index layer; it does not copy large decoded assets
-or duplicate complete module records. Each JSON, Markdown or JSONL file stays
-below 99 MiB; JSONL topic shards rotate at 80 MiB. Runtime modules, resource
-artifacts and VFS directory observations register their canonical artifact
-paths in the appropriate topic. The browser's knowledge tree exposes these
-domain folders.
+Every canonical Python source discovered under project-local res/scripts and
+the remaining res tree is indexed in its package/topic JSONL shard. Its detailed
+AST/bytecode JSON and Markdown stay in StaticScripts/files and are referenced by
+relative artifact paths; duplicate loose/PKG copies share one canonical record
+and are retained only as source aliases. The source code itself is not copied
+into the topic index. Runtime modules, resource artifacts, VFS directories and
+unresolved items use the same topic-index approach.
+
+The taxonomy is a navigation/index layer, not a second copy of the evidence.
+Every JSON, Markdown or JSONL file stays below 99 MiB; topic JSONL shards rotate
+at 80 MiB. Full Scan reuses stable source/resource identities and updates changed
+evidence instead of appending identical observations. For a genuinely clean
+baseline, run reset_knowledge_base.py and confirm RESET before Full Scan; this
+preserves project-local res/scripts, project-local res resources, client maps,
+settings and logs.
 
 The hierarchy is the stable knowledge layout; the ordered execution plan is stored in `wotdata/_index/research_plan.json`. The scan begins with the live runtime/native/VFS layers and only then analyzes `res/scripts`, contracts and resource contents. Empty topics remain explicit coverage gaps.
 
