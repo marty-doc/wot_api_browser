@@ -13,8 +13,12 @@ jobs:
       image: python:2.7.18-buster
     steps:
       - uses: actions/checkout@v4
-      - name: Compile all project Python sources
-        run: python -m compileall -q wot_api_browser.py reset_knowledge_base.py include
+      - name: Compile main browser
+        run: python -m py_compile wot_api_browser.py
+      - name: Compile clean-reset utility
+        run: python -m py_compile reset_knowledge_base.py
+      - name: Compile all include workers
+        run: python -m compileall -q include
       - name: Run worker and storage tests
         working-directory: include
         run: |
