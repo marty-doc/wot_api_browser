@@ -225,13 +225,21 @@ def _package_files(client_root):
 
 
 def _local_files(client_root):
-    """Enumerate the selected res tree; client-root mods are outside this root."""
-    for current_root, dirs, filenames in os.walk(client_root):
+    """Enumerate res only when given a game root; never walk client-root mods."""
+    client_root = os.path.realpath(os.path.abspath(client_root))
+    res_candidate = os.path.join(client_root, 'res')
+    is_game_root = (os.path.basename(os.path.normpath(client_root)).lower() != 'res'
+                    and os.path.isdir(res_candidate))
+    scan_root = res_candidate if is_game_root else client_root
+    for current_root, dirs, filenames in os.walk(scan_root):
         dirs[:] = [name for name in dirs
                    if not os.path.islink(os.path.join(current_root, name))]
         for name in sorted(filenames, key=lambda value: value.lower()):
             path = os.path.join(current_root, name)
             if os.path.islink(path) or name.lower().endswith('.wotmod'):
+                continue
+            relative = os.path.relpath(path, client_root).replace(chr(92), '/')
+            if is_game_root and is_excluded_vfs_path(relative):
                 continue
             yield path
 
