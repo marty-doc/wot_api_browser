@@ -2587,7 +2587,8 @@ class WoTApiBrowser(object):
                 self.settings.client_root)
             repl_worker.start()
             repl_worker.join()
-            runtime_phase_status = 'complete_with_errors' if repl_worker.errors else 'complete'
+            runtime_phase_status = ('partial' if self.stop_event.is_set() else
+                'complete_with_errors' if repl_worker.errors else 'complete')
             try:
                 phase_details = {'loaded_modules': repl_worker.modules_seen,
                     'deep_inspected_modules': repl_worker.modules_deep_scanned,
@@ -2656,6 +2657,12 @@ class WoTApiBrowser(object):
 
             if self.stop_event.is_set() or not static_worker.manifest.get('complete'):
                 scan_status = 'paused'
+                try:
+                    if update_research_phase is not None:
+                        update_research_phase(WOTDATA_DIR, 'python_source', 'partial',
+                            {'reason': 'Stopped or incomplete source checkpoint'})
+                except Exception:
+                    pass
                 checkpoints.write_checkpoint({'status': 'paused',
                     'stage': 'static_source_analysis', 'scan_mode': mode,
                     'note': 'Python source stage paused; Scan resumes from its source checkpoint. Resource research has not started.'})
@@ -2772,7 +2779,8 @@ class WoTApiBrowser(object):
                 signature_result = repl_worker.run_safe_signature_probes()
                 try:
                     if update_research_phase is not None:
-                        signature_status = 'complete_with_errors' if signature_result.get('errors') else 'complete'
+                        signature_status = ('blocked' if signature_result.get('skipped') else
+                            'complete_with_errors' if signature_result.get('errors') else 'complete')
                         update_research_phase(WOTDATA_DIR, 'api_signatures',
                                               signature_status, signature_result)
                 except Exception:
@@ -2804,7 +2812,8 @@ class WoTApiBrowser(object):
             else:
                 resource_errors = int(resource_result.get('errors', 0)) if resource_result else 0
                 resource_pending = int(resource_result.get('pending', 0)) if resource_result else 0
-                resource_warnings = int(resource_result.get('warnings', 0)) if resource_result else 0
+                resource_warnings = (int(resource_result.get('warnings', 0))
+                                     if resource_result else 1)
                 scan_status = 'complete_with_errors' if (
                     repl_worker.errors or static_errors or resource_errors or
                     resource_pending or resource_warnings) else 'complete'
