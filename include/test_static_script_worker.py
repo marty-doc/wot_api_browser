@@ -174,7 +174,7 @@ def run_tests():
             excluded_dir = os.path.join(res_root, excluded_root)
             os.makedirs(excluded_dir)
             with open(os.path.join(excluded_dir, 'ignored.py'), 'wb') as stream:
-                stream.write(b'def custom_mod_must_not_be_scanned():\\n    return True\\n')
+                stream.write(b'def custom_mod_must_not_be_scanned():\n    return True\n')
 
         # Research output and TEMP must never be placed inside the scanned res tree.
         unsafe_rejected = False
