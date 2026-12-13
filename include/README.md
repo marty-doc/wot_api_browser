@@ -46,7 +46,7 @@ The **Full Scan** and **Scan** buttons use a strictly sequential top-down resear
 
 1. **Runtime baseline and native API discovery** start first and require the existing REPL connection. The scanner inventories the current Python runtime, loaded modules, native engine modules and their metadata without importing unloaded modules or invoking arbitrary callables.
 2. **VFS inventory** follows native discovery and recursively enumerates reachable virtual roots/directories through the serialized read-only REPL. The client-root `mods/` and `res_mods/` trees remain excluded.
-3. **Static Python research** then reads the exported `wot_api_browser\\res\\scripts` tree first, followed by all other loose `.py`/`.pyc` files under project-local `res/` and Python members of `.pkg` archives. Source is parsed and supported Python 2.7 bytecode is decompiled only from TEMP copies. Client scripts are never imported, evaluated or executed.
+3. **Static Python research** then reads the exported `wot_api_browser\\res\\scripts` tree first, followed by all other loose `.py`/`.pyc` files under project-local `res/` and Python members of `.pkg` archives. Source is parsed and supported Python 2.7 bytecode is decompiled from project-local copies using TEMP staging. Successful decompilations are retained as `.py` files beside their `.pyc` sources under project-local `res/scripts`; an existing different `.py` is never overwritten, and the alternate is saved as `.decompiled.py`. Client scripts are never imported, evaluated or executed.
 4. **Network contracts and resource research** process `.def`, `entities.xml`, XML/DataSection and supported binary resource families from a current **Scan res** map. Python source/bytecode remains in the static-analysis layer.
 5. **Cross-layer and signature work** links static/runtime/resource provenance and performs only the reviewed read-only native signature probes described below.
 
@@ -58,7 +58,7 @@ The **Full Scan** and **Scan** buttons use a strictly sequential top-down resear
 - The top-down scan waits if the REPL is not connected. Connect to the running client and press **Scan**; static source analysis does not start before runtime/native/VFS discovery.
 - If runtime/VFS or static source analysis is paused or fails fatally, later phases do not start. A later **Scan** resumes the current phase first.
 - Static per-file records are stored under `wotdata/StaticScripts/files/`.
-  The static manifest and source checkpoint are stored beside them. `.pyc` decompilation requires a compatible `uncompyle2` installation; unsupported bytecode is recorded explicitly and retained in TEMP for later diagnosis.
+  The static manifest and source checkpoint are stored beside them. `.pyc` decompilation requires a compatible `uncompyle2` installation; unsupported bytecode is recorded explicitly and retained in TEMP for later diagnosis. Successful source output remains in project-local `res/` for examples and future scans.
 - Knowledge artifacts may use `.md`, `.json`, and `.jsonl`. Every
   individual file is limited to 99 MiB (103,809,024 bytes). Large collections
   are partitioned into multiple files rather than exceeding the limit.
