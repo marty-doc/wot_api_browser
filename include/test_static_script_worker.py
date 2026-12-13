@@ -162,7 +162,7 @@ def run_tests():
         package_source = os.path.join(package_dir, 'sample.pkg')
         package_archive = zipfile.ZipFile(package_source, 'w', zipfile.ZIP_DEFLATED)
         try:
-            package_archive.writestr('scripts/client/inside.py',
+            package_archive.writestr('res/scripts/client/inside.py',
                                      'def package_marker():\n    return True\n')
             package_archive.writestr('mods/custom/ignored.py',
                                      'def must_not_be_scanned():\n    return True\n')
