@@ -217,16 +217,16 @@ LOG_DIR = os.path.join(DATA_DIR, 'logs')
 SETTINGS_PATH = os.path.join(CONFIG_DIR, 'settings.json')
 LOG_PATH = os.path.join(LOG_DIR, 'application.log')
 CONNECT_TIMEOUT = 5.0
-REPL_TIMEOUT = 90.0
-REPL_PAUSE_SECONDS = 0.05
+REPL_TIMEOUT = 300.0
+REPL_PAUSE_SECONDS = 0.0
 MAX_REPL_MODULES = 0  # 0 means unlimited
-MAX_REPL_BATCH = 6
+MAX_REPL_BATCH = 12
 MAX_REPL_OBJECTS_PER_MODULE = 0  # 0 means unlimited
 MAX_REPL_VFS_DIRECTORIES = 0  # 0 means unlimited per run
 MAX_REPL_VFS_ENTRIES_PER_DIRECTORY = 0  # 0 means all entries
 MAX_REPL_VFS_SECTIONS_PER_DIRECTORY = 0  # legacy setting; all candidates are inspected
 MAX_REPL_VFS_SECTION_NODES = 0  # 0 means all nodes (depth remains bounded)
-MAX_REPL_RESPONSE_SIZE = 16 * 1024 * 1024
+MAX_REPL_RESPONSE_SIZE = 256 * 1024 * 1024
 def ensure_directories():
     # Create application-owned working/output folders on every startup.
     # RES_DIR is separate from the original game client's configured res_root.
@@ -945,13 +945,14 @@ class LiveScanner(threading.Thread):
                 failed_paths.append(directory)
                 self.emit(u'REPL: VFS directory failed: %s — %s' % (directory, error_text[-300:]))
 
-            if processed_this_run and processed_this_run % 25 == 0:
+            if processed_this_run and processed_this_run % 100 == 0:
                 _flush_vfs_checkpoints('running')
 
-            if completed % 25 == 0:
+            if completed % 100 == 0:
                 remaining = max(0, len(pending) - pending_index)
                 self.emit_status(u'REPL: ResMgr VFS inventory', u'This run: %d; cumulative processed: %d; queued: %d; errors: %d' % (processed_this_run, completed, remaining, failures), processed_this_run, MAX_REPL_VFS_DIRECTORIES, current_file=directory, elapsed=0.0, workers=1, slow_count=failures)
-            time.sleep(REPL_PAUSE_SECONDS)
+            if REPL_PAUSE_SECONDS > 0:
+                time.sleep(REPL_PAUSE_SECONDS)
 
         if self.wotdata_store is not None:
             try:
@@ -1134,7 +1135,6 @@ class LiveScanner(threading.Thread):
                                     self.runtime_inspected_modules.pop(module_name, None)
                                 else:
                                     self.runtime_inspected_modules[module_name] = module_path
-                                self._write_runtime_checkpoints()
                             self.modules_deep_scanned += 1
                             if item.get('truncated'):
                                 self.errors += 1
@@ -1143,6 +1143,7 @@ class LiveScanner(threading.Thread):
                             self.errors += 1
                             self.error_reporter.save_error('REPL_MODULE', item.get('module', 'unknown'), traceback.format_exc())
 
+                    self._write_runtime_checkpoints()
                     if self.wotdata_store is not None:
                         try:
                             self.wotdata_store.flush_index()
