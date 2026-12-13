@@ -45,6 +45,39 @@ class KnowledgeTaxonomyTests(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(
             self.root, '03_python_scripts', '02_packages_modules', 'topic.json')))
 
+    def test_static_source_index_is_grouped_and_deduplicated(self):
+        store = KnowledgeTaxonomy(self.root)
+        static_root = os.path.join(self.root, 'StaticScripts')
+        os.makedirs(static_root)
+        record_id = 'a' * 40
+        state = {
+            'files': {
+                'loose||scripts/client/gui/shared/Panel.py': {
+                    'record_id': record_id, 'source_path': 'scripts/client/gui/shared/Panel.py',
+                    'source_type': 'loose', 'package_path': '', 'sha1': 'b' * 40,
+                    'status': 'SOURCE_PARSED'
+                },
+                'package|scripts.pkg|scripts/client/gui/shared/Panel.py': {
+                    'record_id': record_id, 'source_path': 'scripts/client/gui/shared/Panel.py',
+                    'source_type': 'package', 'package_path': 'scripts.pkg', 'sha1': 'b' * 40,
+                    'status': 'DUPLICATE_CONTENT'
+                }
+            }
+        }
+        with open(os.path.join(static_root, 'scan_state.json'), 'wb') as stream:
+            stream.write(json.dumps(state).encode('utf-8'))
+        self.assertTrue(store.register_static_manifest({
+            'complete': True, 'counts': {'candidates': 2, 'deduplicated_sources': 1}
+        }))
+        topic = os.path.join(self.root, '03_python_scripts', '04_gui')
+        with open(os.path.join(topic, 'records.0001.jsonl'), 'rb') as stream:
+            rows = [json.loads(line.decode('utf-8')) for line in stream]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['record_id'], record_id)
+        self.assertEqual(len(rows[0]['aliases']), 2)
+        self.assertEqual(rows[0]['artifact'],
+                         'StaticScripts/files/' + record_id + '.json')
+
     def test_dedup_and_revision(self):
         store = KnowledgeTaxonomy(self.root)
         row = {'id': 'module:test', 'kind': 'module', 'name': 'BigWorld',
