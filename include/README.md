@@ -138,7 +138,7 @@ Readers for the logical resource tree and file-type catalog process every listed
 
 The runtime VFS scan is independent of the loose project-local Python source scan.
 
-- The scanner first requests the VFS root with `ResMgr.readDirectory('')`. It then walks every discovered directory breadth-first, rather than assuming that the known `scripts`, `gui`, `vehicles`, and other historical roots are the complete namespace.
+- The scanner probes the VFS root with `ResMgr.readDirectory('')` and then `/` as a compatibility alias. It walks every discovered directory breadth-first, rather than assuming that the known `scripts`, `gui`, `vehicles`, and other historical roots are the complete namespace.
 - The known root names remain as fallback seeds for client versions where an empty-path root listing is unsupported or incomplete. A failed root probe is retained as a diagnostic; it is not silently reported as a complete root inventory.
 - A scan-version checkpoint invalidates the old fixed-root queue once, so an existing completed VFS checkpoint is rebuilt after this upgrade. Subsequent **Scan** runs resume from the new queue; **Full Scan** rebuilds it.
 - Resource inventory records every path returned by `ResMgr.readDirectory`. Detailed `DataSection` inspection remains a separate, format-aware pass and is not attempted for every arbitrary file.
