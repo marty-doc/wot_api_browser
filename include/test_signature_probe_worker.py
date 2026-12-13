@@ -42,6 +42,7 @@ class SignatureProbeTests(unittest.TestCase):
             'isFile() takes exactly 1 argument (0 given)',
             'Traceback (most recent call last):\\n  File "probe.py", line 12, in run\\nTypeError: isFile() takes exactly 1 argument (0 given)')
         self.assertEqual(result['classification'], 'EXACT_ARGUMENT_COUNT')
+        self.assertEqual(result['parser_version'], 2)
         self.assertEqual(result['required_argument_count'], 1)
         self.assertEqual(result['traceback_frames'][0]['function'], 'run')
 
