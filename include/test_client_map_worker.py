@@ -155,7 +155,7 @@ def main():
         resumed_manifest = scan_client(res_root, output, stop_event=stop_event, resume=True)
         assert resumed_manifest['complete'] is True
         assert resumed_manifest['package_count'] == 2
-        assert resumed_manifest['virtual_candidate_count'] == 6
+        assert resumed_manifest['virtual_candidate_count'] == manifest['virtual_candidate_count'] + 2
         assert not os.path.exists(marker_path)
         resumed_local_paths = [os.path.join(output, name)
                                for name in resumed_manifest.get('local_maps', [resumed_manifest['local_map']])]
