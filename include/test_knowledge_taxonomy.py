@@ -43,7 +43,7 @@ class KnowledgeTaxonomyTests(unittest.TestCase):
                        'unchanged_or_skipped': 2, 'deduplicated_sources': 1,
                        'errors': 0}}))
         self.assertTrue(os.path.isfile(os.path.join(
-            self.root, '02_python_scripts', '02_packages_modules', 'topic.json')))
+            self.root, '03_python_scripts', '02_packages_modules', 'topic.json')))
 
     def test_dedup_and_revision(self):
         store = KnowledgeTaxonomy(self.root)
@@ -62,9 +62,9 @@ class KnowledgeTaxonomyTests(unittest.TestCase):
     def test_jsonl_shard_rotation(self):
         store = KnowledgeTaxonomy(self.root, max_file_bytes=4096)
         for index in range(40):
-            store.register('10_unknowns_coverage', '06_hypotheses', {
+            store.register('11_unknowns_coverage', '06_hypotheses', {
                 'id': 'row-%d' % index, 'detail': 'x' * 350, 'target': str(index)})
-        folder = os.path.join(self.root, '10_unknowns_coverage', '06_hypotheses')
+        folder = os.path.join(self.root, '11_unknowns_coverage', '06_hypotheses')
         with open(os.path.join(folder, 'topic.json'), 'rb') as stream:
             meta = json.loads(stream.read().decode('utf-8'))
         self.assertGreater(len(meta['jsonl_shards']), 1)
