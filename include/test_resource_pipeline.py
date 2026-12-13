@@ -62,9 +62,9 @@ def main():
             archive.close()
 
         scan_client(client, maps)
-        assert '.model' not in SUPPORTED_BINARY
-        assert '.visual_processed' not in SUPPORTED_BINARY
-        assert '.primitives_processed' not in SUPPORTED_BINARY
+        assert '.model' in SUPPORTED_BINARY
+        assert '.visual_processed' in SUPPORTED_BINARY
+        assert '.primitives_processed' in SUPPORTED_BINARY
         store = FakeStore()
         unsafe_rejected = False
         try:
@@ -79,7 +79,7 @@ def main():
             client, maps, temp_root, wotdata, include_dir, store,
             sys.executable)
         assert result['status'] == 'pending', result
-        assert result['processed'] == 4, result
+        assert result['processed'] == 6, result
         assert result['pending'] == 1, result
         catalog_path = os.path.join(wotdata, 'Models', 'catalog.json')
         assert os.path.isfile(catalog_path), catalog_path
@@ -87,7 +87,7 @@ def main():
             catalog = json.loads(catalog_stream.read().decode('utf-8'))
         assert catalog['model_count'] == 1, catalog
         assert '.visual_processed' in [item['extension'] for item in catalog['models'][0]['resources']]
-        assert len(store.records) == 4, store.records
+        assert len(store.records) == 6, store.records
         retained_pyc = False
         for topic, record in store.records:
             if record['extension'] == '.pyc':
