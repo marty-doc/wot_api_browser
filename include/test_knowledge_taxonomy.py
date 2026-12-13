@@ -24,9 +24,17 @@ class KnowledgeTaxonomyTests(unittest.TestCase):
         self.assertEqual(classify_module('Physics'),
                          ('01_cpp_core', '05_physics_world'))
         self.assertEqual(classify_module('gui.shared.g_itemsCache')[0],
-                         '02_python_scripts')
+                         '03_python_scripts')
         self.assertEqual(classify_resource('scripts/entity_defs/Vehicle.def')[0],
                          '04_network_contracts')
+        self.assertEqual(classify_resource('scripts/client/Account.py')[0],
+                         '03_python_scripts')
+        self.assertEqual(classify_resource('scripts.pkg')[0],
+                         '02_vfs_inventory')
+        self.assertEqual(classify_resource('vehicles/germany/G00_Lada/undamaged.model'),
+                         ('05_data_resources', '05_models_geometry'))
+        self.assertTrue(os.path.isdir(os.path.join(
+            self.root, '02_vfs_inventory', '01_vfs_namespace')))
         self.assertTrue(os.path.isfile(os.path.join(
             self.root, '01_cpp_core', '01_bigworld', 'topic.json')))
         self.assertTrue(store.register_static_manifest({
