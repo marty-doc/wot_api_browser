@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 15
+GUIDANCE_VERSION = 16
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -106,17 +106,18 @@ GUIDANCE = {
          'goal': 'Attach redacted diagnostics and versioned documentation; track unsupported and unresolved areas.'}
     ],
     'knowledge_hierarchy': [
-        {'order': 0, 'id': '00_runtime_environment', 'goal': 'Identify the process, Python 2.7 runtime, client build, platform, paths and loaded-module inventory.'},
-        {'order': 1, 'id': '01_cpp_core', 'goal': 'Map native BigWorld/Core modules, native types, engine subsystems and VFS interfaces without invoking unknown callables.'},
-        {'order': 2, 'id': '03_data_resources', 'goal': 'Inventory VFS roots, directories, package archives and resource provenance first; decode individual resource contents after Python and network-contract analysis.'},
-        {'order': 3, 'id': '02_python_scripts', 'goal': 'Build the complete package/module/class/function hierarchy from project-local res/scripts and the rest of project-local Python source.'},
-        {'order': 4, 'id': '04_network_contracts', 'goal': 'Parse entity definitions, entities.xml, interfaces, replicated properties and RPC direction/signatures.'},
-        {'order': 5, 'id': '05_live_runtime', 'goal': 'Observe safe object types and structure separately for voluntarily presented login, hangar, battle or replay states.'},
-        {'order': 6, 'id': '07_api_reference', 'goal': 'Deepen each symbol into signatures, defaults, descriptors, inheritance, constants and exceptions.'},
-        {'order': 7, 'id': '06_execution_flows', 'goal': 'Connect static call sites, event subscriptions, callbacks, UI transitions, resource consumers and network flows.'},
-        {'order': 8, 'id': '09_external_documentation', 'goal': 'Attach versioned external documentation and source references with explicit provenance.'},
-        {'order': 9, 'id': '08_memory_diagnostics', 'goal': 'Use bounded, read-only stack and object diagnostics only when earlier layers leave a concrete question.'},
-        {'order': 10, 'id': '10_unknowns_coverage', 'goal': 'Track unresolved symbols, inaccessible namespaces, unsupported formats, failed probes and coverage gaps.'}
+        {'order': 0, 'id': '00_runtime_environment', 'goal': 'Establish executable, client build, Python 2.7 runtime, platform, paths, builtins and loaded modules.'},
+        {'order': 1, 'id': '01_cpp_core', 'goal': 'Inspect native BigWorld/Core modules, types, engine subsystems and safe binding metadata.'},
+        {'order': 2, 'id': '02_vfs_inventory', 'goal': 'Map every reachable VFS root, directory, file, package member and resource provenance; exclude client-root mods/ and res_mods/.'},
+        {'order': 3, 'id': '03_python_scripts', 'goal': 'Analyze project-local res/scripts first, then remaining project-local Python source and package members; retain canonical source records and package aliases.'},
+        {'order': 4, 'id': '04_network_contracts', 'goal': 'Parse .def, entities.xml, interfaces, inheritance, replicated properties, flags and RPC signatures.'},
+        {'order': 5, 'id': '05_data_resources', 'goal': 'Inspect structured data and supported resource formats only after the VFS and script/contract layers.'},
+        {'order': 6, 'id': '06_live_runtime', 'goal': 'Observe safe structural metadata for only the state voluntarily presented by the user.'},
+        {'order': 7, 'id': '07_execution_flows', 'goal': 'Connect source call sites, imports, events, callbacks, UI flows, resource consumers and network flows.'},
+        {'order': 8, 'id': '08_api_reference', 'goal': 'Deepen canonical symbols with signatures, defaults, descriptors, inheritance, constants and exception evidence.'},
+        {'order': 9, 'id': '09_memory_diagnostics', 'goal': 'Use bounded, read-only stack and object diagnostics only to answer concrete unresolved questions.'},
+        {'order': 10, 'id': '10_external_documentation', 'goal': 'Attach versioned official and community references with explicit provenance and client-build applicability.'},
+        {'order': 11, 'id': '11_unknowns_coverage', 'goal': 'Track unresolved symbols, inaccessible namespaces, unsupported formats, failures, hypotheses and coverage gaps.'}
     ],
     'signature_research_method': [
         'For Python functions, inspect func_code (Python 2.7) or __code__ where available; record co_argcount, co_kwonlyargcount only if present, co_varnames for argument names, defaults, varargs flags, filename and first line. Distinguish positional arguments from local variables and do not treat bytecode metadata as proof of runtime behavior.',
