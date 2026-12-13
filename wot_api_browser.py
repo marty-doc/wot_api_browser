@@ -384,7 +384,7 @@ class StaticScriptScanner(threading.Thread):
                     bool(self.manifest.get('complete'))),
                 min(finished, total), total, u'', time.time() - started, 1,
                 int(counts.get('errors', 0))))
-            self.emit(u'STATIC: finished. .py files: %d; analyzed: %d; unchanged/skipped: %d; errors: %d; complete: %s.' % (
+            self.emit(u'STATIC: finished. Python files (.py/.pyc): %d; analyzed: %d; unchanged/skipped: %d; errors: %d; complete: %s.' % (
                 int(counts.get('candidates', 0)),
                 int(counts.get('analyzed_this_run', 0)),
                 int(counts.get('unchanged_or_skipped', 0)),
@@ -1794,7 +1794,7 @@ class WoTApiBrowser(object):
             return
         if not tkMessageBox.askyesno(
                 APP_TITLE,
-                u'Export Python scripts (.py only) from the selected game res into:\n%s\n\n'
+                u'Export Python sources and bytecode (.py and .pyc) from the selected game res into:\n%s\n\n'
                 u'Existing files with the same relative path will be replaced. '
                 u'The original game files remain read-only. Continue?' % destination_root):
             return
@@ -1802,14 +1802,31 @@ class WoTApiBrowser(object):
         self.refresh_scan_readiness()
         self.status_var.set(u'Exporting Python scripts from game res to project res...')
         self.scan_stage_var.set(u'Export Python scripts')
-        self.scan_detail_var.set(u'Copying loose .py files and .py members from indexed PKG archives.')
+        self.scan_detail_var.set(u'Copying loose .py/.pyc files and Python members from indexed PKG archives.')
         def worker():
             try:
                 from resource_copy_worker import copy_resource_type
-                result = copy_resource_type(
-                    source_root, CLIENT_MAP_DIR,
-                    os.path.join(CLIENT_MAP_DIR, 'client_map_manifest.json'),
+                manifest_path = os.path.join(
+                    CLIENT_MAP_DIR, 'client_map_manifest.json')
+                source_result = copy_resource_type(
+                    source_root, CLIENT_MAP_DIR, manifest_path,
                     '.py', destination_root)
+                bytecode_result = copy_resource_type(
+                    source_root, CLIENT_MAP_DIR, manifest_path,
+                    '.pyc', destination_root)
+                result = {
+                    'extensions': ['.py', '.pyc'],
+                    'source': source_result,
+                    'bytecode': bytecode_result,
+                    'matched': source_result.get('matched', 0) + bytecode_result.get('matched', 0),
+                    'copied': source_result.get('copied', 0) + bytecode_result.get('copied', 0),
+                    'replaced': source_result.get('replaced', 0) + bytecode_result.get('replaced', 0),
+                    'skipped_existing': source_result.get('skipped_existing', 0) + bytecode_result.get('skipped_existing', 0),
+                    'errors': source_result.get('errors', 0) + bytecode_result.get('errors', 0),
+                    'bytes': source_result.get('bytes', 0) + bytecode_result.get('bytes', 0),
+                    'errors_detail': (source_result.get('errors_detail', []) +
+                                     bytecode_result.get('errors_detail', []))[:100]
+                }
                 self.ui_queue.put(('resource_export_finished', result, ''))
             except Exception:
                 self.ui_queue.put(('resource_export_finished', None, traceback.format_exc()))
@@ -2344,7 +2361,7 @@ class WoTApiBrowser(object):
                     'complete' if static_worker.manifest.get('complete') else 'paused',
                     record_count=int(static_counts.get('candidates', 0)),
                     counts=static_counts,
-                    description=('Static AST analysis of .py files only under the '
+                    description=('Static analysis of .py/.pyc files and Python members of .pkg archives under the '
                                  'project-local wot_api_browser/res tree; source code is never executed.'))
             except Exception:
                 static_errors += 1
@@ -2521,7 +2538,7 @@ class WoTApiBrowser(object):
                                 result.get('errors', 0)))
                         self.scan_stage_var.set(u'Python script export completed')
                         self.scan_detail_var.set(
-                            u'Project-local res now contains exported .py files. Press Scan to analyze them.')
+                            u'Project-local res now contains exported .py/.pyc files. Press Scan to analyze them.')
                         log_message(u'PYTHON_SCRIPT_EXPORT: %s' % to_unicode(result))
                         if result.get('errors'):
                             tkMessageBox.showwarning(APP_TITLE,
