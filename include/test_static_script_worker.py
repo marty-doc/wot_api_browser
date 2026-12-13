@@ -149,7 +149,7 @@ def run_tests():
             stream.write(duplicate_text.encode('utf-8'))
         duplicate_pyc = os.path.join(script_dir, 'inside.pyc')
         with open(duplicate_pyc, 'wb') as stream:
-            stream.write(b'PY27' + b'\\x00' * 24)
+            stream.write(b'PY27' + b'\x00' * 24)
 
         package_path = os.path.join(client, 'res', 'packages', 'sample.wotmod')
         package_dir = os.path.dirname(package_path)
