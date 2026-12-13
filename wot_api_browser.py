@@ -335,7 +335,7 @@ class Settings(object):
 
 
 class StaticScriptScanner(threading.Thread):
-    """First research stage: read-only static analysis of the project's res tree."""
+    """Ordered Python source phase: analyze project-local res/scripts after runtime/VFS discovery."""
 
     def __init__(self, res_root, stop_event, ui_queue, full_scan=False):
         threading.Thread.__init__(self)
@@ -1407,7 +1407,7 @@ class WoTApiBrowser(object):
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
         maintenance_thread.daemon = True
         maintenance_thread.start()
-        self.show_text(u'WoT API Browser is ready.\n\nThe selected Game res folder is a read-only source used to export .py/.pyc files into the separate project-local wot_api_browser\\res folder. Scan analyzes Python source and supported bytecode in that local folder, then continues with read-only REPL research. Full Scan re-analyzes all Python candidates; Scan resumes checkpoints. Existing knowledge is merged, not erased. The game client is never closed, restarted, or moved into battle.')
+        self.show_text(u'WoT API Browser is ready.\n\nThe selected Game res folder is a read-only source used to export .py/.pyc files into the separate project-local wot_api_browser\\res folder. Full Scan starts with live runtime/native/VFS discovery, then analyzes res\\scripts, remaining Python source, contracts and resources. Scan resumes the current ordered phase. Existing knowledge is merged, not erased. Use reset_knowledge_base.py for a clean baseline while preserving settings and resource maps. The game client is never closed, restarted, or moved into battle.')
         self.load_tree()
         self.root.after(100, self.process_queue)
         self.root.protocol('WM_DELETE_WINDOW', self.on_close)
@@ -2180,7 +2180,7 @@ class WoTApiBrowser(object):
         static_root = os.path.join(WOTDATA_DIR, 'StaticScripts')
         if os.path.isdir(static_root):
             self._add_runtime_category(root_id, u'Static Python Script Analysis', static_root,
-                u'Recursive static analysis of .py/.pyc files and Python members of .pkg archives beneath the project-local wot_api_browser\\res folder, including files outside scripts/ paths. Client code is never executed. Large AST collections use JSONL shards; every knowledge file is limited to 99 MiB.')
+                u'Top-down research: live runtime/native APIs and VFS first, then project-local wot_api_browser\\res\\scripts, remaining Python source, .def contracts and supported resources. Client code is never executed. Identical loose/PKG script copies are analyzed once; each knowledge file is limited to 99 MiB.')
 
         modules = sorted(index.get('modules', []),
                          key=lambda row: to_unicode(row.get('id')).lower())
