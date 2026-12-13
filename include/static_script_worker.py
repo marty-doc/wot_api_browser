@@ -769,7 +769,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 continue
             digest = _sha(raw)
             old = previous.get(key, {})
-            logical_key = relative.lower() + '|' + os.path.splitext(relative)[1].lower()
+            logical_key = relative.lower() + '|' + os.path.splitext(relative)[1].lower() + '|' + digest
             canonical_record_id = seen_logical_sources.get(logical_key)
             if canonical_record_id:
                 current_state[key] = {
