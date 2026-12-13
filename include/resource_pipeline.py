@@ -339,7 +339,7 @@ def _save_text_artifact(output_path, value):
 def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                           include_dir, store, python_exe, stop_event=None,
                           progress_callback=None, max_items=MAX_ITEMS_PER_RUN,
-                          runtime_resources=None, project_res_root=None):
+                          runtime_resources=None, project_res_root=None, full_scan=False):
     """Copy selected resources into project res, then inspect only those copies."""
     client_root = os.path.realpath(os.path.abspath(client_root))
     temp_root = os.path.realpath(os.path.abspath(temp_root))
