@@ -121,7 +121,7 @@ def main():
         result = run_resource_pipeline(
             client, maps, temp_root, wotdata, include_dir, store,
             sys.executable, project_res_root=project_res)
-        assert result['status'] in ('complete', 'complete_with_warnings'), result
+        assert result['status'] in ('complete', 'complete_with_warnings'), (result, store.errors, store.records)
         assert result['processed'] == 7, result
         assert result['pending'] == 0, result
         assert os.path.isfile(os.path.join(project_res, 'loose', 'Vehicle.def'))
