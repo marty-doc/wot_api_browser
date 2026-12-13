@@ -140,8 +140,6 @@ class Visitor(ast.NodeVisitor):
         return '.'.join(self.scope + [name])
 
     def _forbidden_target(self, target):
-        if is_forbidden_bigworld_target(target):
-            return True
         value = _text(target).strip().lower()
         while value.endswith('()'):
             value = value[:-2]
@@ -152,7 +150,7 @@ class Visitor(ast.NodeVisitor):
         return value in self.forbidden_aliases
 
     def add(self, name, kind, node, extra=None):
-        if is_forbidden_bigworld_target(name):
+        if self._forbidden_target(name):
             return
         qualified = self._qualified(name)
         row = {'id': qualified + '|' + kind, 'qualified_name': qualified,
@@ -277,8 +275,7 @@ class Visitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_Name(self, node):
-        if (is_forbidden_bigworld_target(node.id) or
-                node.id.lower() in self.forbidden_aliases):
+        if node.id.lower() in self.forbidden_aliases:
             return
         if isinstance(getattr(node, 'ctx', None), ast.Load):
             self.references.append({
