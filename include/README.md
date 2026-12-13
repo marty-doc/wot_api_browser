@@ -85,7 +85,7 @@ The research browser must not close or restart the game client, enter battle, ch
 
 ### Client file handling invariant
 
-The selected WoT installation is a read-only source. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Unsupported or unavailable Python 2.7 bytecode decompilation remains pending and is retried when the interpreter/decompiler becomes available or the source changes. Static analysis does not decompile bytecode because `.pyc` is outside the current research scope. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root.
+The selected WoT installation is a read-only source. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Static Python research is limited to loose `.py` source files in the project-local `res/`; `.pyc` files and archive members are excluded from that stage. The separate on-demand resource decompiler remains available for explicitly selected resources. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root.
 ## Model inspection and extraction
 
 - `model_catalog_worker.py` builds the metadata-only model catalog from the client virtual map.
@@ -103,7 +103,7 @@ The selected WoT installation is a read-only source. Resource workers may open s
 
 ## res Resource Map
 
-- The GUI stores a dedicated `res_root` setting. Choose the actual `res` directory (for example `D:\\World_of_Tanks_EU\\res`); it must contain `packages/`. The game-root setting remains the parent directory for the existing Full Scan and selected-resource workflows.
+- The GUI stores a dedicated `res_root` setting. Choose the actual `res` directory (for example `D:\\World_of_Tanks_EU\\res`); it must contain `packages/`. The game-root setting remains the parent directory for selected-resource tools and runtime client-safety checks. The Python/API Full Scan reads only the separate project-local `wot_api_browser\\res` directory.
 - `Scan res` first inventories files under the selected `res` directory, then recursively indexes `.pkg` archives only beneath `res/packages/`. The game installation is read-only.
 - `.wotmod` files are excluded from this resource-map scan. PKG payloads are not extracted to build the map; only archive directory metadata is read.
 - `resource_tree.json` merges package members into the same logical folder paths as loose files. Matching folder paths are merged case-insensitively; source package and member paths remain in the detailed local/PKG JSONL source maps; the display tree stores only folder/file names to reduce memory use.
@@ -120,8 +120,8 @@ The selected WoT installation is a read-only source. Resource workers may open s
 - Runtime inventory and deep inspection cover all modules currently present in `sys.modules`; the scanner does not import every unloaded module because imports may execute code or alter client state.
 - Module-object, total-module, VFS-directory, per-directory-entry, DataSection-section and DataSection-node count caps are disabled. DataSection trees are traversed iteratively.
 - The REPL still uses one request at a time, bounded module batches and a 16 MiB response-frame safety limit.
-- Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the optional client resource map; it is not part of the two-stage Python/API Full Scan.
-- `pyc_decompiler_worker.py` statically decompiles Python 2.7 `.pyc` copies from the relevant project TEMP workspace (for static scripts: `temp/static_pyc/`) with `uncompyle2`; it never executes bytecode.
+- Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the original-client resource map; after that, **Export .py to project res** copies Python sources into the project-local analysis folder.
+- `pyc_decompiler_worker.py` is retained for explicit on-demand resource decompilation only; it is not part of the static `.py` scan.
 
 
 ## Client resource JSONL indexes
