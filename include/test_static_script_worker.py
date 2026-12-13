@@ -86,6 +86,9 @@ def run_tests():
             'BW.quit()\n'
             'from BigWorld import disconnect as disconnect_client\n'
             'disconnect_client()\n'
+            'class Unrelated(object):\n'
+            '    def quit(self):\n'
+            '        return True\n'
             'BASE = 3\n'
             'class Parent(object):\n'
             '    pass\n'
@@ -173,6 +176,9 @@ def run_tests():
         kinds = [item.get('kind') for item in source_record.get('symbols', [])]
         _assert('class' in kinds and 'method' in kinds and 'property' in kinds,
                 'Class, method and property metadata should be collected')
+        _assert(any(item.get('qualified_name', '').endswith('.Unrelated.quit')
+                    for item in source_record.get('symbols', [])),
+                'An unrelated method named quit must not be mistaken for BigWorld.quit')
         _assert(source_record.get('relationships'), 'Inheritance/import relationships missing')
         _assert(source_record.get('calls'), 'Call relationships missing')
         _assert(source_record.get('attribute_accesses'), 'Attribute access missing')
