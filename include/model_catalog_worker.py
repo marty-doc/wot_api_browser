@@ -15,7 +15,7 @@ import time
 MODEL_EXTENSIONS = set(['.model', '.visual_processed', '.primitives_processed'])
 RELATED_EXTENSIONS = set([
     '.dds', '.havok', '.vt', '.track', '.model', '.visual_processed',
-    '.primitives_processed', '.mfm', '.visual', '.xml', '.png', '.tga'
+    '.primitives_processed', '.mfm', '.visual', '.xml', '.xml_processed', '.png', '.tga'
 ])
 
 
