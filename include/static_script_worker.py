@@ -825,6 +825,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
             errors += 1
         if progress_callback is not None:
             progress_callback(index + 1, total, relative, analyzed, skipped, errors)
+    errors += len(package_errors)
     state.update({
         'schema_version': 3, 'res_root': res_root,
         'files': current_state,
@@ -843,6 +844,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         'schema_version': 3, 'res_root': res_root,
         'updated_utc': state['updated_utc'], 'complete': state['complete'],
         'counts': state['counts'], 'records_directory': 'files',
+        'package_errors': package_errors,
         'note': ('Loose .py/.pyc files beneath project-local res/ are analyzed; '
                  'Python .py/.pyc members inside .pkg ZIP archives are also analyzed. '
                  '.wotmod archives and package members rooted at mods/ or res_mods/ '
