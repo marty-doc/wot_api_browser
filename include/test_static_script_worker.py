@@ -147,6 +147,9 @@ def run_tests():
         duplicate_text = 'def package_marker():\n    return True\n'
         with open(duplicate_source, 'wb') as stream:
             stream.write(duplicate_text.encode('utf-8'))
+        duplicate_pyc = os.path.join(script_dir, 'inside.pyc')
+        with open(duplicate_pyc, 'wb') as stream:
+            stream.write(b'PY27' + b'\\x00' * 24)
 
         package_path = os.path.join(client, 'res', 'packages', 'sample.wotmod')
         package_dir = os.path.dirname(package_path)
@@ -193,11 +196,25 @@ def run_tests():
             unsafe_rejected = True
         _assert(unsafe_rejected, 'Static worker must reject knowledge output inside the client.')
 
-        manifest = scan_static_scripts(res_root, output, temp_root=os.path.join(temp, 'temp'))
+        original_decompile = static_worker._decompile_pyc
+        def fake_decompile(raw, work_root, record_id, client_root, relative):
+            if relative.lower().endswith('inside.pyc'):
+                return ({
+                    'status': 'decompiled', 'code': 'TEST_DECOMPILED',
+                    'input_path': '', 'output_path': ''
+                }, duplicate_text.encode('utf-8'))
+            return original_decompile(
+                raw, work_root, record_id, client_root, relative)
+        static_worker._decompile_pyc = fake_decompile
+        try:
+            manifest = scan_static_scripts(
+                res_root, output, temp_root=os.path.join(temp, 'temp'))
+        finally:
+            static_worker._decompile_pyc = original_decompile
         counts = manifest.get('counts', {})
         _assert(manifest.get('complete'), 'First scan should complete')
-        _assert(counts.get('candidates') == 6, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
-        _assert(counts.get('deduplicated_sources') == 1, 'Identical loose and PKG copies of one logical script must be analyzed once')
+        _assert(counts.get('candidates') == 7, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
+        _assert(counts.get('deduplicated_sources') == 2, 'Identical loose/PKG copies and matching decompiled .py/.pyc representations must be analyzed once')
         state_path = os.path.join(output, 'StaticScripts', 'scan_state.json')
         with open(state_path, 'rb') as stream:
             state = json.loads(stream.read().decode('utf-8'))
@@ -273,6 +290,13 @@ def run_tests():
         _assert(state['files'].get(package_key, {}).get('record_id') ==
                 state['files'].get(loose_duplicate_key, {}).get('record_id'),
                 'Duplicate source aliases must point to the canonical loose source record')
+        cross_extension_key = 'loose||scripts/client/inside.pyc'
+        _assert(state['files'].get(cross_extension_key, {}).get('status') ==
+                'DUPLICATE_DECOMPILED_SOURCE',
+                'A .pyc that decompiles to the same logical .py source must not create a second analysis record')
+        _assert(state['files'].get(cross_extension_key, {}).get('record_id') ==
+                state['files'].get(loose_duplicate_key, {}).get('record_id'),
+                'Cross-extension aliases must point to the canonical source record')
         _assert(state['files'].get(pyc_key, {}).get('status') == 'BYTECODE_UNSUPPORTED',
                 'Unsupported Python bytecode must be recorded as an explicit diagnostic')
         _assert(not any('ignored.py' in key for key in state['files']),
