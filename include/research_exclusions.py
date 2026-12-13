@@ -16,9 +16,13 @@ FORBIDDEN_BIGWORLD_CALLS = (
 def is_excluded_vfs_path(path):
     """Exclude only top-level client modification roots and their descendants."""
     try:
+        try:
+            unicode_type = unicode
+        except NameError:
+            unicode_type = str
         if isinstance(path, bytes):
             path = path.decode('utf-8', 'replace')
-        value = str(path)
+        value = path if isinstance(path, unicode_type) else unicode_type(path)
     except Exception:
         value = ''
     value = value.replace('\\', '/').strip('/')
@@ -29,9 +33,14 @@ def is_excluded_vfs_path(path):
 def is_forbidden_bigworld_target(target):
     """Match the explicitly forbidden BigWorld API names, including imports."""
     try:
+        try:
+            unicode_type = unicode
+        except NameError:
+            unicode_type = str
         if isinstance(target, bytes):
             target = target.decode('utf-8', 'replace')
-        value = str(target).strip()
+        value = (target if isinstance(target, unicode_type) else
+                 unicode_type(target)).strip()
     except Exception:
         return False
     while value.endswith('()'):
