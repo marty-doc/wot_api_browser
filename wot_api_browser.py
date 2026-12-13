@@ -2723,9 +2723,17 @@ class WoTApiBrowser(object):
             if int(static_counts.get('errors', 0)):
                 static_errors += int(static_counts.get('errors', 0))
             try:
-                if getattr(wotdata_store, 'taxonomy', None) is not None:
-                    wotdata_store.taxonomy.register_static_manifest(
+                taxonomy_store = getattr(wotdata_store, 'taxonomy', None)
+                if taxonomy_store is not None:
+                    taxonomy_store.register_static_manifest(
                         static_worker.manifest, 'StaticScripts/manifest.json')
+                    indexed_sources = int(getattr(
+                        taxonomy_store, 'last_static_source_index_count', 0) or 0)
+                    self.ui_queue.put(('log',
+                        u'Python source topic index: added/updated %d canonical records; '
+                        u'%d loose/PKG aliases deduplicated.' % (
+                            indexed_sources,
+                            int(static_counts.get('deduplicated_sources', 0)))))
                 wotdata_store.register_external_source(
                     'static_python_scripts', 'Static Python Scripts',
                     'StaticScripts/manifest.json',
