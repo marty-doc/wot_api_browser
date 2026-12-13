@@ -1007,6 +1007,10 @@ class WotDataStore(object):
                         'source_artifact': _u(source_artifact),
                         'parse_status': _u(analysis.get('parse_status') or 'unknown'),
                         'counts': counts})
+                    if analysis.get('parse_status') != 'parsed':
+                        self.taxonomy.register_unknown(
+                            'entity_contract_parse', source_path, artifact,
+                            '; '.join(analysis.get('warnings', []) or []))
                 except Exception:
                     pass
             return saved_path
@@ -1069,6 +1073,10 @@ class WotDataStore(object):
                          'classification': classification,
                          'verification_status': _u(item.get('verification_status') or 'UNKNOWN'),
                          'artifact': artifact})
+                    if item.get('verification_status') != 'SIGNATURE_CANDIDATE':
+                        self.taxonomy.register_unknown(
+                            'native_signature_probe', target, artifact,
+                            classification)
                 except Exception:
                     pass
             return saved_path
