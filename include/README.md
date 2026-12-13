@@ -40,23 +40,23 @@ The browser client follows the protocol implemented by `repl/mod_tcpserver.py` a
 
 ## Research workflow
 
-The **Full Scan** and **Scan** buttons use a strict two-stage workflow.
+The selected **Game res folder** is the original client `res` directory and is a read-only export source. Use **Scan res** to build its resource index, then **Export .py to project res** to copy loose `.py` scripts and `.py` members from indexed PKG archives into the separate `wot_api_browser\\res` folder. All local static analysis then runs only against that project-local copy. The original game `res` path is never used as the static-analysis root.
 
-1. **Static source research** reads the project-local `../res/` directory (the
-   `wot_api_browser\\res` folder) recursively. Every `.py` and `.pyc` file
-   is considered, regardless of whether it is beneath a folder named
-   `scripts`. Python 2.7 bytecode is decompiled only from TEMP copies when the
-   configured Python 2.7 decompiler is available. Client scripts are never
-   imported, evaluated, or executed.
+The **Full Scan** and **Scan** buttons use a strict two-stage workflow. **Clean Full Scan has been removed**; neither scan mode archives or deletes existing knowledge.
+
+1. **Static source research** reads only loose `.py` files recursively from
+   the project-local `../res/` directory (`wot_api_browser\\res`). It does
+   not inspect `.pyc`, archives, XML, binary resources or any other file type.
+   Client scripts are parsed as source and are never imported, evaluated or
+   executed.
 2. **Runtime REPL research** starts only after the static stage has completed.
    It inspects the already-running client using one serialized, read-only REPL
    session. Runtime findings are merged with static findings while retaining
    their separate evidence provenance.
 
-- **Full Scan** re-analyzes every discovered Python source/bytecode file under
-  `res/`, even when its hash and prior analysis version are unchanged. It
-  updates or supplements existing knowledge and does not delete existing
-  findings, annotations, unknowns, or pending tasks.
+- **Full Scan** re-analyzes every discovered `.py` source file under project-local
+  `res/`, even when its hash and prior analysis version are unchanged. It merges
+  results and does not delete existing findings, annotations, unknowns or tasks.
 - **Scan** resumes from the last static and runtime checkpoints. Completed,
   unchanged source files are skipped; interrupted or not-yet-analyzed files
   continue from the saved state. A changed source hash is analyzed again.
@@ -85,7 +85,7 @@ The research browser must not close or restart the game client, enter battle, ch
 
 ### Client file handling invariant
 
-The selected WoT installation is a read-only source. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Unsupported or unavailable Python 2.7 bytecode decompilation remains pending and is retried when the interpreter/decompiler becomes available or the source changes. The static-script worker stages `.pyc` copies in one flat `temp/static_pyc/` directory with short hash-prefixed filenames, then checks and invokes the configured `uncompyle2` launcher. On Windows, an extensionless `Scripts\\uncompyle2` console script is launched through the selected Python interpreter; `.exe` launchers are run directly. The worker searches the selected interpreter's `Scripts` directory and honors `UNCOMPYLE2`, so adding the command to global PATH is not required. Failed/unsupported input copies are retained; transient decompiler scratch directories are always removed, with diagnostic text saved in the per-file record. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root. The bytecode adapter requires both TEMP and client roots, and verifies that its copied input and output stay in TEMP outside the game installation.
+The selected WoT installation is a read-only source. Resource workers may open source files for reading, but every decoder/decompiler input that requires transformation must be a copy under the browser's TEMP workspace. PKG/WOTMOD/ZIP members are extracted one at a time into TEMP and validated before processing. No generated output is written beneath the client root. A TEMP source copy is deleted only after its output and knowledge record are saved and verified. Failed jobs retain their TEMP copy for diagnosis. Unsupported or unavailable Python 2.7 bytecode decompilation remains pending and is retried when the interpreter/decompiler becomes available or the source changes. Static analysis does not decompile bytecode because `.pyc` is outside the current research scope. Scan errors are persisted as per-source JSON/Markdown diagnostics and checkpointed by source hash plus analysis version to avoid repeatedly adding the same unchanged failure. Scan startup and the individual static/resource/package workers reject workspaces or generated outputs located inside the selected client root.
 ## Model inspection and extraction
 
 - `model_catalog_worker.py` builds the metadata-only model catalog from the client virtual map.
