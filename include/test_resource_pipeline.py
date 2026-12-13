@@ -123,8 +123,8 @@ def main():
         assert result['status'] in ('complete', 'complete_with_warnings'), result
         assert result['processed'] == 7, result
         assert result['pending'] == 0, result
-        assert os.path.isfile(os.path.join(project_res, 'loose', 'Vehicle.def'))
-        assert os.path.isfile(os.path.join(project_res, 'loose', 'entities.xml'))
+        assert os.path.isfile(os.path.join(project_res, 'res', 'loose', 'Vehicle.def'))
+        assert os.path.isfile(os.path.join(project_res, 'res', 'loose', 'entities.xml'))
         catalog_path = os.path.join(wotdata, 'Models', 'catalog.json')
         assert os.path.isfile(catalog_path), catalog_path
         with open(catalog_path, 'rb') as catalog_stream:
