@@ -1,2 +1,50 @@
-# wot_api_browser
-wot_api_browser
+# WoT API Browser
+
+A read-only research browser for exploring the World of Tanks client, its BigWorld runtime API, VFS namespaces, Python scripts, and resource formats.
+
+## Goals
+
+- Build a broad, evidence-based knowledge base of the client rather than a list of guessed API names.
+- Combine static source analysis, live read-only runtime introspection, VFS inventory, resource metadata, and format-specific inspection.
+- Preserve provenance and distinguish discovered names from inspected metadata and behavior verified by safe tests.
+- Resume interrupted research without discarding existing knowledge.
+- Keep the installed game client read-only.
+
+## Quick start
+
+1. Keep the repository folder separate from the installed World of Tanks client.
+2. Start `run_wot_api_browser.bat` and select the Python 2.7 interpreter used by the client.
+3. Configure the game client root and the original `res` directory separately.
+4. Run **Scan res** to build the local resource/package map.
+5. Use **Export .py to project res** to copy Python source into the separate project-local `res/` tree.
+6. Connect to the already-running game client through the existing REPL TCP server.
+7. Run **Full Scan** for a full refresh, or **Scan** to resume unfinished work.
+
+Before using updated source files, run `build_wot_api_browser.bat` with the same Python 2.7 interpreter. The build compiles the browser and runs the repository's self-tests.
+
+## Research layers
+
+1. **Static Python research** — loose `.py` and `.pyc` files plus Python members inside `.pkg` archives in project-local `res/`. Source is never imported or executed; supported bytecode is decompiled from TEMP copies.
+2. **Runtime API research** — already-loaded `sys.modules`, module/class dictionaries, signatures, docstrings, inheritance and references. Unloaded modules are not imported automatically.
+3. **VFS research** — dynamically discovers the virtual root when supported, recursively enumerates reachable namespaces, and also checks known roots as fallback.
+4. **Resource research** — indexes resource types and package membership, then uses format-specific workers for selected or queued resources.
+5. **Knowledge validation** — stores JSON/Markdown/JSONL artifacts, checkpoints, provenance, errors, unresolved questions and coverage status.
+
+## Mandatory exclusions and safety
+
+- The client-root VFS namespaces `mods/` and `res_mods/`, including all descendants, are excluded from VFS discovery and runtime module inventory.
+- Never research, document, recommend, introspect or invoke `BigWorld.quit()`, `BigWorld.restartGame()`, `BigWorld.disconnect()`, `BigWorld.resetEntityManager()` or `BigWorld.clearAllSpaces()`.
+- Do not import unloaded game modules, call arbitrary discovered functions, evaluate descriptors, or mutate client resources.
+- The only currently approved runtime callable is the explicitly reviewed, read-only `BigWorld.player()` accessor, used only to identify object type and non-sensitive attribute names.
+- All client files are read-only. Decoder/decompiler inputs requiring transformation must be copied to TEMP first.
+- Runtime REPL commands are serialized over one persistent TCP connection. Do not run parallel commands inside the game client.
+
+## Knowledge and architecture
+
+The knowledge base lives under `wotdata/`. Module records are stored as individual JSON and Markdown artifacts; large collections can use JSONL shards. Runtime and static findings retain separate evidence provenance. Unknowns and failures are recorded rather than silently treated as absence.
+
+See [include/README.md](include/README.md) for detailed architecture, scan semantics, storage layout, resource maps, worker responsibilities, and build instructions.
+
+## Scope note
+
+A completed scan describes what was reachable and observable in that particular client build and runtime state. It is not proof that unloaded native APIs, inaccessible VFS roots, encrypted resources, or unsupported binary formats do not exist. Use the coverage records and unresolved tasks to identify remaining gaps.
