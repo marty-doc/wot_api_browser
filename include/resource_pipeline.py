@@ -24,6 +24,7 @@ from client_map_worker import (
 )
 
 from model_catalog_worker import build_model_catalog
+from research_exclusions import is_excluded_vfs_path
 
 try:
     from packed_section_worker import run_task as run_packed_section_task
@@ -32,7 +33,10 @@ except Exception:
 
 SUPPORTED_BINARY = {
     '.dds': 'dds_worker.py',
-    '.pyc': 'pyc_decompiler_worker.py'
+    '.pyc': 'pyc_decompiler_worker.py',
+    '.model': 'model_worker.py',
+    '.visual_processed': 'visual_processed_worker.py',
+    '.primitives_processed': 'primitives_processed_worker.py'
 }
 SUPPORTED_TEXT = set([
     '.xml', '.visual', '.gui', '.def', '.mfm', '.fx', '.hlsl', '.vsh', '.psh',
@@ -148,27 +152,41 @@ def _candidate_id(row):
     ]))
 
 
-def _load_candidates(map_path):
+def _load_candidates(map_paths):
+    """Load every virtual-map shard and normalize both loose and PKG records."""
+    if not isinstance(map_paths, (list, tuple)):
+        map_paths = [map_paths]
     candidates = []
     seen = set()
-    with open(map_path, 'rb') as stream:
-        for raw in stream:
-            if not raw.strip():
-                continue
-            row = json.loads(raw.decode('utf-8'))
-            virtual_path = _text(row.get('virtual_path')).replace('\\', '/').strip('/')
-            extension = os.path.splitext(virtual_path)[1].lower()
-            if extension not in SUPPORTED_BINARY and extension not in SUPPORTED_TEXT:
-                continue
-            row['virtual_path'] = virtual_path
-            row['extension'] = extension
-            row['id'] = _candidate_id(row)
-            if row['id'] in seen:
-                continue
-            seen.add(row['id'])
-            candidates.append(row)
+    for map_path in map_paths:
+        with open(map_path, 'rb') as stream:
+            for raw in stream:
+                if not raw.strip():
+                    continue
+                row = json.loads(raw.decode('utf-8'))
+                source_type = _text(row.get('source_type')).lower()
+                if source_type == 'package':
+                    virtual_path = (row.get('member_path') or
+                                    row.get('virtual_path') or
+                                    row.get('source_path') or '')
+                else:
+                    virtual_path = (row.get('source_path') or
+                                    row.get('virtual_path') or
+                                    row.get('member_path') or '')
+                virtual_path = _text(virtual_path).replace(chr(92), '/').strip('/')
+                if not virtual_path or is_excluded_vfs_path(virtual_path):
+                    continue
+                extension = os.path.splitext(virtual_path)[1].lower()
+                if extension not in SUPPORTED_BINARY and extension not in SUPPORTED_TEXT:
+                    continue
+                row['virtual_path'] = virtual_path
+                row['extension'] = extension
+                row['id'] = _candidate_id(row)
+                if row['id'] in seen:
+                    continue
+                seen.add(row['id'])
+                candidates.append(row)
     return candidates
-
 
 def _worker_decode(worker_path, source_path, output_path, python_exe,
                    temp_root=None, client_root=None):
@@ -297,27 +315,36 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
             os.path.normcase(os.path.realpath(manifest.get('client_root', ''))) !=
             os.path.normcase(os.path.realpath(client_root))):
         raise RuntimeError('A current client resource map is required for this installation.')
-    virtual_name = manifest.get('virtual_map', '')
-    if not virtual_name or os.path.basename(virtual_name) != virtual_name:
-        raise RuntimeError('Client map manifest contains an unsafe virtual-map path.')
-    map_path = os.path.join(client_maps_dir, virtual_name)
-    if not os.path.isfile(map_path):
-        raise IOError('Virtual resource map is missing: ' + map_path)
+    virtual_names = manifest.get('virtual_maps') or [manifest.get('virtual_map', '')]
+    virtual_names = [_text(name) for name in virtual_names if name]
+    if not virtual_names:
+        raise RuntimeError('Client map manifest does not list any virtual-map shards.')
+    map_paths = []
+    for virtual_name in virtual_names:
+        if os.path.basename(virtual_name) != virtual_name:
+            raise RuntimeError('Client map manifest contains an unsafe virtual-map path.')
+        map_path = os.path.join(client_maps_dir, virtual_name)
+        if not os.path.isfile(map_path):
+            raise IOError('Virtual resource map shard is missing: ' + map_path)
+        map_paths.append(map_path)
 
-    # Automatic scans catalog model resources but never bulk-decode them.
-    # Detailed decoding belongs to the on-demand Model Viewer / Exporter.
+    # Build a model catalog before detailed processing so dependencies and
+    # model-family relationships remain discoverable even if a decoder fails.
     build_model_catalog(client_maps_dir, wotdata_root, runtime_resources)
 
     checkpoint_dir = os.path.join(wotdata_root, '_system', 'checkpoints')
     if not os.path.isdir(checkpoint_dir):
         os.makedirs(checkpoint_dir)
     checkpoint_path = os.path.join(checkpoint_dir, 'resource_scan.json')
+    shard_signature = '|'.join(
+        '%s:%s' % (os.path.basename(path), os.path.getsize(path))
+        for path in map_paths)
     map_signature = _hash('%s|%s|%s' % (
         manifest.get('created_utc'), manifest.get('virtual_candidate_count'),
-        os.path.getsize(map_path)))
+        shard_signature))
     state = _read_json(checkpoint_path, {})
     if state.get('map_signature') != map_signature or not isinstance(state.get('pending'), list):
-        candidates = _load_candidates(map_path)
+        candidates = _load_candidates(map_paths)
         state = {'schema_version': 1, 'map_signature': map_signature,
                  'total_candidates': len(candidates),
                  'pending': candidates, 'completed': [], 'failed': [],
