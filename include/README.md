@@ -144,3 +144,10 @@ The runtime VFS scan is independent of the loose project-local Python source sca
 - Resource inventory records every path returned by `ResMgr.readDirectory`. Detailed `DataSection` inspection remains a separate, format-aware pass and is not attempted for every arbitrary file.
 - VFS paths ending in `.py`, `.pyc`, `.pyd`, `.dll`, `.so`, or `.dylib` are marked as `module_candidate` with `DISCOVERED_PATH_ONLY` evidence. This is deliberately not the same as a loaded Python module or a proven importable module.
 - Loaded modules continue to be recorded separately from the live `sys.modules` inventory. Static source analysis continues to read only loose `.py` files in the project-local `res` copy. These evidence sources must not be merged into one claim.
+
+
+### Main-thread and response-size safeguards
+
+The VFS pass is inventory-only: it records directory entries and queues child directories, but does not open every XML/GUI/model file as a DataSection during the same discovery pass. Detailed decoding remains with the dedicated resource workers or explicitly selected-resource tools. REPL directory requests are sent one at a time because the embedded client executes them on the game main thread; the queue is checkpointed every 10 completed directories. This avoids the eight-request burst that caused the first VFS batch to disconnect before saving any paths.
+
+The guidance Markdown writer normalizes mixed UTF-8 byte strings and Unicode strings before joining and encoding. This fixes a Python 2.7 implicit-ASCII conversion failure observed after the first 9,602-module pass.
