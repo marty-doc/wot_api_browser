@@ -42,7 +42,7 @@ The browser client follows the protocol implemented by `repl/mod_tcpserver.py` a
 
 The selected **Game res folder** is the original client `res` directory and is a read-only export source. Use **Scan res** to build its resource index, then **Export Python to project res** to copy loose `.py`/`.pyc` files and Python members from indexed PKG archives into the separate `wot_api_browser\\res` folder. All local static analysis then runs only against that project-local copy. The original game `res` path is never used as the static-analysis root.
 
-The **Full Scan** and **Scan** buttons use a resumable three-layer workflow: static Python, live runtime/VFS, and mapped resource research. Resource research runs automatically when a complete current **Scan res** map is available. **Full Scan** refreshes all supported resource artifacts; **Scan** resumes pending work from the resource checkpoint. **Clean Full Scan has been removed**; neither scan mode archives or deletes existing knowledge.
+The **Full Scan** and **Scan** buttons use a strictly sequential top-down research plan: live runtime baseline, native engine API, VFS inventory, project-local Python implementation, network contracts/resource details, cross-layer references and reviewed signature probes. A later phase does not start until its prerequisite phase has completed. **Full Scan** re-examines all source and resource candidates but merges knowledge; it never deletes existing findings.
 
 1. **Static Python research** reads loose `.py` and `.pyc` files recursively from
    the project-local `../res/` directory (`wot_api_browser\\res`), plus `.py`
@@ -57,14 +57,9 @@ The **Full Scan** and **Scan** buttons use a resumable three-layer workflow: sta
   of `.pkg` archives under project-local `res/`, even when its hash and prior
   analysis version are unchanged. It merges
   results and does not delete existing findings, annotations, unknowns or tasks.
-- **Scan** resumes from the last static and runtime checkpoints. Completed,
-  unchanged source files are skipped; interrupted or not-yet-analyzed files
-  continue from the saved state. A changed source hash is analyzed again.
-- Static Python analysis can run before the REPL is connected. If the source stage
-  completes while disconnected, its checkpoint is saved and the UI waits for a
-  connection; connect to the running client and press **Scan** to begin REPL research.
-- If static analysis is paused or fails fatally, the REPL stage is not started.
-  A later **Scan** resumes static analysis first.
+- **Scan** resumes the current ordered phase from its checkpoint. Completed, unchanged source files are skipped; interrupted or not-yet-analyzed files continue from the saved state. A changed source hash is analyzed again.
+- The top-down scan waits if the REPL is not connected. Connect to the running client and press **Scan**; static source analysis does not start before runtime/native/VFS discovery.
+- If runtime/VFS or static source analysis is paused or fails fatally, later phases do not start. A later **Scan** resumes the current phase first.
 - Static per-file records are stored under `wotdata/StaticScripts/files/`.
   The static manifest and source checkpoint are stored beside them. `.pyc` decompilation requires a compatible `uncompyle2` installation; unsupported bytecode is recorded explicitly and retained in TEMP for later diagnosis.
 - Knowledge artifacts may use `.md`, `.json`, and `.jsonl`. Every
@@ -121,6 +116,10 @@ metadata. Frame locals are not dumped wholesale: only approved non-sensitive
 names/types may be retained; account, player, session, credential and live
 state values are redacted. GC and ctypes are diagnostic-only areas, not
 unbounded object dumping or arbitrary process-memory access.
+
+## Clean knowledge baseline
+
+Stop the browser, then run `python reset_knowledge_base.py` with the selected Python 2.7 interpreter and type `RESET`. This clears generated knowledge, taxonomy indexes and scan checkpoints while preserving `_system/config`, `_system/logs` and `_system/client_maps`. It does not touch project-local `res/` or the installed game client. If the preserved resource map is stale or belongs to another installation, run **Scan res** again.
 
 ## Build
 
