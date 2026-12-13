@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 7
+GUIDANCE_VERSION = 8
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -94,6 +94,44 @@ GUIDANCE = {
          'goal': 'Inspect supported resource content without assuming undocumented formats.'},
         {'id': 'validation', 'order': 9, 'name': 'Validation and Knowledge Build',
          'goal': 'Validate evidence, preserve unknowns, and update the knowledge base.'}
+    ],
+    'knowledge_hierarchy': [
+        {'order': 0, 'id': '00_runtime_environment', 'goal': 'Identify the process, Python 2.7 runtime, client build, platform, paths and loaded-module inventory.'},
+        {'order': 1, 'id': '01_cpp_core', 'goal': 'Map native BigWorld/Core modules, native types, engine subsystems and VFS interfaces without invoking unknown callables.'},
+        {'order': 2, 'id': '03_data_resources', 'goal': 'Map VFS roots, package archives, file families, resource schemas and consumer relationships.'},
+        {'order': 3, 'id': '02_python_scripts', 'goal': 'Build the complete package/module/class/function hierarchy from project-local Python source and bytecode.'},
+        {'order': 4, 'id': '04_network_contracts', 'goal': 'Parse entity definitions, interfaces, replicated properties and RPC direction/signatures.'},
+        {'order': 5, 'id': '05_live_runtime', 'goal': 'Observe safe object types and structure separately for login, hangar, battle and other available states.'},
+        {'order': 6, 'id': '07_api_reference', 'goal': 'Deepen each symbol into signatures, defaults, descriptors, inheritance, constants and exceptions.'},
+        {'order': 7, 'id': '06_execution_flows', 'goal': 'Connect static call sites, event subscriptions, callbacks, UI transitions, resource consumers and network flows.'},
+        {'order': 8, 'id': '09_external_documentation', 'goal': 'Attach versioned external documentation and source references with explicit provenance.'},
+        {'order': 9, 'id': '08_memory_diagnostics', 'goal': 'Use bounded, read-only stack and object diagnostics only when earlier layers leave a concrete question.'},
+        {'order': 10, 'id': '10_unknowns_coverage', 'goal': 'Track unresolved symbols, inaccessible namespaces, unsupported formats, failed probes and coverage gaps.'}
+    ],
+    'signature_research_method': [
+        'For Python functions, inspect func_code (Python 2.7) or __code__ where available; record co_argcount, co_kwonlyargcount only if present, co_varnames for argument names, defaults, varargs flags, filename and first line. Distinguish positional arguments from local variables and do not treat bytecode metadata as proof of runtime behavior.',
+        'For C/C++ callables, first inspect the callable type, __name__, __doc__ and safe metadata already present in module/class dictionaries. Parse Boost.Python docstrings and overload blocks when present.',
+        'A TypeError caused by Boost.Python overload resolution can reveal candidate C++ signatures (for example, a did-not-match-C++-signature block or expected-argument/type message). Preserve the exact error text, parser version and target identity as evidence.',
+        'Never mass-call discovered functions with missing or dummy arguments. An incomplete call is permitted only for a manually reviewed, explicitly read-only target whose binding rejects invalid arity before entering native code; the allowlist, reason, arguments, timeout and result must be recorded.',
+        'If the target is not proven safe, create a signature candidate task and stop at docstring/static metadata. A successful call, ambiguous exception or timeout is not a signature confirmation.',
+        'Do not use constructors, setters, callbacks, network methods, file mutations, state transitions or unknown engine functions as signature probes.'
+    ],
+    'traceback_research_method': [
+        'Capture exception type and message using sys.exc_info(); retain traceback.format_exc() and traceback.extract_tb() output with target, stage and timestamp.',
+        'For a controlled TypeError, parse the exception message for argument counts, accepted types and Boost.Python overload signatures; keep the raw message alongside normalized parsed fields.',
+        'Traceback frames can expose tb_frame.f_code, tb_lineno and f_locals. Persist frame names, file/line metadata and a whitelist of non-sensitive local variable names/types only.',
+        'Never serialize arbitrary f_locals, player/account/session values, credentials, tokens, chat text or live game-state values. Redact values by default.',
+        'An error message is evidence about that specific attempted call and runtime build; it is not automatically a complete or stable API contract.'
+    ],
+    'coverage_rules': [
+        'The hierarchy is a knowledge taxonomy, not a claim that every domain is reachable in every client state. Mark each topic as not_started, discovered, inspected, partial, blocked, unsupported or verified.',
+        'Keep separate coverage for client build, runtime state, VFS namespace, package archive, Python source set and resource format. Record totals, completed counts, excluded counts, errors and truncation.',
+        'sys.modules contains only modules loaded at that moment; sys.builtin_module_names is not a complete list of all native extensions. Neither is a complete module catalogue.',
+        'GC APIs expose GC-tracked Python objects, not every native object or every object in the process. Avoid unbounded gc.get_objects and recursive referrer dumps.',
+        'Do not use ctypes for arbitrary memory reads, native function calls or process mutation. It is not a safe general discovery mechanism.',
+        'BigWorld.entities and live service objects are state- and visibility-dependent; do not claim they represent every server-side or client-side entity.',
+        'Do not persist live personal/account/session values. Store types, member names, structural metadata and redacted diagnostics only.',
+        'A missing observation is UNKNOWN or UNAVAILABLE unless the relevant namespace and scan path were demonstrably complete.'
     ],
     'status_vocabulary': {
         'DISCOVERED': 'The name or path was observed.',
@@ -268,6 +306,10 @@ def write_research_guidance(wotdata_root):
             lines.append('- %s (%s; %s)' % (
                 symbol.get('name', 'UNKNOWN'), symbol.get('kind', 'unknown'),
                 symbol.get('verification_status', 'UNKNOWN')))
+    lines.extend(['', '## Top-down knowledge hierarchy', ''])
+    for layer in GUIDANCE['knowledge_hierarchy']:
+        lines.append('%d. **%s** — %s' % (
+            layer['order'], layer['id'], layer['goal']))
     lines.extend(['', '## Research methodology'])
     for section, heading in (
             ('evidence_rules', 'Evidence rules'),
@@ -275,7 +317,7 @@ def write_research_guidance(wotdata_root):
             ('safe_probe_allowlist', 'Explicitly reviewed safe probes'),
             ('runtime_safety', 'Runtime safety'),
             ('discovery_method', 'Discovery method'),
-            ('resource_research_method', 'Resource research method')):
+            ('resource_research_method', 'Resource research method'),\n            ('signature_research_method', 'Signature research method'),\n            ('traceback_research_method', 'Traceback research method'),\n            ('coverage_rules', 'Coverage rules')):
         lines.extend(['', '## ' + heading, ''])
         for item in GUIDANCE[section]:
             lines.append('- ' + item)
