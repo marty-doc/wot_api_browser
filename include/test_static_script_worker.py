@@ -141,6 +141,13 @@ def run_tests():
         with open(other_source, 'wb') as stream:
             stream.write(b'def outside_marker():\n    return True\n')
 
+        # Exported project-res scripts and their original PKG members may
+        # represent the same logical source. The loose copy is canonical.
+        duplicate_source = os.path.join(script_dir, 'inside.py')
+        duplicate_text = 'def package_marker():\\n    return True\\n'
+        with open(duplicate_source, 'wb') as stream:
+            stream.write(duplicate_text.encode('utf-8'))
+
         package_path = os.path.join(client, 'res', 'packages', 'sample.wotmod')
         package_dir = os.path.dirname(package_path)
         if not os.path.isdir(package_dir):
@@ -189,7 +196,8 @@ def run_tests():
         manifest = scan_static_scripts(res_root, output, temp_root=os.path.join(temp, 'temp'))
         counts = manifest.get('counts', {})
         _assert(manifest.get('complete'), 'First scan should complete')
-        _assert(counts.get('candidates') == 5, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
+        _assert(counts.get('candidates') == 6, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
+        _assert(counts.get('deduplicated_sources') == 1, 'Identical loose and PKG copies of one logical script must be analyzed once')
         state_path = os.path.join(output, 'StaticScripts', 'scan_state.json')
         with open(state_path, 'rb') as stream:
             state = json.loads(stream.read().decode('utf-8'))
@@ -259,6 +267,12 @@ def run_tests():
 
         pyc_key = 'loose||scripts/client/unknown.pyc'
         package_key = 'package|packages/sample.pkg|scripts/client/inside.py'
+        loose_duplicate_key = 'loose||scripts/client/inside.py'
+        _assert(state['files'].get(package_key, {}).get('status') == 'DUPLICATE_CONTENT',
+                'An identical PKG copy must be retained as an alias, not parsed twice')
+        _assert(state['files'].get(package_key, {}).get('record_id') ==
+                state['files'].get(loose_duplicate_key, {}).get('record_id'),
+                'Duplicate source aliases must point to the canonical loose source record')
         _assert(state['files'].get(pyc_key, {}).get('status') == 'BYTECODE_UNSUPPORTED',
                 'Unsupported Python bytecode must be recorded as an explicit diagnostic')
         _assert(state['files'].get(package_key, {}).get('status') == 'SOURCE_PARSED',
