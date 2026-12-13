@@ -40,7 +40,7 @@ The browser client follows the protocol implemented by `repl/mod_tcpserver.py` a
 
 ## Research workflow
 
-The selected **Game res folder** is the original client `res` directory and is a read-only export source. Use **Scan res** to build its resource index, then **Export .py to project res** to copy loose `.py` scripts and `.py` members from indexed PKG archives into the separate `wot_api_browser\\res` folder. All local static analysis then runs only against that project-local copy. The original game `res` path is never used as the static-analysis root.
+The selected **Game res folder** is the original client `res` directory and is a read-only export source. Use **Scan res** to build its resource index, then **Export Python to project res** to copy loose `.py`/`.pyc` files and Python members from indexed PKG archives into the separate `wot_api_browser\\res` folder. All local static analysis then runs only against that project-local copy. The original game `res` path is never used as the static-analysis root.
 
 The **Full Scan** and **Scan** buttons use a resumable three-layer workflow: static Python, live runtime/VFS, and mapped resource research. Resource research runs automatically when a complete current **Scan res** map is available. **Full Scan** refreshes all supported resource artifacts; **Scan** resumes pending work from the resource checkpoint. **Clean Full Scan has been removed**; neither scan mode archives or deletes existing knowledge.
 
@@ -49,8 +49,7 @@ The **Full Scan** and **Scan** buttons use a resumable three-layer workflow: sta
    and `.pyc` members of `.pkg` ZIP archives. Source is parsed and supported
    Python 2.7 bytecode is decompiled only from TEMP copies. Client scripts are
    never imported, evaluated or executed.
-2. **Runtime REPL research** starts after static analysis when the REPL is connected. If it is not connected, mapped offline resource research can still run before the browser waits for the REPL.
-   It inspects the already-running client using one serialized, read-only REPL
+2. **Runtime REPL research** starts after static analysis when the REPL is connected. If it is not connected, mapped offline resource research can still run before the browser waits for the REPL. It inspects the already-running client using one serialized, read-only REPL
    session. Runtime findings are merged with static findings while retaining
    their separate evidence provenance.
 
@@ -76,8 +75,7 @@ The **Full Scan** and **Scan** buttons use a resumable three-layer workflow: sta
 - The client installation remains read-only. Runtime research does not close
   or restart the game client, enter battle, change game mode, or mutate
   resources.
-- Existing Full Scan resource-map and selected-resource tools remain separate
-  from the two-stage Python/API research workflow.
+- The resource pipeline is part of Full Scan / Scan. The Model Viewer and selected-resource tools remain available for manual, focused inspection.
 
 ## Build
 
@@ -96,7 +94,7 @@ The selected WoT installation is a read-only source. VFS discovery starts at the
 - `model_viewer_worker.py` performs selected-resource inspection and raw export on demand.
 - `model_worker.py`, `visual_processed_worker.py`, `primitives_processed_worker.py` and `dds_worker.py` are format-specific workers. Unknown payloads are retained rather than guessed.
 - `test_model_viewer_worker.py` checks worker registration and path-safety guards.
-- Model Viewer analysis artifacts belong only under `../temp/model_viewer/analysis/`; the worker enforces that the analysis output path is inside TEMP and rejects `wotdata` or any other external path. Temporary source copies belong under `../temp/` and are removed only after successful output validation. The Viewer is separate from Full Scan / Scan; only the metadata-only Model Catalog belongs in `wotdata`.
+- Model Viewer analysis artifacts belong only under `../temp/model_viewer/analysis/`; the worker enforces that the analysis output path is inside TEMP and rejects `wotdata` or any other external path. Temporary source copies belong under `../temp/` and are removed only after successful output validation. Full Scan also runs the read-only resource pipeline and builds the Model Catalog; the Model Viewer remains a manual focused-inspection tool.
 
 ## File extension catalog
 
@@ -124,7 +122,7 @@ The selected WoT installation is a read-only source. VFS discovery starts at the
 - Runtime inventory and deep inspection cover already-loaded modules in `sys.modules`, excluding modules whose files are under the client-root `mods/` or `res_mods/` trees. The scanner does not import unloaded modules because imports may execute code or alter client state.
 - Module-object, total-module, VFS-directory, per-directory-entry, DataSection-section and DataSection-node count caps are disabled. DataSection trees are traversed iteratively.
 - The REPL still uses one request at a time, bounded module batches and a 256 MiB response-frame safety limit.
-- Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the original-client resource map; after that, **Export .py to project res** copies Python sources into the project-local analysis folder.
+- Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the original-client resource map; after that, **Export Python to project res** copies `.py` and `.pyc` files into the project-local analysis folder; Full Scan then processes all supported mapped resources.
 - `pyc_decompiler_worker.py` is retained for explicit on-demand resource decompilation only; it is not part of the static `.py` scan.
 
 
