@@ -792,7 +792,10 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         return value
 
     def _logical_source_identity(path):
-        return os.path.splitext(_logical_script_path(path))[0]
+        value = _logical_script_path(path)
+        if value.endswith('.decompiled.py'):
+            value = value[:-len('.decompiled.py')] + '.py'
+        return os.path.splitext(value)[0]
 
     candidates.sort(key=lambda x: (
         0 if _logical_script_path(x[1]).startswith('scripts/') else 1,
