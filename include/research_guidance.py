@@ -70,14 +70,14 @@ GUIDANCE = {
         'Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.',
         'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format.',
         'Discover the VFS root dynamically, recursively enumerate every reachable namespace, and retain known roots as fallback coverage; map extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
-        'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from directory discovery, package indexing, local maps, runtime module inventory, resource classification, decoding, and knowledge output.',
+        'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from VFS directory discovery, VFS package indexing, runtime module inventory, resource classification, decoding, and knowledge output. Do not exclude legitimate nested folders such as scripts/client/gui/mods.',
         'Treat related files as a resource family; preserve their paths and package provenance.',
         'Prefer format identification and structural inspection before attempting decoding.',
         'Use a decoder only when its format assumptions are supported by evidence or clearly marked experimental.',
         'Preserve original client files; use the project temp directory for copies and retain failed temp data for diagnosis.'
     ],
     'stages': [
-        {'order': 1, 'name': 'Project-local Python source analysis', 'goal': 'Recursively analyze every .py source file in project-local wot_api_browser/res before any REPL research.'},
+        {'order': 1, 'name': 'Project-local Python source analysis', 'goal': 'Analyze loose .py/.pyc files and Python members of .pkg archives in project-local wot_api_browser/res before REPL research.'},
         {'id': 'python_runtime', 'order': 2, 'name': 'Python Runtime Discovery',
          'goal': 'Establish the Python runtime surface and safe introspection capabilities.'},
         {'id': 'bigworld_core', 'order': 3, 'name': 'BigWorld Core Discovery',
