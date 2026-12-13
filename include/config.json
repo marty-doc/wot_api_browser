@@ -34,7 +34,7 @@
     "record_unconfirmed_findings_separately": true,
     "create_follow_up_tasks_from_observations": true,
     "checkpoint_after_each_task": true,
-    "full_scan_behavior": "top_down_runtime_native_vfs_then_project_res_scripts_then_remaining_python_then_network_contracts_and_resource_details_then_reviewed_signature_probes; reanalyze all candidates; merge existing knowledge; never delete",
+    "full_scan_behavior": "clean baseline recommended: reset generated knowledge first; then strictly sequential runtime -> native engine -> VFS -> project res/scripts -> remaining Python -> entity/network contracts -> other resource formats -> cross references -> signatures -> optional live-state observations; never delete source res or client maps",
     "scan_behavior": "resume the current ordered research phase from checkpoints; do not start later phases before prerequisites complete",
     "static_source_root": "../res",
     "static_stage_precedes_repl": false,
@@ -89,7 +89,7 @@
     "resource_pipeline_version": 8,
     "vfs_checkpoint_version": 3,
     "runtime_inventory_version": 3,
-    "research_guidance_version": 15,
+    "research_guidance_version": 16,
     "static_scripts_priority_root": "../res/scripts",
     "research_order": [
       "runtime_baseline",
@@ -129,8 +129,9 @@
       "Parent"
     ],
     "signature_probe_parser_version": 3,
-    "research_plan_version": 1,
-    "client_map_schema_version": 2
+    "research_plan_version": 2,
+    "client_map_schema_version": 2,
+    "knowledge_taxonomy_version": 2
   },
   "client_safety": {
     "never_close_client": true,
