@@ -11,7 +11,7 @@ import zipfile
 
 import client_map_worker
 from client_map_worker import scan_client
-from resource_pipeline import run_resource_pipeline, SUPPORTED_BINARY
+from resource_pipeline import run_resource_pipeline, SUPPORTED_BINARY, SUPPORTED_TEXT
 from packed_section_worker import encode_xml_bytes
 
 
@@ -92,6 +92,8 @@ def main():
         assert '.model' in SUPPORTED_BINARY
         assert '.visual_processed' in SUPPORTED_BINARY
         assert '.primitives_processed' in SUPPORTED_BINARY
+        assert '.pyc' not in SUPPORTED_BINARY
+        assert '.py' not in SUPPORTED_TEXT
         store = FakeStore()
         unsafe_rejected = False
         try:
@@ -105,28 +107,23 @@ def main():
         result = run_resource_pipeline(
             client, maps, temp_root, wotdata, include_dir, store,
             sys.executable)
-        assert result['status'] == 'pending', result
-        assert result['processed'] == 6, result
-        assert result['pending'] == 1, result
+        assert result['status'] in ('complete', 'complete_with_warnings'), result
+        assert result['processed'] == 5, result
+        assert result['pending'] == 0, result
         catalog_path = os.path.join(wotdata, 'Models', 'catalog.json')
         assert os.path.isfile(catalog_path), catalog_path
         with open(catalog_path, 'rb') as catalog_stream:
             catalog = json.loads(catalog_stream.read().decode('utf-8'))
         assert catalog['model_count'] == 1, catalog
         assert '.visual_processed' in [item['extension'] for item in catalog['models'][0]['resources']]
-        assert len(store.records) == 6, store.records
-        retained_pyc = False
+        assert len(store.records) == 5, store.records
+        assert not any(record['extension'] in ('.py', '.pyc')
+                       for topic, record in store.records)
         for topic, record in store.records:
-            if record['extension'] == '.pyc':
-                assert record['status'] == 'needs_decompiler', record
-                assert record['details'].get('temp_copy_retained_for_retry') is True
-                retained_pyc = True
-                continue
             assert record['status'] in ('inspected', 'decoded', 'decoded_xml_fallback')
             artifact = os.path.join(wotdata, *record['artifact_path'].split('/'))
             assert os.path.isfile(artifact)
             assert os.path.getsize(artifact) > 0
-        assert retained_pyc
         assert os.path.isfile(os.path.join(client, 'res', 'loose', 'sample.xml'))
         with open(os.path.join(client, 'res', 'loose', 'sample.pyc'), 'rb') as original_stream:
             assert original_stream.read() == b'NOPE' + b'\x00' * 24
@@ -134,10 +131,10 @@ def main():
         work_root = os.path.join(temp_root, 'resource_work')
         assert not os.path.exists(os.path.join(work_root, 'local',
                                                'res', 'loose', 'sample.xml'))
-        assert os.path.isfile(os.path.join(work_root, 'local',
-                                           'res', 'loose', 'sample.pyc'))
+        assert not os.path.exists(os.path.join(work_root, 'local',
+                                               'res', 'loose', 'sample.pyc'))
         assert not store.errors
-        print('PASS: client originals unchanged; successful TEMP cleanup; unsupported .pyc retained for retry.')
+        print('PASS: all supported non-Python resources processed; Python stays in filtered static analysis; client originals unchanged.')
     finally:
         shutil.rmtree(base)
 
