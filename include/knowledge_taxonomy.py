@@ -15,70 +15,98 @@ SHARD_BYTES = 80 * 1024 * 1024
 DOMAINS = [
  ('00_runtime_environment','Runtime environment and process',[
   ('01_python_runtime','Python runtime, interpreter and OS'),
-  ('02_client_build','Client build and platform'),
-  ('03_loaded_modules','Loaded modules and import namespace'),
-  ('04_paths_configuration','Search paths and configuration')]),
+  ('02_client_build','Client build, executable and platform'),
+  ('03_loaded_modules','Loaded modules, built-ins and import namespace'),
+  ('04_paths_configuration','sys.path, working directory and configuration'),
+  ('05_process_environment','Process environment and runtime capabilities')]),
  ('01_cpp_core','Native engine and C/C++ extensions',[
-  ('01_bigworld','BigWorld engine bridge'),('02_resmgr_vfs','ResMgr and virtual filesystem'),
-  ('03_math_types','Math, vectors, matrices and native value types'),
-  ('04_gui_render','GUI, Scaleform, Gameface and rendering'),
-  ('05_physics_world','Physics, collision, spaces and world services'),
-  ('06_audio_input','Audio, Wwise, input and devices'),
-  ('07_native_extensions','Wargaming/Lesta native extensions'),
-  ('08_hidden_native_types','Opaque native classes and undocumented bindings')]),
+  ('01_bigworld','BigWorld: world, time, entities, callbacks and engine bridge'),
+  ('02_resmgr_vfs','ResMgr, DataSection and virtual filesystem API'),
+  ('03_math_types','Math, vectors, matrices, transforms and native value types'),
+  ('04_gui_render','GUI roots, Scaleform, Gameface, cohtml and rendering'),
+  ('05_physics_world','Physics, collision queries, spaces and world services'),
+  ('06_audio_input','Wwise, SoundGroups, input, keys and devices'),
+  ('07_native_extensions','Wargaming/Lesta native extensions (_bw, _wg and related)'),
+  ('08_hidden_native_types','Opaque native classes, descriptors and undocumented bindings'),
+  ('09_native_signatures','Native callable metadata, docstrings and overload signatures')]),
  ('02_python_scripts','Python 2.7 client architecture',[
-  ('01_bootstrap_lifecycle','Bootstrap and application lifecycle'),
-  ('02_packages_modules','Packages, modules and import relationships'),
-  ('03_classes_methods','Classes, inheritance, methods and descriptors'),
-  ('04_gui','GUI screens, controllers and UI application layers'),
-  ('05_gameplay','Gameplay, vehicles, avatar and battle logic'),
-  ('06_items_economy','Items, vehicles, equipment, crew and economy'),
-  ('07_account_services','Account, inventory, hangar and session services'),
-  ('08_messaging_events','Events, callbacks, notifications and messaging'),
-  ('09_dependency_injection','Dependency injection, skeletons and services'),
-  ('10_shared_utilities','Helpers, common utilities and shared code'),
-  ('11_other_packages','Other discovered Python packages')]),
+  ('01_bootstrap_lifecycle','Bootstrap, entry points, personality and application lifecycle'),
+  ('02_packages_modules','Packages, modules, imports and module graph'),
+  ('03_classes_methods','Classes, inheritance, MRO, methods and descriptors'),
+  ('04_gui','GUI screens, app loader, controllers and UI application layers'),
+  ('05_gameplay','Gameplay, Avatar, Vehicle, Arena and battle logic'),
+  ('06_items_economy','Items, vehicle definitions, modules, equipment, crew and economy'),
+  ('07_account_services','Account, inventory, hangar, dossiers and session services'),
+  ('08_messaging_events','Events, callbacks, notifications, chat and messaging'),
+  ('09_dependency_injection','Dependency injection, skeletons, interfaces and services'),
+  ('10_shared_utilities','Helpers, time, effects, collections and common utilities'),
+  ('11_data_localization','Client configuration, constants, localisation and dictionaries'),
+  ('12_other_packages','Other discovered Python packages')]),
  ('03_data_resources','Static data and resource formats',[
-  ('01_vfs_namespace','VFS roots, directories and resource provenance'),
-  ('02_packages_archives','PKG containers and archive members'),
-  ('03_xml_datasect','XML, DataSection and compiled XML'),
-  ('04_entity_data','Entity definitions and shared schemas'),
-  ('05_vehicles_items','Vehicle, module, ammunition, crew and item data'),
-  ('06_maps_spaces','Maps, spaces, terrain and world geometry'),
-  ('07_models_geometry','Models, visual_processed and primitives_processed'),
-  ('08_textures_materials','DDS textures, materials and shaders'),
-  ('09_gui_assets','GUI layouts, SWF, Gameface, fonts and localisation'),
-  ('10_audio_effects','Audio banks, particles, effects and animation'),
-  ('11_other_formats','Other formats and unidentified binary payloads')]),
+  ('01_vfs_namespace','VFS roots, directory tree, file inventory and provenance'),
+  ('02_packages_archives','PKG containers, package members and archive relationships'),
+  ('03_xml_datasect','XML, DataSection, compiled XML and section schemas'),
+  ('04_entity_data','Static entity data, shared schemas and definition references'),
+  ('05_vehicles_items','Vehicle, module, ammunition, crew, equipment and item data'),
+  ('06_maps_spaces','Maps, spaces, terrain, collision and world geometry'),
+  ('07_models_geometry','Models, visual, visual_processed and primitives_processed'),
+  ('08_textures_materials','DDS textures, materials, shaders and render techniques'),
+  ('09_gui_assets','GUI layouts, SWF, Gameface, HTML, fonts and localisation assets'),
+  ('10_audio_effects','Wwise banks, sound events, particles, effects and animation'),
+  ('11_localization_dictionaries','Localisation files, dictionaries, string tables and language assets'),
+  ('12_particles_effects','Particles, trails, decals, hit effects and visual effects'),
+  ('13_other_formats','Other formats and unidentified binary payloads')]),
  ('04_network_contracts','Client/server contracts and replication',[
-  ('01_entity_definitions','Entity .def schemas'),('02_interfaces','Reusable entity interfaces'),
-  ('03_properties','Replicated properties and flags'),('04_rpc_methods','Client, cell and base RPC methods'),
-  ('05_network_runtime','Runtime proxies, channels and message dispatch')]),
+  ('01_entity_definitions','Entity .def schemas and entity inheritance'),
+  ('02_interfaces','Reusable entity interfaces and Implements expansion'),
+  ('03_properties','Replicated properties, types, flags and persistence'),
+  ('04_rpc_methods','Client, cell and base RPC methods and signatures'),
+  ('05_network_runtime','Runtime proxies, channels, dispatch and replication'),
+  ('06_entities_xml','entities.xml registry and entity class mapping')]),
  ('05_live_runtime','Live objects and state-dependent runtime',[
   ('01_login','Login and account selection state'),('02_hangar','Hangar and selected vehicle state'),
   ('03_battle','Battle session and in-battle runtime state'),('04_replay_observer','Replay and observer states'),
-  ('05_player_session','Player/session object types and safe metadata'),('06_entities','Live entity classes and relationships'),
-  ('07_controllers_services','Live controllers and service instances'),('08_ui_runtime','Live UI roots and views')]),
+  ('05_player_session','Player/session object types and safe metadata only'),
+  ('06_entities','Live entity classes, proxies and structural relationships'),
+  ('07_controllers_services','Live controllers, dependency instances and services'),
+  ('08_ui_runtime','Live GUI roots, views, screens and components'),
+  ('09_state_differences','Differences between voluntarily observed runtime states')]),
  ('06_execution_flows','Execution paths and behavior relationships',[
-  ('01_startup_flow','Startup and initialization sequences'),('02_state_transitions','Login, hangar and battle transitions'),
-  ('03_call_graph','Static and observed call relationships'),('04_event_flows','Event subscriptions and callbacks'),
-  ('05_resource_loading','Resource consumers, loaders and caches'),('06_ui_flows','Screen navigation and UI event flows'),
-  ('07_network_flows','RPC dispatch and replicated update flows')]),
+  ('01_startup_flow','Startup, bootstrap and initialization sequences'),
+  ('02_state_transitions','Login, hangar, battle and replay transitions'),
+  ('03_call_graph','Static call sites, callers, callees and observed relationships'),
+  ('04_event_flows','Event subscriptions, callbacks, timers and notifications'),
+  ('05_resource_loading','Resource consumers, loaders, caches and dependency chains'),
+  ('06_ui_flows','Screen navigation, UI events and controller flows'),
+  ('07_network_flows','RPC dispatch, property updates and replication flows'),
+  ('08_update_loops','Tick/update loops, scheduling and lifecycle callbacks')]),
  ('07_api_reference','Symbol-level API reference',[
-  ('01_modules','Module API records'),('02_classes_types','Classes, native types and inheritance'),
-  ('03_functions_methods','Functions, methods and signatures'),('04_properties_descriptors','Properties, descriptors and fields'),
-  ('05_constants_enums','Constants, enums and exported values'),('06_exceptions_errors','Exception types and error semantics')]),
+  ('01_modules','Module API records and namespace ownership'),
+  ('02_classes_types','Classes, native types, bases and MRO'),
+  ('03_functions_methods','Functions, methods, overloads and signatures'),
+  ('04_properties_descriptors','Properties, descriptors, fields and safe access metadata'),
+  ('05_constants_enums','Constants, enums and exported values'),
+  ('06_exceptions_errors','Exception types, binding errors and error semantics'),
+  ('07_python_code_objects','Python 2.7 code objects, argument metadata and bytecode references')]),
  ('08_memory_diagnostics','Read-only memory and diagnostics',[
-  ('01_stack_tracebacks','Tracebacks, stack frames and call context'),
-  ('02_gc_object_inventory','GC-tracked Python objects and references'),
-  ('03_object_graphs','Object ownership and reference relationships'),('04_memory_limits','Memory observations and bounded diagnostics')]),
+  ('01_stack_tracebacks','Tracebacks, stack frames, exceptions and call context'),
+  ('02_gc_object_inventory','Bounded GC-tracked Python object type inventory'),
+  ('03_object_graphs','Bounded object ownership and reference relationships'),
+  ('04_memory_limits','Memory observations, scan budgets and bounded diagnostics')]),
  ('09_external_documentation','External documentation and references',[
-  ('01_official_docs','Official engine and Python documentation'),('02_wargaming_docs','Wargaming/Lesta documentation and release notes'),
-  ('03_community_references','Community documentation and source references'),('04_external_source_repositories','External source repositories and stubs')]),
+  ('01_official_docs','Official Python, engine and middleware documentation'),
+  ('02_wargaming_docs','Wargaming/Lesta documentation, SDK notes and release notes'),
+  ('03_community_references','Community documentation, reverse-engineering notes and source references'),
+  ('04_external_source_repositories','External source repositories, stubs and API mirrors'),
+  ('05_version_differences','Versioned API and client-build differences')]),
  ('10_unknowns_coverage','Unknowns, failures and coverage',[
-  ('01_unknown_symbols','Discovered but not understood symbols'),('02_unknown_formats','Unsupported resource formats'),
-  ('03_failed_inspections','Inspection failures and retryable errors'),('04_signature_candidates','Signatures awaiting safe review'),
-  ('05_coverage_gaps','Unreached namespaces, states and incomplete scans'),('06_hypotheses','Explicitly unverified hypotheses')])
+  ('01_unknown_symbols','Discovered but not understood symbols and objects'),
+  ('02_unknown_formats','Unsupported, encrypted and unidentified resource formats'),
+  ('03_failed_inspections','Inspection failures, timeouts and retryable errors'),
+  ('04_signature_candidates','Native signatures awaiting safe review or confirmation'),
+  ('05_coverage_gaps','Unreached namespaces, states, packages and incomplete scans'),
+  ('06_hypotheses','Explicitly unverified hypotheses'),
+  ('07_conflicting_evidence','Conflicting observations and version-dependent evidence')])
 ]
 
 def _u(value):
@@ -125,12 +153,14 @@ def classify_module(name,path=''):
  if n=='resmgr': return ('01_cpp_core','02_resmgr_vfs')
  if n=='math': return ('01_cpp_core','03_math_types')
  if n in ('gui','_scaleform','_gfw','cohtml','pygui'): return ('01_cpp_core','04_gui_render')
- if n in ('wwise','soundgroups','keys'): return ('01_cpp_core','06_audio_input')
+ if n in ('wwise','soundgroups','keys','physics','playerevents'): return ('01_cpp_core','06_audio_input')
+ if n in ('bw','_bw','_wg','wg'): return ('01_cpp_core','07_native_extensions')
  if n.startswith(('_bw','_wg')): return ('01_cpp_core','07_native_extensions')
  if n.startswith(('scripts.entity_defs','entity_defs')) or p.endswith('.def'): return ('04_network_contracts','01_entity_definitions')
  if n.startswith(('skeletons','helpers.dependency')): return ('02_python_scripts','09_dependency_injection')
  if n.startswith(('gui','scaleform','gameface')): return ('02_python_scripts','04_gui')
  if n.startswith(('items','vehicle','tankmen','components')): return ('02_python_scripts','06_items_economy')
+ if n.startswith(('constants','localization','i18n','dictionaries')): return ('02_python_scripts','11_data_localization')
  if n.startswith(('account_helpers','avatar_helpers','inventory')): return ('02_python_scripts','07_account_services')
  if n.startswith(('messenger','event','player_events')): return ('02_python_scripts','08_messaging_events')
  if n.startswith(('helpers','common')): return ('02_python_scripts','10_shared_utilities')
@@ -151,7 +181,9 @@ def classify_resource(path,extension=''):
  if e in ('.model','.visual_processed','.primitives_processed'): return ('03_data_resources','07_models_geometry')
  if e in ('.dds','.mfm','.hlsl','.vsh','.psh','.shader','.fx'): return ('03_data_resources','08_textures_materials')
  if '/gui/' in q or e in ('.swf','.html','.css','.js','.ttf','.otf'): return ('03_data_resources','09_gui_assets')
- if '/sound/' in q or '/audio/' in q or '/particles/' in q: return ('03_data_resources','10_audio_effects')
+ if '/sound/' in q or '/audio/' in q: return ('03_data_resources','10_audio_effects')
+ if '/particles/' in q or '/effects/' in q: return ('03_data_resources','12_particles_effects')
+ if '/localization/' in q or '/i18n/' in q or '/texts/' in q: return ('03_data_resources','11_localization_dictionaries')
  if e in ('.xml','.xml_processed','.visual','.gui','.json','.ini','.txt'): return ('03_data_resources','03_xml_datasect')
  return ('03_data_resources','11_other_formats' if p else '01_vfs_namespace')
 
