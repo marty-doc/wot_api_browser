@@ -46,6 +46,32 @@ def run_tests():
         _assert(not is_excluded_vfs_path('scripts/client/gui/mods/file.py'),
                 'A nested stock scripts/client/gui/mods path must remain in scope')
 
+        decompile_root = os.path.join(temp, 'decompiled_res')
+        decompiled_bytes = b'# Decompiled from Python 2.7 bytecode\\nvalue = 42\\n'
+        retained = static_worker._retain_decompiled_source(
+            decompile_root, 'scripts/client/sample.pyc', decompiled_bytes)
+        _assert(retained.get('status') == 'saved',
+                'Successful .pyc decompilation must be persisted as a .py file')
+        retained_path = os.path.join(
+            decompile_root, *retained.get('path').split('/'))
+        _assert(os.path.isfile(retained_path),
+                'Retained decompiled Python source must exist under project res')
+        repeated = static_worker._retain_decompiled_source(
+            decompile_root, 'scripts/client/sample.pyc', decompiled_bytes)
+        _assert(repeated.get('status') == 'already_present',
+                'Repeated decompilation must reuse identical retained source')
+        conflict_source = os.path.join(
+            decompile_root, 'scripts', 'client', 'conflict.py')
+        if not os.path.isdir(os.path.dirname(conflict_source)):
+            os.makedirs(os.path.dirname(conflict_source))
+        with open(conflict_source, 'wb') as stream:
+            stream.write(b'original source\\n')
+        conflict = static_worker._retain_decompiled_source(
+            decompile_root, 'scripts/client/conflict.pyc', decompiled_bytes)
+        _assert(conflict.get('status') == 'saved' and
+                conflict.get('path').endswith('.decompiled.py'),
+                'Decompilation must not overwrite a different existing .py source')
+
         # Invalid UTF-8 bytes from subprocess diagnostics must never break
         # Python 2.7 JSON or Markdown serialization.
         bad_bytes = b'diagnostic-\xed-byte'
