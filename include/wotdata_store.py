@@ -3,6 +3,8 @@
 from __future__ import print_function
 import datetime, hashlib, json, os, re, threading, time
 
+from research_exclusions import is_excluded_vfs_path, is_forbidden_bigworld_target
+
 MAX_FILE_BYTES = 99 * 1024 * 1024
 MAX_RESOURCE_RECORDS = 0  # 0 means unlimited resource path records
 
@@ -858,6 +860,8 @@ class WotDataStore(object):
             return self._save(topic, data, update_index)
 
     def save_resource_batch(self, directory, entries, sections=None, error='', update_index=True):
+        if is_excluded_vfs_path(directory):
+            return None
         name = 'ResMgr'
         with self.lock:
             folder, jp, mp = self._paths(name)
