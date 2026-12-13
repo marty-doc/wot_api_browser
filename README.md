@@ -18,7 +18,7 @@ A read-only research browser for exploring the World of Tanks client, its BigWor
 4. Run **Scan res** to build the local resource/package map.
 5. Use **Export .py to project res** to copy Python source into the separate project-local `res/` tree.
 6. Connect to the already-running game client through the existing REPL TCP server.
-7. Run **Full Scan** for a full refresh, or **Scan** to resume unfinished work.
+7. Run **Full Scan** for a full refresh, or **Scan** to resume unfinished work. If the current resource map is complete, both modes also run the resumable resource pipeline; Full Scan reprocesses all supported resources.
 
 Before using updated source files, run `build_wot_api_browser.bat` with the same Python 2.7 interpreter. The build compiles the browser and runs the repository's self-tests.
 
@@ -27,7 +27,7 @@ Before using updated source files, run `build_wot_api_browser.bat` with the same
 1. **Static Python research** — loose `.py` and `.pyc` files plus Python members inside `.pkg` archives in project-local `res/`. Source is never imported or executed; supported bytecode is decompiled from TEMP copies.
 2. **Runtime API research** — already-loaded `sys.modules`, module/class dictionaries, signatures, docstrings, inheritance and references. Unloaded modules are not imported automatically.
 3. **VFS research** — dynamically discovers the virtual root when supported, recursively enumerates reachable namespaces, and also checks known roots as fallback.
-4. **Resource research** — indexes resource types and package membership, then uses format-specific workers for selected or queued resources.
+4. **Resource research** — when a current **Scan res** map exists, Full Scan automatically processes all supported loose resources and PKG members across every map shard. Supported families include text/DataSection resources, DDS, Python bytecode, models, visual-processed and primitives-processed data.
 5. **Knowledge validation** — stores JSON/Markdown/JSONL artifacts, checkpoints, provenance, errors, unresolved questions and coverage status.
 
 ## Mandatory exclusions and safety
@@ -47,4 +47,4 @@ See [include/README.md](include/README.md) for detailed architecture, scan seman
 
 ## Scope note
 
-A completed scan describes what was reachable and observable in that particular client build and runtime state. It is not proof that unloaded native APIs, inaccessible VFS roots, encrypted resources, or unsupported binary formats do not exist. Use the coverage records and unresolved tasks to identify remaining gaps.
+A completed scan describes what was reachable and observable in that particular client build and runtime state. Unsupported extensions, encrypted members, oversized files, unavailable decompilers and inaccessible runtime namespaces remain explicitly unresolved rather than being treated as studied. It is not proof that unloaded native APIs, inaccessible VFS roots, encrypted resources, or unsupported binary formats do not exist. Use the coverage records and unresolved tasks to identify remaining gaps.
