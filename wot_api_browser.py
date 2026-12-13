@@ -2330,7 +2330,7 @@ class WoTApiBrowser(object):
                 'stage': 'static_source_analysis',
                 'runtime_repl': False,
                 'storage': 'wotdata-json-markdown-jsonl',
-                'full_scan_reexamines_all_project_py': mode == 'full',
+                'full_scan_reexamines_all_project_python': mode == 'full',
                 'full_scan_preserves_existing': True})
             checkpoints.write_checkpoint({'status': 'running',
                 'stage': 'static_source_analysis', 'scan_mode': mode,
@@ -2477,7 +2477,7 @@ class WoTApiBrowser(object):
                     'resource_research': (resource_result.get('status') if resource_result else 'skipped_no_map'),
                     'note': 'Static Python and any available resource research are complete. Connect to the running game through REPL, then press Scan to continue runtime research.'})
                 self.ui_queue.put(('log',
-                    u'Static .py analysis is complete. REPL is not connected; connect to the running client and press Scan to begin runtime research.'))
+                    u'Static Python and any available resource research are complete. REPL is not connected; connect to the running client and press Scan to begin runtime research.'))
                 return
 
             checkpoints.write_checkpoint({'status': 'running',
