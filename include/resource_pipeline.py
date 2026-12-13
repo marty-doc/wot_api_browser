@@ -344,7 +344,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         manifest.get('created_utc'), manifest.get('virtual_candidate_count'),
         shard_signature))
     state = _read_json(checkpoint_path, {})
-    if state.get('map_signature') != map_signature or not isinstance(state.get('pending'), list):
+    if (full_scan or state.get('map_signature') != map_signature or
+            not isinstance(state.get('pending'), list)):
         candidates = _load_candidates(map_paths)
         state = {'schema_version': 1, 'map_signature': map_signature,
                  'total_candidates': len(candidates),
