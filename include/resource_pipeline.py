@@ -36,11 +36,12 @@ SUPPORTED_BINARY = {
     '.pyc': 'pyc_decompiler_worker.py',
     '.model': 'model_worker.py',
     '.visual_processed': 'visual_processed_worker.py',
-    '.primitives_processed': 'primitives_processed_worker.py'
+    '.primitives_processed': 'primitives_processed_worker.py',
+    '.xml_processed': 'packed_section_worker.py'
 }
 SUPPORTED_TEXT = set([
     '.xml', '.visual', '.gui', '.def', '.mfm', '.fx', '.hlsl', '.vsh', '.psh',
-    '.shader', '.json', '.txt', '.ini', '.py', '.xml_processed'
+    '.shader', '.json', '.txt', '.ini', '.py'
 ])
 MAX_RESOURCE_BYTES = 128 * 1024 * 1024
 MAX_TEXT_BYTES = 4 * 1024 * 1024
