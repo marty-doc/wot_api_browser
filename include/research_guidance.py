@@ -42,6 +42,7 @@ GUIDANCE = {
         'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Scan only loose .py/.pyc and Python members of .pkg archives; do not execute them.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
         'After static analysis, index each canonical source record in its package/topic JSONL shard using artifact pointers; never copy full AST payloads into multiple topics.',
+        'When .py and .pyc representations of the same logical module produce identical normalized decoded source (line endings normalized), keep one canonical analysis record and retain the alternate file as an alias with its own raw hash; keep both when decoded source differs or bytecode cannot be decompiled.',
         'Full Scan re-analyzes all project-local Python candidates and .pkg members; Scan uses source hashes and checkpoints to resume unfinished work.',
         'Do not create static symbols, call records, attribute records, or runtime API records for the forbidden BigWorld lifecycle/reset functions.'
     ],
