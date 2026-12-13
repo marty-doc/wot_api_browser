@@ -62,7 +62,7 @@ PHASES = [
      'title': 'Tracebacks, documentation and unresolved questions',
      'scope': 'bounded stack metadata, official/community references, unsupported formats and coverage gaps',
      'method': 'redacted diagnostics, source provenance and explicit UNKNOWN/UNAVAILABLE statuses',
-     'automatic': True, 'requires_repl': False, 'requires': ['live_states'], 'outputs': ['redacted_diagnostics', 'documentation_refs', 'coverage_gaps']}
+     'automatic': True, 'requires_repl': False, 'requires': ['api_signatures'], 'outputs': ['redacted_diagnostics', 'documentation_refs', 'coverage_gaps']}
 ]
 
 
