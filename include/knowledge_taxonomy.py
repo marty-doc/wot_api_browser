@@ -330,20 +330,63 @@ class KnowledgeTaxonomy(object):
    'truncated':bool(item.get('truncated'))})
 
  def register_static_manifest(self,manifest,artifact='StaticScripts/manifest.json'):
+  """Index each canonical static source in its package topic without copying its AST."""
   counts=manifest.get('counts',{}) if isinstance(manifest,dict) else {}
-  return self.register('03_python_scripts','02_packages_modules',{
-   'id':'static-python-manifest',
-   'kind':'static_python_source_manifest',
-   'source_root':'res/scripts',
-   'scan_root':'res',
-   'artifact':_u(artifact),
+  manifest_saved=self.register('03_python_scripts','02_packages_modules',{
+   'id':'static-python-manifest','kind':'static_python_source_manifest',
+   'source_root':'res/scripts','scan_root':'res','artifact':_u(artifact),
    'status':'complete' if manifest.get('complete') else 'partial',
    'candidate_count':int(counts.get('candidates',0)),
    'analyzed_this_run':int(counts.get('analyzed_this_run',0)),
    'unchanged_or_skipped':int(counts.get('unchanged_or_skipped',0)),
    'deduplicated_sources':int(counts.get('deduplicated_sources',0)),
    'errors':int(counts.get('errors',0)),
-   'note':'Canonical per-file AST/bytecode records are stored under StaticScripts/files; scan_state.json maps source paths to record IDs. The source tree is not copied into topic shards.'})
+   'note':'Each canonical source is indexed once in its package topic; detailed AST/bytecode JSON and Markdown remain in StaticScripts/files and are linked, not copied.'})
+  state_path=os.path.join(self.root,'StaticScripts','scan_state.json')
+  try:
+   with open(state_path,'rb') as stream:
+    state=json.loads(stream.read().decode('utf-8'))
+  except Exception:
+   return manifest_saved
+  grouped={}
+  for key,item in (state.get('files',{}) or {}).items():
+   if not isinstance(item,dict): continue
+   record_id=_u(item.get('record_id')).lower()
+   if len(record_id)!=40 or any(ch not in '0123456789abcdef' for ch in record_id):
+    continue
+   source_path=_u(item.get('source_path') or key.split('|')[-1])
+   domain,topic=classify_python_path(source_path)
+   row=grouped.setdefault((domain,topic,record_id),{
+    'id':'static-source:'+record_id,'kind':'static_python_source',
+    'record_id':record_id,'source_path':source_path,
+    'source_type':_u(item.get('source_type')),
+    'package_path':_u(item.get('package_path')),
+    'sha1':_u(item.get('sha1')),
+    'status':_u(item.get('status')),
+    'artifact':'StaticScripts/files/'+record_id+'.json',
+    'markdown_artifact':'StaticScripts/files/'+record_id+'.md',
+    'aliases':[]})
+   alias={'source_type':_u(item.get('source_type')),
+          'source_path':source_path,'package_path':_u(item.get('package_path')),
+          'status':_u(item.get('status')),
+          'source_sha1':_u(item.get('sha1')),
+          'normalized_source_sha1':_u(item.get('normalized_source_sha1')),
+          'duplicate_reason':_u(item.get('duplicate_reason'))}
+   if alias not in row['aliases']: row['aliases'].append(alias)
+   if row.get('status')=='DUPLICATE_CONTENT' and item.get('status')!='DUPLICATE_CONTENT':
+    row['status']=_u(item.get('status'))
+   if not row.get('sha1'): row['sha1']=_u(item.get('sha1'))
+  by_topic={}
+  for (domain,topic,_record_id),row in grouped.items():
+   row['aliases'].sort(key=lambda item:(item.get('source_path','').lower(),
+                                        item.get('package_path','').lower(),
+                                        item.get('source_type','').lower()))
+   by_topic.setdefault((domain,topic),[]).append(row)
+  indexed=0
+  for (domain,topic),rows in by_topic.items():
+   indexed+=self.register_many(domain,topic,rows)
+  self.last_static_source_index_count=indexed
+  return bool(manifest_saved or indexed)
 
  def register_resource(self,path,extension,artifact,status='inspected',summary=''):
   did,tid=classify_resource(path,extension)
