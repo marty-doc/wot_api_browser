@@ -34,7 +34,7 @@ The browser client follows the protocol implemented by `repl/mod_tcpserver.py` a
 - The first server frame must be `HELLO 0 <byte_length>\n`, followed by its UTF-8 payload.
 - Each request is sent as `COMMAND <command_id> <byte_length>\n`, followed by the exact UTF-8 source bytes (no extra newline is required).
 - The server returns one or more `RESULT` or `ERROR` frames and then an empty `END` frame with the same command ID.
-- Header lengths and payload sizes are validated; responses are bounded to 16 MiB and commands to 1 MiB.
+- Header lengths and payload sizes are validated; responses are bounded to 256 MiB and commands to 1 MiB.
 - Requests are serialized and command IDs increase within the session. A broken session is closed and reported; an uncertain command is never automatically replayed.
 - The connection test checks the server greeting and sends only a harmless `print()` statement. It does not invoke BigWorld/game methods.
 
@@ -44,11 +44,11 @@ The selected **Game res folder** is the original client `res` directory and is a
 
 The **Full Scan** and **Scan** buttons use a strict two-stage Python/API workflow. **Clean Full Scan has been removed**; neither scan mode archives or deletes existing knowledge.
 
-1. **Static source research** reads only loose `.py` files recursively from
-   the project-local `../res/` directory (`wot_api_browser\\res`). It does
-   not inspect `.pyc`, archives, XML, binary resources or any other file type.
-   Client scripts are parsed as source and are never imported, evaluated or
-   executed.
+1. **Static Python research** reads loose `.py` and `.pyc` files recursively from
+   the project-local `../res/` directory (`wot_api_browser\\res`), plus `.py`
+   and `.pyc` members of `.pkg` ZIP archives. Source is parsed and supported
+   Python 2.7 bytecode is decompiled only from TEMP copies. Client scripts are
+   never imported, evaluated or executed.
 2. **Runtime REPL research** starts only after the static stage has completed.
    It inspects the already-running client using one serialized, read-only REPL
    session. Runtime findings are merged with static findings while retaining
@@ -123,7 +123,7 @@ The selected WoT installation is a read-only source. VFS discovery starts at the
 
 - Runtime inventory and deep inspection cover already-loaded modules in `sys.modules`, excluding modules whose files are under the client-root `mods/` or `res_mods/` trees. The scanner does not import unloaded modules because imports may execute code or alter client state.
 - Module-object, total-module, VFS-directory, per-directory-entry, DataSection-section and DataSection-node count caps are disabled. DataSection trees are traversed iteratively.
-- The REPL still uses one request at a time, bounded module batches and a 16 MiB response-frame safety limit.
+- The REPL still uses one request at a time, bounded module batches and a 256 MiB response-frame safety limit.
 - Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the original-client resource map; after that, **Export .py to project res** copies Python sources into the project-local analysis folder.
 - `pyc_decompiler_worker.py` is retained for explicit on-demand resource decompilation only; it is not part of the static `.py` scan.
 
