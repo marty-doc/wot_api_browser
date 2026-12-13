@@ -19,10 +19,14 @@ class FakeStore(object):
     def __init__(self):
         self.records = []
         self.errors = []
+        self.contracts = []
 
     def save_resource_artifact(self, topic, record, update_index=False):
         self.records.append((topic, record))
         return True
+
+    def save_network_contract(self, source_path, analysis, source_artifact='', source_sha256=''):
+        self.contracts.append((source_path, analysis, source_artifact, source_sha256))
 
     def save_error_record(self, category, target, error):
         self.errors.append((category, target, error))
@@ -47,6 +51,8 @@ def main():
             stream.write(b'<root><child value="1"/></root>')
         with open(os.path.join(loose, 'Vehicle.def'), 'wb') as stream:
             stream.write(b'<root><Properties/></root>')
+        with open(os.path.join(loose, 'entities.xml'), 'wb') as stream:
+            stream.write(b'<ClientServerEntities><Account><Parent>Entity</Parent></Account><Vehicle><Parent>Entity</Parent></Vehicle></ClientServerEntities>')
         packed = encode_xml_bytes(b'<root><node>value</node></root>')
         with open(os.path.join(loose, 'sample.model'), 'wb') as stream:
             stream.write(packed)
@@ -113,7 +119,7 @@ def main():
             client, maps, temp_root, wotdata, include_dir, store,
             sys.executable)
         assert result['status'] in ('complete', 'complete_with_warnings'), result
-        assert result['processed'] == 6, result
+        assert result['processed'] == 7, result
         assert result['pending'] == 0, result
         catalog_path = os.path.join(wotdata, 'Models', 'catalog.json')
         assert os.path.isfile(catalog_path), catalog_path
@@ -121,8 +127,14 @@ def main():
             catalog = json.loads(catalog_stream.read().decode('utf-8'))
         assert catalog['model_count'] == 1, catalog
         assert '.visual_processed' in [item['extension'] for item in catalog['models'][0]['resources']]
-        assert len(store.records) == 6, store.records
-        assert store.records[0][1]['extension'] == '.def', store.records[0]
+        assert len(store.records) == 7, store.records
+        assert len(store.contracts) == 2, store.contracts
+        contract_paths = [row[0] for row in store.contracts]
+        assert any(path.endswith('Vehicle.def') for path in contract_paths), contract_paths
+        assert any(path.endswith('entities.xml') for path in contract_paths), contract_paths
+        priority_paths = [record['path'] for topic, record in store.records[:2]]
+        assert any(path.endswith('Vehicle.def') for path in priority_paths), priority_paths
+        assert any(path.endswith('entities.xml') for path in priority_paths), priority_paths
         assert not any(record['extension'] in ('.py', '.pyc')
                        for topic, record in store.records)
         for topic, record in store.records:
