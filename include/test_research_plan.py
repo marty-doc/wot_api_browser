@@ -30,6 +30,12 @@ def run():
         assert rows['runtime_baseline']['details']['loaded_modules'] == 12
         assert rows['python_source']['status'] == 'running'
         assert rows['live_states']['status'] == 'pending_user_state'
+        resumed_path = initialize_plan(root, 'incremental')
+        with open(resumed_path, 'rb') as stream:
+            resumed = json.loads(stream.read().decode('utf-8'))
+        resumed_rows = dict((row['id'], row) for row in resumed['phases'])
+        assert resumed_rows['runtime_baseline']['status'] == 'complete'
+        assert resumed_rows['python_source']['status'] == 'running'
         assert os.path.getsize(path) < 99 * 1024 * 1024
         print('PASS: ordered top-down research plan and phase checkpoints')
     finally:
