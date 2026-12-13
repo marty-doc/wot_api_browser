@@ -187,6 +187,55 @@ class REPLClient(object):
                 self._close_socket()
                 raise
 
+    def request_many(self, commands):
+        """Pipeline commands over one persistent socket and collect replies in order."""
+        with self.request_lock:
+            try:
+                if self.sock is None:
+                    self.connect()
+                sequences = []
+                for command in commands:
+                    payload = _text(command).encode('utf-8', 'replace')
+                    if len(payload) > self.MAX_COMMAND_SIZE:
+                        raise ValueError('REPL command exceeds the 1 MiB server limit.')
+                    self.sequence += 1
+                    sequence = self.sequence
+                    header = 'COMMAND %d %d\\n' % (sequence, len(payload))
+                    self.sock.sendall(header.encode('ascii') + payload)
+                    sequences.append(sequence)
+
+                responses = []
+                for sequence in sequences:
+                    response = []
+                    response_size = 0
+                    while True:
+                        frame_type, command_id, frame_payload = self._read_frame()
+                        if command_id != sequence:
+                            raise ValueError(
+                                'REPL response command ID mismatch: expected %d, got %d.' %
+                                (sequence, command_id))
+                        if frame_type in ('RESULT', 'ERROR'):
+                            response_size += len(frame_payload)
+                            if response_size > self.MAX_RESPONSE_SIZE:
+                                raise ValueError('REPL response exceeded the configured size limit.')
+                            response.append(frame_payload)
+                        elif frame_type == 'END':
+                            if frame_payload:
+                                raise ValueError('REPL END frame must have an empty payload.')
+                            responses.append(_text(b''.join(response)))
+                            self._read_context = 'while idle after command %d' % sequence
+                            break
+                        else:
+                            raise ValueError(
+                                'Unexpected %s frame while waiting for command %d.' %
+                                (frame_type, sequence))
+                self.last_error = ''
+                return responses
+            except Exception as exc:
+                self.last_error = _text(exc)
+                self._close_socket()
+                raise
+
     def test_connection(self):
         """
         Verify the server handshake and one harmless command.
