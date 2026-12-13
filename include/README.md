@@ -125,7 +125,7 @@ Run ../build_wot_api_browser.bat with the same Python interpreter used to run th
 
 ## Safety
 
-The research browser must not close or restart the game client, enter battle, change game mode, mutate resources, or invoke discovered game methods merely to inspect them. The sole explicit read-only callable is BigWorld.player(). Unknown behavior stays unknown until a safe, reproducible observation exists.
+The research browser must not close or restart the game client, enter battle, change game mode, mutate resources, or invoke discovered game methods merely to inspect them. The explicit read-only probes are BigWorld.player() plus the small native signature allowlist documented above. No other discovered callable is invoked. Unknown behavior stays unknown until a safe, reproducible observation exists.
 
 ### Client file handling invariant
 
