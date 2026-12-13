@@ -73,7 +73,7 @@ GUIDANCE = {
     ],
     'resource_research_method': [
         'Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.',
-        'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format.',
+        'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format. Preserve successful Python 2.7 .pyc decompilations as .py files in the project-local res tree; never overwrite a different existing source file, and deduplicate the retained source against its bytecode origin.',
         'Discover the VFS root dynamically, recursively enumerate every reachable namespace, and retain known roots as fallback coverage; map extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
         'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from VFS directory discovery, VFS package indexing, runtime module inventory, resource classification, decoding, and knowledge output. Do not exclude legitimate nested folders such as scripts/client/gui/mods.',
         'Treat related files as a resource family; preserve their paths and package provenance.',
