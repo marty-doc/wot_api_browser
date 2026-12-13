@@ -378,13 +378,10 @@ class StaticScriptScanner(threading.Thread):
                     bool(self.manifest.get('complete'))),
                 min(finished, total), total, u'', time.time() - started, 1,
                 int(counts.get('errors', 0))))
-            self.emit(u'STATIC: finished. Python files: %d; analyzed: %d; resumed/skipped: %d; decompiled: %d; needs decompiler: %d; unsupported bytecode: %d; errors: %d; complete: %s.' % (
+            self.emit(u'STATIC: finished. .py files: %d; analyzed: %d; unchanged/skipped: %d; errors: %d; complete: %s.' % (
                 int(counts.get('candidates', 0)),
                 int(counts.get('analyzed_this_run', 0)),
                 int(counts.get('unchanged_or_skipped', 0)),
-                int(counts.get('decompiled_this_run', 0)),
-                int(counts.get('needs_decompiler', 0)),
-                int(counts.get('unsupported_bytecode', 0)),
                 int(counts.get('errors', 0)),
                 bool(self.manifest.get('complete'))))
         except Exception:
@@ -1775,7 +1772,7 @@ class WoTApiBrowser(object):
             return
         if not tkMessageBox.askyesno(
                 APP_TITLE,
-                u'Export Python scripts (.py only) from the selected game res into:\\n%s\\n\\n'
+                u'Export Python scripts (.py only) from the selected game res into:\n%s\n\n'
                 u'Existing files with the same relative path will be replaced. '
                 u'The original game files remain read-only. Continue?' % destination_root):
             return
@@ -1939,7 +1936,7 @@ class WoTApiBrowser(object):
         static_root = os.path.join(WOTDATA_DIR, 'StaticScripts')
         if os.path.isdir(static_root):
             self._add_runtime_category(root_id, u'Static Python Script Analysis', static_root,
-                u'Recursive static analysis of every .py/.pyc beneath the project wot_api_browser\\res folder, including files outside scripts/ paths. Python 2.7 bytecode is decompiled from TEMP copies only. Large AST collections use JSONL shards; every knowledge file is limited to 99 MiB.')
+                u'Recursive static AST analysis of .py files only beneath the project-local wot_api_browser\\res folder, including files outside scripts/ paths. Other file types and archives are excluded. Large AST collections use JSONL shards; every knowledge file is limited to 99 MiB.')
 
         modules = sorted(index.get('modules', []),
                          key=lambda row: to_unicode(row.get('id')).lower())
@@ -2210,7 +2207,7 @@ class WoTApiBrowser(object):
             return
         if mode == 'full':
             if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Full Scan will re-analyze every Python source/bytecode file under this project’s res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
+                    u'Full Scan will re-analyze every .py source file under the project-local wot_api_browser\\res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
                 return
         try:
             self.settings.host = self.host_var.get().strip()
@@ -2248,8 +2245,8 @@ class WoTApiBrowser(object):
         mode_label = u'Full Scan' if mode == 'full' else u'Scan'
         self.status_var.set(u'Starting %s...' % mode_label)
         self.progress_var.set('')
-        self.scan_stage_var.set(u'Preparing static analysis of project res')
-        self.scan_detail_var.set(u'Stage 1: static Python analysis of project res. Stage 2: serialized read-only REPL research.')
+        self.scan_stage_var.set(u'Preparing static analysis of project-local res\\*.py')
+        self.scan_detail_var.set(u'Stage 1: analyze only .py files in wot_api_browser\\res. Stage 2: serialized read-only REPL research.')
         self.scan_file_var.set(u'')
         self.scan_metrics_var.set(u'')
         self.scan_progressbar['value'] = 0
@@ -2495,7 +2492,7 @@ class WoTApiBrowser(object):
                         self.status_var.set(u'Python script export failed.')
                         self.scan_detail_var.set(error[-1500:])
                         log_message(u'PYTHON_SCRIPT_EXPORT_FAILED: %s' % error)
-                        tkMessageBox.showerror(APP_TITLE, u'Python script export failed:\\n%s' % error[-1500:])
+                        tkMessageBox.showerror(APP_TITLE, u'Python script export failed:\n%s' % error[-1500:])
                 elif kind == 'repl_connection':
                     self.update_repl_connection_status(item[1], item[2])
                 elif kind == 'scan_finished':
