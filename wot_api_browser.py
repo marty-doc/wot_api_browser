@@ -2316,7 +2316,7 @@ class WoTApiBrowser(object):
         if not python_sources:
             tkMessageBox.showwarning(
                 APP_TITLE,
-                u'No .py scripts were found in the project-local wot_api_browser\\res folder. '
+                u'No Python source or bytecode was found in the project-local wot_api_browser\\res folder. '
                 u'Select the original Game res folder, run Scan res, then click Export Python to project res.')
             return
         if scan_static_scripts is None:
