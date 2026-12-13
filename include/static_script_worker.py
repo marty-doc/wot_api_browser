@@ -21,7 +21,7 @@ from research_exclusions import (
 
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
-ANALYSIS_VERSION = 13
+ANALYSIS_VERSION = 14
 MARKERS = ('scripts/', '/scripts/', 'res_mods/', 'mods/')
 PY27_MAGIC = '\x03\xf3\r\n'
 SUCCESS_STATUSES = ('SOURCE_PARSED', 'BYTECODE_DECOMPILED')
@@ -724,11 +724,17 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 except Exception as exc:
                     package_errors.append({'package': package_relative,
                                            'error': _text(exc)[:500]})
-    # Analyze the exported project-local scripts/ tree first. Loose files are
-    # preferred over identical PKG members so one logical script is not parsed
-    # twice when it was both exported and left inside its source archive.
+    # Analyze the exported project-local res/scripts tree first. Normalize
+    # an optional res/ prefix in PKG members so archive copies can be matched
+    # to their exported loose script by logical path and exact content hash.
+    def _logical_script_path(path):
+        value = _text(path).replace(chr(92), '/').lower().lstrip('/')
+        if value.startswith('res/'):
+            value = value[4:]
+        return value
+
     candidates.sort(key=lambda x: (
-        0 if x[1].lower().startswith('scripts/') else 1,
+        0 if _logical_script_path(x[1]).startswith('scripts/') else 1,
         0 if x[0] == 'loose' else 1,
         x[3].lower(), x[1].lower()))
     current_state = dict((key, value) for key, value in previous.items()
@@ -769,7 +775,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 continue
             digest = _sha(raw)
             old = previous.get(key, {})
-            logical_key = relative.lower() + '|' + os.path.splitext(relative)[1].lower() + '|' + digest
+            logical_key = _logical_script_path(relative) + '|' + os.path.splitext(relative)[1].lower() + '|' + digest
             canonical_record_id = seen_logical_sources.get(logical_key)
             if canonical_record_id:
                 current_state[key] = {
