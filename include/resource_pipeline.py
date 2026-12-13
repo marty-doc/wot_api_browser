@@ -45,7 +45,7 @@ SUPPORTED_TEXT = set([
 MAX_RESOURCE_BYTES = 256 * 1024 * 1024
 MAX_TEXT_BYTES = 16 * 1024 * 1024
 MAX_ITEMS_PER_RUN = None
-RESOURCE_PIPELINE_VERSION = 2
+RESOURCE_PIPELINE_VERSION = 3
 FLUSH_EVERY = 20
 
 
@@ -348,6 +348,10 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         shard_signature, supported_signature + '|v%s|limits:%s:%s' % (
             RESOURCE_PIPELINE_VERSION, MAX_RESOURCE_BYTES, MAX_TEXT_BYTES)))
     state = _read_json(checkpoint_path, {})
+    if int(state.get('pipeline_version', 0) or 0) < RESOURCE_PIPELINE_VERSION:
+        purge = getattr(store, 'purge_resource_extensions', None)
+        if callable(purge):
+            purge(['.py', '.pyc'])
     if (full_scan or state.get('map_signature') != map_signature or
             state.get('pipeline_version') != RESOURCE_PIPELINE_VERSION or
             not isinstance(state.get('pending'), list)):
