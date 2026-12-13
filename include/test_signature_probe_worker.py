@@ -36,6 +36,22 @@ class SignatureProbeTests(unittest.TestCase):
             'module.function', 'TypeError', 'expected 2 arguments, got 0')
         self.assertEqual(result['required_argument_count'], 2)
 
+    def test_python27_exact_arity_and_traceback_frames(self):
+        result = parse_typeerror_signature(
+            'ResMgr.isFile', 'TypeError',
+            'isFile() takes exactly 1 argument (0 given)',
+            'Traceback (most recent call last):\\n  File "probe.py", line 12, in run\\nTypeError: isFile() takes exactly 1 argument (0 given)')
+        self.assertEqual(result['classification'], 'EXACT_ARGUMENT_COUNT')
+        self.assertEqual(result['required_argument_count'], 1)
+        self.assertEqual(result['traceback_frames'][0]['function'], 'run')
+
+    def test_missing_argument_names(self):
+        result = parse_typeerror_signature(
+            'module.function', 'TypeError',
+            "function() missing 2 required positional arguments: 'path' and 'flags'")
+        self.assertEqual(result['classification'], 'MISSING_REQUIRED_ARGUMENTS')
+        self.assertEqual(result['argument_names'], ['path', 'flags'])
+
 
 if __name__ == '__main__':
     unittest.main()
