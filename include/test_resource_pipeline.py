@@ -76,7 +76,7 @@ def main():
             archive.close()
 
         old_shard_bytes = client_map_worker.MAX_JSONL_SHARD_BYTES
-        client_map_worker.MAX_JSONL_SHARD_BYTES = 300
+        client_map_worker.MAX_JSONL_SHARD_BYTES = 500
         try:
             scan_client(client, maps)
         finally:
