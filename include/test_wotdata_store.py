@@ -256,6 +256,23 @@ def run():
         assert any(row.get('qualified_name') == 'BigWorld.player'
                    for row in bigworld_data.get('symbols', []))
 
+        # Native signature probes retain binding-level TypeError evidence
+        # without treating generic exceptions as confirmed signatures.
+        store.save_signature_probe({
+            'target': 'ResMgr.isFile',
+            'classification': 'EXACT_ARGUMENT_COUNT',
+            'required_argument_count': 1,
+            'raw_message': 'isFile() takes exactly 1 argument (0 given)',
+            'verification_status': 'SIGNATURE_CANDIDATE',
+            'probe_policy': 'EXPLICIT_READ_ONLY_NATIVE_ALLOWLIST_ZERO_ARGUMENT',
+            'traceback_locals_saved': False
+        })
+        signature_data = _read(store._paths('NativeSignatures')[1])
+        assert any(row.get('signature_probe', {}).get('target') == 'ResMgr.isFile'
+                   for row in signature_data.get('findings', []))
+        assert os.path.isfile(os.path.join(
+            root, '01_cpp_core', '09_native_signatures', 'topic.json'))
+
         # Only client-root mods/res_mods are excluded; nested stock paths remain.
         store.save_resource_batch('scripts', [
             {'name': 'custom.py', 'path': 'mods/custom.py',
