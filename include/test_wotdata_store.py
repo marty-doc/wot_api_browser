@@ -256,6 +256,26 @@ def run():
         assert any(row.get('qualified_name') == 'BigWorld.player'
                    for row in bigworld_data.get('symbols', []))
 
+        # Runtime baseline records Python/OS metadata and environment names,
+        # but never stores environment variable values.
+        store.save_runtime_environment({
+            'python_version': '2.7.18',
+            'platform': 'win32',
+            'os_name': 'nt',
+            'executable': 'python.exe',
+            'loaded_module_count': 42,
+            'sys_path': ['res', 'scripts'],
+            'builtin_module_names': ['sys', 'os'],
+            'environment_variable_names': ['PATH', 'TEMP'],
+            'environment_values_collected': False
+        })
+        runtime_data = _read(store._paths('RuntimeEnvironment')[1])
+        runtime_row = runtime_data['findings'][-1]
+        assert runtime_row['runtime_environment']['python_version'] == '2.7.18'
+        assert 'environment_variable_values' not in runtime_row['runtime_environment']
+        assert os.path.isfile(os.path.join(
+            root, '00_runtime_environment', '01_python_runtime', 'topic.json'))
+
         # Parsed entity contracts are stored as structured findings and
         # linked into the network-contract taxonomy.
         store.save_network_contract('scripts/entity_defs/Account.def', {
