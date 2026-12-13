@@ -102,6 +102,16 @@ def initialize_plan(wotdata_root, scan_mode='full'):
     if not os.path.isdir(index_root):
         os.makedirs(index_root)
     path = os.path.join(index_root, 'research_plan.json')
+    previous = {}
+    if scan_mode != 'full' and os.path.isfile(path):
+        try:
+            with open(path, 'rb') as stream:
+                old_payload = json.loads(stream.read().decode('utf-8'))
+            previous = dict((row.get('id'), row) for row in
+                            old_payload.get('phases', [])
+                            if isinstance(row, dict) and row.get('id'))
+        except Exception:
+            previous = {}
     payload = {
         'schema_version': PLAN_VERSION,
         'scan_mode': scan_mode,
@@ -112,10 +122,12 @@ def initialize_plan(wotdata_root, scan_mode='full'):
     }
     for phase in PHASES:
         row = dict(phase)
-        row['status'] = 'pending' if row.get('automatic') else 'pending_user_state'
-        row['started_utc'] = ''
-        row['completed_utc'] = ''
-        row['details'] = {}
+        old_row = previous.get(row.get('id'), {})
+        row['status'] = old_row.get(
+            'status', 'pending' if row.get('automatic') else 'pending_user_state')
+        row['started_utc'] = old_row.get('started_utc', '')
+        row['completed_utc'] = old_row.get('completed_utc', '')
+        row['details'] = old_row.get('details', {})
         payload['phases'].append(row)
     _atomic(path, json.dumps(payload, ensure_ascii=True, indent=2,
                              sort_keys=True).encode('utf-8'))
