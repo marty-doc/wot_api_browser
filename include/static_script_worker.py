@@ -667,7 +667,13 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
     for old_key, old_value in previous.items():
         if _excluded_static_key(old_key):
             old_record_id = old_value.get('record_id') if isinstance(old_value, dict) else ''
-            if not re.match(r'^[0-9a-f]{40}
+            old_record_id_text = _text(old_record_id).lower()
+            if (len(old_record_id_text) != 40 or
+                    any(char not in '0123456789abcdef'
+                        for char in old_record_id_text)):
+                old_record_id = _sha(_text(old_key).encode('utf-8', 'replace'))
+            else:
+                old_record_id = old_record_id_text
             for old_extension in ('.json', '.md'):
                 old_record_path = os.path.join(files_root, old_record_id + old_extension)
                 try:
