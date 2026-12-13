@@ -126,7 +126,7 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
             break
 
     type_match = re.search(
-        r'(?:argument\s+(\d+)\s+must\s+be|expected)\s+([a-zA-Z0-9_.* -]+)',
+        r'(?:argument\s+(\d+)\s+must\s+be|expected\s+)([a-zA-Z_][a-zA-Z0-9_.* -]+)',
         message, re.I)
     if type_match:
         result['classification'] = 'ARGUMENT_TYPE_HINT'
