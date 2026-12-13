@@ -41,6 +41,7 @@ GUIDANCE = {
         'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors. Normalize an optional leading res/ prefix in .pkg member paths. Prefer the loose exported script when the same normalized logical path and bytes also occur in a .pkg; retain the package occurrence as a source alias to the canonical record.',
         'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Scan only loose .py/.pyc and Python members of .pkg archives; do not execute them.',
         'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
+        'After static analysis, index each canonical source record in its package/topic JSONL shard using artifact pointers; never copy full AST payloads into multiple topics.',
         'Full Scan re-analyzes all project-local Python candidates and .pkg members; Scan uses source hashes and checkpoints to resume unfinished work.',
         'Do not create static symbols, call records, attribute records, or runtime API records for the forbidden BigWorld lifecycle/reset functions.'
     ],
