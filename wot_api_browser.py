@@ -2179,46 +2179,18 @@ class WoTApiBrowser(object):
         self.clear_tree()
         self.load_wotdata_tree(self.search_var.get().strip())
 
-    def _add_wotdata_module(self, parent_id, entry):
-        module_name = to_unicode(entry.get('id'))
-        json_path = os.path.join(WOTDATA_DIR, entry.get('path', ''))
-        md_path = os.path.join(WOTDATA_DIR, entry.get('markdown', ''))
-        count = int(entry.get('symbol_count', 0) or 0)
-        resource_count = int(entry.get('resource_count', 0) or 0)
-        pending_count = int(entry.get('pending_task_count', 0) or 0)
-        label = u'%s [%s] (%d symbols, %d resources, %d tasks)' % (
-            module_name, to_unicode(entry.get('status', 'unknown')),
-            count, resource_count, pending_count)
-        module_id = self.add_tree_item(parent_id, label, 'wotdata_module', entry)
-        if os.path.isfile(json_path) or os.path.isfile(md_path):
-            self.tree.insert(module_id, tk.END, text=u'Expand to open JSON/Markdown/JSONL...')
-            self.tree_items[module_id]['loaded'] = False
-        return module_id
-
-    def load_wotdata_category(self, parent_id, data):
-        entries = data.get('entries', []) if isinstance(data, dict) else []
-        for entry in entries:
-            if isinstance(entry, dict):
-                self._add_wotdata_module(parent_id, entry)
-
-    def load_wotdata_module_files(self, parent_id, entry):
-        if not isinstance(entry, dict):
-            return
-        json_path = os.path.join(WOTDATA_DIR, entry.get('path', ''))
-        md_path = os.path.join(WOTDATA_DIR, entry.get('markdown', ''))
-        if os.path.isfile(json_path):
-            self.add_tree_item(parent_id, os.path.basename(json_path), 'runtime_file', json_path)
-        if os.path.isfile(md_path):
-            self.add_tree_item(parent_id, os.path.basename(md_path), 'runtime_file', md_path)
-
     def load_wotdata_tree(self, query=''):
-        root_id = self.add_tree_item('', u'WoT Client Knowledge (JSON/Markdown/JSONL)', 'wotdata_root', WOTDATA_DIR)
+        """Build the tree from taxonomy domains/topics, not a flat A-Z module index."""
+        root_id = self.add_tree_item(
+            '', u'WoT Client Knowledge — Research Explorer',
+            'wotdata_root', WOTDATA_DIR)
         index_path = os.path.join(WOTDATA_DIR, 'index.json')
         try:
             with open(index_path, 'rb') as stream:
                 index = json.loads(stream.read().decode('utf-8'))
         except Exception as exc:
-            self.add_tree_item(root_id, u'[Knowledge index unavailable: %s]' % to_unicode(exc), 'info')
+            self.add_tree_item(root_id,
+                u'[Knowledge index unavailable: %s]' % to_unicode(exc), 'info')
             return
         self.add_tree_item(root_id, u'index.json', 'runtime_file', index_path)
         index_md = os.path.join(WOTDATA_DIR, 'index.md')
@@ -2227,92 +2199,243 @@ class WoTApiBrowser(object):
         taxonomy_index = os.path.join(WOTDATA_DIR, '_index', 'tree.json')
         taxonomy_md = os.path.join(WOTDATA_DIR, '_index', 'tree_overview.md')
         if os.path.isfile(taxonomy_md):
-            self.add_tree_item(root_id, u'_index/tree_overview.md', 'runtime_file', taxonomy_md)
+            self.add_tree_item(root_id, u'Research taxonomy overview',
+                               'runtime_file', taxonomy_md)
         try:
-            with open(taxonomy_index, 'rb') as taxonomy_stream:
-                taxonomy = json.loads(taxonomy_stream.read().decode('utf-8'))
+            with open(taxonomy_index, 'rb') as stream:
+                taxonomy = json.loads(stream.read().decode('utf-8'))
             for domain in taxonomy.get('domains', []):
                 if not isinstance(domain, dict):
                     continue
                 domain_id = to_unicode(domain.get('id'))
-                domain_path = os.path.join(WOTDATA_DIR, domain_id)
-                self._add_runtime_category(
-                    root_id,
-                    u'%s [%s]' % (to_unicode(domain.get('title')), domain_id),
-                    domain_path,
-                    u'Hierarchical research domain. Topic folders contain topic.json, topic.md and bounded JSONL observation shards.')
-        except Exception as taxonomy_error:
+                topic_count = 0
+                for topic in domain.get('topics', []):
+                    if not isinstance(topic, dict):
+                        continue
+                    meta_path = os.path.join(WOTDATA_DIR, domain_id,
+                        to_unicode(topic.get('id')), 'topic.json')
+                    try:
+                        with open(meta_path, 'rb') as meta_stream:
+                            meta = json.loads(meta_stream.read().decode('utf-8'))
+                        topic_count += int(meta.get('record_count', 0) or 0)
+                    except Exception:
+                        pass
+                label = u'%s (%d records)' % (
+                    to_unicode(domain.get('title')), topic_count)
+                item_id = self.add_tree_item(root_id, label,
+                    'taxonomy_domain', {
+                        'id': domain_id, 'title': domain.get('title'),
+                        'topics': domain.get('topics', []),
+                        'query': to_unicode(query)})
+                self.tree.insert(item_id, tk.END,
+                                 text=u'Expand to browse research topics...')
+                self.tree_items[item_id]['loaded'] = False
+        except Exception as exc:
             self.add_tree_item(root_id,
-                u'[Research taxonomy unavailable: %s]' % to_unicode(taxonomy_error),
-                'info')
+                u'[Research taxonomy unavailable: %s]' % to_unicode(exc), 'info')
+
         system_root = os.path.join(WOTDATA_DIR, '_system')
         if os.path.isdir(system_root):
-            self._add_runtime_category(root_id, u'Scan State and Checkpoints', system_root,
-                u'JSON-only progress, resume state and index-recovery markers.')
+            self._add_runtime_category(root_id, u'Scan State and Checkpoints',
+                system_root, u'JSON-only progress, resume state and index-recovery markers.')
         resource_root = os.path.join(WOTDATA_DIR, 'resources')
         if os.path.isdir(resource_root):
-            self._add_runtime_category(root_id, u'Decoded Resource Artifacts', resource_root,
-                u'Saved JSON decodes, decompiled Python and inspected text copied from verified TEMP resources.')
+            self._add_runtime_category(root_id, u'Decoded Resource Artifacts',
+                resource_root, u'Saved JSON decodes, decompiled Python and inspected text copied from verified TEMP resources.')
         static_root = os.path.join(WOTDATA_DIR, 'StaticScripts')
         if os.path.isdir(static_root):
-            self._add_runtime_category(root_id, u'Static Python Script Analysis', static_root,
-                u'Top-down research: live runtime/native APIs and VFS first, then project-local wot_api_browser\\res\\scripts, remaining Python source, .def contracts and supported resources. Client code is never executed. Identical loose/PKG script copies are analyzed once; each knowledge file is limited to 99 MiB.')
-
-        modules = sorted(index.get('modules', []),
-                         key=lambda row: to_unicode(row.get('id')).lower())
-        query_lower = to_unicode(query).strip().lower()
-        if query_lower:
-            matched = 0
-            for entry in modules:
-                if query_lower not in to_unicode(entry.get('id')).lower():
-                    continue
-                self._add_wotdata_module(root_id, entry)
-                matched += 1
-            if not matched:
-                self.add_tree_item(root_id,
-                    u'No module name matches: %s. Search uses the lightweight module index.' % query,
-                    'info')
-        else:
-            groups = {}
-            for entry in modules:
-                name = to_unicode(entry.get('id'))
-                group = name[:1].upper() if name else u'#'
-                if not group.isalnum():
-                    group = u'#'
-                groups.setdefault(group, []).append(entry)
-            for group in sorted(groups):
-                entries = groups[group]
-                group_id = self.add_tree_item(
-                    root_id, u'%s (%d modules)' % (group, len(entries)),
-                    'wotdata_category', {'group': group, 'entries': entries})
-                self.tree.insert(group_id, tk.END, text=u'Expand to browse modules...')
-                self.tree_items[group_id]['loaded'] = False
+            self._add_runtime_category(root_id, u'Static Python Script Analysis',
+                static_root, u'Canonical static analysis artifacts linked from package and module records.')
         self.tree.item(root_id, open=True)
 
-    def show_wotdata_module(self, module_entry):
-        try:
-            entry = module_entry if isinstance(module_entry, dict) else None
-            if entry is None:
-                with open(os.path.join(WOTDATA_DIR, 'index.json'), 'rb') as stream:
-                    index = json.loads(stream.read().decode('utf-8'))
-                for candidate in index.get('modules', []):
-                    if to_unicode(candidate.get('id')) == to_unicode(module_entry):
-                        entry = candidate
-                        break
-            if entry is None:
-                self.show_text(u'No knowledge record found for: %s' % to_unicode(module_entry))
-                return
-            module_name = to_unicode(entry.get('id'))
-            markdown_path = os.path.join(WOTDATA_DIR, entry.get('markdown', ''))
-            json_path = os.path.join(WOTDATA_DIR, entry.get('path', ''))
-            if os.path.isfile(markdown_path):
-                self.show_runtime_file(markdown_path)
-            elif os.path.isfile(json_path):
-                self.show_runtime_file(json_path)
+    def load_taxonomy_domain(self, parent_id, data):
+        """Show permanent topics, including empty topics that remain research targets."""
+        domain_id = to_unicode(data.get('id'))
+        query = to_unicode(data.get('query', '')).strip().lower()
+        for topic in data.get('topics', []):
+            if not isinstance(topic, dict):
+                continue
+            topic_id = to_unicode(topic.get('id'))
+            topic_path = os.path.join(WOTDATA_DIR, domain_id, topic_id)
+            meta_path = os.path.join(topic_path, 'topic.json')
+            count = 0
+            shards = []
+            try:
+                with open(meta_path, 'rb') as stream:
+                    meta = json.loads(stream.read().decode('utf-8'))
+                count = int(meta.get('record_count', 0) or 0)
+                shards = meta.get('jsonl_shards', []) or []
+            except Exception:
+                pass
+            label = u'%s (%d)' % (to_unicode(topic.get('title')), count)
+            item_id = self.add_tree_item(parent_id, label, 'taxonomy_topic', {
+                'id': topic_id, 'title': topic.get('title'),
+                'path': topic_path, 'shards': shards,
+                'record_count': count, 'query': query})
+            if count or shards:
+                self.tree.insert(item_id, tk.END,
+                                 text=u'Expand to browse indexed entities...')
+                self.tree_items[item_id]['loaded'] = False
             else:
-                self.show_text(u'Knowledge record is missing for: %s' % module_name)
-        except Exception:
-            self.show_text(u'Could not open module knowledge:\n%s' % to_unicode(traceback.format_exc()))
+                self.add_tree_item(item_id,
+                    u'No records yet — research target, not proof of absence.',
+                    'info')
+
+    def _taxonomy_record_parts(self, record):
+        """Map a record to semantic type and package/module/resource path."""
+        kind = to_unicode(record.get('kind', 'unknown')).lower()
+        categories = {
+            'runtime_module': u'Runtime modules',
+            'static_python_source': u'Python source',
+            'static_python_source_manifest': u'Source manifests',
+            'resource': u'Resources',
+            'vfs_directory': u'VFS directories',
+            'unknown_or_failure': u'Unknowns and failures',
+            'native_signature_probe': u'Native signature evidence',
+            'entity_registry': u'Entity registries'
+        }
+        category = categories.get(kind,
+            kind.replace('_', ' ').title() or u'Other records')
+        raw = (record.get('source_path') or record.get('path') or
+               record.get('name') or record.get('module') or
+               record.get('target') or record.get('entity_name') or
+               record.get('id') or u'Unknown')
+        raw = to_unicode(raw).replace(u'\\', u'/').strip()
+        if kind == 'runtime_module':
+            parts = [part for part in raw.split(u'.') if part]
+        else:
+            parts = [part for part in raw.split(u'/') if part]
+            while parts and parts[0].lower() in ('res', 'scripts'):
+                parts.pop(0)
+            if len(parts) > 1 and parts[0].lower() == 'client':
+                parts.pop(0)
+        if not parts:
+            parts = [to_unicode(record.get('id') or u'Unknown')]
+        return category, parts
+
+    def _taxonomy_group_add(self, root, record):
+        category, parts = self._taxonomy_record_parts(record)
+        node = root.setdefault(category, {
+            '_children': {}, '_records': [], '_count': 0})
+        node['_count'] += 1
+        for part in parts[:-1]:
+            node = node['_children'].setdefault(part, {
+                '_children': {}, '_records': [], '_count': 0})
+            node['_count'] += 1
+        leaf = parts[-1]
+        leaf_node = node['_children'].setdefault(leaf, {
+            '_children': {}, '_records': [], '_count': 0})
+        leaf_node['_records'].append(record)
+        leaf_node['_count'] += 1
+
+    def _taxonomy_group_children(self, parent_id, node):
+        """Insert one lazy level so large scans do not flood the Treeview."""
+        for name in sorted(node.get('_children', {}).keys(),
+                           key=lambda value: value.lower()):
+            child = node['_children'][name]
+            label = u'%s (%d)' % (to_unicode(name),
+                                  int(child.get('_count', 0) or 0))
+            item_id = self.add_tree_item(parent_id, label,
+                                         'taxonomy_group', child)
+            if child.get('_children') or child.get('_records'):
+                self.tree.insert(item_id, tk.END, text=u'Expand...')
+                self.tree_items[item_id]['loaded'] = False
+        for record in node.get('_records', []):
+            self._add_taxonomy_record(parent_id, record)
+
+    def _add_taxonomy_record(self, parent_id, record):
+        kind = to_unicode(record.get('kind', 'record'))
+        name = (record.get('name') or record.get('module') or
+                record.get('entity_name') or record.get('target') or
+                record.get('path') or record.get('source_path') or
+                record.get('id') or u'Unnamed record')
+        status = to_unicode(record.get('status') or
+            record.get('parse_status') or
+            record.get('verification_status') or 'indexed')
+        label = u'%s [%s] — %s' % (to_unicode(name), kind, status)
+        return self.add_tree_item(parent_id, label,
+                                  'taxonomy_record', record)
+
+    def load_taxonomy_topic(self, parent_id, data):
+        """Load topic JSONL records and arrange them by kind and path hierarchy."""
+        topic_path = data.get('path', '')
+        query = to_unicode(data.get('query', '')).strip().lower()
+        meta_path = os.path.join(topic_path, 'topic.json')
+        try:
+            with open(meta_path, 'rb') as stream:
+                meta = json.loads(stream.read().decode('utf-8'))
+        except Exception as exc:
+            self.add_tree_item(parent_id,
+                u'[Topic metadata unavailable: %s]' % to_unicode(exc), 'info')
+            return
+        grouped = {}
+        loaded = 0
+        malformed = 0
+        for shard_name in meta.get('jsonl_shards', []) or []:
+            shard_name = to_unicode(shard_name)
+            if not shard_name or os.path.basename(shard_name) != shard_name:
+                continue
+            shard_path = os.path.join(topic_path, shard_name)
+            if not os.path.isfile(shard_path):
+                continue
+            try:
+                with open(shard_path, 'rb') as stream:
+                    for line in stream:
+                        if not line.strip():
+                            continue
+                        try:
+                            record = json.loads(line.decode('utf-8'))
+                        except Exception:
+                            malformed += 1
+                            continue
+                        if not isinstance(record, dict):
+                            continue
+                        if query:
+                            searchable = to_unicode(json.dumps(
+                                record, ensure_ascii=False)).lower()
+                            if query not in searchable:
+                                continue
+                        self._taxonomy_group_add(grouped, record)
+                        loaded += 1
+            except Exception:
+                malformed += 1
+        if not loaded:
+            message = (u'No records match: %s' % query if query else
+                u'No indexed records. This topic remains a research target.')
+            self.add_tree_item(parent_id, message, 'info')
+            if malformed:
+                self.add_tree_item(parent_id,
+                    u'Malformed/unreadable JSONL rows: %d' % malformed, 'info')
+            return
+        for category in sorted(grouped.keys(),
+                               key=lambda value: value.lower()):
+            node = grouped[category]
+            label = u'%s (%d)' % (category,
+                                  int(node.get('_count', 0) or 0))
+            item_id = self.add_tree_item(parent_id, label,
+                                         'taxonomy_group', node)
+            self.tree.insert(item_id, tk.END, text=u'Expand...')
+            self.tree_items[item_id]['loaded'] = False
+        if malformed:
+            self.add_tree_item(parent_id,
+                u'Malformed/unreadable JSONL rows: %d' % malformed, 'info')
+
+    def show_taxonomy_record(self, record):
+        """Open the canonical artifact referenced by a taxonomy row."""
+        record = record if isinstance(record, dict) else {}
+        for relative in (record.get('markdown_artifact'),
+                         record.get('artifact'),
+                         record.get('source_artifact')):
+            relative = to_unicode(relative).replace(u'/', os.sep)
+            if not relative:
+                continue
+            path = os.path.normpath(os.path.join(WOTDATA_DIR, relative))
+            if _path_is_within(WOTDATA_DIR, path) and os.path.isfile(path):
+                self.show_runtime_file(path)
+                return
+        self.show_text(u'Research index record\n' + u'=' * 70 +
+            u'\n\n' + to_unicode(json.dumps(
+                record, ensure_ascii=False, indent=2, sort_keys=True)))
 
     def _runtime_directory_has_files(self, folder_path):
         if not os.path.isdir(folder_path):
@@ -2434,10 +2557,12 @@ class WoTApiBrowser(object):
             self.load_runtime_folder(item_id, info.get('data'))
         elif kind == 'runtime_category':
             self.load_runtime_category(item_id, info.get('data'))
-        elif kind == 'wotdata_category':
-            self.load_wotdata_category(item_id, info.get('data'))
-        elif kind == 'wotdata_module':
-            self.load_wotdata_module_files(item_id, info.get('data'))
+        elif kind == 'taxonomy_domain':
+            self.load_taxonomy_domain(item_id, info.get('data') or {})
+        elif kind == 'taxonomy_topic':
+            self.load_taxonomy_topic(item_id, info.get('data') or {})
+        elif kind == 'taxonomy_group':
+            self._taxonomy_group_children(item_id, info.get('data') or {})
 
     def show_text(self, text):
         self.content.delete('1.0', tk.END)
@@ -2454,13 +2579,24 @@ class WoTApiBrowser(object):
         data = info.get('data')
         if kind == 'runtime_file':
             self.show_runtime_file(data)
-        elif kind == 'wotdata_module':
-            self.show_wotdata_module(data)
-        elif kind == 'wotdata_category':
+        elif kind == 'taxonomy_record':
+            self.show_taxonomy_record(data)
+        elif kind == 'taxonomy_domain':
+            domain_data = data or {}
+            self.show_text(u'Research domain: %s\n' %
+                to_unicode(domain_data.get('title', domain_data.get('id', u''))) +
+                u'=' * 60 + u'\n\nExpand this domain to browse its permanent research topics. Empty topics are coverage targets, not evidence that a feature is absent.')
+        elif kind == 'taxonomy_topic':
+            topic_data = data or {}
+            self.show_text(u'Research topic: %s\n' %
+                to_unicode(topic_data.get('title', topic_data.get('id', u''))) +
+                u'=' * 60 + u'\n\nIndexed records: %d\n\nRecords are grouped by entity type and then by package, module namespace or resource path. Expand to browse the evidence records.' %
+                int(topic_data.get('record_count', 0) or 0))
+        elif kind == 'taxonomy_group':
             group_data = data or {}
-            self.show_text(u'Module group %s\n' % group_data.get('group', u'') +
-                u'=' * 60 + u'\n\nModules in this group: %d\n' % len(group_data.get('entries', [])) +
-                u'Expand the group to browse modules. Search filters module names without reading every knowledge file.')
+            self.show_text(u'Research branch\n' + u'=' * 60 +
+                u'\n\nRecords below this branch: %d\n\nExpand to browse the next package/path level or individual records.' %
+                int(group_data.get('_count', 0) or 0))
         elif kind == 'wotdata_root':
             self.show_runtime_file(os.path.join(WOTDATA_DIR, 'index.md'))
         elif kind == 'runtime_category':
