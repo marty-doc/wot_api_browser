@@ -4,6 +4,11 @@ from __future__ import print_function
 import os
 import xml.etree.ElementTree as ET
 
+try:
+    _UNICODE = unicode
+except NameError:
+    _UNICODE = str
+
 
 def _text(value):
     if value is None:
@@ -93,7 +98,7 @@ def analyze_entity_definition(xml_text, source_path=''):
         'warnings': []
     }
     try:
-        if isinstance(xml_text, unicode):
+        if isinstance(xml_text, _UNICODE):
             raw = xml_text.encode('utf-8')
         else:
             raw = xml_text
