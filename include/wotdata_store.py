@@ -882,7 +882,7 @@ class WotDataStore(object):
             saved_path = self._save(name, data)
             if self.taxonomy is not None:
                 try:
-                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    artifact = os.path.relpath(jp, self.root).replace('\\', '/')
                     self.taxonomy.register_unknown(
                         category, target, artifact, detail[-1200:])
                 except Exception:
