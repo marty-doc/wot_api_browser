@@ -6,7 +6,7 @@ import json
 import os
 import tempfile
 
-PLAN_VERSION = 1
+PLAN_VERSION = 2
 MAX_FILE_BYTES = 99 * 1024 * 1024
 
 # Runtime discovery is deliberately first. Static source is analyzed only after
