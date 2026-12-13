@@ -2732,7 +2732,7 @@ class WoTApiBrowser(object):
                         taxonomy_store, 'last_static_source_index_count', 0) or 0)
                     self.ui_queue.put(('log',
                         u'Python source topic index: added/updated %d canonical records; '
-                        u'%d loose/PKG aliases deduplicated.' % (
+                        u'%d duplicate source representations deduplicated.' % (
                             indexed_sources,
                             int(static_counts.get('deduplicated_sources', 0)))))
                 wotdata_store.register_external_source(
