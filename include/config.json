@@ -127,7 +127,9 @@
       "CellMethods",
       "BaseMethods",
       "Parent"
-    ]
+    ],
+    "signature_probe_parser_version": 2,
+    "research_plan_version": 1
   },
   "client_safety": {
     "never_close_client": true,
@@ -154,7 +156,14 @@
     ],
     "signature_probe_zero_arguments_only": true,
     "signature_probe_skip_when_docstring_has_signature": true,
-    "signature_probe_never_save_frame_locals": true
+    "signature_probe_never_save_frame_locals": true,
+    "forbidden_bigworld_calls": [
+      "BigWorld.quit",
+      "BigWorld.restartGame",
+      "BigWorld.disconnect",
+      "BigWorld.resetEntityManager",
+      "BigWorld.clearAllSpaces"
+    ]
   },
   "workers": {
     "max_parallel_analysis_workers": 1,
