@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import print_function
 
+import hashlib
 import json
 import os
 import shutil
@@ -192,6 +193,29 @@ def run_tests():
         state_path = os.path.join(output, 'StaticScripts', 'scan_state.json')
         with open(state_path, 'rb') as stream:
             state = json.loads(stream.read().decode('utf-8'))
+
+        # Simulate a legacy record created before mods/res_mods exclusions.
+        legacy_key = 'loose||mods/legacy.py'
+        legacy_id = hashlib.sha1(legacy_key.encode('utf-8')).hexdigest()
+        files_root = os.path.join(output, 'StaticScripts', 'files')
+        legacy_base = os.path.join(files_root, legacy_id)
+        with open(legacy_base + '.json', 'wb') as stream:
+            stream.write(b'{"status":"SOURCE_PARSED"}')
+        with open(legacy_base + '.md', 'wb') as stream:
+            stream.write(b'legacy custom mod record')
+        state['files'][legacy_key] = {
+            'record_id': legacy_id, 'status': 'SOURCE_PARSED',
+            'source_type': 'loose', 'source_path': 'mods/legacy.py'
+        }
+        with open(state_path, 'wb') as stream:
+            stream.write(json.dumps(state, sort_keys=True).encode('utf-8'))
+        scan_static_scripts(res_root, output, temp_root=os.path.join(temp, 'temp'))
+        with open(state_path, 'rb') as stream:
+            state = json.loads(stream.read().decode('utf-8'))
+        _assert(legacy_key not in state['files'] and
+                not os.path.exists(legacy_base + '.json') and
+                not os.path.exists(legacy_base + '.md'),
+                'Legacy static records from client mods/res_mods must be purged')
 
         source_key = 'loose||scripts/client/sample.py'
         other_key = 'loose||misc/deep/outside_scripts.py'
