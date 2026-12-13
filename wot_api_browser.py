@@ -682,6 +682,9 @@ class LiveScanner(threading.Thread):
             '',
             'Captured: %s' % payload['captured_at'],
             '',
+            'Loaded module records: %d; sys.modules None placeholders skipped: %d.' % (
+                payload['loaded_module_entries'], payload['none_module_entries']),
+            '',
             payload['interpretation'],
             '',
             '## BigWorld and engine modules',
