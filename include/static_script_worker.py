@@ -247,6 +247,15 @@ class Visitor(ast.NodeVisitor):
                                for x in imported_names],
             'evidence': 'Import-from statement in parsed source'})
 
+    def visit_Assign(self, node):
+        value_name = _name(node.value)
+        if self._forbidden_target(value_name):
+            for target_node in node.targets:
+                target_name = _name(target_node)
+                if target_name:
+                    self.forbidden_aliases.add(target_name.lower())
+        self.generic_visit(node)
+
     def visit_Call(self, node):
         target = _name(node.func)
         if self._forbidden_target(target):
