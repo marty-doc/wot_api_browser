@@ -68,7 +68,7 @@ The **Full Scan** and **Scan** buttons use a strictly sequential top-down resear
   or restart the game client, enter battle, change game mode, or mutate
   resources.
 - The original Game `res` folder is only a read-only index/copy source. Full Scan copies each supported resource into project-local `wot_api_browser/res`, verifies it, and performs decoding and local analysis from that copy. TEMP is only decoder staging.
-- The resource pipeline is part of Full Scan / Scan. It processes `.def`/`entities.xml` contracts and structured text before models, geometry, textures, GUI, audio and effects. The Model Viewer and selected-resource tools remain available for manual, focused inspection.
+- The resource pipeline is part of Full Scan / Scan. It processes `.def`/`entities.xml` contracts and structured text before models, geometry, textures, GUI, audio and effects. The Model Viewer and selected-resource tools remain available for manual, focused inspection; they use the same verified project-local res copy before TEMP staging.
 
 ## Hierarchical knowledge tree
 
