@@ -20,6 +20,12 @@ except ImportError:
 
 from include.repl_client import REPLClient
 from include.research_exclusions import is_excluded_vfs_path
+try:
+    from include.research_plan import initialize_plan as initialize_research_plan
+    from include.research_plan import update_phase as update_research_phase
+except Exception:
+    initialize_research_plan = None
+    update_research_phase = None
 
 try:
     from include.research_guidance import write_research_guidance
@@ -2387,17 +2393,78 @@ class WoTApiBrowser(object):
             wotdata_store = self.wotdata_store
             checkpoints = RuntimeCheckpointStore(WOTDATA_DIR)
             error_reporter = KnowledgeErrorReporter(wotdata_store)
+            try:
+                if initialize_research_plan is not None:
+                    initialize_research_plan(WOTDATA_DIR, mode)
+                    update_research_phase(WOTDATA_DIR, 'runtime_baseline', 'running',
+                                          {'scan_mode': mode})
+            except Exception:
+                self.ui_queue.put(('log', u'WARNING: top-down research plan could not be initialized: %s' % to_unicode(traceback.format_exc()[-500:])))
             checkpoints.flush('scanning', {'scan_mode': mode,
-                'stage': 'static_source_analysis',
-                'runtime_repl': False,
+                'stage': 'runtime_baseline',
+                'runtime_repl': True,
                 'storage': 'wotdata-json-markdown-jsonl',
+                'research_order': 'runtime_native_vfs_then_python_then_resources',
                 'full_scan_reexamines_all_project_python': mode == 'full',
                 'full_scan_preserves_existing': True})
             checkpoints.write_checkpoint({'status': 'running',
-                'stage': 'static_source_analysis', 'scan_mode': mode,
+                'stage': 'runtime_baseline', 'scan_mode': mode,
                 'source_root': RES_DIR})
-            self.ui_queue.put(('scan_status', u'Static Python Research',
-                u'Analyzing Python source and bytecode under wot_api_browser\\res before starting REPL.',
+
+            if not self.repl_connected:
+                scan_status = 'awaiting_repl'
+                checkpoints.write_checkpoint({
+                    'status': 'awaiting_repl',
+                    'stage': 'runtime_baseline',
+                    'scan_mode': mode,
+                    'note': 'Top-down research starts with live Python/BigWorld runtime and VFS discovery. Connect to the running client, then press Scan. Lower-level stages have not started.'})
+                try:
+                    if update_research_phase is not None:
+                        update_research_phase(WOTDATA_DIR, 'runtime_baseline',
+                            'pending_user_state', {'reason': 'REPL is not connected'})
+                except Exception:
+                    pass
+                self.ui_queue.put(('log',
+                    u'Top-down scan is waiting for the live client. Connect through REPL, then press Scan; static scripts and resources will be scanned after runtime/VFS discovery.'))
+                return
+
+            checkpoints.write_checkpoint({'status': 'running',
+                'stage': 'runtime_baseline', 'scan_mode': mode,
+                'research_order': 'runtime_native_vfs_then_python_then_resources'})
+            self.ui_queue.put(('scan_status', u'Runtime REPL Research',
+                u'Phases 1-3: inspect the live Python runtime, native engine APIs and VFS before lower-level source analysis.',
+                0, 0, u'', 0.0, 1, 0))
+            repl_worker = LiveScanner(error_reporter, self.repl_client,
+                self.stop_event, self.ui_queue, force_full, wotdata_store,
+                self.settings.client_root)
+            repl_worker.start()
+            repl_worker.join()
+            runtime_phase_status = 'complete_with_errors' if repl_worker.errors else 'complete'
+            try:
+                phase_details = {'loaded_modules': repl_worker.modules_seen,
+                    'deep_inspected_modules': repl_worker.modules_deep_scanned,
+                    'vfs_paths': len(repl_worker.vfs_files),
+                    'errors': repl_worker.errors}
+                if update_research_phase is not None:
+                    update_research_phase(WOTDATA_DIR, 'runtime_baseline', runtime_phase_status, phase_details)
+                    update_research_phase(WOTDATA_DIR, 'native_engine', runtime_phase_status, phase_details)
+                    update_research_phase(WOTDATA_DIR, 'vfs_inventory', runtime_phase_status, phase_details)
+            except Exception:
+                self.ui_queue.put(('log', u'WARNING: research phase status could not be updated: %s' % to_unicode(traceback.format_exc()[-500:])))
+            if self.stop_event.is_set():
+                scan_status = 'paused'
+                checkpoints.write_checkpoint({'status': 'paused', 'stage': 'runtime_baseline',
+                    'note': 'Runtime/VFS stage paused. Lower-level source and resource stages were not started.'})
+                return
+
+            if repl_worker.client_disconnected:
+                self.ui_queue.put(('repl_connection', False, u'REPL transport disconnected; game client was not closed or restarted.'))
+
+            checkpoints.write_checkpoint({'status': 'running',
+                'stage': 'python_source', 'scan_mode': mode,
+                'source_root': RES_DIR})
+            self.ui_queue.put(('scan_status', u'Python Source Research',
+                u'Phase 4: analyze project-local res/scripts first, then remaining Python source and package members.',
                 0, 0, u'', 0.0, 1, 0))
 
             static_worker = StaticScriptScanner(
@@ -2410,7 +2477,7 @@ class WoTApiBrowser(object):
                 static_errors += 1
                 error_reporter.save_error(
                     'STATIC_SCRIPT_SCAN', RES_DIR, static_worker.error)
-                raise RuntimeError('Static res research did not finish; REPL stage was not started.')
+                raise RuntimeError('Static Python source analysis did not finish; later research phases were not started.')
             if static_worker.manifest is None:
                 raise RuntimeError('Static res research produced no manifest; REPL stage was not started.')
             static_counts = static_worker.manifest.get('counts', {})
@@ -2434,10 +2501,21 @@ class WoTApiBrowser(object):
                 scan_status = 'paused'
                 checkpoints.write_checkpoint({'status': 'paused',
                     'stage': 'static_source_analysis', 'scan_mode': mode,
-                    'note': 'Static stage paused; Scan resumes from its source checkpoint. REPL stage has not started.'})
+                    'note': 'Python source stage paused; Scan resumes from its source checkpoint. Resource research has not started.'})
                 self.ui_queue.put(('log',
-                    u'Scan paused during static analysis. REPL was not started; completed file records and checkpoints were preserved.'))
+                    u'Scan paused during Python source analysis. Completed runtime, source records and checkpoints were preserved; resource research was not started.'))
                 return
+
+            try:
+                if update_research_phase is not None:
+                    update_research_phase(WOTDATA_DIR, 'python_source',
+                        'complete_with_errors' if static_errors else 'complete',
+                        {'candidates': int(static_counts.get('candidates', 0)),
+                         'analyzed': int(static_counts.get('analyzed_this_run', 0)),
+                         'skipped': int(static_counts.get('unchanged_or_skipped', 0)),
+                         'errors': int(static_counts.get('errors', 0))})
+            except Exception:
+                pass
 
             def run_local_resource_research(runtime_resources=None):
                 """Decode every supported mapped resource, preserving per-item checkpoints."""
@@ -2530,40 +2608,6 @@ class WoTApiBrowser(object):
                         to_unicode(error_text[-1200:])))
                     return {'status': 'error', 'errors': 1, 'pending': 0}
 
-            if not self.repl_connected:
-                resource_result = run_local_resource_research()
-                if self.stop_event.is_set():
-                    scan_status = 'paused'
-                    checkpoints.write_checkpoint({'status': 'paused',
-                        'stage': 'resource_research',
-                        'note': 'Resource processing paused; completed artifacts and checkpoints were preserved.'})
-                    return
-                scan_status = 'awaiting_repl'
-                checkpoints.write_checkpoint({
-                    'status': 'awaiting_repl',
-                    'stage': 'runtime_research',
-                    'scan_mode': mode,
-                    'static_source_analysis': 'complete',
-                    'resource_research': (resource_result.get('status') if resource_result else 'skipped_no_map'),
-                    'note': 'Static Python and any available resource research are complete. Connect to the running game through REPL, then press Scan to continue runtime research.'})
-                self.ui_queue.put(('log',
-                    u'Static Python and any available resource research are complete. REPL is not connected; connect to the running client and press Scan to begin runtime research.'))
-                return
-
-            checkpoints.write_checkpoint({'status': 'running',
-                'stage': 'runtime_research', 'scan_mode': mode,
-                'static_source_analysis': 'complete'})
-            self.ui_queue.put(('scan_status', u'Runtime REPL Research',
-                u'Static res analysis is complete. Beginning detailed read-only runtime inspection.',
-                0, 0, u'', 0.0, 1, 0))
-            repl_worker = LiveScanner(error_reporter, self.repl_client,
-                self.stop_event, self.ui_queue, force_full, wotdata_store,
-                self.settings.client_root)
-            repl_worker.start()
-            repl_worker.join()
-
-            if repl_worker.client_disconnected:
-                self.ui_queue.put(('repl_connection', False, u'REPL transport disconnected; game client was not closed or restarted.'))
             resource_result = None
             if not self.stop_event.is_set():
                 resource_result = run_local_resource_research(
