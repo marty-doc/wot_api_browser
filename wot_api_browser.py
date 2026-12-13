@@ -1983,7 +1983,8 @@ class WoTApiBrowser(object):
         game_root = os.path.dirname(os.path.normpath(res_root))
         for label, workspace in (('wotdata', WOTDATA_DIR),
                                  ('TEMP', TEMP_DIR),
-                                 ('client maps', CLIENT_MAP_DIR)):
+                                 ('client maps', CLIENT_MAP_DIR),
+                                 ('project res copy', RES_DIR)):
             if _path_is_within(game_root, workspace):
                 tkMessageBox.showerror(
                     APP_TITLE,
@@ -1997,11 +1998,11 @@ class WoTApiBrowser(object):
         self.settings.save()
         self.client_map_active = True
         self.refresh_scan_readiness()
-        self.status_var.set(u'Scanning res: loose files first, then PKG contents...')
+        self.status_var.set(u'Indexing original res source: loose paths first, then PKG directory tables...')
         self.scan_stage_var.set(u'Scan res')
         self.scan_detail_var.set(
-            u'Indexing all res files and folders, then reading PKG directory tables. '
-            u'Original client files are read-only; no archive payloads are extracted.')
+            u'Indexing original res paths and PKG directory tables only. '
+            u'Supported resource payloads are copied to project-local res before analysis; the game installation remains read-only.')
         self.scan_progressbar['value'] = 0
         self.client_map_thread = threading.Thread(
             target=self.client_map_worker, args=(res_root,))
@@ -2802,7 +2803,7 @@ class WoTApiBrowser(object):
                 res_root = _text(self.settings.res_root).strip()
                 if not res_root or not os.path.isdir(res_root):
                     self.ui_queue.put(('log',
-                        u'Resource research skipped: select the original Game res folder and run Scan res first.'))
+                        u'Resource research skipped: select the original Game res source and run Scan res first.'))
                     return None
                 manifest_path = os.path.join(
                     CLIENT_MAP_DIR, 'client_map_manifest.json')
@@ -2839,7 +2840,7 @@ class WoTApiBrowser(object):
                             1 if detail else 0))
 
                 self.ui_queue.put(('log',
-                    u'Resource research: processing all supported resources from every client-map shard.'))
+                    u'Resource research: copying supported resources into project-local res, then decoding only those verified copies.'))
                 try:
                     result = run_resource_pipeline(
                         res_root, CLIENT_MAP_DIR, TEMP_DIR, WOTDATA_DIR,
@@ -2849,6 +2850,7 @@ class WoTApiBrowser(object):
                         progress_callback=resource_progress,
                         max_items=None,
                         runtime_resources=runtime_resources,
+                        project_res_root=RES_DIR,
                         full_scan=force_full)
                     result['map_package_errors'] = map_package_errors
                     result['warnings'] = int(result.get('warnings', 0)) + map_package_errors
