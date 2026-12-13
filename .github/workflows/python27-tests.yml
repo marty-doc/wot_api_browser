@@ -31,8 +31,20 @@ jobs:
         run: python -m py_compile include/signature_probe_worker.py
       - name: Compile knowledge store
         run: python -m py_compile include/wotdata_store.py
-      - name: Compile resource and source workers
-        run: python -m py_compile include/static_script_worker.py include/entity_def_worker.py include/resource_pipeline.py include/client_map_worker.py include/pkg_scanner.py include/resource_copy_worker.py include/dictionary_worker.py
+      - name: Compile static Python source worker
+        run: python -m py_compile include/static_script_worker.py
+      - name: Compile entity definition worker
+        run: python -m py_compile include/entity_def_worker.py
+      - name: Compile resource pipeline
+        run: python -m py_compile include/resource_pipeline.py
+      - name: Compile client map worker
+        run: python -m py_compile include/client_map_worker.py
+      - name: Compile package scanner
+        run: python -m py_compile include/pkg_scanner.py
+      - name: Compile resource copy worker
+        run: python -m py_compile include/resource_copy_worker.py
+      - name: Compile dictionary worker
+        run: python -m py_compile include/dictionary_worker.py
       - name: Compile engine and format workers
         run: python -m py_compile include/dds_worker.py include/model_catalog_worker.py include/model_viewer_worker.py include/model_worker.py include/packed_section_worker.py include/primitives_processed_worker.py include/pyc_decompiler_worker.py include/visual_processed_worker.py
       - name: Compile browser support workers
