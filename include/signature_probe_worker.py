@@ -100,7 +100,7 @@ def parse_typeerror_signature(target, error_type, message, traceback_text=''):
         for line in block.splitlines():
             line = line.strip()
             if line and (line.startswith('(') or '->' in line or ' : ' in line or
-                         ('(' in line and ')' in line):
+                         ('(' in line and ')' in line)):
                 candidates.append(line[:2000])
             if len(candidates) >= 100:
                 break
