@@ -1223,7 +1223,7 @@ class WoTApiBrowser(object):
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
         maintenance_thread.daemon = True
         maintenance_thread.start()
-        self.show_text(u'WoT API Browser is ready.\n\nThe selected Game res folder is a read-only source used to export .py scripts into the separate project-local wot_api_browser\\res folder. Scan analyzes only .py files in that local folder, then continues with read-only REPL research. Full Scan re-analyzes all local .py files; Scan resumes checkpoints. Existing knowledge is merged, not erased. The game client is never closed, restarted, or moved into battle.')
+        self.show_text(u'WoT API Browser is ready.\n\nThe selected Game res folder is a read-only source used to export .py/.pyc files into the separate project-local wot_api_browser\\res folder. Scan analyzes Python source and supported bytecode in that local folder, then continues with read-only REPL research. Full Scan re-analyzes all Python candidates; Scan resumes checkpoints. Existing knowledge is merged, not erased. The game client is never closed, restarted, or moved into battle.')
         self.load_tree()
         self.root.after(100, self.process_queue)
         self.root.protocol('WM_DELETE_WINDOW', self.on_close)
@@ -1776,7 +1776,7 @@ class WoTApiBrowser(object):
             self.ui_queue.put(('client_map_finished', None, traceback.format_exc()))
 
     def export_python_scripts(self):
-        """Copy only .py files from the selected game res into project-local res/."""
+        """Copy .py and .pyc files from selected game res into project-local res/."""
         if self.resource_export_active or self.client_map_active or self.scan_active:
             return
         source_root = self.res_root_var.get().strip()
@@ -1975,7 +1975,7 @@ class WoTApiBrowser(object):
         static_root = os.path.join(WOTDATA_DIR, 'StaticScripts')
         if os.path.isdir(static_root):
             self._add_runtime_category(root_id, u'Static Python Script Analysis', static_root,
-                u'Recursive static AST analysis of .py files only beneath the project-local wot_api_browser\\res folder, including files outside scripts/ paths. Other file types and archives are excluded. Large AST collections use JSONL shards; every knowledge file is limited to 99 MiB.')
+                u'Recursive static analysis of .py/.pyc files and Python members of .pkg archives beneath the project-local wot_api_browser\\res folder, including files outside scripts/ paths. Client code is never executed. Large AST collections use JSONL shards; every knowledge file is limited to 99 MiB.')
 
         modules = sorted(index.get('modules', []),
                          key=lambda row: to_unicode(row.get('id')).lower())
@@ -2243,7 +2243,7 @@ class WoTApiBrowser(object):
             return
         if mode == 'full':
             if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Full Scan will re-analyze every .py source file under the project-local wot_api_browser\\res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
+                    u'Full Scan will re-analyze every .py/.pyc source and Python member of .pkg archives under the project-local wot_api_browser\\res folder, then perform detailed read-only REPL research. Existing knowledge is merged; records are not deleted. Continue?'):
                 return
         try:
             self.settings.host = self.host_var.get().strip()
@@ -2290,8 +2290,8 @@ class WoTApiBrowser(object):
         mode_label = u'Full Scan' if mode == 'full' else u'Scan'
         self.status_var.set(u'Starting %s...' % mode_label)
         self.progress_var.set('')
-        self.scan_stage_var.set(u'Preparing static analysis of project-local res\\*.py')
-        self.scan_detail_var.set(u'Stage 1: analyze only .py files in wot_api_browser\\res. Stage 2: serialized read-only REPL research.')
+        self.scan_stage_var.set(u'Preparing static analysis of project-local Python source and bytecode')
+        self.scan_detail_var.set(u'Stage 1: analyze .py/.pyc files and Python members of .pkg archives in wot_api_browser\\res. Stage 2: serialized read-only REPL research.')
         self.scan_file_var.set(u'')
         self.scan_metrics_var.set(u'')
         self.scan_progressbar['value'] = 0
@@ -2335,7 +2335,7 @@ class WoTApiBrowser(object):
                 'stage': 'static_source_analysis', 'scan_mode': mode,
                 'source_root': RES_DIR})
             self.ui_queue.put(('scan_status', u'Static Python Research',
-                u'Analyzing only .py files under wot_api_browser\\res before starting REPL.',
+                u'Analyzing Python source and bytecode under wot_api_browser\\res before starting REPL.',
                 0, 0, u'', 0.0, 1, 0))
 
             static_worker = StaticScriptScanner(
@@ -2486,7 +2486,7 @@ class WoTApiBrowser(object):
                     self.wotdata_error = to_unicode(item[2])
                     self.wotdata_ready = True
                     if self.wotdata_store is not None:
-                        self.status_var.set(u'Knowledge store ready. Scan analyzes project-local res/*.py first, then continues through REPL.')
+                        self.status_var.set(u'Knowledge store ready. Scan analyzes project-local Python source and bytecode first, then continues through REPL.')
                     else:
                         self.status_var.set(u'Knowledge store maintenance failed: %s' % self.wotdata_error[-300:])
                     self.refresh_scan_readiness()
