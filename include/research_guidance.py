@@ -253,7 +253,7 @@ def write_research_guidance(wotdata_root):
         '## Discovery stages'
     ]
     for stage in GUIDANCE['stages']:
-        lines.append('%d. **%s** — %s' % (
+        lines.append(u'%d. **%s** — %s' % (
             stage['order'], stage['name'], stage['goal']))
     context = data.get('runtime_api_context', {})
     lines.extend(['', '## Runtime API context for later research', ''])
@@ -278,6 +278,7 @@ def write_research_guidance(wotdata_root):
             ('safe_probe_allowlist', 'Explicitly reviewed safe probes'),
             ('runtime_safety', 'Runtime safety'),
             ('discovery_method', 'Discovery method'),
+            ('vfs_discovery_method', 'Runtime VFS discovery method'),
             ('resource_research_method', 'Resource research method')):
         lines.extend(['', '## ' + heading, ''])
         for item in GUIDANCE[section]:
