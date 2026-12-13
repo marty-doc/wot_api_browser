@@ -16,6 +16,8 @@ import time
 import zipfile
 import zlib
 
+from research_exclusions import is_excluded_vfs_path
+
 
 def _text(value):
     try:
@@ -215,7 +217,10 @@ def _package_files(client_root):
         return result
     for current_root, dirs, filenames in os.walk(package_root):
         dirs[:] = [name for name in dirs
-                   if not os.path.islink(os.path.join(current_root, name))]
+                   if not os.path.islink(os.path.join(current_root, name))
+                   and not (os.path.normcase(os.path.abspath(current_root)) ==
+                            os.path.normcase(os.path.abspath(package_root)) and
+                            name.lower() in ('mods', 'res_mods'))]
         for name in filenames:
             path = os.path.join(current_root, name)
             if name.lower().endswith('.pkg') and not os.path.islink(path):
@@ -226,10 +231,16 @@ def _package_files(client_root):
 
 def _local_files(client_root):
     for current_root, dirs, filenames in os.walk(client_root):
+        relative_root = os.path.relpath(current_root, client_root).replace('\\\\', '/')
         dirs[:] = [name for name in dirs
-                   if not os.path.islink(os.path.join(current_root, name))]
+                   if not os.path.islink(os.path.join(current_root, name))
+                   and not (relative_root == '.' and
+                            name.lower() in ('mods', 'res_mods'))]
         for name in sorted(filenames, key=lambda value: value.lower()):
             path = os.path.join(current_root, name)
+            relative_path = os.path.relpath(path, client_root).replace('\\\\', '/')
+            if is_excluded_vfs_path(relative_path):
+                continue
             if os.path.islink(path) or name.lower().endswith('.wotmod'):
                 continue
             yield path
