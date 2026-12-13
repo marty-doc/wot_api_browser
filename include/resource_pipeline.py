@@ -465,11 +465,6 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         source_rel = row.get('virtual_path', '')
         source_type = row.get('source_type')
         copy_path = os.path.join(work_root, resource_id + extension)
-        if row.get('source_type') == 'package':
-            package_root = _package_temp_target(row.get('package_path', ''), work_root)
-            package_copy = os.path.join(package_root, *row.get('member_path', source_rel).replace(chr(92), '/').split('/'))
-            if os.path.isfile(package_copy):
-                copy_path = package_copy
         output_path = ''
         retry_pending = False
         try:
@@ -507,36 +502,66 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 if progress_callback is not None:
                     progress_callback(processed, total, source_rel, record['summary'])
                 continue
-            if source_type == 'package':
-                package_root = _package_temp_target(row.get('package_path', ''), work_root)
-                package_copy = os.path.join(package_root, *row.get('member_path', source_rel).replace(chr(92), '/').split('/'))
-                if os.path.isfile(package_copy):
-                    valid_copy = (not declared_size or os.path.getsize(package_copy) == declared_size)
-                    if valid_copy and row.get('crc32'):
-                        import zlib
-                        crc_value = 0
-                        with open(package_copy, 'rb') as check_stream:
-                            while True:
-                                check_chunk = check_stream.read(1024 * 1024)
-                                if not check_chunk:
-                                    break
-                                crc_value = zlib.crc32(check_chunk, crc_value)
-                        valid_copy = ('%08x' % (crc_value & 0xffffffff)) == _text(row.get('crc32')).lower()
-                    if not valid_copy:
-                        remove_temp_copy(temp_root, package_copy)
-                    else:
-                        copy_path = package_copy
-            if source_type != 'package' and os.path.isfile(copy_path) and declared_size:
-                if os.path.getsize(copy_path) != declared_size:
-                    remove_temp_copy(temp_root, copy_path)
-            if not os.path.isfile(copy_path):
-                if source_type == 'package':
-                    copy_path = copy_package_resource(
-                        client_root, row.get('package_path', ''),
-                        row.get('member_path') or source_rel, work_root)
-                else:
-                    copy_path = copy_local_resource(client_root, source_rel, work_root)
+            copy_limit = MAX_TEXT_BYTES if extension in SUPPORTED_TEXT else MAX_RESOURCE_BYTES
+            copy_result = copy_resource_candidate(
+                client_root, row, project_res_root,
+                max_bytes=copy_limit, stop_event=stop_event)
+            if copy_result.get('status') in ('skipped_size_limit', 'skipped_encrypted'):
+                skipped_status = copy_result.get('status')
+                record = {'id': resource_id, 'path': source_rel,
+                    'kind': 'decoded_resource', 'extension': extension,
+                    'status': skipped_status, 'source_type': source_type,
+                    'research_guidance_version': guidance_version,
+                    'runtime_api_context_modules': runtime_context_modules,
+                    'package_path': _text(row.get('package_path')),
+                    'source_size_bytes': int(copy_result.get('size', declared_size) or 0),
+                    'artifact_path': '',
+                    'summary': ('Resource exceeds the configured inspection size limit.'
+                                if skipped_status == 'skipped_size_limit' else
+                                'Encrypted package member is not supported by the safe extraction worker.'),
+                    'decoder': 'resource-pipeline'}
+                store.save_resource_artifact(
+                    _resource_topic(extension, resource_id), record,
+                    update_index=False)
+                completed_ids.add(resource_id)
+                processed += 1
+                warnings += 1
+                if progress_callback is not None:
+                    progress_callback(processed, total, source_rel, record['summary'])
+                continue
+            if copy_result.get('status') == 'stopped':
+                failed_rows.append(row)
+                continue
+            if copy_result.get('status') not in ('copied', 'replaced', 'skipped_existing'):
+                raise IOError('Project-local resource copy failed: %s' %
+                              _text(copy_result.get('status')))
+            relative_parts = source_rel.replace(chr(92), '/').strip('/').split('/')
+            if not source_rel or any(part in ('', '.', '..') for part in relative_parts):
+                raise ValueError('Unsafe project-local resource path: ' + _text(source_rel))
+            project_copy_path = os.path.realpath(os.path.join(
+                project_res_root, *relative_parts))
+            if not _inside(project_res_root, project_copy_path) or not os.path.isfile(project_copy_path):
+                raise IOError('Verified project-local resource copy is missing: ' + _text(source_rel))
+            with open(project_copy_path, 'rb') as project_stream:
+                output = open(copy_path, 'wb')
+                try:
+                    while True:
+                        if stop_event is not None and stop_event.is_set():
+                            break
+                        chunk = project_stream.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        output.write(chunk)
+                finally:
+                    output.close()
+            if stop_event is not None and stop_event.is_set():
+                if os.path.exists(copy_path):
+                    os.remove(copy_path)
+                failed_rows.append(row)
+                continue
             size = os.path.getsize(copy_path)
+            if declared_size and size != declared_size:
+                raise IOError('Project-local resource copy size differs from the indexed source.')
             if size > MAX_RESOURCE_BYTES:
                 raise ValueError('Resource exceeds the %d-byte processing limit' % MAX_RESOURCE_BYTES)
             source_sha = hashlib.sha256()
@@ -673,6 +698,7 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 'package_path': _text(row.get('package_path')),
                 'member_path': _text(row.get('member_path')),
                 'source_size_bytes': size, 'source_sha256': digest,
+                'project_res_copy': source_rel,
                 'artifact_path': (os.path.relpath(output_path, wotdata_root).replace('\\', '/')
                                   if output_path else ''),
                 'summary': summary, 'decoder': decoder_name if extension in SUPPORTED_BINARY else 'text-inspector',
