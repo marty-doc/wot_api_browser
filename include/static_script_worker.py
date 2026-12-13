@@ -15,6 +15,8 @@ import shutil
 import sys
 import time
 
+from research_exclusions import is_forbidden_bigworld_target
+
 MAX_SOURCE_BYTES = 99 * 1024 * 1024
 MAX_KB_FILE_BYTES = 99 * 1024 * 1024
 ANALYSIS_VERSION = 6
@@ -127,6 +129,8 @@ class Visitor(ast.NodeVisitor):
         return '.'.join(self.scope + [name])
 
     def add(self, name, kind, node, extra=None):
+        if is_forbidden_bigworld_target(name):
+            return
         qualified = self._qualified(name)
         row = {'id': qualified + '|' + kind, 'qualified_name': qualified,
                'name': name, 'kind': kind,
@@ -201,15 +205,22 @@ class Visitor(ast.NodeVisitor):
 
     def visit_ImportFrom(self, node):
         target = '.' * int(getattr(node, 'level', 0) or 0) + (node.module or '')
+        imported_names = [x for x in node.names
+                          if not (target.lower() == 'bigworld' and
+                                  is_forbidden_bigworld_target(x.name))]
+        if not imported_names:
+            return
         self.relationships.append({
             'source_name': self.module, 'target_name': target,
             'relation_type': 'IMPORTS', 'line_number': int(node.lineno),
             'imported_names': [{'name': x.name, 'alias': x.asname or ''}
-                               for x in node.names],
+                               for x in imported_names],
             'evidence': 'Import-from statement in parsed source'})
 
     def visit_Call(self, node):
         target = _name(node.func)
+        if is_forbidden_bigworld_target(target):
+            return
         if target:
             self.calls.append({
                 'source_name': '.'.join(self.scope) or self.module,
@@ -222,6 +233,8 @@ class Visitor(ast.NodeVisitor):
 
     def visit_Attribute(self, node):
         target = _name(node)
+        if is_forbidden_bigworld_target(target):
+            return
         if target:
             self.attribute_accesses.append({
                 'scope': '.'.join(self.scope) or self.module,
@@ -232,6 +245,8 @@ class Visitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_Name(self, node):
+        if is_forbidden_bigworld_target(node.id):
+            return
         if isinstance(getattr(node, 'ctx', None), ast.Load):
             self.references.append({
                 'scope': '.'.join(self.scope) or self.module,
