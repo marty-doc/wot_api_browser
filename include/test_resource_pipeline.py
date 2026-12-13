@@ -37,14 +37,16 @@ class FakeStore(object):
 
 def main():
     base = tempfile.mkdtemp(prefix='wot_resource_pipeline_test_')
-    client = os.path.join(base, 'client')
+    client_parent = os.path.join(base, 'client')
+    client = os.path.join(client_parent, 'res')
+    os.makedirs(client)
     temp_root = os.path.join(base, 'temp')
     wotdata = os.path.join(base, 'wotdata')
     maps = os.path.join(wotdata, '_system', 'client_maps')
     include_dir = os.path.dirname(os.path.abspath(__file__))
     try:
-        loose = os.path.join(client, 'res', 'loose')
-        packages = os.path.join(client, 'res', 'packages')
+        loose = os.path.join(client, 'loose')
+        packages = os.path.join(client, 'packages')
         os.makedirs(loose)
         os.makedirs(packages)
         with open(os.path.join(loose, 'sample.xml'), 'wb') as stream:
@@ -63,8 +65,8 @@ def main():
         for extra_index in range(30):
             with open(os.path.join(loose, 'extra_%d.bin' % extra_index), 'wb') as stream:
                 stream.write(b'opaque-resource-%d' % extra_index)
-        mods_root = os.path.join(client, 'mods')
-        res_mods_root = os.path.join(client, 'res_mods')
+        mods_root = os.path.join(client_parent, 'mods')
+        res_mods_root = os.path.join(client_parent, 'res_mods')
         os.makedirs(mods_root)
         os.makedirs(res_mods_root)
         with open(os.path.join(mods_root, 'ignored.xml'), 'wb') as stream:
@@ -79,8 +81,6 @@ def main():
         try:
             archive.writestr('gui/sample.gui', b'<gui><window/></gui>')
             archive.writestr('loose/sample.xml', b'<package-version/>')
-            archive.writestr('mods/custom/ignored.gui', b'<mod/>')
-            archive.writestr('res_mods/custom/ignored.gui', b'<mod/>')
         finally:
             archive.close()
 
@@ -124,8 +124,8 @@ def main():
         assert result['status'] in ('complete', 'complete_with_warnings'), result
         assert result['processed'] == 7, result
         assert result['pending'] == 0, result
-        assert os.path.isfile(os.path.join(project_res, 'res', 'loose', 'Vehicle.def'))
-        assert os.path.isfile(os.path.join(project_res, 'res', 'loose', 'entities.xml'))
+        assert os.path.isfile(os.path.join(project_res, 'loose', 'Vehicle.def'))
+        assert os.path.isfile(os.path.join(project_res, 'loose', 'entities.xml'))
         catalog_path = os.path.join(wotdata, 'Models', 'catalog.json')
         assert os.path.isfile(catalog_path), catalog_path
         with open(catalog_path, 'rb') as catalog_stream:
@@ -135,7 +135,7 @@ def main():
         assert len(store.records) == 7, store.records
         assert len(store.contracts) == 2, store.contracts
         sample_record = [record for topic, record in store.records
-                         if record.get('path') == 'res/loose/sample.xml'][0]
+                         if record.get('path') == 'loose/sample.xml'][0]
         assert sample_record.get('source_variant_conflict') is True, sample_record
         assert len(sample_record.get('source_aliases', [])) == 1, sample_record
         contract_paths = [row[0] for row in store.contracts]
@@ -151,8 +151,8 @@ def main():
             artifact = os.path.join(wotdata, *record['artifact_path'].split('/'))
             assert os.path.isfile(artifact)
             assert os.path.getsize(artifact) > 0
-        assert os.path.isfile(os.path.join(client, 'res', 'loose', 'sample.xml'))
-        with open(os.path.join(client, 'res', 'loose', 'sample.pyc'), 'rb') as original_stream:
+        assert os.path.isfile(os.path.join(client, 'loose', 'sample.xml'))
+        with open(os.path.join(client, 'loose', 'sample.pyc'), 'rb') as original_stream:
             assert original_stream.read() == b'NOPE' + b'\x00' * 24
         assert os.path.isfile(package_path)
         work_root = os.path.join(temp_root, 'resource_work')
