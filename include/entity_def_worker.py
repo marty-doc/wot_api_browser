@@ -2,6 +2,7 @@
 from __future__ import print_function
 """Evidence-preserving parser for BigWorld entity .def and entities.xml resources."""
 import os
+import re
 import xml.etree.ElementTree as ET
 
 ENTITY_DEF_PARSER_VERSION = 2
@@ -26,6 +27,16 @@ def _text(value):
         return str(value)
     except Exception:
         return repr(value)
+
+
+def _xml_input(value):
+    if isinstance(value, _UNICODE):
+        raw = value.encode('utf-8')
+        # The text decoder already converted the source to Unicode; an old
+        # encoding declaration must not make ElementTree reinterpret UTF-8.
+        raw = re.sub(r'^\\s*<\\?xml[^?]*\\?>', '', raw, count=1)
+        return raw
+    return value
 
 
 def _tag(node):
@@ -131,11 +142,7 @@ def analyze_entity_definition(xml_text, source_path=''):
         'warnings': []
     }
     try:
-        if isinstance(xml_text, _UNICODE):
-            raw = xml_text.encode('utf-8')
-        else:
-            raw = xml_text
-        root = ET.fromstring(raw)
+        root = ET.fromstring(_xml_input(xml_text))
     except Exception as exc:
         result['warnings'].append('XML parse failed: ' + _text(exc)[:1000])
         return result
@@ -234,8 +241,7 @@ def analyze_entities_registry(xml_text, source_path=''):
         'warnings': []
     }
     try:
-        raw = xml_text.encode('utf-8') if isinstance(xml_text, _UNICODE) else xml_text
-        root = ET.fromstring(raw)
+        root = ET.fromstring(_xml_input(xml_text))
     except Exception as exc:
         result['warnings'].append('XML parse failed: ' + _text(exc)[:1000])
         return result
