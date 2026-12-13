@@ -675,10 +675,12 @@ print(json.dumps(_environment))
                     _text(result.get('platform')),
                     _text(result.get('loaded_module_count'))))
                 return result
+            self.errors += 1
             self.error_reporter.save_error(
                 'RUNTIME_ENVIRONMENT_RESPONSE', 'python_runtime',
                 'Unexpected runtime metadata response: %r' % (result,))
         except Exception:
+            self.errors += 1
             self.error_reporter.save_error(
                 'RUNTIME_ENVIRONMENT', 'python_runtime', traceback.format_exc())
         return {}
