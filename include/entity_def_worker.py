@@ -34,7 +34,7 @@ def _xml_input(value):
         raw = value.encode('utf-8')
         # The text decoder already converted the source to Unicode; an old
         # encoding declaration must not make ElementTree reinterpret UTF-8.
-        raw = re.sub(r'^\\s*<\\?xml[^?]*\\?>', '', raw, count=1)
+        raw = re.sub(r'^\s*<\?xml[^?]*\?>', '', raw, count=1)
         return raw
     return value
 
