@@ -1158,7 +1158,7 @@ print(json.dumps(_rows))
                         self.emit(u'REPL: research instructions prepared: %s' % to_unicode(guidance_path))
                     except Exception:
                         self.emit(u'WARNING: could not prepare research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
-                self.emit(u'REPL: Stage 1/2 — Python Runtime + BigWorld Core Discovery; retrieving loaded modules...')
+                self.emit(u'REPL: Phase 1-2/3 — runtime baseline and native engine API discovery; retrieving already-loaded modules...')
                 inventory = self._get_module_inventory()
                 if not isinstance(inventory, dict):
                     raise ValueError('Unexpected module inventory format')
