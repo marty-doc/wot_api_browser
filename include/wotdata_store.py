@@ -855,6 +855,68 @@ class WotDataStore(object):
         return self.save_runtime_module(item)
 
 
+    def save_signature_probe(self, item):
+        """Persist a bounded TypeError signature candidate from the reviewed probe allowlist."""
+        item = dict(item or {})
+        target = _u(item.get('target')).strip()
+        if not target:
+            return None
+        with self.lock:
+            name = 'NativeSignatures'
+            folder, jp, mp = self._paths(name)
+            data = self._read(jp, self._default(name))
+            classification = _u(item.get('classification') or 'UNKNOWN')
+            message = _u(item.get('raw_message') or item.get('note') or '')
+            probe_id = _hash(target + '|' + classification + '|' + message)
+            finding = {
+                'id': probe_id,
+                'claim': ('Native signature evidence for %s: %s' %
+                          (target, classification)),
+                'classification': 'native_signature_candidate',
+                'verification_status': _u(item.get('verification_status') or 'UNKNOWN'),
+                'signature_probe': item,
+                'source': {
+                    'type': 'reviewed_read_only_typeerror_probe',
+                    'target': target,
+                    'probe_policy': _u(item.get('probe_policy'))
+                }
+            }
+            data['findings'] = self._merge(
+                data.get('findings', []), [finding], 'id')
+            evidence = data.setdefault('evidence', [])
+            if not any(row.get('id') == probe_id for row in evidence
+                       if isinstance(row, dict)):
+                evidence.append({
+                    'id': probe_id,
+                    'timestamp_utc': _now(),
+                    'classification': 'native_signature_candidate',
+                    'summary': '%s: %s' % (target, classification),
+                    'source': {'type': 'reviewed_read_only_typeerror_probe',
+                               'target': target}
+                })
+            data['title'] = 'Native API signature evidence'
+            data['status'] = ('needs_review' if
+                item.get('verification_status') == 'SIGNATURE_CANDIDATE'
+                else 'inspected')
+            data['last_researched_utc'] = _now()
+            data['summary'] = 'Bounded signature metadata and read-only TypeError probe observations.'
+            saved_path = self._save(name, data)
+            if self.taxonomy is not None:
+                try:
+                    artifact = os.path.relpath(jp, self.root).replace('\\', '/')
+                    self.taxonomy.register(
+                        '01_cpp_core', '09_native_signatures',
+                        {'id': 'native-signature:' + _hash(target),
+                         'kind': 'native_signature_probe',
+                         'target': target,
+                         'classification': classification,
+                         'verification_status': _u(item.get('verification_status') or 'UNKNOWN'),
+                         'artifact': artifact})
+                except Exception:
+                    pass
+            return saved_path
+
+
     def save_error_record(self, category, target, error):
         name = 'ResearchErrors'
         with self.lock:
