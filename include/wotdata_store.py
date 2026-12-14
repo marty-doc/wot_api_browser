@@ -168,6 +168,7 @@ class WotDataStore(object):
                     continue
                 status = _u(item.get('status') or 'UNKNOWN')
                 core_id = 'runtime.core_module:' + name
+                graph.supersede_outgoing(core_id, ['REFERENCES'])
                 graph.add_node(
                     core_id, name, 'core_module_candidate', 'runtime', status,
                     {'path': _u(item.get('path')),
