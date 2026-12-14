@@ -1629,6 +1629,52 @@ class WotDataStore(object):
                         category, target, artifact, detail[-1200:])
                 except Exception:
                     pass
+            if self.research_graph is not None:
+                try:
+                    graph = self.research_graph
+                    category_text = _u(category).strip()
+                    target_text = _u(target).strip()
+                    error_text = _u(error)[:4000]
+                    category_upper = category_text.upper()
+                    if 'VFS' in category_upper:
+                        root_id = 'root:vfs'
+                        target_id = 'vfs.path:' + target_text.replace('\\', '/').strip('/')
+                    elif 'STATIC' in category_upper:
+                        root_id = 'root:static'
+                        target_id = 'static.source:' + target_text.replace('\\', '/').strip('/')
+                    elif 'RESOURCE' in category_upper:
+                        root_id = 'root:resources'
+                        target_id = 'resource.artifact:' + target_text
+                    elif 'CONTRACT' in category_upper or 'ENTITY' in category_upper:
+                        root_id = 'root:contracts'
+                        target_id = ''
+                    elif 'SIGNATURE' in category_upper or 'API' in category_upper:
+                        root_id = 'root:api'
+                        target_id = 'api.symbol:' + target_text
+                    else:
+                        root_id = 'root:runtime'
+                        target_id = 'runtime.module:' + target_text
+                    error_id = 'error:%s:%s:%s' % (
+                        category_text, target_text, _hash(error_text))
+                    graph.add_node(
+                        error_id, category_text + ': ' + target_text,
+                        'research_error', 'errors', 'ERROR',
+                        {'category': category_text, 'target': target_text,
+                         'message': error_text},
+                        'Error captured by the scanner; it does not establish API absence.')
+                    graph.add_edge(
+                        root_id, error_id, 'CONTAINS',
+                        'Scanner error record: %s / %s.' % (
+                            category_text, target_text),
+                        source='scanner', status='ERROR')
+                    if target_id and graph.node_id(target_id) in graph.nodes:
+                        graph.add_edge(
+                            target_id, error_id, 'HAS_ERROR',
+                            'Scanner error was associated with this discovered target.',
+                            source='scanner', status='ERROR')
+                    self._graph_dirty = True
+                except Exception:
+                    pass
             return saved_path
 
 
