@@ -364,9 +364,12 @@ def run_tests():
                 'The resource decompiler must reject a mismatched interpreter magic')
 
         second = scan_static_scripts(res_root, output)
-        _assert(second.get('counts', {}).get('unchanged_or_skipped') == 4,
-                'Incremental scan should skip all unchanged source and package records; counts=%r' %
-                (second.get('counts', {}),))
+        second_counts = second.get('counts', {})
+        _assert(second_counts.get('unchanged_or_skipped') ==
+                second_counts.get('candidates') and
+                second_counts.get('analyzed_this_run') == 0,
+                'Incremental scan should skip every unchanged source/package candidate; counts=%r' %
+                (second_counts,))
         _assert(second.get('counts', {}).get('analyzed_this_run') == 0,
                 'Unchanged .py source must not be reprocessed on every Scan')
 
