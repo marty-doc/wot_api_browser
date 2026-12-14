@@ -2235,6 +2235,7 @@ class WoTApiBrowser(object):
         if os.path.isfile(index_md):
             self.add_tree_item(root_id, u'index.md', 'runtime_file', index_md)
         self.research_graph = None
+        self.research_graph_levels = {}
         graph_store_path = os.path.join(
             WOTDATA_DIR, '_index', 'research_graph', 'graph_store.json')
         if ResearchGraph is not None and os.path.isfile(graph_store_path):
@@ -2242,12 +2243,26 @@ class WoTApiBrowser(object):
                 self.research_graph = ResearchGraph(WOTDATA_DIR)
                 graph_index_path = os.path.join(
                     WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
-                if not os.path.isfile(graph_index_path):
-                    self.research_graph.rebuild_layers()
+                try:
+                    with open(graph_index_path, 'rb') as graph_stream:
+                        graph_index = json.loads(graph_stream.read().decode('utf-8'))
+                    if not graph_index.get('layers'):
+                        graph_index = self.research_graph.rebuild_layers()
+                except Exception:
+                    graph_index = self.research_graph.rebuild_layers()
+                for layer in graph_index.get('layers', []):
+                    try:
+                        layer_number = int(layer.get('level', -1))
+                        for graph_node in self.research_graph.read_layer(layer):
+                            source_id = to_unicode(graph_node.get('source_id'))
+                            if source_id:
+                                self.research_graph_levels[source_id] = layer_number
+                    except Exception:
+                        continue
                 graph_id = self.add_tree_item(
                     root_id, u'Observed Research Graph — evidence-backed BFS',
                     'research_graph_index', graph_index_path)
-                self.tree.insert(graph_id, tk.END, text=u'Expand to browse discovered sources and relationships...')
+                self.tree.insert(graph_id, tk.END, text=u'Expand level by level through observed relationships...')
                 self.tree_items[graph_id]['loaded'] = False
             except Exception as exc:
                 self.add_tree_item(root_id,
@@ -2362,12 +2377,16 @@ class WoTApiBrowser(object):
         name = to_unicode(node.get('name') or source_id)
         kind = to_unicode(node.get('kind') or 'unknown')
         status = to_unicode(node.get('status') or 'UNKNOWN')
+        layer = self.research_graph_levels.get(source_id, -1)
+        layer_label = (u'Level %d' % layer if layer >= 0
+                       else u'Unlinked level')
         outgoing_count = len(self.research_graph.outgoing_edges(source_id))
-        label = u'%s [%s | %s]' % (name, kind, status)
+        label = u'%s [%s | %s | %s]' % (
+            layer_label, name, kind, status)
         if edge:
-            label = u'%s — %s → %s' % (
+            label = u'%s — %s → %s [%s | %s]' % (
                 to_unicode(edge.get('relation_type')),
-                name, status)
+                name, layer_label, kind, status)
         if outgoing_count:
             label += u' (%d links)' % outgoing_count
         data = {'node': node, 'source_id': source_id,
@@ -2438,6 +2457,8 @@ class WoTApiBrowser(object):
             u'Name: ' + to_unicode(node.get('name')),
             u'ID: ' + source_id,
             u'Kind: ' + to_unicode(node.get('kind')),
+            u'Research layer: ' + to_unicode(
+                self.research_graph_levels.get(source_id, -1)),
             u'Source: ' + to_unicode(node.get('source')),
             u'Status: ' + to_unicode(node.get('status')),
             u'Updated: ' + to_unicode(node.get('updated_utc')),
