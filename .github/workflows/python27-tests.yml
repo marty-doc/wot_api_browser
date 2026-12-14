@@ -77,8 +77,8 @@ jobs:
         run: cd include && python test_knowledge_reset_worker.py
       - name: Test ordered research plan
         run: cd include && python test_research_plan.py
-      - name: Test Python bytecode decompiler
-        run: cd include && python test_pyc_decompiler_worker.py
+      # Bytecode decompilation is exercised by test_static_script_worker.py;
+      # this repository has no standalone test_pyc_decompiler_worker.py.
       - name: Test knowledge store
         run: cd include && python test_wotdata_store.py
       - name: Test resource pipeline
