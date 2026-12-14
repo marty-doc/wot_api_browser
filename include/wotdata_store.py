@@ -5,6 +5,7 @@ import datetime, hashlib, json, os, re, shutil, threading, time
 
 from research_exclusions import is_excluded_vfs_path, is_forbidden_bigworld_target
 from knowledge_taxonomy import KnowledgeTaxonomy
+from research_graph import ResearchGraph
 
 MAX_FILE_BYTES = 99 * 1024 * 1024
 MAX_RESOURCE_RECORDS = 0  # 0 means unlimited resource path records
@@ -91,6 +92,22 @@ class WotDataStore(object):
         except Exception as exc:
             self.taxonomy = None
             self.taxonomy_error = _u(exc)
+        try:
+            self.research_graph = ResearchGraph(self.root)
+            self.research_graph_error = ''
+            self._graph_dirty = False
+        except Exception as exc:
+            self.research_graph = None
+            self.research_graph_error = _u(exc)
+            self._graph_dirty = False
+
+    def finalize_research_graph(self):
+        """Write a fresh breadth-first layer index after a scan/checkpoint."""
+        if self.research_graph is None:
+            return None
+        result = self.research_graph.rebuild_layers()
+        self._graph_dirty = False
+        return result
 
     def _dump(self, value):
         return _u(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)).encode('utf-8')
@@ -836,6 +853,88 @@ class WotDataStore(object):
                     self.taxonomy.register_module(name, item, artifact)
                 except Exception:
                     pass
+            if self.research_graph is not None:
+                try:
+                    graph = self.research_graph
+                    if name == 'runtime.modules':
+                        for symbol in symbols:
+                            qname = _u(symbol.get('qualified_name'))
+                            prefix = 'runtime.modules.'
+                            if not qname.startswith(prefix):
+                                continue
+                            module_name = qname[len(prefix):]
+                            if not module_name:
+                                continue
+                            module_id = 'runtime.module:' + module_name
+                            graph.add_node(
+                                module_id, module_name, 'runtime_module',
+                                'runtime', 'DISCOVERED',
+                                {'module_path': _u((symbol.get('attributes') or {}).get('module_path')),
+                                 'inventory': 'sys.modules'},
+                                'Observed in sys.modules during live REPL inventory.')
+                            graph.add_edge(
+                                'root:runtime', module_id, 'CONTAINS',
+                                'sys.modules inventory returned this loaded module.',
+                                source='live_REPL')
+                    else:
+                        module_id = 'runtime.module:' + name
+                        graph.add_node(
+                            module_id, name, 'runtime_module', 'runtime',
+                            'PARTIAL' if item.get('truncated') else 'INSPECTED',
+                            {'path': _u(item.get('path'))},
+                            'Module namespace inspected through read-only REPL.')
+                        graph.add_edge(
+                            'root:runtime', module_id, 'CONTAINS',
+                            'Module was present in sys.modules and inspected through REPL.',
+                            source='live_REPL')
+                        for symbol in symbols:
+                            qname = _u(symbol.get('qualified_name')).strip()
+                            if not qname:
+                                continue
+                            symbol_id = 'runtime.symbol:' + qname
+                            graph.add_node(
+                                symbol_id, qname, _u(symbol.get('kind') or 'unknown'),
+                                'runtime',
+                                _u(symbol.get('verification_status') or 'INSPECTED'),
+                                {'module': name,
+                                 'signature': _u(symbol.get('signature')),
+                                 'doc': _u(symbol.get('doc'))[:4000]},
+                                'Member enumerated from an inspected module namespace.')
+                            graph.add_edge(
+                                module_id, symbol_id, 'EXPOSES',
+                                'Member enumerated from module namespace.',
+                                source='live_REPL')
+                        relation_map = {
+                            'DECLARES_PROPERTY': 'DECLARES',
+                            'EXPOSES_RUNTIME_INSTANCE': 'EXPOSES',
+                            'LOADED_MODULE': 'CONTAINS'
+                        }
+                        for rel in rels:
+                            relation = _u(rel.get('relation_type')).upper().strip()
+                            relation = relation_map.get(relation, relation)
+                            if relation not in (
+                                    'IMPORTS', 'INHERITS', 'REFERENCES',
+                                    'EXPOSES', 'CREATES', 'CALLS',
+                                    'SUBSCRIBES', 'LOADS', 'IMPLEMENTS',
+                                    'DECLARES', 'USES', 'RETURNS',
+                                    'HAS_PROPERTY', 'INSTANCE_OF'):
+                                continue
+                            source_name = _u(rel.get('source_name')).strip()
+                            target_name = _u(rel.get('target_name')).strip()
+                            if not source_name or not target_name:
+                                continue
+                            source_id = module_id if source_name == name else 'runtime.symbol:' + source_name
+                            target_id = ('runtime.module:' + target_name
+                                         if relation == 'CONTAINS'
+                                         else 'runtime.symbol:' + target_name)
+                            graph.add_edge(
+                                source_id, target_id, relation,
+                                _u(rel.get('evidence') or
+                                   'Relationship emitted by runtime introspection.'),
+                                source='live_REPL', status='OBSERVED')
+                    self._graph_dirty = True
+                except Exception:
+                    pass
             return saved_path
 
     def save_loaded_modules(self, modules, truncated=False):
@@ -1079,6 +1178,26 @@ class WotDataStore(object):
                             classification)
                 except Exception:
                     pass
+            if self.research_graph is not None:
+                try:
+                    target_id = 'api.symbol:' + target
+                    verification = _u(item.get('verification_status') or 'UNKNOWN')
+                    graph = self.research_graph
+                    graph.add_node(
+                        target_id, target, 'native_api_callable', 'api',
+                        verification,
+                        {'classification': classification,
+                         'signature_candidates': item.get('signature_candidates', []),
+                         'doc': _u(item.get('doc'))[:4000],
+                         'raw_message': message[:4000]},
+                        'Native callable documentation or reviewed TypeError probe result.')
+                    graph.add_edge(
+                        'root:api', target_id, 'CONTAINS',
+                        'API signature evidence was persisted from a reviewed probe.',
+                        source='signature_probe', status=verification)
+                    self._graph_dirty = True
+                except Exception:
+                    pass
             return saved_path
 
 
@@ -1297,6 +1416,46 @@ class WotDataStore(object):
                     self.taxonomy.register_vfs_batch(
                         directory, len(incoming), len(sections or []), artifact,
                         'partial' if (error or unresolved) else 'inspected', error)
+                except Exception:
+                    pass
+            if self.research_graph is not None:
+                try:
+                    graph = self.research_graph
+                    normalized_directory = _u(directory).replace('\\', '/').strip('/')
+                    parent_id = ('vfs.path:' + normalized_directory
+                                 if normalized_directory else 'root:vfs')
+                    if normalized_directory:
+                        graph.add_node(
+                            parent_id, normalized_directory, 'vfs_directory',
+                            'vfs', 'PARTIAL' if error else 'INSPECTED',
+                            {'entry_count': len(incoming)},
+                            'ResMgr.readDirectory(%r) completed.' % normalized_directory)
+                    for entry in incoming:
+                        path = _u(entry.get('path')).replace('\\', '/').strip('/')
+                        if not path or is_excluded_vfs_path(path):
+                            continue
+                        kind = _u(entry.get('kind') or 'unknown').lower()
+                        graph.add_node(
+                            'vfs.path:' + path, path, 'vfs_' + kind,
+                            'vfs', 'DISCOVERED_PATH_ONLY',
+                            {'extension': _u(entry.get('extension'))},
+                            'Path returned directly by ResMgr.readDirectory(%r).' % normalized_directory)
+                        graph.add_edge(
+                            parent_id, 'vfs.path:' + path, 'CONTAINS',
+                            'ResMgr.readDirectory(%r) returned this immediate entry.' % normalized_directory,
+                            source='live_REPL')
+                    for section in sections or []:
+                        if not isinstance(section, dict) or section.get('error'):
+                            continue
+                        section_path = _u(section.get('path')).replace('\\', '/').strip('/')
+                        if section_path and not is_excluded_vfs_path(section_path):
+                            graph.add_node(
+                                'vfs.path:' + section_path, section_path,
+                                'vfs_file', 'vfs', 'INSPECTED',
+                                {'data_section_inspected': True,
+                                 'scalar_node_count': len(section.get('nodes', []))},
+                                'ResMgr.openSection succeeded for this selected path.')
+                    self._graph_dirty = True
                 except Exception:
                     pass
             return saved_path
