@@ -1272,6 +1272,26 @@ class WotDataStore(object):
                             '; '.join(analysis.get('warnings', []) or []))
                 except Exception:
                     pass
+            if self.research_graph is not None:
+                try:
+                    contract_id = 'contract:' + source_path + '|' + contract_id
+                    verification = _u(analysis.get('parse_status') or 'UNKNOWN')
+                    graph = self.research_graph
+                    graph.add_node(
+                        contract_id, entity_name or source_path,
+                        'network_contract', 'contracts', verification,
+                        {'contract_type': contract_type,
+                         'source_path': source_path,
+                         'source_sha256': _u(source_sha256),
+                         'counts': counts},
+                        'Parsed or attempted .def/entities.xml contract from project resource pipeline.')
+                    graph.add_edge(
+                        'root:contracts', contract_id, 'CONTAINS',
+                        'Network contract record saved for ' + source_path,
+                        source='resource_pipeline', status=verification)
+                    self._graph_dirty = True
+                except Exception:
+                    pass
             return saved_path
 
 
@@ -1437,6 +1457,32 @@ class WotDataStore(object):
                         resource_path, row.get('extension') or os.path.splitext(resource_path)[1],
                         artifact, row.get('status') or 'inspected',
                         row.get('summary') or '')
+                except Exception:
+                    pass
+            if self.research_graph is not None:
+                try:
+                    graph = self.research_graph
+                    artifact_id = 'resource.artifact:' + resource_path
+                    verification = _u(row.get('status') or 'INSPECTED')
+                    graph.add_node(
+                        artifact_id, resource_path, 'decoded_resource',
+                        'resources', verification,
+                        {'topic': topic,
+                         'extension': _u(row.get('extension') or
+                                         os.path.splitext(resource_path)[1]),
+                         'artifact_path': _u(row.get('artifact_path') or
+                                             row.get('json_artifact') or ''),
+                         'summary': _u(row.get('summary'))[:1500]},
+                        'Resource Pipeline saved a decoded or inspected artifact.')
+                    graph.add_edge(
+                        'root:resources', artifact_id, 'CONTAINS',
+                        'Decoded resource artifact was saved by Resource Pipeline.',
+                        source='resource_pipeline', status=verification)
+                    graph.add_edge(
+                        'vfs.path:' + resource_path, artifact_id, 'DECODES',
+                        'Resource Pipeline produced this artifact from the selected VFS resource.',
+                        source='resource_pipeline', status=verification)
+                    self._graph_dirty = True
                 except Exception:
                     pass
             return saved_path
