@@ -3485,7 +3485,7 @@ class WoTApiBrowser(object):
 
                 def resource_progress(completed, total, current, detail):
                     if research_progress is not None and current and current != 'Research guidance':
-                        resource_path = _text(current).replace('\\\\', '/')
+                        resource_path = _text(current).replace('\\', '/')
                         resource_status = ('INSPECTING' if detail == '__INSPECTING__' else
                             'ERROR' if _text(detail).startswith('ERROR:') else
                             'PARTIAL' if detail else 'INSPECTED')
