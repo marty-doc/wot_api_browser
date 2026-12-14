@@ -74,6 +74,19 @@ class ResearchGraphTests(unittest.TestCase):
             {'path': 'scripts/client/Vehicle.pyc', 'name': 'Vehicle.pyc',
              'kind': 'file', 'extension': '.pyc'}
         ], update_index=False)
+        store.save_network_contract(
+            'scripts/entities.xml',
+            {'contract_type': 'entity_registry',
+             'entity_name': 'ClientServerEntities',
+             'parse_status': 'parsed',
+             'counts': {'entries': 3, 'tags': 1}},
+            source_artifact='TEMP/entities.xml',
+            source_sha256='abc123')
+        store.save_resource_artifact(
+            'Models',
+            {'path': 'scripts/client/Vehicle.model',
+             'extension': '.model', 'status': 'decoded',
+             'summary': 'Decoded model metadata'})
         store.save_signature_probe({
             'target': 'ResMgr.readDirectory',
             'classification': 'DOC_SIGNATURE_AVAILABLE',
@@ -90,6 +103,20 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertIn(('vfs.path:scripts/client',
                        'vfs.path:scripts/client/Vehicle.pyc'), pairs)
         self.assertIn(('root:api', 'api.symbol:ResMgr.readDirectory'), pairs)
+        self.assertTrue(any(
+            source == 'root:contracts' and target.startswith('contract:scripts/entities.xml|')
+            and relation == 'CONTAINS'
+            for source, target, relation in
+                ((row['source_id'], row['target_id'], row['relation_type'])
+                 for row in edges)))
+        self.assertIn(('root:resources',
+                       'resource.artifact:scripts/client/Vehicle.model',
+                       'CONTAINS'), set((row['source_id'], row['target_id'],
+                                         row['relation_type']) for row in edges))
+        self.assertIn(('vfs.path:scripts/client/Vehicle.model',
+                       'resource.artifact:scripts/client/Vehicle.model',
+                       'DECODES'), set((row['source_id'], row['target_id'],
+                                        row['relation_type']) for row in edges))
         levels = dict((row['level'], row['node_count'])
                       for row in index['layers'])
         self.assertTrue(levels.get(1, 0) >= 2)
