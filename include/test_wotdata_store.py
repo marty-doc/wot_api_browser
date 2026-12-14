@@ -37,8 +37,7 @@ def run():
         assert store.module_needs_review('TestModule') is True
         store._module_status_cache['TestModule'] = 'runtime_inspected'
         assert store.module_needs_review('TestModule') is False
-        json_path = os.path.join(root, 'TestModule', 'TestModule.json')
-        md_path = os.path.join(root, 'TestModule', 'TestModule.md')
+        module_folder, json_path, md_path = store._paths('TestModule')
         data = _read(json_path)
         assert len(data['symbols']) == 1
         module_md = open(md_path, 'rb').read()
@@ -49,8 +48,8 @@ def run():
         assert b'\\n' not in index_md
         index_data = _read(os.path.join(root, 'index.json'))
         test_row = [row for row in index_data['modules'] if row.get('id') == 'TestModule'][0]
-        assert test_row['path'] == 'TestModule/TestModule.json'
-        assert test_row['markdown'] == 'TestModule/TestModule.md'
+        assert test_row['path'] == os.path.relpath(json_path, root).replace('\\\\', '/')
+        assert test_row['markdown'] == os.path.relpath(md_path, root).replace('\\\\', '/')
         assert any(task.get('status') == 'pending' for task in data['follow_up_tasks'])
 
         store.register_external_source(
