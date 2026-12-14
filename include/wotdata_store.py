@@ -828,18 +828,42 @@ class WotDataStore(object):
         names = set('Resources.' + _u(ext).lower().lstrip('.')
                     for ext in (extensions or []))
         with self.lock:
-            for name in names:
-                folder = os.path.join(self.root, *name.split('.'))
-                if os.path.isdir(folder):
-                    shutil.rmtree(folder)
             try:
                 index = self._read(self.index_json, {})
             except Exception:
                 index = {}
             if not isinstance(index, dict):
                 index = {}
-            rows = [item for item in index.get('modules', [])
+            old_rows = index.get('modules', [])
+            if not isinstance(old_rows, list):
+                old_rows = []
+            removed_ids = set()
+            for item in old_rows:
+                if not isinstance(item, dict):
+                    continue
+                module_id = _u(item.get('id')).strip()
+                if not module_id or not any(
+                        module_id.lower() == name.lower() or
+                        module_id.lower().startswith(name.lower() + '.')
+                        for name in names):
+                    continue
+                removed_ids.add(module_id)
+                # Current records use collision-safe hashed module folders;
+                # also remove the legacy nested Resources/<extension> folder.
+                folder, jp, mp = self._paths(module_id)
+                if os.path.isdir(folder):
+                    shutil.rmtree(folder)
+                else:
+                    for path in (jp, mp):
+                        if os.path.isfile(path):
+                            os.remove(path)
+            for name in names:
+                legacy_folder = os.path.join(self.root, *name.split('.'))
+                if os.path.isdir(legacy_folder):
+                    shutil.rmtree(legacy_folder)
+            rows = [item for item in old_rows
                     if isinstance(item, dict) and
+                    _u(item.get('id')).strip() not in removed_ids and
                     not any(_u(item.get('id')).lower() == name.lower() or
                             _u(item.get('id')).lower().startswith(name.lower() + '.')
                             for name in names)]
