@@ -231,7 +231,7 @@ class KnowledgeTaxonomy(object):
   index={'schema_version':2,'updated_utc':_now(),'max_file_bytes':self.limit,'domains':tree}
   index_dir=os.path.join(self.root,'_index')
   if not os.path.isdir(index_dir): os.makedirs(index_dir)
-  _atomic(os.path.join(index_dir,'tree.json'),json.dumps(index,ensure_ascii=True,indent=2,sort_keys=True).encode('utf-8'),self.limit)
+  _atomic(os.path.join(index_dir,'tree.json'),json.dumps(index,ensure_ascii=True,indent=2,sort_keys=True).encode('utf-8'),MAX_FILE_BYTES)
   lines=['# World of Tanks Client Knowledge Tree','','Top-down research taxonomy. Empty topics are research targets, not proof of absence.','',
          'Every individual JSON, Markdown and JSONL file is limited to 99 MiB.','']
   for did,dtitle,topics in DOMAINS:
@@ -239,7 +239,7 @@ class KnowledgeTaxonomy(object):
    for tid,title in topics: lines.append('- ['+tid+']('+did+'/'+tid+'/topic.md) — '+title)
    lines.append('')
   overview = u'\n'.join(_u(line) for line in lines) + u'\n'
-  _atomic(os.path.join(index_dir,'tree_overview.md'),overview.encode('utf-8'),self.limit)
+  _atomic(os.path.join(index_dir,'tree_overview.md'),overview.encode('utf-8'),MAX_FILE_BYTES)
 
  def _load(self,key,folder):
   if key in self.seen:return
