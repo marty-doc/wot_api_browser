@@ -55,7 +55,10 @@ class ResearchGraph(object):
         self.edges = {}
         self.node_shards = []
         self.edge_shards = []
+        self.outgoing_index = {}
+        self.incoming_index = {}
         self._load()
+        self._reindex_edges()
         self._ensure_roots()
 
     def node_id(self, source_id):
@@ -183,6 +186,8 @@ class ResearchGraph(object):
             if edge_id in self.edges:
                 return edge_id
             self.edges[edge_id] = row
+            self.outgoing_index.setdefault(source_id, []).append(row)
+            self.incoming_index.setdefault(target_id, []).append(row)
             self._append('edges', row)
             if self.node_id(source_id) not in self.nodes:
                 self.add_node(source_id, source_id, source_kind, source,
@@ -192,6 +197,19 @@ class ResearchGraph(object):
                               'REFERENCED_NOT_VERIFIED',
                               evidence='Referenced by observed relationship; existence not independently verified')
         return edge_id
+
+    def _reindex_edges(self):
+        self.outgoing_index = {}
+        self.incoming_index = {}
+        for edge in self.edges.values():
+            self.outgoing_index.setdefault(edge.get('source_id'), []).append(edge)
+            self.incoming_index.setdefault(edge.get('target_id'), []).append(edge)
+
+    def outgoing_edges(self, source_id):
+        return list(self.outgoing_index.get(_u(source_id), []))
+
+    def incoming_edges(self, target_id):
+        return list(self.incoming_index.get(_u(target_id), []))
 
     def _ensure_roots(self):
         roots = (
@@ -266,15 +284,37 @@ class ResearchGraph(object):
                 rows = sorted(by_level[level], key=lambda item: (
                     _u(item.get('kind')).lower(), _u(item.get('name')).lower(),
                     _u(item.get('source_id')).lower()))
-                filename = 'level_%s.jsonl' % ('unreachable' if level < 0 else '%04d' % level)
-                path = os.path.join(self.layer_root, filename)
-                with open(path, 'wb') as stream:
-                    for row in rows:
-                        payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
-                                             separators=(',', ':')).encode('utf-8') + b'\n'
-                        stream.write(payload)
-                layer_meta.append({'level': level, 'file': filename,
-                                   'node_count': len(rows)})
+                prefix = 'level_%s' % ('unreachable' if level < 0 else '%04d' % level)
+                files = []
+                current_rows = []
+                current_size = 0
+                shard_index = 1
+                for row in rows:
+                    payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
+                                         separators=(',', ':')).encode('utf-8') + b'\\n'
+                    if len(payload) > MAX_FILE_BYTES:
+                        raise ValueError('Research graph layer row exceeds 99 MiB')
+                    if current_rows and current_size + len(payload) > SHARD_BYTES:
+                        filename = '%s.%04d.jsonl' % (prefix, shard_index)
+                        path = os.path.join(self.layer_root, filename)
+                        with open(path, 'wb') as stream:
+                            stream.writelines(current_rows)
+                        files.append(filename)
+                        shard_index += 1
+                        current_rows = []
+                        current_size = 0
+                    current_rows.append(payload)
+                    current_size += len(payload)
+                if current_rows:
+                    filename = '%s.%04d.jsonl' % (prefix, shard_index)
+                    path = os.path.join(self.layer_root, filename)
+                    with open(path, 'wb') as stream:
+                        stream.writelines(current_rows)
+                    files.append(filename)
+                layer_meta.append({
+                    'level': level, 'files': files,
+                    'file': files[0] if files else '',
+                    'node_count': len(rows)})
             index = {'schema_version': 1, 'updated_utc': _now(),
                      'node_count': len(self.nodes), 'edge_count': len(self.edges),
                      'root_count': len(roots), 'layers': layer_meta,
@@ -285,11 +325,17 @@ class ResearchGraph(object):
             return index
 
     def read_layer(self, filename):
-        if os.path.basename(_u(filename)) != _u(filename):
-            raise ValueError('Invalid graph layer filename')
-        path = os.path.join(self.layer_root, _u(filename))
+        """Read one layer shard or all shards described by a layer metadata row."""
+        names = (filename.get('files', []) if isinstance(filename, dict)
+                 else [filename])
         rows = []
-        if os.path.isfile(path):
+        for name in names:
+            name = _u(name)
+            if os.path.basename(name) != name:
+                raise ValueError('Invalid graph layer filename')
+            path = os.path.join(self.layer_root, name)
+            if not os.path.isfile(path):
+                continue
             with open(path, 'rb') as stream:
                 for line in stream:
                     try:
