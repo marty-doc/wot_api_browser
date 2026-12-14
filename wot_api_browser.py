@@ -2318,14 +2318,12 @@ class WoTApiBrowser(object):
             self._add_research_graph_node(parent_id, node, [], None)
         reachable = set(root_ids)
         queue = list(root_ids)
-        adjacency = {}
-        for edge in graph.edges.values():
-            adjacency.setdefault(edge.get('source_id'), []).append(edge.get('target_id'))
         cursor = 0
         while cursor < len(queue):
             current = queue[cursor]
             cursor += 1
-            for target in adjacency.get(current, []):
+            for edge in graph.outgoing_edges(current):
+                target = edge.get('target_id')
                 if target not in reachable:
                     reachable.add(target)
                     queue.append(target)
@@ -2348,9 +2346,7 @@ class WoTApiBrowser(object):
         name = to_unicode(node.get('name') or source_id)
         kind = to_unicode(node.get('kind') or 'unknown')
         status = to_unicode(node.get('status') or 'UNKNOWN')
-        outgoing_count = sum(
-            1 for row in self.research_graph.edges.values()
-            if row.get('source_id') == source_id)
+        outgoing_count = len(self.research_graph.outgoing_edges(source_id))
         label = u'%s [%s | %s]' % (name, kind, status)
         if edge:
             label = u'%s — %s → %s' % (
@@ -2378,10 +2374,7 @@ class WoTApiBrowser(object):
                                'research_graph_cycle', source_id)
             return
         next_ancestors = ancestors + [source_id]
-        edges = [
-            edge for edge in graph.edges.values()
-            if edge.get('source_id') == source_id
-        ]
+        edges = graph.outgoing_edges(source_id)
         edges.sort(key=lambda row: (
             to_unicode(row.get('relation_type')).lower(),
             to_unicode(row.get('target_id')).lower(),
@@ -2448,10 +2441,8 @@ class WoTApiBrowser(object):
                 to_unicode(json.dumps(attributes, ensure_ascii=False,
                                       indent=2, sort_keys=True))])
         if graph is not None:
-            incoming = [row for row in graph.edges.values()
-                        if row.get('target_id') == source_id]
-            outgoing = [row for row in graph.edges.values()
-                        if row.get('source_id') == source_id]
+            incoming = graph.incoming_edges(source_id)
+            outgoing = graph.outgoing_edges(source_id)
             lines.extend([u'', u'Incoming relationships (%d):' % len(incoming)])
             for row in incoming[:100]:
                 lines.append(u'- %s — %s (%s)' % (
