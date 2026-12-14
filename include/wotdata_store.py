@@ -400,8 +400,20 @@ class WotDataStore(object):
                         source_candidates = (
                             symbol_lookup.get((module_name + '.' + source_name).lower(), []) or
                             symbol_lookup.get(source_name.lower(), []))
-                        relation_source_id = (source_candidates[0]
-                            if len(source_candidates) == 1 else source_id)
+                        if len(source_candidates) == 1:
+                            relation_source_id = source_candidates[0]
+                        else:
+                            relation_source_id = (
+                                'static.reference:source:' + module_name + ':' +
+                                source_name)
+                            graph.add_node(
+                                relation_source_id, source_name,
+                                'source_scope_reference', 'static',
+                                'AMBIGUOUS_REFERENCE' if len(source_candidates) > 1
+                                else 'REFERENCED_NOT_VERIFIED',
+                                {'module_name': module_name,
+                                 'candidate_symbols': source_candidates[:50]},
+                                'Static relationship source scope could not be uniquely mapped to a declaration.')
                 if relation_type == 'IMPORTS':
                     if target_name.startswith('.'):
                         relative_level = len(target_name) - len(target_name.lstrip('.'))
