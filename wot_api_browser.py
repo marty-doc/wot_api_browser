@@ -2473,8 +2473,11 @@ class WoTApiBrowser(object):
             lines = [
                 u'Evidence-backed Research Graph', u'=' * 72,
                 u'Nodes: %d' % int(index.get('node_count', 0)),
-                u'Relationships: %d' % int(index.get('edge_count', 0)),
+                u'Active relationships: %d' % int(index.get('edge_count', 0)),
+                u'Superseded relationships: %d' % int(index.get('superseded_edge_count', 0)),
                 u'Source roots: %d' % int(index.get('root_count', 0)),
+                u'Runtime evidence: %s' % to_unicode(index.get('runtime_ingestion', {})),
+                u'Static evidence: %s' % to_unicode(index.get('static_ingestion', {})),
                 u'', u'Breadth-first layers:']
             for layer in index.get('layers', []):
                 lines.append(u'- Level %s: %s nodes' % (
