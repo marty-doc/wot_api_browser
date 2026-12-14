@@ -334,7 +334,7 @@ class ResearchGraph(object):
                 shard_index = 1
                 for row in rows:
                     payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
-                                         separators=(',', ':')).encode('utf-8') + b'\\n'
+                                         separators=(',', ':')).encode('utf-8') + b'\n'
                     if len(payload) > MAX_FILE_BYTES:
                         raise ValueError('Research graph layer row exceeds 99 MiB')
                     if current_rows and current_size + len(payload) > SHARD_BYTES:
