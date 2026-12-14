@@ -701,7 +701,8 @@ def _excluded_static_key(key):
 
 
 def scan_static_scripts(res_root, output_root, progress_callback=None,
-                        stop_event=None, full_scan=False, temp_root=None):
+                        stop_event=None, full_scan=False, temp_root=None,
+                        node_callback=None):
     """Analyze .py/.pyc files and .pkg Python members beneath project-local res/."""
     res_root = os.path.realpath(os.path.abspath(res_root))
     if not os.path.isdir(res_root):
@@ -824,6 +825,12 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
     for index, item in enumerate(candidates):
         if stop_event is not None and stop_event.is_set(): break
         source_type, relative, source_path, package_path = item
+        if node_callback is not None:
+            try:
+                node_callback('INSPECTING', relative, source_type, package_path,
+                              index + 1, total, {})
+            except Exception:
+                pass
         digest = None
         key = u'|'.join([_text(source_type), _text(package_path), _text(relative)])
         try:
@@ -832,6 +839,9 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 if size > MAX_SOURCE_BYTES:
                     current_state[key] = {'status': 'SKIPPED_TOO_LARGE', 'size_bytes': size}
                     skipped += 1
+                    if node_callback is not None:
+                        node_callback('INSPECTED', relative, source_type, package_path,
+                                      index + 1, total, {'status': 'SKIPPED_TOO_LARGE'})
                     continue
                 with open(source_path, 'rb') as stream: raw = stream.read(MAX_SOURCE_BYTES + 1)
             else:
@@ -842,12 +852,18 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                         current_state[key] = {'status': 'SKIPPED_TOO_LARGE',
                                               'size_bytes': info.file_size}
                         skipped += 1
+                        if node_callback is not None:
+                            node_callback('INSPECTED', relative, source_type, package_path,
+                                          index + 1, total, {'status': 'SKIPPED_TOO_LARGE'})
                         continue
                     raw = archive.read(info)
                 finally: archive.close()
             if len(raw) > MAX_SOURCE_BYTES:
                 current_state[key] = {'status': 'SKIPPED_TOO_LARGE', 'size_bytes': len(raw)}
                 skipped += 1
+                if node_callback is not None:
+                    node_callback('INSPECTED', relative, source_type, package_path,
+                                  index + 1, total, {'status': 'SKIPPED_TOO_LARGE'})
                 continue
             digest = _sha(raw)
             old = previous.get(key, {})
@@ -886,6 +902,9 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 record_id = old.get('record_id') or _sha(_text(key).encode('utf-8', 'replace'))
                 seen_logical_sources[logical_key] = record_id
                 skipped += 1
+                if node_callback is not None:
+                    node_callback('INSPECTED', relative, source_type, package_path,
+                                  index + 1, total, {'status': 'UNCHANGED_CHECKPOINT'})
                 continue
             record_id = _sha(_text(key).encode('utf-8', 'replace'))
             seen_logical_sources[logical_key] = record_id
@@ -1021,6 +1040,16 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                 state_entry['analysis_version'] = ANALYSIS_VERSION
             current_state[key] = state_entry
             errors += 1
+        if node_callback is not None:
+            try:
+                final_status = current_state.get(key, {}).get('status', 'INSPECTED')
+                node_status = 'ERROR' if final_status in (
+                    'SCAN_ERROR', 'PARSE_ERROR', 'BYTECODE_DECOMPILATION_ERROR',
+                    'BYTECODE_DECOMPILED_PARSE_ERROR') else 'INSPECTED'
+                node_callback(node_status, relative, source_type, package_path,
+                              index + 1, total, {'status': final_status})
+            except Exception:
+                pass
         if progress_callback is not None:
             progress_callback(index + 1, total, relative, analyzed, skipped, errors)
     errors += len(package_errors)
