@@ -126,6 +126,7 @@ class WotDataStore(object):
         except Exception:
             core_inventory = {}
         inventory_truncated = bool(core_inventory.get('inventory_truncated'))
+        graph.supersede_outgoing('root:runtime', ['REFERENCES', 'SEARCHES'])
         loaded_module_names = set()
         for node in graph.nodes.values():
             source_id = _u(node.get('source_id'))
@@ -141,6 +142,7 @@ class WotDataStore(object):
                       'UNKNOWN_INCOMPLETE_INVENTORY' if inventory_truncated else
                       'NOT_LOADED_AT_SCAN')
             builtin_id = 'runtime.builtin_module:' + name
+            graph.supersede_outgoing(builtin_id, ['REFERENCES'])
             graph.add_node(
                 builtin_id, name, 'builtin_module', 'runtime', status,
                 {'loaded_in_sys_modules': loaded,
@@ -189,6 +191,7 @@ class WotDataStore(object):
             if not path_value:
                 continue
             path_id = 'runtime.search_path:%04d:%s' % (index, path_value)
+            graph.supersede_outgoing(path_id, ['REFERENCES'])
             graph.add_node(
                 path_id, path_value, 'python_search_path', 'runtime',
                 'INSPECTED', {'index': int(index)},
@@ -211,6 +214,7 @@ class WotDataStore(object):
                 ('sys.path_hooks', 'sys_path_hooks')):
             hooks = environment.get(field_name, []) or []
             registry_id = 'runtime.importer_registry:' + registry_name
+            graph.supersede_outgoing(registry_id, ['CONTAINS'])
             graph.add_node(
                 registry_id, registry_name, 'importer_registry',
                 'runtime', 'INSPECTED',
@@ -228,6 +232,7 @@ class WotDataStore(object):
                 type_name = _u(hook.get('type') or 'unknown').strip()
                 hook_id = 'runtime.import_hook:%s:%04d:%s' % (
                     registry_name, index, type_name)
+                graph.supersede_outgoing(hook_id, ['INSTANCE_OF'])
                 graph.add_node(
                     hook_id, type_name, 'import_hook', 'runtime',
                     'INSPECTED',
