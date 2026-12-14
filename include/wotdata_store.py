@@ -101,6 +101,154 @@ class WotDataStore(object):
             self.research_graph_error = _u(exc)
             self._graph_dirty = False
 
+    def _ingest_runtime_environment_graph(self):
+        """Join sys.path, built-in names and import-hook registries to runtime nodes."""
+        graph = self.research_graph
+        folder, environment_path, markdown_path = self._paths('RuntimeEnvironment')
+        try:
+            environment_data = self._read(environment_path, self._default('RuntimeEnvironment'))
+        except Exception:
+            environment_data = {}
+        findings = environment_data.get('findings', []) or []
+        environment = {}
+        for finding in reversed(findings):
+            if isinstance(finding, dict) and isinstance(
+                    finding.get('runtime_environment'), dict):
+                environment = finding.get('runtime_environment')
+                break
+        if not environment:
+            return {'builtins': 0, 'search_paths': 0, 'import_hooks': 0}
+        core_path = os.path.join(
+            self.root, '_system', 'runtime_discovery',
+            'core_module_inventory.json')
+        try:
+            core_inventory = self._read(core_path, {})
+        except Exception:
+            core_inventory = {}
+        inventory_truncated = bool(core_inventory.get('inventory_truncated'))
+        loaded_module_names = set()
+        for node in graph.nodes.values():
+            source_id = _u(node.get('source_id'))
+            if source_id.startswith('runtime.module:'):
+                loaded_module_names.add(source_id[len('runtime.module:'):])
+        builtin_count = 0
+        for name in environment.get('builtin_module_names', []) or []:
+            name = _u(name).strip()
+            if not name:
+                continue
+            loaded = name in loaded_module_names
+            status = ('BUILTIN_LOADED' if loaded else
+                      'UNKNOWN_INCOMPLETE_INVENTORY' if inventory_truncated else
+                      'NOT_LOADED_AT_SCAN')
+            builtin_id = 'runtime.builtin_module:' + name
+            graph.add_node(
+                builtin_id, name, 'builtin_module', 'runtime', status,
+                {'loaded_in_sys_modules': loaded,
+                 'inventory_truncated': inventory_truncated},
+                'Name reported by sys.builtin_module_names; load state checked separately against sys.modules.')
+            graph.add_edge(
+                'root:runtime', builtin_id, 'REFERENCES',
+                'sys.builtin_module_names contains %s.' % name,
+                source='live_REPL', status='OBSERVED')
+            if loaded:
+                graph.add_edge(
+                    builtin_id, 'runtime.module:' + name, 'REFERENCES',
+                    'The same module name was independently observed in sys.modules.',
+                    source='live_REPL', status='OBSERVED')
+            builtin_count += 1
+        core_count = 0
+        for group_name in ('core_modules', 'python_runtime_modules'):
+            for item in core_inventory.get(group_name, []) or []:
+                if not isinstance(item, dict):
+                    continue
+                name = _u(item.get('name')).strip()
+                if not name:
+                    continue
+                status = _u(item.get('status') or 'UNKNOWN')
+                core_id = 'runtime.core_module:' + name
+                graph.add_node(
+                    core_id, name, 'core_module_candidate', 'runtime', status,
+                    {'path': _u(item.get('path')),
+                     'inventory_group': group_name,
+                     'inventory_truncated': inventory_truncated},
+                    'Core/runtime module candidate recorded from the live sys.modules inventory.')
+                graph.add_edge(
+                    'root:runtime', core_id, 'REFERENCES',
+                    'Core module inventory recorded status %s for %s.' % (
+                        status, name),
+                    source='live_REPL', status='OBSERVED')
+                if status == 'LOADED' and name in loaded_module_names:
+                    graph.add_edge(
+                        core_id, 'runtime.module:' + name, 'REFERENCES',
+                        'Core module inventory and sys.modules inventory agree that this module is loaded.',
+                        source='live_REPL', status='OBSERVED')
+                core_count += 1
+        path_count = 0
+        for index, value in enumerate(environment.get('sys_path', []) or []):
+            path_value = _u(value).replace('\\', '/').strip()
+            if not path_value:
+                continue
+            path_id = 'runtime.search_path:%04d:%s' % (index, path_value)
+            graph.add_node(
+                path_id, path_value, 'python_search_path', 'runtime',
+                'INSPECTED', {'index': int(index)},
+                'Entry observed in sys.path during read-only REPL inspection.')
+            graph.add_edge(
+                'root:runtime', path_id, 'SEARCHES',
+                'sys.path[%d] = %s' % (index, path_value),
+                source='live_REPL', status='OBSERVED')
+            normalized = path_value.replace('\\', '/').strip('/')
+            vfs_id = 'vfs.path:' + normalized
+            if graph.node_id(vfs_id) in graph.nodes:
+                graph.add_edge(
+                    path_id, vfs_id, 'REFERENCES',
+                    'sys.path entry exactly matches a path independently listed by ResMgr.readDirectory.',
+                    source='cross_reference', status='OBSERVED')
+            path_count += 1
+        hook_count = 0
+        for registry_name, field_name in (
+                ('sys.meta_path', 'sys_meta_path'),
+                ('sys.path_hooks', 'sys_path_hooks')):
+            hooks = environment.get(field_name, []) or []
+            registry_id = 'runtime.importer_registry:' + registry_name
+            graph.add_node(
+                registry_id, registry_name, 'importer_registry',
+                'runtime', 'INSPECTED',
+                {'count': len(hooks)},
+                'Read-only snapshot of the Python import hook registry.')
+            graph.add_edge(
+                'root:runtime', registry_id, 'CONTAINS',
+                '%s contained %d entries at scan time.' % (
+                    registry_name, len(hooks)),
+                source='live_REPL', status='OBSERVED')
+            for hook in hooks:
+                if not isinstance(hook, dict):
+                    continue
+                index = int(hook.get('index', 0) or 0)
+                type_name = _u(hook.get('type') or 'unknown').strip()
+                hook_id = 'runtime.import_hook:%s:%04d:%s' % (
+                    registry_name, index, type_name)
+                graph.add_node(
+                    hook_id, type_name, 'import_hook', 'runtime',
+                    'INSPECTED',
+                    {'registry': registry_name, 'index': index,
+                     'doc': _u(hook.get('doc'))[:1500]},
+                    'Hook type obtained from type() without invoking the hook.')
+                graph.add_edge(
+                    registry_id, hook_id, 'CONTAINS',
+                    '%s[%d] has runtime type %s.' % (
+                        registry_name, index, type_name),
+                    source='live_REPL', status='OBSERVED')
+                if type_name and type_name != 'unknown':
+                    graph.add_edge(
+                        hook_id, 'runtime.symbol:' + type_name,
+                        'INSTANCE_OF',
+                        'The hook object type() result was %s.' % type_name,
+                        source='live_REPL', status='OBSERVED')
+                hook_count += 1
+        return {'builtins': builtin_count, 'core_candidates': core_count,
+                'search_paths': path_count, 'import_hooks': hook_count}
+
     def _ingest_static_research_graph(self):
         """Join parsed project-local Python records into the same evidence graph."""
         graph = self.research_graph
@@ -311,8 +459,10 @@ class WotDataStore(object):
         """Join static/runtime/VFS evidence and write fresh breadth-first layers."""
         if self.research_graph is None:
             return None
+        runtime_counts = self._ingest_runtime_environment_graph()
         static_counts = self._ingest_static_research_graph()
         result = self.research_graph.rebuild_layers()
+        result['runtime_ingestion'] = runtime_counts
         result['static_ingestion'] = static_counts
         self._graph_dirty = False
         return result
