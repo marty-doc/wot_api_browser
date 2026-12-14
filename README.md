@@ -74,11 +74,13 @@ A completed scan describes what was reachable and observable in that particular 
 
 ## Evidence-backed Research Explorer graph
 
-The left Research Explorer includes a separate **Observed Research Graph** built from recorded evidence, not from a fixed game taxonomy. Runtime and VFS records discovered through the read-only REPL are represented as nodes and directed relationships.
+The left Research Explorer includes a separate **Observed Research Graph** built from recorded evidence, not from a fixed game taxonomy. Runtime and VFS records discovered through the read-only REPL, parsed project-local Python declarations, network contracts and decoded resource artifacts are represented as nodes and directed relationships.
 
 - Runtime modules are connected to the runtime source only when they were observed in `sys.modules`; inspected module members and runtime relationships are added beneath them.
 - VFS folders and files are connected only when the immediate parent listing returned them through `ResMgr.readDirectory`. The traversal begins at the VFS root and proceeds breadth-first, one directory request per REPL round trip. If the root listing is unavailable, the scanner records the failure and uses its documented fallback roots.
 - Native API signature observations are linked to the API evidence scope. Documentation, Python code metadata and reviewed TypeError probe outcomes retain their original verification status.
+- Static AST declarations, imports, inheritance and call sites are joined across project-local source records. Unresolved import/symbol targets remain explicit references, not asserted implementations.
+- Parsed network contracts and decoded resource artifacts have their own evidence scopes; a VFS resource is linked to its decoded artifact only when the Resource Pipeline actually produced one.
 - Every edge stores its relationship type, evidence text, source and status. Missing targets remain marked as referenced but not independently verified.
 - Cycles are shown as references instead of causing endless expansion. Unlinked records remain visible under an unresolved branch.
 - BFS layer indexes are written under `wotdata/_index/research_graph/`; graph data is append-only and sharded below the 99 MiB file limit.
