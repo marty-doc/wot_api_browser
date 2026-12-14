@@ -199,7 +199,7 @@ def _write_json(path, document):
         document, ensure_ascii=True, indent=2, sort_keys=True).encode("utf-8")
     with open(path, "wb") as handle:
         handle.write(payload)
-        handle.write(b"\\n")
+        handle.write(b"\n")
 
 def _read_json(path):
     with io.open(path, "r", encoding="utf-8-sig") as handle:
