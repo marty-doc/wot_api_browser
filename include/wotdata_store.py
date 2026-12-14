@@ -249,7 +249,19 @@ class WotDataStore(object):
                         relation_source_id = (source_candidates[0]
                             if len(source_candidates) == 1 else source_id)
                 if relation_type == 'IMPORTS':
-                    normalized_target = target_name.lstrip('.').lower()
+                    if target_name.startswith('.'):
+                        relative_level = len(target_name) - len(target_name.lstrip('.'))
+                        relative_name = target_name[relative_level:]
+                        logical_source = os.path.splitext(source_path)[0].replace('\\', '/')
+                        package_parts = [part for part in logical_source.split('/')[:-1] if part]
+                        if relative_level > 1:
+                            package_parts = package_parts[:max(
+                                0, len(package_parts) - (relative_level - 1))]
+                        if relative_name:
+                            package_parts.extend(relative_name.split('.'))
+                        normalized_target = '.'.join(package_parts).lower()
+                    else:
+                        normalized_target = target_name.lower()
                     target_candidates = module_lookup.get(normalized_target, [])
                     if len(target_candidates) == 1:
                         target_id = target_candidates[0]
