@@ -125,7 +125,7 @@ class WotDataStore(object):
             if not isinstance(item, dict):
                 continue
             record_id = _u(item.get('record_id')).strip()
-            source_path = _u(item.get('source_path') or key).replace('\\\\', '/').strip('/')
+            source_path = _u(item.get('source_path') or key).replace('\\', '/').strip('/')
             if not record_id or not source_path or is_excluded_vfs_path(source_path):
                 continue
             record_path = os.path.join(files_root, record_id + '.json')
@@ -158,6 +158,12 @@ class WotDataStore(object):
             module_key = module_name.lower()
             if module_key and module_key not in module_lookup:
                 module_lookup[module_key] = source_id
+            logical_path = os.path.splitext(source_path)[0].replace('\\\\', '/')
+            path_parts = [part for part in logical_path.split('/') if part]
+            for offset in range(len(path_parts)):
+                dotted_name = '.'.join(path_parts[offset:]).lower()
+                if dotted_name and dotted_name not in module_lookup:
+                    module_lookup[dotted_name] = source_id
         symbol_lookup = {}
         symbol_count = 0
         for record_id, source_path, module_name in records:
@@ -1459,7 +1465,8 @@ class WotDataStore(object):
                         row.get('summary') or '')
                 except Exception:
                     pass
-            if self.research_graph is not None:
+            if (self.research_graph is not None and
+                    not is_excluded_vfs_path(resource_path)):
                 try:
                     graph = self.research_graph
                     artifact_id = 'resource.artifact:' + resource_path
@@ -1481,6 +1488,7 @@ class WotDataStore(object):
                     graph.add_edge(
                         'vfs.path:' + resource_path, artifact_id, 'DECODES',
                         'Resource Pipeline produced this artifact from the selected VFS resource.',
+                        source_kind='vfs_file', target_kind='decoded_resource',
                         source='resource_pipeline', status=verification)
                     self._graph_dirty = True
                 except Exception:
