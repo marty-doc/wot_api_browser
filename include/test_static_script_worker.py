@@ -365,7 +365,8 @@ def run_tests():
 
         second = scan_static_scripts(res_root, output)
         _assert(second.get('counts', {}).get('unchanged_or_skipped') == 4,
-                'Incremental scan should skip all unchanged source and package records')
+                'Incremental scan should skip all unchanged source and package records; counts=%r' %
+                (second.get('counts', {}),))
         _assert(second.get('counts', {}).get('analyzed_this_run') == 0,
                 'Unchanged .py source must not be reprocessed on every Scan')
 
