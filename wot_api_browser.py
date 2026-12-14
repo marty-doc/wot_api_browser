@@ -348,13 +348,14 @@ class Settings(object):
 class StaticScriptScanner(threading.Thread):
     """Ordered Python source phase: analyze project-local res/scripts after runtime/VFS discovery."""
 
-    def __init__(self, res_root, stop_event, ui_queue, full_scan=False):
+    def __init__(self, res_root, stop_event, ui_queue, full_scan=False, research_progress=None):
         threading.Thread.__init__(self)
         self.daemon = True
         self.res_root = _text(res_root)
         self.stop_event = stop_event
         self.ui_queue = ui_queue
         self.full_scan = bool(full_scan)
+        self.research_progress = research_progress
         self.manifest = None
         self.error = ''
 
@@ -374,6 +375,24 @@ class StaticScriptScanner(threading.Thread):
         mode = 'Full Scan' if self.full_scan else 'Scan / resume'
         self.emit(u'STATIC: %s started; source=%s' % (mode, to_unicode(self.res_root)))
         def _static_progress(done, total, current, analyzed, skipped, errors):
+            if self.research_progress is not None and current:
+                relative = _text(current).replace('\\\\', '/')
+                parts = [part for part in relative.split('/') if part and part != '.']
+                parent_key = 'static.sources'
+                accumulated = []
+                for part in parts[:-1]:
+                    accumulated.append(part)
+                    folder_path = '/'.join(accumulated)
+                    folder_id = 'static.dir:' + folder_path
+                    self.research_progress.update(folder_id, part,
+                        'static_directory', parent_key, 'DISCOVERED',
+                        len(accumulated), {'path': folder_path})
+                    parent_key = folder_id
+                self.research_progress.update('static.source:' + relative,
+                    parts[-1] if parts else relative, 'static_source',
+                    parent_key, 'INSPECTED', len(parts),
+                    {'path': relative, 'completed': done, 'total': total,
+                     'analyzed': analyzed, 'skipped': skipped, 'errors': errors})
             if done == 1 or done % 100 == 0 or done == total:
                 self.ui_queue.put(('scan_status',
                     u'STATIC: project res analysis',
@@ -2289,7 +2308,8 @@ class WoTApiBrowser(object):
         for group_key, group_label in (
                 ('research.phases', u'Research Phases'),
                 ('runtime.modules', u'Runtime Modules'),
-                ('vfs.directories', u'VFS Directories')):
+                ('vfs.directories', u'VFS Directories'),
+                ('static.sources', u'Static Python Sources')):
             group_id = self.add_tree_item(live_root, group_label + u' (0)',
                                           'live_progress_group', group_key)
             self.live_progress_groups[group_key] = group_id
@@ -2421,26 +2441,38 @@ class WoTApiBrowser(object):
         if not parent_id:
             parent_id = self.live_progress_groups.get('research.phases')
         item_id = self.live_progress_items.get(node_id)
-        if item_id and self.tree.exists(item_id):
+        exists = False
+        if item_id:
+            try:
+                self.tree.item(item_id)
+                exists = True
+            except Exception:
+                exists = False
+        if exists:
             self.tree.item(item_id, text=self._live_progress_label(row))
             self.tree_items[item_id]['data'] = row
         else:
             item_id = self.add_tree_item(parent_id, self._live_progress_label(row),
                                          'live_progress_node', row)
             self.live_progress_items[node_id] = item_id
+        self._refresh_live_progress_parent(parent_key)
+        self._refresh_live_progress_parent(node_id)
+
+    def _refresh_live_progress_parent(self, parent_key):
+        count = sum(1 for value in self.live_progress_data.values()
+                    if to_unicode(value.get('parent_id')) == parent_key)
         if parent_key in self.live_progress_groups:
             group_id = self.live_progress_groups[parent_key]
-            count = sum(1 for value in self.live_progress_data.values()
-                        if to_unicode(value.get('parent_id')) == parent_key)
             group_label = {'research.phases': u'Research Phases',
                            'runtime.modules': u'Runtime Modules',
-                           'vfs.directories': u'VFS Directories'}.get(parent_key, parent_key)
+                           'vfs.directories': u'VFS Directories',
+                           'static.sources': u'Static Python Sources'}.get(parent_key, parent_key)
             self.tree.item(group_id, text=u'%s (%d)' % (group_label, count))
-        if row.get('kind') == 'vfs_directory':
-            child_count = sum(1 for value in self.live_progress_data.values()
-                              if to_unicode(value.get('parent_id')) == node_id)
-            if child_count:
-                self.tree.item(item_id, text=self._live_progress_label(row, child_count))
+        elif parent_key in self.live_progress_items:
+            parent_item = self.live_progress_items[parent_key]
+            parent_row = self.live_progress_data.get(parent_key, {})
+            self.tree.item(parent_item,
+                text=self._live_progress_label(parent_row, count))
 
     def load_live_progress_events(self):
         if ResearchProgress is None:
@@ -3319,7 +3351,8 @@ class WoTApiBrowser(object):
                     'research.phases', 'INSPECTING', 0,
                     {'source_root': 'res/scripts'})
             static_worker = StaticScriptScanner(
-                RES_DIR, self.stop_event, self.ui_queue, force_full)
+                RES_DIR, self.stop_event, self.ui_queue, force_full,
+                research_progress)
             static_worker.start()
             static_worker.join()
 
