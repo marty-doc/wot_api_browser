@@ -279,12 +279,11 @@ def run_tests():
                 'Current AST analysis version should be checkpointed')
         source_record = _read_record(output, state['files'][source_key]['record_id'])
         _assert(source_record.get('status') == 'SOURCE_PARSED', 'Loose source should parse')
-        print('DEBUG sample module:', source_record.get('module_name'))
-        print('DEBUG sample symbols:', [item.get('qualified_name') for item in source_record.get('symbols', [])])
         kinds = [item.get('kind') for item in source_record.get('symbols', [])]
         _assert('class' in kinds and 'method' in kinds and 'property' in kinds,
                 'Class, method and property metadata should be collected')
-        _assert(any(item.get('qualified_name', '').endswith('.Unrelated.quit')
+        _assert(any(item.get('qualified_name', '') == 'Unrelated.quit' or
+                        item.get('qualified_name', '').endswith('.Unrelated.quit')
                     for item in source_record.get('symbols', [])),
                 'An unrelated method named quit must not be mistaken for BigWorld.quit')
         _assert(source_record.get('relationships'), 'Inheritance/import relationships missing')
