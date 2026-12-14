@@ -558,7 +558,7 @@ class LiveScanner(threading.Thread):
                     details['dispatch_level'] = int(level or 2)
                 elif node_id.startswith('vfs.path:'):
                     details['dispatch_scope'] = 'vfs'
-                    details['dispatch_level'] = int(level or 1)
+                    details['dispatch_level'] = int(level)
                 self.research_progress.update(node_id, name, kind, parent_id,
                                               status, level, details)
             except Exception:
@@ -1041,7 +1041,7 @@ print(json.dumps(_environment))
         if self.research_progress is not None:
             for _seed_path in pending:
                 _seed = _text(_seed_path).strip('/')
-                _seed_depth = _seed.count('/') + 1 if _seed else 1
+                _seed_depth = _seed.count('/') + 1 if _seed else 0
                 self._progress_node('vfs.path:' + _seed,
                     _seed or u'VFS root', 'vfs_directory', 'vfs.directories',
                     'DISCOVERED', _seed_depth,
@@ -1061,7 +1061,7 @@ print(json.dumps(_environment))
                 request_directories = pending[pending_index:pending_index + batch_limit]
                 if request_directories:
                     _first = _text(request_directories[0]).strip('/')
-                    _batch_depth = _first.count('/') + 1 if _first else 1
+                    _batch_depth = _first.count('/') + 1 if _first else 0
                     request_directories = [path for path in request_directories
                         if ((_text(path).strip('/').count('/') + 1
                              if _text(path).strip('/') else 1) == _batch_depth)]
@@ -1099,7 +1099,7 @@ print(json.dumps(_environment))
                     directory or u'VFS root', 'vfs_directory',
                     ('vfs.directories' if not directory else
                      'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
-                    'INSPECTING', directory.count('/') + 1 if directory else 1)
+                    'INSPECTING', directory.count('/') + 1 if directory else 0)
                 for item in entries:
                     if item.get('kind') == 'directory':
                         child = _text(item.get('path', '')).strip('/')
