@@ -132,9 +132,13 @@ class WotDataStore(object):
             item = entries.get(key)
             if not isinstance(item, dict):
                 continue
-            record_id = _u(item.get('record_id')).strip()
+            record_id = _u(item.get('record_id')).strip().lower()
             source_path = _u(item.get('source_path') or key).replace('\\', '/').strip('/')
-            if not record_id or not source_path or is_excluded_vfs_path(source_path):
+            if (len(record_id) != 40 or
+                    any(char not in '0123456789abcdef' for char in record_id) or
+                    not source_path or os.path.isabs(source_path) or
+                    '..' in source_path.split('/') or
+                    is_excluded_vfs_path(source_path)):
                 continue
             record_path = os.path.join(files_root, record_id + '.json')
             if not os.path.isfile(record_path):
