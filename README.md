@@ -87,4 +87,4 @@ The left Research Explorer includes a separate **Observed Research Graph** built
 
 The six top-level source scopes in the graph are application navigation roots, not claims about the game's internal architecture. No relationship is inferred merely because two records share a folder, module name or category.
 
-**Clean scan note:** Full Scan refreshes runtime/VFS checkpoints but does not erase the existing knowledge database. Use the application's knowledge reset/clean-reset operation before a genuinely clean Full Scan if old findings and graph records must be removed. Do not delete the Client Scanner's Game `res` map or project `res` source files.
+**Clean scan note:** Full Scan refreshes runtime/VFS checkpoints but does not erase the existing knowledge database. Run `python reset_knowledge_base.py` from the project folder and type `RESET` before a genuinely clean Full Scan if old findings and graph records must be removed. This preserves settings, logs, Client Scanner maps and project `res` source files. Do not manually delete the Game `res` map or project `res` directory.
