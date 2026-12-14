@@ -94,6 +94,62 @@ class ResearchGraphTests(unittest.TestCase):
                       for row in index['layers'])
         self.assertTrue(levels.get(1, 0) >= 2)
 
+    def test_static_source_imports_and_inheritance_are_joined(self):
+        from wotdata_store import WotDataStore
+        static_root = os.path.join(self.root, 'StaticScripts')
+        files_root = os.path.join(static_root, 'files')
+        os.makedirs(files_root)
+        records = {
+            'a1': {
+                'module_name': 'A', 'source_path': 'scripts/client/A.py',
+                'source_type': 'loose_source', 'status': 'SOURCE_PARSED',
+                'symbols': [{'qualified_name': 'Foo', 'name': 'Foo',
+                             'kind': 'class', 'line': 1, 'bases': ['Base']}],
+                'relationships': [
+                    {'source_name': 'A', 'target_name': 'B',
+                     'relation_type': 'IMPORTS', 'line_number': 1,
+                     'evidence': 'Import statement'},
+                    {'source_name': 'A.Foo', 'target_name': 'Base',
+                     'relation_type': 'INHERITS', 'line_number': 2,
+                     'evidence': 'Class base expression'}
+                ],
+                'calls': []
+            },
+            'b1': {
+                'module_name': 'B', 'source_path': 'scripts/client/B.py',
+                'source_type': 'loose_source', 'status': 'SOURCE_PARSED',
+                'symbols': [{'qualified_name': 'Base', 'name': 'Base',
+                             'kind': 'class', 'line': 1}],
+                'relationships': [], 'calls': []
+            }
+        }
+        for record_id, record in records.items():
+            with open(os.path.join(files_root, record_id + '.json'), 'wb') as stream:
+                stream.write(json.dumps(record).encode('utf-8'))
+        state = {'complete': True, 'files': {
+            'scripts/client/A.py': {'record_id': 'a1',
+                'source_path': 'scripts/client/A.py', 'status': 'SOURCE_PARSED'},
+            'scripts/client/B.py': {'record_id': 'b1',
+                'source_path': 'scripts/client/B.py', 'status': 'SOURCE_PARSED'}
+        }}
+        with open(os.path.join(static_root, 'scan_state.json'), 'wb') as stream:
+            stream.write(json.dumps(state).encode('utf-8'))
+        store = WotDataStore(self.root)
+        index = store.finalize_research_graph()
+        edges = list(store.research_graph.edges.values())
+        active = [row for row in edges if row.get('status') != 'SUPERSEDED']
+        pairs = set((row['source_id'], row['target_id'],
+                     row['relation_type']) for row in active)
+        self.assertIn(('root:static', 'static.source:scripts/client/A.py',
+                       'CONTAINS'), pairs)
+        self.assertIn(('static.source:scripts/client/A.py',
+                       'static.source:scripts/client/B.py', 'IMPORTS'), pairs)
+        self.assertIn(('static.symbol:scripts/client/A.py::Foo',
+                       'static.symbol:scripts/client/B.py::Base',
+                       'INHERITS'), pairs)
+        self.assertEqual(index['static_ingestion']['sources'], 2)
+        self.assertEqual(index['static_ingestion']['symbols'], 2)
+
     def test_unproven_edge_rejected_and_reload(self):
         self.assertIsNone(self.graph.add_edge(
             'a', 'b', 'GUESSED', ''))
