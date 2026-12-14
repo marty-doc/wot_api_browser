@@ -1411,6 +1411,13 @@ print(json.dumps(_rows))
                         pending_modules.append(module_name)
 
                 game_modules = pending_modules
+                pending_set = set(game_modules)
+                for module_row in modules:
+                    module_name = _text(module_row.get('name', ''))
+                    if module_name and module_name not in pending_set:
+                        self._progress_node('runtime.module:' + module_name,
+                            module_name, 'runtime_module', 'runtime.modules',
+                            'INSPECTED', 2, {'checkpoint': 'previously_inspected'})
                 self.emit(u'REPL: modules discovered: %d; loaded modules selected for deep inspection: %d; already inspected and skipped: %d.' % (len(modules), len(game_modules), max(0, len([ item for item in modules if item.get('game') ]) - len(game_modules))))
                 total_batches = (len(game_modules) + MAX_REPL_BATCH - 1) // MAX_REPL_BATCH
                 for batch_index in range(total_batches):
