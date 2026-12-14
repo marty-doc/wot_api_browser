@@ -52,7 +52,7 @@ def run():
     </ClientServerEntities>'''
     index = analyze_entities_registry(registry, 'scripts/entities.xml')
     assert index['parse_status'] == 'parsed', index
-    assert index['parser_version'] == 2, index
+    assert index['parser_version'] == 3, index
     assert index['root_tag'] == 'ClientServerEntities', index
     assert index['counts']['entries'] >= 5, index
     assert index['tag_counts'].get('Vehicle') == 1, index
