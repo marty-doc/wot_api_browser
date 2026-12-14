@@ -89,6 +89,7 @@ class ResearchProgressTests(unittest.TestCase):
         snapshot = recovered.flush_layers()
         static = [row for row in snapshot['scopes']
                   if row['scope'] == 'static'][0]
+        self.assertEqual(static['levels'][0]['level'], 1)
         self.assertEqual(static['levels'][0]['settled_count'], 1)
         self.assertEqual(static['levels'][0]['state'], 'COMPLETE')
 
