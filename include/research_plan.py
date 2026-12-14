@@ -6,7 +6,7 @@ import json
 import os
 import tempfile
 
-PLAN_VERSION = 3
+PLAN_VERSION = 4
 MAX_FILE_BYTES = 99 * 1024 * 1024
 
 # Runtime discovery is deliberately first. Static source is analyzed only after
@@ -125,7 +125,11 @@ def initialize_plan(wotdata_root, scan_mode='full'):
             'relationship_rule': 'create hierarchy only from observed containment, import, inheritance, reference or other typed evidence; never invent sibling or parent links',
             'dynamic_expansion': True,
             'persist_node_status': True,
-            'persist_level_counters': True
+            'persist_level_counters': True,
+            'shared_dispatcher': True,
+            'worker_scopes': ['runtime', 'vfs', 'static_scripts', 'static_res', 'contracts', 'resources'],
+            'worker_barriers': 'all lower-depth siblings must settle before deeper tasks; contracts priority zero must settle before resource priorities',
+            'resume_rule': 'discovered, queued, inspecting and partial tasks remain open; explicit errors and unsupported outcomes are terminal coverage gaps'
         },
         'phases': []
     }

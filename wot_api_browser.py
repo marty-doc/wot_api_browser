@@ -402,7 +402,7 @@ class StaticScriptScanner(threading.Thread):
                 dict({'path': relative, 'source_type': source_type,
                       'package_path': package_path, 'index': index,
                       'total': total, 'dispatch_scope': _dispatch_scope,
-                      'dispatch_level': len(parts)}, **(details or {})))
+                      'dispatch_level': len([part for part in _scope_path.split('/') if part and part != '.'])}, **(details or {})))
 
         def _static_progress(done, total, current, analyzed, skipped, errors):
             _static_node('INSPECTED', current, 'unknown', '', done, total,
