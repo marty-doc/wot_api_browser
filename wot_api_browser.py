@@ -3670,6 +3670,7 @@ class WoTApiBrowser(object):
                             0, {'nodes': int(graph_index.get('node_count', 0)) if graph_index else 0,
                                 'relationships': int(graph_index.get('edge_count', 0)) if graph_index else 0,
                                 'layers': len(graph_index.get('layers', [])) if graph_index else 0})
+                        final_progress.flush_layers()
                     if graph_index:
                         self.ui_queue.put(('log',
                             u'Research graph finalized: %d nodes; %d active evidence-backed relationships; %d BFS layers; static sources=%d; static symbols=%d; static links=%d.' % (

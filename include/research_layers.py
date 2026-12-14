@@ -84,7 +84,9 @@ class ResearchLayerLedger(object):
         with self.lock:
             self.nodes[node_id] = dict(row)
             self.updates += 1
-            return self.snapshot(force=False)
+            if self.updates >= 10:
+                return self.snapshot(force=True)
+            return None
 
     def snapshot(self, force=True):
         with self.lock:
