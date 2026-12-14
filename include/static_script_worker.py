@@ -702,7 +702,7 @@ def _excluded_static_key(key):
 
 def scan_static_scripts(res_root, output_root, progress_callback=None,
                         stop_event=None, full_scan=False, temp_root=None,
-                        node_callback=None, dispatcher=None)
+                        node_callback=None, dispatcher=None):
     """Analyze .py/.pyc files and .pkg Python members beneath project-local res/."""
     res_root = os.path.realpath(os.path.abspath(res_root))
     if not os.path.isdir(res_root):

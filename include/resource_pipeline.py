@@ -207,7 +207,6 @@ def _load_candidates(map_paths):
                 if row['id'] in seen:
                     continue
                 seen.add(row['id'])
-                row['_research_layer'] = research_priority(row)
                 candidates.append(row)
 
     def research_priority(row):
@@ -235,6 +234,8 @@ def _load_candidates(map_paths):
         return 9
 
     # Read high-level contracts and structured text before large binary assets.
+    for row in candidates:
+        row['_research_layer'] = research_priority(row)
     # Keep one effective VFS resource per logical path; loose files win ties,
     # matching the project-res copy policy and avoiding duplicate decoding.
     candidates.sort(key=lambda row: (
@@ -812,7 +813,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 remove_temp_copy(temp_root, copy_path)
             if progress_callback is not None:
                 progress_callback(processed, total, source_rel,
-                                  summary if retry_pending else '')
+                    ('__RETRY_PENDING__:' + _text(summary)
+                     if retry_pending else ''))
         except Exception as exc:
             errors += 1
             failed_rows.append(row)

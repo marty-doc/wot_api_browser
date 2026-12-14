@@ -391,8 +391,11 @@ class StaticScriptScanner(threading.Thread):
                     'static_directory', parent_key, 'DISCOVERED',
                     len(accumulated), {'path': folder_path})
                 parent_key = folder_id
+            _scope_path = relative.lower().lstrip('/')
+            if _scope_path.startswith('res/'):
+                _scope_path = _scope_path[4:]
             _dispatch_scope = ('static_scripts' if
-                relative.lower().startswith('scripts/') else 'static_res')
+                _scope_path.startswith('scripts/') else 'static_res')
             self.research_progress.update('static.source:' + relative,
                 parts[-1] if parts else relative, 'static_source',
                 parent_key, status, len(parts),
@@ -3547,10 +3550,16 @@ class WoTApiBrowser(object):
                 def resource_progress(completed, total, current, detail):
                     if research_progress is not None and current and current != 'Research guidance':
                         resource_path = _text(current).replace('\\', '/')
+                        _detail_text = _text(detail)
+                        _detail_lower = _detail_text.lower()
                         resource_status = ('DISCOVERED' if detail == '__DISCOVERED__' else
                             'INSPECTING' if detail == '__INSPECTING__' else
-                            'ERROR' if _text(detail).startswith('ERROR:') else
-                            'PARTIAL' if detail else 'INSPECTED')
+                            'ERROR' if _detail_text.startswith('ERROR:') else
+                            'PARTIAL' if _detail_text.startswith('__RETRY_PENDING__:') else
+                            'SKIPPED' if ('skipped' in _detail_lower or
+                                'encrypted' in _detail_lower or
+                                'exceeds the configured' in _detail_lower) else
+                            'INSPECTED')
                         _lower_path = resource_path.lower()
                         _ext = os.path.splitext(_lower_path)[1]
                         if (_ext == '.def' or _lower_path.endswith('/entities.xml') or
