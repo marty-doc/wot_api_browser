@@ -3300,12 +3300,20 @@ class WoTApiBrowser(object):
                 research_progress.update('phase:runtime_baseline',
                     'Runtime and client baseline', 'research_phase',
                     'research.phases', 'INSPECTING', 0, {'scan_mode': mode})
-                research_progress.update('phase:native_engine',
-                    'Native BigWorld and engine APIs', 'research_phase',
-                    'research.phases', 'DISCOVERED', 0)
-                research_progress.update('phase:vfs_inventory',
-                    'Virtual filesystem and archive topology', 'research_phase',
-                    'research.phases', 'DISCOVERED', 0)
+                for phase_id, phase_name in (
+                        ('native_engine', 'Native BigWorld and engine APIs'),
+                        ('vfs_inventory', 'Virtual filesystem and archive topology'),
+                        ('python_source', 'Python client implementation'),
+                        ('network_contracts', 'Entity definitions and network contracts'),
+                        ('resource_details', 'Resource formats and dependencies'),
+                        ('cross_references', 'Cross-layer architecture and execution flows'),
+                        ('api_signatures', 'Symbol-level API and signatures'),
+                        ('live_states', 'State-specific live objects'),
+                        ('diagnostics_docs', 'Tracebacks, documentation and unresolved questions')):
+                    research_progress.update('phase:' + phase_id, phase_name,
+                        'research_phase', 'research.phases',
+                        'PENDING_USER_STATE' if phase_id == 'live_states' else 'DISCOVERED',
+                        0)
             repl_worker = LiveScanner(error_reporter, self.repl_client,
                 self.stop_event, self.ui_queue, force_full, wotdata_store,
                 self.settings.client_root, research_progress)
@@ -3553,8 +3561,18 @@ class WoTApiBrowser(object):
 
             resource_result = None
             if not self.stop_event.is_set():
+                if research_progress is not None:
+                    for phase_id, phase_name in (
+                            ('network_contracts', 'Entity definitions and network contracts'),
+                            ('resource_details', 'Resource formats and dependencies')):
+                        research_progress.update('phase:' + phase_id, phase_name,
+                            'research_phase', 'research.phases', 'INSPECTING', 0)
                 resource_result = run_local_resource_research(
                     list(repl_worker.vfs_files))
+                if research_progress is not None:
+                    research_progress.update('phase:api_signatures',
+                        'Symbol-level API and signatures', 'research_phase',
+                        'research.phases', 'INSPECTING', 0)
                 signature_result = repl_worker.run_safe_signature_probes()
                 if research_progress is not None:
                     research_progress.update('phase:api_signatures',
