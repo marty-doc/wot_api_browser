@@ -3294,6 +3294,8 @@ class WoTApiBrowser(object):
                 0, 0, u'', 0.0, 1, 0))
             research_progress = (ResearchProgress(WOTDATA_DIR, self.ui_queue,
                 reset=force_full) if ResearchProgress is not None else None)
+            if force_full:
+                self.ui_queue.put(('research_reset',))
             if research_progress is not None:
                 research_progress.update('phase:runtime_baseline',
                     'Runtime and client baseline', 'research_phase',
@@ -3482,11 +3484,14 @@ class WoTApiBrowser(object):
                 resource_started = time.time()
 
                 def resource_progress(completed, total, current, detail):
-                    if research_progress is not None and current:
+                    if research_progress is not None and current and current != 'Research guidance':
                         resource_path = _text(current).replace('\\\\', '/')
+                        resource_status = ('INSPECTING' if detail == '__INSPECTING__' else
+                            'ERROR' if _text(detail).startswith('ERROR:') else
+                            'PARTIAL' if detail else 'INSPECTED')
                         research_progress.update('resource.item:' + resource_path,
                             resource_path, 'decoded_resource', 'resource.items',
-                            'INSPECTING' if detail == '__INSPECTING__' else 'INSPECTED', 1,
+                            resource_status, 1,
                             {'completed': completed, 'total': total,
                              'detail': _text(detail)[:500]})
                     if completed == 0 or completed % 10 == 0 or completed >= total:
@@ -3719,6 +3724,18 @@ class WoTApiBrowser(object):
                              total, percent, elapsed, workers, slow_count))
                         else:
                             self.scan_metrics_var.set(u'Stage time: %.1f s' % elapsed)
+                elif kind == 'research_reset':
+                    self.live_progress_items = {}
+                    self.live_progress_data = {}
+                    for group_key, group_id in self.live_progress_groups.items():
+                        for child_id in self.tree.get_children(group_id):
+                            self.tree.delete(child_id)
+                        group_label = {'research.phases': u'Research Phases',
+                            'runtime.modules': u'Runtime Modules',
+                            'vfs.directories': u'VFS Directories',
+                            'static.sources': u'Static Python Sources',
+                            'resource.items': u'Decoded Resources'}.get(group_key, group_key)
+                        self.tree.item(group_id, text=group_label + u' (0)')
                 elif kind == 'research_node':
                     self._upsert_live_progress(item[1])
                 elif kind == 'wotdata_ready':
