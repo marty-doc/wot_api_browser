@@ -366,7 +366,7 @@ class ResearchGraph(object):
             unknown_statuses = set((
                 'UNKNOWN', 'UNKNOWN_INCOMPLETE_INVENTORY',
                 'REFERENCED_NOT_VERIFIED', 'AMBIGUOUS_REFERENCE',
-                'DISCOVERED_PATH_ONLY', 'UNAVAILABLE',
+                'DISCOVERED_PATH_ONLY', 'UNAVAILABLE', 'PARTIAL',
                 'INTROSPECTION_UNSUPPORTED'))
             unknown_count = sum(
                 1 for node in self.nodes.values()
