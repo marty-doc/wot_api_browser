@@ -3756,6 +3756,18 @@ class WoTApiBrowser(object):
                         self.tree.item(group_id, text=group_label + u' (0)')
                 elif kind == 'research_node':
                     self._upsert_live_progress(item[1])
+                elif kind == 'research_layers':
+                    open_layers = []
+                    for layer_scope in item[1].get('scopes', []):
+                        next_level = layer_scope.get('next_open_level')
+                        if next_level is not None:
+                            open_layers.append(u'%s L%d' % (
+                                to_unicode(layer_scope.get('scope')), int(next_level)))
+                    if open_layers:
+                        self.scan_detail_var.set(
+                            u'Open research layers: ' + u'; '.join(open_layers[:6]))
+                    else:
+                        self.scan_detail_var.set(u'All currently discovered research layers are settled.')
                 elif kind == 'wotdata_ready':
                     self.wotdata_store = item[1]
                     self.wotdata_error = to_unicode(item[2])

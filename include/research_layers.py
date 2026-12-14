@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+"""Unified live layer ledger for all research workers (Python 2.7 compatible)."""
+import datetime
+import json
+import os
+import tempfile
+import threading
+
+ACTIVE = set((
+    'DISCOVERED', 'QUEUED', 'PENDING', 'INSPECTING', 'PARTIAL',
+    'ERROR', 'FAILED', 'REFERENCED_NOT_VERIFIED',
+    'UNKNOWN_INCOMPLETE_INVENTORY', 'DISCOVERED_PATH_ONLY',
+    'AMBIGUOUS_REFERENCE'
+))
+GAPS = set((
+    'UNKNOWN', 'UNAVAILABLE', 'NOT_LOADED_AT_SCAN',
+    'INTROSPECTION_UNSUPPORTED', 'UNSUPPORTED', 'BYTECODE_UNSUPPORTED',
+    'PARSE_ERROR', 'DECODE_ERROR', 'UNSUPPORTED_FORMAT', 'ERROR', 'FAILED'
+))
+TERMINAL = set((
+    'INSPECTED', 'VERIFIED', 'COMPLETE', 'DECODED', 'PARSED',
+    'SOURCE_PARSED', 'BUILTIN_LOADED', 'SKIPPED', 'NOT_APPLICABLE',
+    'COMPLETE_WITH_GAPS'
+))
+
+
+def _text(value):
+    if value is None:
+        return u''
+    try:
+        value_type = unicode
+    except NameError:
+        value_type = str
+    if isinstance(value, value_type):
+        return value
+    try:
+        return value.decode('utf-8', 'replace')
+    except Exception:
+        try:
+            return value_type(value)
+        except Exception:
+            return u''
+
+
+def _scope(node_id):
+    value = _text(node_id).split(':', 1)[0]
+    return value.split('.', 1)[0] or 'other'
+
+
+def _now():
+    return datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+class ResearchLayerLedger(object):
+    """Latest per-node state grouped by source scope and reported depth.
+
+    This is a shared progress/barrier ledger. It does not itself dispatch work;
+    workers remain responsible for respecting their source-specific queues.
+    """
+    def __init__(self, root, ui_queue=None):
+        self.root = os.path.abspath(root)
+        self.path = os.path.join(self.root, '_index', 'research_layers.json')
+        self.ui_queue = ui_queue
+        self.lock = threading.RLock()
+        self.nodes = {}
+        self.updates = 0
+        self.last_snapshot = {}
+        parent = os.path.dirname(self.path)
+        if not os.path.isdir(parent):
+            os.makedirs(parent)
+
+    def load_events(self, rows):
+        with self.lock:
+            for row in rows or []:
+                if isinstance(row, dict) and row.get('node_id'):
+                    self.nodes[_text(row.get('node_id'))] = dict(row)
+        return self.snapshot()
+
+    def record(self, row):
+        node_id = _text(row.get('node_id'))
+        if not node_id:
+            return None
+        with self.lock:
+            self.nodes[node_id] = dict(row)
+            self.updates += 1
+            return self.snapshot(force=False)
+
+    def snapshot(self, force=True):
+        with self.lock:
+            grouped = {}
+            for node_id, row in self.nodes.items():
+                scope = _scope(node_id)
+                try:
+                    level = max(0, int(row.get('level', 0) or 0))
+                except Exception:
+                    level = 0
+                bucket = grouped.setdefault(scope, {})
+                bucket.setdefault(level, []).append(row)
+
+            scopes = []
+            for scope in sorted(grouped.keys()):
+                level_rows = []
+                pending_levels = []
+                deepest_complete = -1
+                for level in sorted(grouped[scope].keys()):
+                    rows = grouped[scope][level]
+                    counts = {}
+                    pending = 0
+                    gaps = 0
+                    for row in rows:
+                        status = _text(row.get('status') or 'UNKNOWN').upper()
+                        counts[status] = counts.get(status, 0) + 1
+                        if status in ACTIVE:
+                            pending += 1
+                        if status in GAPS:
+                            gaps += 1
+                    settled = len(rows) - pending
+                    state = ('IN_PROGRESS' if pending else
+                             'COMPLETE_WITH_GAPS' if gaps else 'COMPLETE')
+                    if pending:
+                        pending_levels.append(level)
+                    else:
+                        deepest_complete = max(deepest_complete, level)
+                    level_rows.append({
+                        'level': level, 'node_count': len(rows),
+                        'settled_count': settled, 'pending_count': pending,
+                        'coverage_gap_count': gaps,
+                        'completion_percent': (100.0 * settled / len(rows))
+                            if rows else 100.0,
+                        'status_counts': counts, 'state': state
+                    })
+                frontier = min(pending_levels) if pending_levels else None
+                scopes.append({
+                    'scope': scope, 'node_count': sum(
+                        row['node_count'] for row in level_rows),
+                    'next_open_level': frontier,
+                    'deepest_complete_level': deepest_complete,
+                    'advance_allowed': frontier is None,
+                    'levels': level_rows
+                })
+            payload = {
+                'schema_version': 1, 'updated_utc': _now(),
+                'node_count': len(self.nodes), 'scopes': scopes
+            }
+            should_publish = force or self.updates >= 10
+            if should_publish:
+                self._write(payload)
+                self.updates = 0
+                self.last_snapshot = payload
+                if self.ui_queue is not None:
+                    self.ui_queue.put(('research_layers', payload))
+            return payload
+
+    def _write(self, payload):
+        raw = json.dumps(payload, ensure_ascii=True, sort_keys=True,
+                         indent=2).encode('utf-8')
+        parent = os.path.dirname(self.path)
+        fd, temp_path = tempfile.mkstemp(prefix='.layers_', dir=parent)
+        try:
+            stream = os.fdopen(fd, 'wb')
+            try:
+                stream.write(raw)
+                stream.flush()
+                try:
+                    os.fsync(stream.fileno())
+                except Exception:
+                    pass
+            finally:
+                stream.close()
+            if os.path.exists(self.path):
+                os.remove(self.path)
+            os.rename(temp_path, self.path)
+        finally:
+            if os.path.exists(temp_path):
+                os.remove(temp_path)

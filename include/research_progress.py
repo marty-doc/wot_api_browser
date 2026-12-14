@@ -6,6 +6,12 @@ import json
 import os
 import threading
 
+try:
+    from research_layers import ResearchLayerLedger
+except Exception:
+    ResearchLayerLedger = None
+
+
 class ResearchProgress(object):
     def __init__(self, root, ui_queue=None, reset=False):
         self.root = os.path.abspath(root)
@@ -16,10 +22,16 @@ class ResearchProgress(object):
         if not os.path.isdir(parent):
             os.makedirs(parent)
         if reset:
-            try:
-                os.remove(self.path)
-            except OSError:
-                pass
+            for target in (self.path,
+                           os.path.join(parent, 'research_layers.json')):
+                try:
+                    os.remove(target)
+                except OSError:
+                    pass
+        self.layers = (ResearchLayerLedger(self.root, ui_queue)
+                       if ResearchLayerLedger is not None else None)
+        if self.layers is not None and not reset:
+            self.layers.load_events(self.read_events())
 
     def update(self, node_id, name, kind, parent_id, status,
                level=0, details=None):
@@ -41,6 +53,11 @@ class ResearchProgress(object):
                 stream.flush()
             finally:
                 stream.close()
+        if self.layers is not None:
+            try:
+                self.layers.record(row)
+            except Exception:
+                pass
         if self.ui_queue is not None:
             self.ui_queue.put(('research_node', row))
         return row
@@ -62,6 +79,12 @@ class ResearchProgress(object):
         except IOError:
             pass
         return rows
+
+    def flush_layers(self):
+        if self.layers is not None:
+            return self.layers.snapshot(force=True)
+        return None
+
 
 def _u(value):
     if value is None:
