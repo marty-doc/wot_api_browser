@@ -144,7 +144,7 @@ class ResearchGraphTests(unittest.TestCase):
         files_root = os.path.join(static_root, 'files')
         os.makedirs(files_root)
         records = {
-            'a1': {
+            'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': {
                 'module_name': 'A', 'source_path': 'scripts/client/A.py',
                 'source_type': 'loose_source', 'status': 'SOURCE_PARSED',
                 'symbols': [{'qualified_name': 'Foo', 'name': 'Foo',
@@ -159,7 +159,7 @@ class ResearchGraphTests(unittest.TestCase):
                 ],
                 'calls': []
             },
-            'b1': {
+            'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb': {
                 'module_name': 'B', 'source_path': 'scripts/client/B.py',
                 'source_type': 'loose_source', 'status': 'SOURCE_PARSED',
                 'symbols': [{'qualified_name': 'Base', 'name': 'Base',
@@ -171,9 +171,9 @@ class ResearchGraphTests(unittest.TestCase):
             with open(os.path.join(files_root, record_id + '.json'), 'wb') as stream:
                 stream.write(json.dumps(record).encode('utf-8'))
         state = {'complete': True, 'files': {
-            'scripts/client/A.py': {'record_id': 'a1',
+            'scripts/client/A.py': {'record_id': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
                 'source_path': 'scripts/client/A.py', 'status': 'SOURCE_PARSED'},
-            'scripts/client/B.py': {'record_id': 'b1',
+            'scripts/client/B.py': {'record_id': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
                 'source_path': 'scripts/client/B.py', 'status': 'SOURCE_PARSED'}
         }}
         with open(os.path.join(static_root, 'scan_state.json'), 'wb') as stream:
