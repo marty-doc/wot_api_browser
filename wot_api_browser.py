@@ -2475,7 +2475,7 @@ class WoTApiBrowser(object):
                     to_unicode(layer.get('node_count'))))
             lines.extend([u'', to_unicode(index.get('policy', '')),
                 u'', u'Only evidence-backed directed relationships create graph edges.'])
-            self.show_text(u'\\n'.join(lines))
+            self.show_text(u'\n'.join(lines))
         except Exception:
             self.show_text(u'Research graph index is unavailable: ' +
                            to_unicode(traceback.format_exc()))
