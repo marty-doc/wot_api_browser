@@ -37,8 +37,7 @@ def run():
         assert store.module_needs_review('TestModule') is True
         store._module_status_cache['TestModule'] = 'runtime_inspected'
         assert store.module_needs_review('TestModule') is False
-        json_path = os.path.join(root, 'TestModule', 'TestModule.json')
-        md_path = os.path.join(root, 'TestModule', 'TestModule.md')
+        module_folder, json_path, md_path = store._paths('TestModule')
         data = _read(json_path)
         assert len(data['symbols']) == 1
         module_md = open(md_path, 'rb').read()
@@ -49,8 +48,8 @@ def run():
         assert b'\\n' not in index_md
         index_data = _read(os.path.join(root, 'index.json'))
         test_row = [row for row in index_data['modules'] if row.get('id') == 'TestModule'][0]
-        assert test_row['path'] == 'TestModule/TestModule.json'
-        assert test_row['markdown'] == 'TestModule/TestModule.md'
+        assert test_row['path'] == os.path.relpath(json_path, root).replace('\\\\', '/')
+        assert test_row['markdown'] == os.path.relpath(md_path, root).replace('\\\\', '/')
         assert any(task.get('status') == 'pending' for task in data['follow_up_tasks'])
 
         store.register_external_source(
@@ -194,7 +193,7 @@ def run():
         assert len(rehydrated.get('symbols', [])) == 41
 
         store.save_error_record('TEST', 'selftest', 'expected test diagnostic')
-        error_path = os.path.join(root, 'ResearchErrors', 'ResearchErrors.json')
+        error_path = store._paths('ResearchErrors')[1]
         errors = _read(error_path)
         assert any('expected test diagnostic' in row.get('claim', '') for row in errors['findings'])
 
@@ -221,8 +220,8 @@ def run():
                    for row in index.get('sources', []))
         assert os.path.isfile(os.path.join(root, 'ResMgr', 'ResMgr.md'))
         repaired_md = open(md_path, 'rb').read()
-        assert b'\\\\n' not in repaired_md
-        assert b'\\n## Runtime symbols\\n' in repaired_md
+        assert b'\\n' not in repaired_md
+        assert b'\n## Runtime symbols\n' in repaired_md
 
         with open(index_path, 'wb') as stream:
             stream.write('{broken-json')
@@ -361,7 +360,8 @@ def run():
         assert not os.path.exists(store._paths('Resources.py.test')[1])
         assert not os.path.exists(store._paths('Resources.pyc.test')[1])
         index_after_purge = _read(store.index_json)
-        assert not any(_u(row.get('id')).startswith(('Resources.py.', 'Resources.pyc.'))
+        assert not any((row.get('id') or '').startswith(
+                           ('Resources.py.', 'Resources.pyc.'))
                        for row in index_after_purge.get('modules', []))
 
         print('PASS: JSON/Markdown/JSONL store, merge, evidence, diagnostics and 99 MiB policy')

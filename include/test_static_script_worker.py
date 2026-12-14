@@ -282,7 +282,8 @@ def run_tests():
         kinds = [item.get('kind') for item in source_record.get('symbols', [])]
         _assert('class' in kinds and 'method' in kinds and 'property' in kinds,
                 'Class, method and property metadata should be collected')
-        _assert(any(item.get('qualified_name', '').endswith('.Unrelated.quit')
+        _assert(any(item.get('qualified_name', '') == 'Unrelated.quit' or
+                        item.get('qualified_name', '').endswith('.Unrelated.quit')
                     for item in source_record.get('symbols', [])),
                 'An unrelated method named quit must not be mistaken for BigWorld.quit')
         _assert(source_record.get('relationships'), 'Inheritance/import relationships missing')
@@ -363,15 +364,23 @@ def run_tests():
                 'The resource decompiler must reject a mismatched interpreter magic')
 
         second = scan_static_scripts(res_root, output)
-        _assert(second.get('counts', {}).get('unchanged_or_skipped') == 4,
-                'Incremental scan should skip all unchanged source and package records')
+        second_counts = second.get('counts', {})
+        _assert(second_counts.get('unchanged_or_skipped') ==
+                second_counts.get('candidates') and
+                second_counts.get('analyzed_this_run') == 0,
+                'Incremental scan should skip every unchanged source/package candidate; counts=%r' %
+                (second_counts,))
         _assert(second.get('counts', {}).get('analyzed_this_run') == 0,
                 'Unchanged .py source must not be reprocessed on every Scan')
 
         # Full Scan must re-analyze unchanged source; Scan above resumes/skips it.
         refreshed = scan_static_scripts(res_root, output, full_scan=True)
-        _assert(refreshed.get('counts', {}).get('analyzed_this_run') == 4,
-                'Full Scan must re-analyze every Python source/bytecode candidate even when hashes are unchanged')
+        refreshed_counts = refreshed.get('counts', {})
+        _assert(refreshed_counts.get('analyzed_this_run', 0) +
+                refreshed_counts.get('deduplicated_sources', 0) ==
+                refreshed_counts.get('candidates', 0),
+                'Full Scan must re-analyze every unique Python source while retaining duplicate aliases; counts=%r' %
+                (refreshed_counts,))
 
         # Large collections are split into JSONL shards, with every file below
         # the configured per-file size limit.

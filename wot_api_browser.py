@@ -21,6 +21,13 @@ except ImportError:
 from include.repl_client import REPLClient
 from include.research_exclusions import is_excluded_vfs_path
 try:
+    from include.research_graph import ResearchGraph
+    RESEARCH_GRAPH_IMPORT_ERROR = ''
+except Exception:
+    ResearchGraph = None
+    RESEARCH_GRAPH_IMPORT_ERROR = traceback.format_exc()
+
+try:
     from include.research_plan import initialize_plan as initialize_research_plan
     from include.research_plan import update_phase as update_research_phase
 except Exception:
@@ -612,6 +619,22 @@ def _safe_list(values):
         result.append(_safe_text(value))
     return result
 
+def _safe_hook_rows(values):
+    result = []
+    for index, value in enumerate(values):
+        try:
+            cls = value if isinstance(value, type) else type(value)
+            module_name = _safe_text(getattr(cls, "__module__", "") or "")
+            class_name = _safe_text(getattr(cls, "__name__", "") or "")
+            result.append({
+                "index": int(index),
+                "type": (module_name + "." + class_name).strip("."),
+                "doc": _safe_text(getattr(cls, "__doc__", "") or "")[:1000]
+            })
+        except Exception:
+            result.append({"index": int(index), "type": "unknown", "doc": ""})
+    return result
+
 _environment = {
     'python_version': _safe_text(sys.version),
     'python_version_info': list(getattr(sys, 'version_info', ())),
@@ -622,6 +645,8 @@ _environment = {
     'exec_prefix': _safe_text(getattr(sys, 'exec_prefix', '')),
     'current_working_directory': _safe_text(os.getcwd()),
     'sys_path': _safe_list(getattr(sys, 'path', [])),
+    'sys_meta_path': _safe_hook_rows(getattr(sys, 'meta_path', [])),
+    'sys_path_hooks': _safe_hook_rows(getattr(sys, 'path_hooks', [])),
     'builtin_module_names': sorted(_safe_list(getattr(sys, 'builtin_module_names', ()))),
     'loaded_module_count': len(getattr(sys, 'modules', {})),
     'environment_variable_names': sorted(_safe_list(os.environ.keys())),
@@ -849,9 +874,13 @@ print(json.dumps(_environment))
         # research scope. Never seed mods/res_mods into the VFS work queue.
         # Discover every root namespace dynamically first. Known roots remain
         # as fallback coverage if a client build does not expose root listing.
-        roots = ['', 'scripts', 'gui', 'maps', 'vehicles', 'content',
-                 'particles', 'objects', 'spaces', 'text', 'audio', 'fonts',
-                 'system', 'shaders', 'environment', 'flora', 'res/packages']
+        # Begin at the VFS root. Child directories are appended only after
+        # their immediate parent listing has been completely received.
+        roots = ['']
+        fallback_roots = (
+            'scripts', 'gui', 'maps', 'vehicles', 'content', 'particles',
+            'objects', 'spaces', 'text', 'audio', 'fonts', 'system',
+            'shaders', 'environment', 'flora', 'res/packages')
         state_dir = os.path.join(self.checkpoint_root, 'vfs')
         if not os.path.isdir(state_dir):
             os.makedirs(state_dir)
@@ -1056,6 +1085,11 @@ print(json.dumps(_environment))
                     except Exception:
                         pass
                     self.emit(u'REPL: VFS root listing unavailable; continuing with known roots: %s' % to_unicode(root_discovery_error[:300]))
+                    for fallback_root in fallback_roots:
+                        if (fallback_root not in queued and
+                                not _is_excluded_vfs_path(fallback_root)):
+                            queued.add(fallback_root)
+                            pending.append(fallback_root)
                 elif error or section_errors or store_error:
                     failures += 1
                     failed_paths.append(directory)
@@ -2200,14 +2234,57 @@ class WoTApiBrowser(object):
         index_md = os.path.join(WOTDATA_DIR, 'index.md')
         if os.path.isfile(index_md):
             self.add_tree_item(root_id, u'index.md', 'runtime_file', index_md)
+        self.research_graph = None
+        self.research_graph_levels = {}
+        graph_store_path = os.path.join(
+            WOTDATA_DIR, '_index', 'research_graph', 'graph_store.json')
+        if ResearchGraph is not None and os.path.isfile(graph_store_path):
+            try:
+                self.research_graph = ResearchGraph(WOTDATA_DIR)
+                graph_index_path = os.path.join(
+                    WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
+                try:
+                    with open(graph_index_path, 'rb') as graph_stream:
+                        graph_index = json.loads(graph_stream.read().decode('utf-8'))
+                    if not graph_index.get('layers'):
+                        graph_index = self.research_graph.rebuild_layers()
+                except Exception:
+                    graph_index = self.research_graph.rebuild_layers()
+                for layer in graph_index.get('layers', []):
+                    try:
+                        layer_number = int(layer.get('level', -1))
+                        for graph_node in self.research_graph.read_layer(layer):
+                            source_id = to_unicode(graph_node.get('source_id'))
+                            if source_id:
+                                self.research_graph_levels[source_id] = layer_number
+                    except Exception:
+                        continue
+                graph_id = self.add_tree_item(
+                    root_id, u'Observed Research Graph — evidence-backed BFS',
+                    'research_graph_index', graph_index_path)
+                self.tree.insert(graph_id, tk.END, text=u'Expand level by level through observed relationships...')
+                self.tree_items[graph_id]['loaded'] = False
+            except Exception as exc:
+                self.add_tree_item(root_id,
+                    u'[Research graph unavailable: %s]' % to_unicode(exc), 'info')
+        elif ResearchGraph is not None:
+            graph_id = self.add_tree_item(
+                root_id, u'Observed Research Graph — not populated yet',
+                'info',
+                u'Run a REPL Full Scan to build runtime and VFS evidence.')
         taxonomy_index = os.path.join(WOTDATA_DIR, '_index', 'tree.json')
         taxonomy_md = os.path.join(WOTDATA_DIR, '_index', 'tree_overview.md')
-        if os.path.isfile(taxonomy_md):
-            self.add_tree_item(root_id, u'Research taxonomy overview',
-                               'runtime_file', taxonomy_md)
         try:
             with open(taxonomy_index, 'rb') as stream:
                 taxonomy = json.loads(stream.read().decode('utf-8'))
+            taxonomy_root = self.add_tree_item(
+                root_id,
+                u'Topic index — categories only, not runtime relationships',
+                'taxonomy_index', taxonomy_index)
+            self.tree_items[taxonomy_root]['loaded'] = True
+            if os.path.isfile(taxonomy_md):
+                self.add_tree_item(taxonomy_root, u'Research taxonomy overview',
+                                   'runtime_file', taxonomy_md)
             for domain in taxonomy.get('domains', []):
                 if not isinstance(domain, dict):
                     continue
@@ -2226,7 +2303,7 @@ class WoTApiBrowser(object):
                         pass
                 label = u'%s (%d records)' % (
                     to_unicode(domain.get('title')), topic_count)
-                item_id = self.add_tree_item(root_id, label,
+                item_id = self.add_tree_item(taxonomy_root, label,
                     'taxonomy_domain', {
                         'id': domain_id, 'title': domain.get('title'),
                         'topics': domain.get('topics', []),
@@ -2238,19 +2315,213 @@ class WoTApiBrowser(object):
             self.add_tree_item(root_id,
                 u'[Research taxonomy unavailable: %s]' % to_unicode(exc), 'info')
 
+        artifact_root = self.add_tree_item(
+            root_id, u'Artifact storage — files and checkpoints, not relationship hierarchy',
+            'artifact_storage', WOTDATA_DIR)
+        self.tree_items[artifact_root]['loaded'] = True
         system_root = os.path.join(WOTDATA_DIR, '_system')
         if os.path.isdir(system_root):
-            self._add_runtime_category(root_id, u'Scan State and Checkpoints',
+            self._add_runtime_category(artifact_root, u'Scan State and Checkpoints',
                 system_root, u'JSON-only progress, resume state and index-recovery markers.')
         resource_root = os.path.join(WOTDATA_DIR, 'resources')
         if os.path.isdir(resource_root):
-            self._add_runtime_category(root_id, u'Decoded Resource Artifacts',
+            self._add_runtime_category(artifact_root, u'Decoded Resource Artifacts',
                 resource_root, u'Saved JSON decodes, decompiled Python and inspected text copied from verified TEMP resources.')
         static_root = os.path.join(WOTDATA_DIR, 'StaticScripts')
         if os.path.isdir(static_root):
-            self._add_runtime_category(root_id, u'Static Python Script Analysis',
+            self._add_runtime_category(artifact_root, u'Static Python Script Analysis',
                 static_root, u'Canonical static analysis artifacts linked from package and module records.')
         self.tree.item(root_id, open=True)
+
+    def load_research_graph_roots(self, parent_id):
+        """Show source scopes, then expand only relationships observed in evidence."""
+        graph = getattr(self, 'research_graph', None)
+        if graph is None:
+            self.add_tree_item(parent_id, u'Research graph is unavailable.', 'info')
+            return
+        root_ids = (
+            'root:runtime', 'root:vfs', 'root:static',
+            'root:resources', 'root:contracts', 'root:api')
+        for source_id in root_ids:
+            node = graph.nodes.get(graph.node_id(source_id))
+            if not node:
+                continue
+            self._add_research_graph_node(parent_id, node, [], None)
+        reachable = set(root_ids)
+        queue = list(root_ids)
+        cursor = 0
+        while cursor < len(queue):
+            current = queue[cursor]
+            cursor += 1
+            for edge in graph.outgoing_edges(current):
+                target = edge.get('target_id')
+                if target not in reachable:
+                    reachable.add(target)
+                    queue.append(target)
+        orphan_nodes = [
+            node for node in graph.nodes.values()
+            if node.get('source_id') not in reachable and
+               not node.get('source_id', '').startswith('root:')
+        ]
+        if orphan_nodes:
+            orphan_id = self.add_tree_item(
+                parent_id,
+                u'Unlinked / unresolved nodes (%d)' % len(orphan_nodes),
+                'research_graph_orphans',
+                {'nodes': orphan_nodes})
+            self.tree.insert(orphan_id, tk.END, text=u'Expand...')
+            self.tree_items[orphan_id]['loaded'] = False
+
+    def _add_research_graph_node(self, parent_id, node, ancestors, edge):
+        source_id = to_unicode(node.get('source_id'))
+        name = to_unicode(node.get('name') or source_id)
+        kind = to_unicode(node.get('kind') or 'unknown')
+        status = to_unicode(node.get('status') or 'UNKNOWN')
+        layer = self.research_graph_levels.get(source_id, -1)
+        layer_label = (u'Level %d' % layer if layer >= 0
+                       else u'Unlinked level')
+        outgoing_count = len(self.research_graph.outgoing_edges(source_id))
+        label = u'%s [%s | %s | %s]' % (
+            layer_label, name, kind, status)
+        if edge:
+            label = u'%s — %s → %s [%s | %s]' % (
+                to_unicode(edge.get('relation_type')),
+                name, layer_label, kind, status)
+        if outgoing_count:
+            label += u' (%d links)' % outgoing_count
+        data = {'node': node, 'source_id': source_id,
+                'ancestors': list(ancestors), 'edge': edge}
+        item_id = self.add_tree_item(
+            parent_id, label, 'research_graph_node', data)
+        if outgoing_count and source_id not in ancestors:
+            self.tree.insert(item_id, tk.END, text=u'Expand observed relationships...')
+            self.tree_items[item_id]['loaded'] = False
+        return item_id
+
+    def load_research_graph_node(self, parent_id, data):
+        graph = getattr(self, 'research_graph', None)
+        if graph is None:
+            return
+        source_id = to_unicode((data or {}).get('source_id'))
+        ancestors = list((data or {}).get('ancestors') or [])
+        if source_id in ancestors:
+            self.add_tree_item(parent_id, u'[Cycle — see the existing node above]',
+                               'research_graph_cycle', source_id)
+            return
+        next_ancestors = ancestors + [source_id]
+        edges = graph.outgoing_edges(source_id)
+        edges.sort(key=lambda row: (
+            to_unicode(row.get('relation_type')).lower(),
+            to_unicode(row.get('target_id')).lower(),
+            to_unicode(row.get('evidence')).lower()))
+        seen = set()
+        for edge in edges:
+            target_id = to_unicode(edge.get('target_id'))
+            key = (target_id, to_unicode(edge.get('relation_type')))
+            if key in seen:
+                continue
+            seen.add(key)
+            target_node = graph.nodes.get(graph.node_id(target_id))
+            if not target_node:
+                continue
+            if target_id in next_ancestors:
+                cycle_id = self.add_tree_item(
+                    parent_id,
+                    u'%s → %s [cycle]' % (
+                        to_unicode(edge.get('relation_type')),
+                        to_unicode(target_node.get('name'))),
+                    'research_graph_cycle', target_id)
+                continue
+            self._add_research_graph_node(
+                parent_id, target_node, next_ancestors, edge)
+
+    def load_research_graph_orphans(self, parent_id, data):
+        graph = getattr(self, 'research_graph', None)
+        if graph is None:
+            return
+        rows = (data or {}).get('nodes', [])
+        rows = sorted(rows, key=lambda row: (
+            to_unicode(row.get('source')).lower(),
+            to_unicode(row.get('kind')).lower(),
+            to_unicode(row.get('name')).lower()))
+        for node in rows:
+            self._add_research_graph_node(parent_id, node, [], None)
+
+    def show_research_graph_node(self, data):
+        graph = getattr(self, 'research_graph', None)
+        node = (data or {}).get('node') or {}
+        edge = (data or {}).get('edge')
+        source_id = to_unicode(node.get('source_id'))
+        lines = [
+            u'Research graph node', u'=' * 72,
+            u'Name: ' + to_unicode(node.get('name')),
+            u'ID: ' + source_id,
+            u'Kind: ' + to_unicode(node.get('kind')),
+            u'Research layer: ' + to_unicode(
+                self.research_graph_levels.get(source_id, -1)),
+            u'Source: ' + to_unicode(node.get('source')),
+            u'Status: ' + to_unicode(node.get('status')),
+            u'Updated: ' + to_unicode(node.get('updated_utc')),
+            u'', u'Evidence:', to_unicode(node.get('evidence') or u'Not supplied.')
+        ]
+        if edge:
+            lines.extend([
+                u'', u'How this node was reached:',
+                to_unicode(edge.get('source_id')) + u' —' +
+                to_unicode(edge.get('relation_type')) + u'→ ' + source_id,
+                u'Edge source: ' + to_unicode(edge.get('source')),
+                u'Edge status: ' + to_unicode(edge.get('status')),
+                u'Edge evidence: ' + to_unicode(edge.get('evidence'))])
+        attributes = node.get('attributes') or {}
+        if attributes:
+            lines.extend([u'', u'Attributes:',
+                to_unicode(json.dumps(attributes, ensure_ascii=False,
+                                      indent=2, sort_keys=True))])
+        if graph is not None:
+            incoming = graph.incoming_edges(source_id)
+            outgoing = graph.outgoing_edges(source_id)
+            lines.extend([u'', u'Incoming relationships (%d):' % len(incoming)])
+            for row in incoming[:100]:
+                lines.append(u'- %s — %s (%s)' % (
+                    to_unicode(row.get('source_id')),
+                    to_unicode(row.get('relation_type')),
+                    to_unicode(row.get('evidence'))))
+            lines.extend([u'', u'Outgoing relationships (%d):' % len(outgoing)])
+            for row in outgoing[:100]:
+                lines.append(u'- %s — %s (%s)' % (
+                    to_unicode(row.get('relation_type')),
+                    to_unicode(row.get('target_id')),
+                    to_unicode(row.get('evidence'))))
+        self.show_text(u'\n'.join(lines))
+
+    def show_research_graph_index(self):
+        path = os.path.join(
+            WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
+        try:
+            with open(path, 'rb') as stream:
+                index = json.loads(stream.read().decode('utf-8'))
+            lines = [
+                u'Evidence-backed Research Graph', u'=' * 72,
+                u'Nodes: %d' % int(index.get('node_count', 0)),
+                u'Active relationships: %d' % int(index.get('edge_count', 0)),
+                u'Superseded relationships: %d' % int(index.get('superseded_edge_count', 0)),
+                u'Error records: %d' % int(index.get('error_count', 0)),
+                u'Unknown / unresolved nodes: %d' % int(index.get('unknown_count', 0)),
+                u'Unreachable nodes: %d' % int(index.get('unreachable_node_count', 0)),
+                u'Source roots: %d' % int(index.get('root_count', 0)),
+                u'Runtime evidence: %s' % to_unicode(index.get('runtime_ingestion', {})),
+                u'Static evidence: %s' % to_unicode(index.get('static_ingestion', {})),
+                u'', u'Breadth-first layers:']
+            for layer in index.get('layers', []):
+                lines.append(u'- Level %s: %s nodes' % (
+                    to_unicode(layer.get('level')),
+                    to_unicode(layer.get('node_count'))))
+            lines.extend([u'', to_unicode(index.get('policy', '')),
+                u'', u'Only evidence-backed directed relationships create graph edges.'])
+            self.show_text(u'\n'.join(lines))
+        except Exception:
+            self.show_text(u'Research graph index is unavailable: ' +
+                           to_unicode(traceback.format_exc()))
 
     def load_taxonomy_domain(self, parent_id, data):
         """Show permanent topics, including empty topics that remain research targets."""
@@ -2578,6 +2849,16 @@ class WoTApiBrowser(object):
             self.load_runtime_folder(item_id, info.get('data'))
         elif kind == 'runtime_category':
             self.load_runtime_category(item_id, info.get('data'))
+        elif kind == 'research_graph_index':
+            self.load_research_graph_roots(item_id)
+        elif kind == 'research_graph_node':
+            self.load_research_graph_node(item_id, info.get('data') or {})
+        elif kind == 'research_graph_orphans':
+            self.load_research_graph_orphans(item_id, info.get('data') or {})
+        elif kind == 'taxonomy_index':
+            pass
+        elif kind == 'artifact_storage':
+            pass
         elif kind == 'taxonomy_domain':
             self.load_taxonomy_domain(item_id, info.get('data') or {})
         elif kind == 'taxonomy_topic':
@@ -2600,6 +2881,16 @@ class WoTApiBrowser(object):
         data = info.get('data')
         if kind == 'runtime_file':
             self.show_runtime_file(data)
+        elif kind == 'research_graph_index':
+            self.show_research_graph_index()
+        elif kind == 'research_graph_node':
+            self.show_research_graph_node(data)
+        elif kind == 'research_graph_cycle':
+            self.show_text(u'Relationship cycle reference: ' + to_unicode(data))
+        elif kind == 'taxonomy_index':
+            self.show_text(u'Topic index contains predefined navigation categories and record filters. It is not the observed relationship graph.')
+        elif kind == 'artifact_storage':
+            self.show_text(u'Artifact storage shows saved files, checkpoints and reports. Use the Observed Research Graph to navigate evidence-backed relationships.')
         elif kind == 'taxonomy_record':
             self.show_taxonomy_record(data)
         elif kind == 'taxonomy_domain':
@@ -3053,7 +3344,7 @@ class WoTApiBrowser(object):
                         update_research_phase(WOTDATA_DIR, 'resource_details',
                                               phase_status, phase_details)
                         update_research_phase(WOTDATA_DIR, 'cross_references',
-                            'partial', {'note': 'Static imports/calls, runtime relationships and resource provenance are collected in their canonical artifacts; a complete semantic cross-layer graph remains a follow-up phase.'})
+                            'running', {'note': 'Evidence-backed runtime, VFS, static-source, contract and resource graph is finalized after all scan stages.'})
                 except Exception:
                     self.ui_queue.put(('log', u'WARNING: resource phase status could not be updated: %s' % to_unicode(traceback.format_exc()[-500:])))
             if self.stop_event.is_set():
@@ -3094,6 +3385,33 @@ class WoTApiBrowser(object):
                 pass
             self.ui_queue.put(('log', u'Research scan failed: %s' % to_unicode(error_text[-1600:])))
         finally:
+            if scan_status != 'awaiting_repl' and self.wotdata_store is not None:
+                try:
+                    self.wotdata_store.flush_index()
+                    graph_index = self.wotdata_store.finalize_research_graph()
+                    if graph_index:
+                        self.ui_queue.put(('log',
+                            u'Research graph finalized: %d nodes; %d active evidence-backed relationships; %d BFS layers; static sources=%d; static symbols=%d; static links=%d.' % (
+                                int(graph_index.get('node_count', 0)),
+                                int(graph_index.get('edge_count', 0)),
+                                len(graph_index.get('layers', [])),
+                                int(graph_index.get('static_ingestion', {}).get('sources', 0)),
+                                int(graph_index.get('static_ingestion', {}).get('symbols', 0)),
+                                int(graph_index.get('static_ingestion', {}).get('relationships', 0)))))
+                    if update_research_phase is not None and scan_status != 'failed':
+                        graph_status = ('partial' if scan_status == 'paused' else
+                            'complete_with_errors' if scan_status == 'complete_with_errors'
+                            else 'complete')
+                        update_research_phase(WOTDATA_DIR, 'cross_references',
+                            graph_status, {
+                                'nodes': int(graph_index.get('node_count', 0)) if graph_index else 0,
+                                'active_relationships': int(graph_index.get('edge_count', 0)) if graph_index else 0,
+                                'layers': len(graph_index.get('layers', [])) if graph_index else 0,
+                                'static_ingestion': graph_index.get('static_ingestion', {}) if graph_index else {}})
+                except Exception:
+                    self.ui_queue.put(('log',
+                        u'WARNING: final research graph build failed: %s' %
+                        to_unicode(traceback.format_exc()[-900:])))
             try:
                 RuntimeCheckpointStore(WOTDATA_DIR).flush(scan_status, {'last_scan_status': scan_status})
             except Exception:

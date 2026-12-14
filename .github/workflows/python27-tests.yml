@@ -27,6 +27,8 @@ jobs:
         run: python -m py_compile include/knowledge_taxonomy.py
       - name: Compile research guidance
         run: python -m py_compile include/research_guidance.py
+      - name: Compile evidence research graph
+        run: python -m py_compile include/research_graph.py
       - name: Compile signature probe worker
         run: python -m py_compile include/signature_probe_worker.py
       - name: Compile knowledge store
@@ -61,8 +63,8 @@ jobs:
         run: cd include && python test_resource_copy_worker.py
       - name: Test model viewer worker
         run: cd include && python test_model_viewer_worker.py
-      - name: Test resource pipeline
-        run: cd include && python test_resource_pipeline.py
+      - name: Test evidence research graph
+        run: cd include && python test_research_graph.py
       - name: Test entity definitions
         run: cd include && python test_entity_def_worker.py
       - name: Test static script worker
@@ -75,7 +77,9 @@ jobs:
         run: cd include && python test_knowledge_reset_worker.py
       - name: Test ordered research plan
         run: cd include && python test_research_plan.py
-      - name: Test Python bytecode decompiler
-        run: cd include && python test_pyc_decompiler_worker.py
+      # Bytecode decompilation is exercised by test_static_script_worker.py;
+      # this repository has no standalone test_pyc_decompiler_worker.py.
       - name: Test knowledge store
         run: cd include && python test_wotdata_store.py
+      - name: Test resource pipeline
+        run: cd include && python test_resource_pipeline.py
