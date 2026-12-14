@@ -2300,17 +2300,21 @@ class WoTApiBrowser(object):
             self.add_tree_item(root_id,
                 u'[Research taxonomy unavailable: %s]' % to_unicode(exc), 'info')
 
+        artifact_root = self.add_tree_item(
+            root_id, u'Artifact storage — files and checkpoints, not relationship hierarchy',
+            'artifact_storage', WOTDATA_DIR)
+        self.tree_items[artifact_root]['loaded'] = True
         system_root = os.path.join(WOTDATA_DIR, '_system')
         if os.path.isdir(system_root):
-            self._add_runtime_category(root_id, u'Scan State and Checkpoints',
+            self._add_runtime_category(artifact_root, u'Scan State and Checkpoints',
                 system_root, u'JSON-only progress, resume state and index-recovery markers.')
         resource_root = os.path.join(WOTDATA_DIR, 'resources')
         if os.path.isdir(resource_root):
-            self._add_runtime_category(root_id, u'Decoded Resource Artifacts',
+            self._add_runtime_category(artifact_root, u'Decoded Resource Artifacts',
                 resource_root, u'Saved JSON decodes, decompiled Python and inspected text copied from verified TEMP resources.')
         static_root = os.path.join(WOTDATA_DIR, 'StaticScripts')
         if os.path.isdir(static_root):
-            self._add_runtime_category(root_id, u'Static Python Script Analysis',
+            self._add_runtime_category(artifact_root, u'Static Python Script Analysis',
                 static_root, u'Canonical static analysis artifacts linked from package and module records.')
         self.tree.item(root_id, open=True)
 
@@ -2832,6 +2836,8 @@ class WoTApiBrowser(object):
             self.load_research_graph_orphans(item_id, info.get('data') or {})
         elif kind == 'taxonomy_index':
             pass
+        elif kind == 'artifact_storage':
+            pass
         elif kind == 'taxonomy_domain':
             self.load_taxonomy_domain(item_id, info.get('data') or {})
         elif kind == 'taxonomy_topic':
@@ -2862,6 +2868,8 @@ class WoTApiBrowser(object):
             self.show_text(u'Relationship cycle reference: ' + to_unicode(data))
         elif kind == 'taxonomy_index':
             self.show_text(u'Topic index contains predefined navigation categories and record filters. It is not the observed relationship graph.')
+        elif kind == 'artifact_storage':
+            self.show_text(u'Artifact storage shows saved files, checkpoints and reports. Use the Observed Research Graph to navigate evidence-backed relationships.')
         elif kind == 'taxonomy_record':
             self.show_taxonomy_record(data)
         elif kind == 'taxonomy_domain':
