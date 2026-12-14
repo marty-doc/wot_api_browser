@@ -101,11 +101,154 @@ class WotDataStore(object):
             self.research_graph_error = _u(exc)
             self._graph_dirty = False
 
+    def _ingest_static_research_graph(self):
+        """Join parsed project-local Python records into the same evidence graph."""
+        graph = self.research_graph
+        static_root = os.path.join(self.root, 'StaticScripts')
+        state_path = os.path.join(static_root, 'scan_state.json')
+        files_root = os.path.join(static_root, 'files')
+        if not os.path.isfile(state_path) or not os.path.isdir(files_root):
+            return {'sources': 0, 'symbols': 0, 'relationships': 0}
+        try:
+            state = self._read(state_path, {})
+        except Exception:
+            return {'sources': 0, 'symbols': 0, 'relationships': 0}
+        entries = state.get('files', {})
+        if not isinstance(entries, dict):
+            return {'sources': 0, 'symbols': 0, 'relationships': 0}
+        records = []
+        module_lookup = {}
+        if state.get('complete'):
+            graph.supersede_outgoing('root:static', ['CONTAINS'])
+        for key in sorted(entries):
+            item = entries.get(key)
+            if not isinstance(item, dict):
+                continue
+            record_id = _u(item.get('record_id')).strip()
+            source_path = _u(item.get('source_path') or key).replace('\\\\', '/').strip('/')
+            if not record_id or not source_path or is_excluded_vfs_path(source_path):
+                continue
+            record_path = os.path.join(files_root, record_id + '.json')
+            if not os.path.isfile(record_path):
+                continue
+            try:
+                record = self._read(record_path, {})
+            except Exception:
+                continue
+            module_name = _u(record.get('module_name') or
+                os.path.splitext(os.path.basename(source_path))[0]).strip()
+            status = _u(record.get('status') or item.get('status') or 'UNKNOWN')
+            source_id = 'static.source:' + source_path
+            graph.supersede_outgoing(source_id)
+            graph.supersede_outgoing_prefix('static.symbol:' + source_path + '::')
+            graph.add_node(
+                source_id, source_path, 'static_python_source', 'static',
+                status,
+                {'module_name': module_name,
+                 'source_type': _u(record.get('source_type') or item.get('source_type')),
+                 'package_path': _u(record.get('package_path') or item.get('package_path')),
+                 'sha1': _u(record.get('sha1') or item.get('sha1')),
+                 'record_id': record_id},
+                'Project-local res Python source was parsed or explicitly recorded by the static scanner.')
+            graph.add_edge(
+                'root:static', source_id, 'CONTAINS',
+                'StaticScripts scan_state references this source record: ' + source_path,
+                source='static_AST', status='OBSERVED_STATIC')
+            records.append((record_id, source_path, module_name, record))
+            module_key = module_name.lower()
+            if module_key and module_key not in module_lookup:
+                module_lookup[module_key] = source_id
+        symbol_lookup = {}
+        symbol_count = 0
+        for record_id, source_path, module_name, record in records:
+            source_id = 'static.source:' + source_path
+            for symbol in record.get('symbols', []) or []:
+                if not isinstance(symbol, dict):
+                    continue
+                qname = _u(symbol.get('qualified_name') or symbol.get('name')).strip()
+                if not qname:
+                    continue
+                symbol_id = 'static.symbol:' + source_path + '::' + qname
+                graph.add_node(
+                    symbol_id, qname, _u(symbol.get('kind') or 'unknown'),
+                    'static', _u(symbol.get('verification_status') or
+                                 record.get('status') or 'SOURCE_PARSED'),
+                    {'source_path': source_path,
+                     'line': int(symbol.get('line', 0) or 0),
+                     'arguments': symbol.get('arguments', []),
+                     'defaults': symbol.get('defaults', []),
+                     'bases': symbol.get('bases', []),
+                     'docstring': _u(symbol.get('docstring'))[:3000]},
+                    'Symbol declaration extracted from parsed project-local Python source.')
+                graph.add_edge(
+                    source_id, symbol_id, 'DECLARES',
+                    'AST declaration at %s:%s.' % (
+                        source_path, int(symbol.get('line', 0) or 0)),
+                    source='static_AST', status='OBSERVED_STATIC')
+                for lookup_key in (qname.lower(),
+                                   (module_name + '.' + qname).lower()):
+                    symbol_lookup.setdefault(lookup_key, symbol_id)
+                symbol_count += 1
+        relationship_count = 0
+        for record_id, source_path, module_name, record in records:
+            source_id = 'static.source:' + source_path
+            relation_rows = list(record.get('relationships', []) or [])
+            relation_rows.extend(record.get('calls', []) or [])
+            for relation in relation_rows:
+                if not isinstance(relation, dict):
+                    continue
+                relation_type = _u(relation.get('relation_type')).upper().strip()
+                if relation_type not in ('IMPORTS', 'INHERITS', 'CALLS'):
+                    continue
+                source_name = _u(relation.get('source_name') or module_name).strip()
+                target_name = _u(relation.get('target_name')).strip()
+                if not target_name:
+                    continue
+                if source_name.lower() in (module_name.lower(),
+                        os.path.splitext(os.path.basename(source_path))[0].lower()):
+                    relation_source_id = source_id
+                else:
+                    relation_source_id = (
+                        symbol_lookup.get((module_name + '.' + source_name).lower()) or
+                        symbol_lookup.get(source_name.lower()) or source_id)
+                if relation_type == 'IMPORTS':
+                    normalized_target = target_name.lstrip('.').lower()
+                    target_id = module_lookup.get(normalized_target)
+                    if target_id is None:
+                        target_id = 'static.reference:module:' + target_name
+                        graph.add_node(
+                            target_id, target_name, 'module_reference',
+                            'static', 'REFERENCED_NOT_VERIFIED',
+                            {'reference_kind': 'import'},
+                            'Import expression found in source; target source was not matched in the current project inventory.')
+                else:
+                    target_id = (symbol_lookup.get(target_name.lower()) or
+                        symbol_lookup.get((module_name + '.' + target_name).lower()))
+                    if target_id is None:
+                        target_id = 'static.reference:symbol:' + target_name
+                        graph.add_node(
+                            target_id, target_name, 'symbol_reference',
+                            'static', 'REFERENCED_NOT_VERIFIED',
+                            {'reference_kind': relation_type.lower()},
+                            'Static relationship target was named in source but not independently resolved.')
+                line_number = int(relation.get('line_number', 0) or 0)
+                evidence = _u(relation.get('evidence') or
+                              'Static AST relationship.') + ' (%s:%d)' % (
+                                  source_path, line_number)
+                graph.add_edge(
+                    relation_source_id, target_id, relation_type, evidence,
+                    source='static_AST', status='OBSERVED_STATIC')
+                relationship_count += 1
+        return {'sources': len(records), 'symbols': symbol_count,
+                'relationships': relationship_count}
+
     def finalize_research_graph(self):
-        """Write a fresh breadth-first layer index after a scan/checkpoint."""
+        """Join static/runtime/VFS evidence and write fresh breadth-first layers."""
         if self.research_graph is None:
             return None
+        static_counts = self._ingest_static_research_graph()
         result = self.research_graph.rebuild_layers()
+        result['static_ingestion'] = static_counts
         self._graph_dirty = False
         return result
 
