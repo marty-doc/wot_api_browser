@@ -1,0 +1,306 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+"""Evidence-backed relationship graph and breadth-first research layers (Python 2.7)."""
+import datetime
+import hashlib
+import json
+import os
+import threading
+
+MAX_FILE_BYTES = 99 * 1024 * 1024
+SHARD_BYTES = 16 * 1024 * 1024
+RELATION_TYPES = set((
+    'CONTAINS', 'IMPORTS', 'INHERITS', 'REFERENCES', 'EXPOSES',
+    'CREATES', 'CALLS', 'SUBSCRIBES', 'LOADS', 'IMPLEMENTS',
+    'DECLARES', 'USES', 'RETURNS', 'HAS_PROPERTY'
+))
+
+
+def _u(value):
+    try:
+        typ = unicode
+    except NameError:
+        typ = str
+    if value is None:
+        return u''
+    if isinstance(value, typ):
+        return value
+    if isinstance(value, bytes):
+        return value.decode('utf-8', 'replace')
+    try:
+        return typ(value)
+    except Exception:
+        return typ(repr(value))
+
+
+def _hash(value):
+    return hashlib.sha1(_u(value).encode('utf-8', 'replace')).hexdigest()
+
+
+def _now():
+    return datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+class ResearchGraph(object):
+    """Append-only evidence graph; layers are rebuilt from observed directed edges."""
+
+    def __init__(self, wotdata_root):
+        self.root = os.path.join(os.path.abspath(wotdata_root), '_index', 'research_graph')
+        self.layer_root = os.path.join(self.root, 'layers')
+        if not os.path.isdir(self.layer_root):
+            os.makedirs(self.layer_root)
+        self.lock = threading.RLock()
+        self.nodes = {}
+        self.edges = {}
+        self.node_shards = []
+        self.edge_shards = []
+        self._load()
+        self._ensure_roots()
+
+    def node_id(self, source_id):
+        return 'node:' + _hash(source_id)
+
+    def edge_id(self, source_id, relation, target_id, evidence):
+        return 'edge:' + _hash('|'.join((_u(source_id), _u(relation),
+                                         _u(target_id), _u(evidence))))
+
+    def _read_meta(self):
+        path = os.path.join(self.root, 'graph_store.json')
+        try:
+            with open(path, 'rb') as stream:
+                return json.loads(stream.read().decode('utf-8'))
+        except Exception:
+            return {}
+
+    def _write_json(self, path, value):
+        payload = json.dumps(value, ensure_ascii=True, sort_keys=True,
+                             indent=2).encode('utf-8')
+        if len(payload) > MAX_FILE_BYTES:
+            raise ValueError('Research graph index exceeds 99 MiB')
+        temp = path + '.tmp'
+        with open(temp, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            try:
+                os.fsync(stream.fileno())
+            except Exception:
+                pass
+        if os.path.exists(path):
+            os.remove(path)
+        os.rename(temp, path)
+
+    def _load_rows(self, names, target):
+        for name in names:
+            if os.path.basename(_u(name)) != _u(name):
+                continue
+            path = os.path.join(self.root, _u(name))
+            if not os.path.isfile(path):
+                continue
+            with open(path, 'rb') as stream:
+                for line in stream:
+                    try:
+                        row = json.loads(line.decode('utf-8'))
+                    except Exception:
+                        continue
+                    if isinstance(row, dict) and row.get('id'):
+                        target[_u(row['id'])] = row
+
+    def _load(self):
+        if not os.path.isdir(self.root):
+            os.makedirs(self.root)
+        meta = self._read_meta()
+        self.node_shards = list(meta.get('node_shards', []))
+        self.edge_shards = list(meta.get('edge_shards', []))
+        self._load_rows(self.node_shards, self.nodes)
+        self._load_rows(self.edge_shards, self.edges)
+
+    def _append(self, kind, row):
+        shards = self.node_shards if kind == 'nodes' else self.edge_shards
+        prefix = 'nodes' if kind == 'nodes' else 'edges'
+        name = shards[-1] if shards else prefix + '.0001.jsonl'
+        path = os.path.join(self.root, name)
+        size = os.path.getsize(path) if os.path.isfile(path) else 0
+        payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
+                             separators=(',', ':')).encode('utf-8') + b'\n'
+        if len(payload) > MAX_FILE_BYTES:
+            raise ValueError('Research graph row exceeds 99 MiB')
+        if size and size + len(payload) > SHARD_BYTES:
+            name = '%s.%04d.jsonl' % (prefix, len(shards) + 1)
+            path = os.path.join(self.root, name)
+            size = 0
+        if name not in shards:
+            shards.append(name)
+        with open(path, 'ab') as stream:
+            stream.write(payload)
+            stream.flush()
+        self._write_json(os.path.join(self.root, 'graph_store.json'), {
+            'schema_version': 1, 'node_shards': self.node_shards,
+            'edge_shards': self.edge_shards, 'updated_utc': _now()})
+
+    def add_node(self, source_id, name, kind, source, status='DISCOVERED',
+                 attributes=None, evidence=''):
+        source_id = _u(source_id).strip()
+        if not source_id:
+            return None
+        node_id = self.node_id(source_id)
+        row = {'id': node_id, 'source_id': source_id,
+               'name': _u(name or source_id), 'kind': _u(kind or 'unknown'),
+               'source': _u(source or 'unknown'), 'status': _u(status),
+               'attributes': dict(attributes or {}),
+               'evidence': _u(evidence), 'updated_utc': _now()}
+        with self.lock:
+            old = self.nodes.get(node_id)
+            if old:
+                # Preserve the strongest observed status and merge metadata.
+                merged = dict(old)
+                merged.update(row)
+                if old.get('status') in ('INSPECTED', 'VERIFIED') and status not in ('INSPECTED', 'VERIFIED'):
+                    merged['status'] = old.get('status')
+                merged['attributes'] = dict(old.get('attributes') or {}, **(attributes or {}))
+                row = merged
+                if old.get('name') == row.get('name') and old.get('kind') == row.get('kind') and old.get('source') == row.get('source') and old.get('status') == row.get('status') and old.get('attributes') == row.get('attributes') and old.get('evidence') == row.get('evidence'):
+                    return node_id
+            self.nodes[node_id] = row
+            self._append('nodes', row)
+        return node_id
+
+    def add_edge(self, source_id, target_id, relation_type, evidence,
+                 source_kind='unknown', target_kind='unknown',
+                 source='unknown', status='OBSERVED'):
+        source_id = _u(source_id).strip()
+        target_id = _u(target_id).strip()
+        relation = _u(relation_type).upper().strip()
+        evidence = _u(evidence).strip()
+        if not source_id or not target_id or relation not in RELATION_TYPES or not evidence:
+            return None
+        edge_id = self.edge_id(source_id, relation, target_id, evidence)
+        row = {'id': edge_id, 'source_id': source_id, 'target_id': target_id,
+               'relation_type': relation, 'evidence': evidence,
+               'source': _u(source), 'status': _u(status),
+               'updated_utc': _now()}
+        with self.lock:
+            if edge_id in self.edges:
+                return edge_id
+            self.edges[edge_id] = row
+            self._append('edges', row)
+            if self.node_id(source_id) not in self.nodes:
+                self.add_node(source_id, source_id, source_kind, source,
+                              'DISCOVERED', evidence='edge source reference')
+            if self.node_id(target_id) not in self.nodes:
+                self.add_node(target_id, target_id, target_kind, source,
+                              'REFERENCED_NOT_VERIFIED',
+                              evidence='Referenced by observed relationship; existence not independently verified')
+        return edge_id
+
+    def _ensure_roots(self):
+        roots = (
+            ('root:runtime', 'Live Runtime', 'research_root', 'runtime'),
+            ('root:vfs', 'Virtual File System', 'research_root', 'vfs'),
+            ('root:static', 'Static Project res', 'research_root', 'static'),
+            ('root:resources', 'Resource Pipeline', 'research_root', 'resources'),
+            ('root:contracts', 'Network Contracts', 'research_root', 'contracts'),
+            ('root:api', 'API Reference', 'research_root', 'api'))
+        for source_id, name, kind, source in roots:
+            self.add_node(source_id, name, kind, source, 'VERIFIED',
+                          evidence='Application research-source root')
+        self.add_edge('root:runtime', 'root:api', 'REFERENCES',
+                      'Runtime API records are indexed in the API reference.',
+                      source='research_index')
+        self.add_edge('root:static', 'root:api', 'REFERENCES',
+                      'Static API records are indexed in the API reference.',
+                      source='research_index')
+
+    def rebuild_layers(self):
+        """Recompute shortest directed BFS layers; never invent links between siblings."""
+        with self.lock:
+            adjacency = {}
+            incoming = {}
+            for edge in self.edges.values():
+                adjacency.setdefault(edge['source_id'], []).append(edge)
+                incoming.setdefault(edge['target_id'], []).append(edge)
+            roots = sorted(source_id for source_id in (
+                'root:runtime', 'root:vfs', 'root:static',
+                'root:resources', 'root:contracts', 'root:api')
+                if self.node_id(source_id) in self.nodes)
+            levels = {}
+            queue = []
+            for source_id in roots:
+                levels[source_id] = 0
+                queue.append(source_id)
+            cursor = 0
+            while cursor < len(queue):
+                current = queue[cursor]
+                cursor += 1
+                for edge in adjacency.get(current, []):
+                    target = edge['target_id']
+                    if target not in levels:
+                        levels[target] = levels[current] + 1
+                        queue.append(target)
+            by_level = {}
+            for source_id, node in self.nodes.items():
+                canonical = node.get('source_id')
+                level = levels.get(canonical)
+                if level is None:
+                    level = -1
+                row = dict(node)
+                row['level'] = level
+                row['incoming_count'] = len(incoming.get(canonical, []))
+                row['outgoing_count'] = len(adjacency.get(canonical, []))
+                row['incoming'] = [{
+                    'source_id': edge['source_id'],
+                    'relation_type': edge['relation_type'],
+                    'evidence': edge['evidence'],
+                    'status': edge['status']} for edge in incoming.get(canonical, [])[:12]]
+                row['outgoing'] = [{
+                    'target_id': edge['target_id'],
+                    'relation_type': edge['relation_type'],
+                    'evidence': edge['evidence'],
+                    'status': edge['status']} for edge in adjacency.get(canonical, [])[:12]]
+                by_level.setdefault(level, []).append(row)
+            if not os.path.isdir(self.layer_root):
+                os.makedirs(self.layer_root)
+            old_names = [name for name in os.listdir(self.layer_root)
+                         if name.startswith('level_') and name.endswith('.jsonl')]
+            for name in old_names:
+                try:
+                    os.remove(os.path.join(self.layer_root, name))
+                except Exception:
+                    pass
+            layer_meta = []
+            for level in sorted(by_level.keys()):
+                rows = sorted(by_level[level], key=lambda item: (
+                    _u(item.get('kind')).lower(), _u(item.get('name')).lower(),
+                    _u(item.get('source_id')).lower()))
+                filename = 'level_%s.jsonl' % ('unreachable' if level < 0 else '%04d' % level)
+                path = os.path.join(self.layer_root, filename)
+                with open(path, 'wb') as stream:
+                    for row in rows:
+                        payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
+                                             separators=(',', ':')).encode('utf-8') + b'\n'
+                        stream.write(payload)
+                layer_meta.append({'level': level, 'file': filename,
+                                   'node_count': len(rows)})
+            index = {'schema_version': 1, 'updated_utc': _now(),
+                     'node_count': len(self.nodes), 'edge_count': len(self.edges),
+                     'root_count': len(roots), 'layers': layer_meta,
+                     'relation_types': sorted(set(
+                         edge.get('relation_type') for edge in self.edges.values())),
+                     'policy': 'Directed breadth-first layers from explicit source roots. Unreachable nodes remain level -1; no inferred edges.'}
+            self._write_json(os.path.join(self.root, 'graph_index.json'), index)
+            return index
+
+    def read_layer(self, filename):
+        if os.path.basename(_u(filename)) != _u(filename):
+            raise ValueError('Invalid graph layer filename')
+        path = os.path.join(self.layer_root, _u(filename))
+        rows = []
+        if os.path.isfile(path):
+            with open(path, 'rb') as stream:
+                for line in stream:
+                    try:
+                        row = json.loads(line.decode('utf-8'))
+                        if isinstance(row, dict):
+                            rows.append(row)
+                    except Exception:
+                        continue
+        return rows
