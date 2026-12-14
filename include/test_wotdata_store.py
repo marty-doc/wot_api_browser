@@ -220,8 +220,8 @@ def run():
                    for row in index.get('sources', []))
         assert os.path.isfile(os.path.join(root, 'ResMgr', 'ResMgr.md'))
         repaired_md = open(md_path, 'rb').read()
-        assert b'\\\\n' not in repaired_md
-        assert b'\\n## Runtime symbols\\n' in repaired_md
+        assert b'\\n' not in repaired_md
+        assert b'\n## Runtime symbols\n' in repaired_md
 
         with open(index_path, 'wb') as stream:
             stream.write('{broken-json')
