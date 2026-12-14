@@ -63,14 +63,14 @@ jobs:
         run: cd include && python test_resource_copy_worker.py
       - name: Test model viewer worker
         run: cd include && python test_model_viewer_worker.py
+      - name: Test evidence research graph
+        run: cd include && python test_research_graph.py
       - name: Test resource pipeline
         run: cd include && python test_resource_pipeline.py
       - name: Test entity definitions
         run: cd include && python test_entity_def_worker.py
       - name: Test static script worker
         run: cd include && python test_static_script_worker.py
-      - name: Test evidence research graph
-        run: cd include && python test_research_graph.py
       - name: Test signature probes
         run: cd include && python test_signature_probe_worker.py
       - name: Test knowledge taxonomy
