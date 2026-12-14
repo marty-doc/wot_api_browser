@@ -52,6 +52,7 @@ class ResearchProgressTests(unittest.TestCase):
     def test_layer_ledger_tracks_frontier_and_live_status(self):
         queue = QueueStub()
         progress = ResearchProgress(self.root, queue)
+        self.assertIsNotNone(progress.layers)
         progress.update('runtime.module:A', 'A', 'module',
                         'runtime.modules', 'INSPECTED', 1)
         progress.update('runtime.module:B', 'B', 'module',

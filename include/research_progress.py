@@ -7,9 +7,12 @@ import os
 import threading
 
 try:
-    from research_layers import ResearchLayerLedger
+    from .research_layers import ResearchLayerLedger
 except Exception:
-    ResearchLayerLedger = None
+    try:
+        from research_layers import ResearchLayerLedger
+    except Exception:
+        ResearchLayerLedger = None
 
 
 class ResearchProgress(object):
