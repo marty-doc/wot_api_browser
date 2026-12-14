@@ -374,25 +374,32 @@ class StaticScriptScanner(threading.Thread):
             return
         mode = 'Full Scan' if self.full_scan else 'Scan / resume'
         self.emit(u'STATIC: %s started; source=%s' % (mode, to_unicode(self.res_root)))
+        def _static_node(status, relative, source_type, package_path,
+                         index, total, details):
+            if self.research_progress is None or not relative:
+                return
+            relative = _text(relative).replace('\\', '/')
+            parts = [part for part in relative.split('/') if part and part != '.']
+            parent_key = 'static.sources'
+            accumulated = []
+            for part in parts[:-1]:
+                accumulated.append(part)
+                folder_path = '/'.join(accumulated)
+                folder_id = 'static.dir:' + folder_path
+                self.research_progress.update(folder_id, part,
+                    'static_directory', parent_key, 'DISCOVERED',
+                    len(accumulated), {'path': folder_path})
+                parent_key = folder_id
+            self.research_progress.update('static.source:' + relative,
+                parts[-1] if parts else relative, 'static_source',
+                parent_key, status, len(parts),
+                dict({'path': relative, 'source_type': source_type,
+                      'package_path': package_path, 'index': index,
+                      'total': total}, **(details or {})))
+
         def _static_progress(done, total, current, analyzed, skipped, errors):
-            if self.research_progress is not None and current:
-                relative = _text(current).replace('\\', '/')
-                parts = [part for part in relative.split('/') if part and part != '.']
-                parent_key = 'static.sources'
-                accumulated = []
-                for part in parts[:-1]:
-                    accumulated.append(part)
-                    folder_path = '/'.join(accumulated)
-                    folder_id = 'static.dir:' + folder_path
-                    self.research_progress.update(folder_id, part,
-                        'static_directory', parent_key, 'DISCOVERED',
-                        len(accumulated), {'path': folder_path})
-                    parent_key = folder_id
-                self.research_progress.update('static.source:' + relative,
-                    parts[-1] if parts else relative, 'static_source',
-                    parent_key, 'INSPECTED', len(parts),
-                    {'path': relative, 'completed': done, 'total': total,
-                     'analyzed': analyzed, 'skipped': skipped, 'errors': errors})
+            _static_node('INSPECTED', current, 'unknown', '', done, total,
+                {'analyzed': analyzed, 'skipped': skipped, 'errors': errors})
             if done == 1 or done % 100 == 0 or done == total:
                 self.ui_queue.put(('scan_status',
                     u'STATIC: project res analysis',
@@ -405,7 +412,8 @@ class StaticScriptScanner(threading.Thread):
                 progress_callback=_static_progress,
                 stop_event=self.stop_event,
                 full_scan=self.full_scan,
-                temp_root=TEMP_DIR)
+                temp_root=TEMP_DIR,
+                node_callback=_static_node)
             counts = self.manifest.get('counts', {})
             total = int(counts.get('candidates', 0))
             finished = (int(counts.get('analyzed_this_run', 0)) +
