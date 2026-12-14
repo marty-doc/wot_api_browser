@@ -376,7 +376,7 @@ class StaticScriptScanner(threading.Thread):
         self.emit(u'STATIC: %s started; source=%s' % (mode, to_unicode(self.res_root)))
         def _static_progress(done, total, current, analyzed, skipped, errors):
             if self.research_progress is not None and current:
-                relative = _text(current).replace('\\\\', '/')
+                relative = _text(current).replace('\\', '/')
                 parts = [part for part in relative.split('/') if part and part != '.']
                 parent_key = 'static.sources'
                 accumulated = []
@@ -3340,11 +3340,6 @@ class WoTApiBrowser(object):
                 u'Phase 4: analyze project-local res/scripts first, then remaining Python source and package members.',
                 0, 0, u'', 0.0, 1, 0))
 
-            if research_progress is not None:
-                research_progress.update('phase:python_source',
-                    'Python client implementation', 'research_phase',
-                    'research.phases', 'INSPECTING', 0,
-                    {'source_root': 'res/scripts'})
             if research_progress is not None:
                 research_progress.update('phase:python_source',
                     'Python client implementation', 'research_phase',
