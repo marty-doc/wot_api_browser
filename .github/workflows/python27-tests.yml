@@ -65,6 +65,8 @@ jobs:
         run: cd include && python test_model_viewer_worker.py
       - name: Test evidence research graph
         run: cd include && python test_research_graph.py
+      - name: Test live research progress
+        run: cd include && python test_research_progress.py
       - name: Test entity definitions
         run: cd include && python test_entity_def_worker.py
       - name: Test static script worker

@@ -33,6 +33,10 @@ try:
 except Exception:
     initialize_research_plan = None
     update_research_phase = None
+try:
+    from include.research_progress import ResearchProgress
+except Exception:
+    ResearchProgress = None
 
 try:
     from include.research_guidance import write_research_guidance
@@ -239,7 +243,7 @@ CONNECT_TIMEOUT = 5.0
 REPL_TIMEOUT = 300.0
 REPL_PAUSE_SECONDS = 0.0
 MAX_REPL_MODULES = 0  # 0 means unlimited
-MAX_REPL_BATCH = 8
+MAX_REPL_BATCH = 1  # Inspect one runtime module completely before moving to the next.
 MAX_REPL_VFS_REQUEST_BATCH = 1
 MAX_REPL_OBJECTS_PER_MODULE = 0  # 0 means unlimited
 MAX_REPL_VFS_DIRECTORIES = 0  # 0 means unlimited per run
@@ -344,13 +348,14 @@ class Settings(object):
 class StaticScriptScanner(threading.Thread):
     """Ordered Python source phase: analyze project-local res/scripts after runtime/VFS discovery."""
 
-    def __init__(self, res_root, stop_event, ui_queue, full_scan=False):
+    def __init__(self, res_root, stop_event, ui_queue, full_scan=False, research_progress=None):
         threading.Thread.__init__(self)
         self.daemon = True
         self.res_root = _text(res_root)
         self.stop_event = stop_event
         self.ui_queue = ui_queue
         self.full_scan = bool(full_scan)
+        self.research_progress = research_progress
         self.manifest = None
         self.error = ''
 
@@ -369,7 +374,32 @@ class StaticScriptScanner(threading.Thread):
             return
         mode = 'Full Scan' if self.full_scan else 'Scan / resume'
         self.emit(u'STATIC: %s started; source=%s' % (mode, to_unicode(self.res_root)))
+        def _static_node(status, relative, source_type, package_path,
+                         index, total, details):
+            if self.research_progress is None or not relative:
+                return
+            relative = _text(relative).replace('\\', '/')
+            parts = [part for part in relative.split('/') if part and part != '.']
+            parent_key = 'static.sources'
+            accumulated = []
+            for part in parts[:-1]:
+                accumulated.append(part)
+                folder_path = '/'.join(accumulated)
+                folder_id = 'static.dir:' + folder_path
+                self.research_progress.update(folder_id, part,
+                    'static_directory', parent_key, 'DISCOVERED',
+                    len(accumulated), {'path': folder_path})
+                parent_key = folder_id
+            self.research_progress.update('static.source:' + relative,
+                parts[-1] if parts else relative, 'static_source',
+                parent_key, status, len(parts),
+                dict({'path': relative, 'source_type': source_type,
+                      'package_path': package_path, 'index': index,
+                      'total': total}, **(details or {})))
+
         def _static_progress(done, total, current, analyzed, skipped, errors):
+            _static_node('INSPECTED', current, 'unknown', '', done, total,
+                {'analyzed': analyzed, 'skipped': skipped, 'errors': errors})
             if done == 1 or done % 100 == 0 or done == total:
                 self.ui_queue.put(('scan_status',
                     u'STATIC: project res analysis',
@@ -382,7 +412,8 @@ class StaticScriptScanner(threading.Thread):
                 progress_callback=_static_progress,
                 stop_event=self.stop_event,
                 full_scan=self.full_scan,
-                temp_root=TEMP_DIR)
+                temp_root=TEMP_DIR,
+                node_callback=_static_node)
             counts = self.manifest.get('counts', {})
             total = int(counts.get('candidates', 0))
             finished = (int(counts.get('analyzed_this_run', 0)) +
@@ -486,7 +517,7 @@ class LiveScanner(threading.Thread):
      'username',
      'email')
 
-    def __init__(self, error_reporter, client, stop_event, ui_queue, full_scan = False, wotdata_store = None, client_root = u''):
+    def __init__(self, error_reporter, client, stop_event, ui_queue, full_scan = False, wotdata_store = None, client_root = u'', research_progress = None):
         threading.Thread.__init__(self)
         self.daemon = True
         self.error_reporter = error_reporter
@@ -508,6 +539,15 @@ class LiveScanner(threading.Thread):
         self.client_disconnected = False
         self.vfs_inspected_sections = set()
         self.runtime_inspected_modules = {}
+        self.research_progress = research_progress
+
+    def _progress_node(self, node_id, name, kind, parent_id, status, level=0, details=None):
+        if self.research_progress is not None:
+            try:
+                self.research_progress.update(node_id, name, kind, parent_id,
+                                              status, level, details)
+            except Exception:
+                self.emit(u'WARNING: live progress update failed for %s.' % to_unicode(node_id))
 
     def _checkpoint_path(self, name):
         directory = os.path.join(self.checkpoint_root, 'checkpoints')
@@ -1021,6 +1061,11 @@ print(json.dumps(_environment))
                 entries = result.get('entries', [])
                 sections = result.get('sections', [])
                 error = result.get('error', '')
+                self._progress_node('vfs.path:' + directory,
+                    directory or u'VFS root', 'vfs_directory',
+                    ('vfs.directories' if not directory else
+                     'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
+                    'INSPECTING', directory.count('/') + 1 if directory else 1)
                 for item in entries:
                     if item.get('kind') == 'directory':
                         child = _text(item.get('path', '')).strip('/')
@@ -1028,6 +1073,11 @@ print(json.dumps(_environment))
                                 and child not in queued):
                             queued.add(child)
                             pending.append(child)
+                            parent_path = child.rsplit('/', 1)[0] if '/' in child else ''
+                            self._progress_node('vfs.path:' + child, child,
+                                'vfs_directory',
+                                ('vfs.directories' if not parent_path else 'vfs.path:' + parent_path),
+                                'DISCOVERED', child.count('/') + 1)
                     elif item.get('kind') == 'file':
                         resource_path = _text(item.get('path', '')).strip('/')
                         if resource_path and not _is_excluded_vfs_path(resource_path):
@@ -1065,13 +1115,28 @@ print(json.dumps(_environment))
                             self.error_reporter.save_error('WOTDATA_VFS', directory, store_trace)
                         except Exception:
                             pass
+                section_errors = any(section.get('error') for section in sections if isinstance(section, dict))
                 if not store_error:
+                    self._progress_node('vfs.path:' + directory,
+                        directory or u'VFS root', 'vfs_directory',
+                        ('vfs.directories' if not directory else
+                         'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
+                        'ERROR' if (error or section_errors) else 'INSPECTED',
+                        directory.count('/') + 1 if directory else 1,
+                        {'entries': len(entries), 'sections': len(sections),
+                         'error': _text(error)[:500]})
                     for section_path in successful_section_paths:
                         self.vfs_inspected_sections.add(section_path)
                         parent = section_path.rsplit('/', 1)[0] if '/' in section_path else ''
                         inspected_by_parent.setdefault(parent, set()).add(section_path)
 
-                section_errors = any(section.get('error') for section in sections if isinstance(section, dict))
+                if store_error:
+                    self._progress_node('vfs.path:' + directory,
+                        directory or u'VFS root', 'vfs_directory',
+                        ('vfs.directories' if not directory else
+                         'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
+                        'ERROR', directory.count('/') + 1 if directory else 1,
+                        {'error': u'Knowledge store could not persist this directory.'})
                 if error and not directory:
                     # Some client builds do not expose readDirectory('') even
                     # though their known namespaces are readable. Preserve the
@@ -1302,6 +1367,12 @@ print(json.dumps(_rows))
                 if not isinstance(inventory, dict):
                     raise ValueError('Unexpected module inventory format')
                 modules = inventory.get('modules', [])
+                for module_row in modules:
+                    module_name = _text(module_row.get('name', ''))
+                    if module_name:
+                        self._progress_node('runtime.module:' + module_name,
+                            module_name, 'runtime_module', 'runtime.modules',
+                            'DISCOVERED', 2, {'path': _text(module_row.get('path', ''))})
                 try:
                     self._save_core_discovery(modules, inventory.get('truncated', False), inventory.get('none_module_entries', 0))
                 except Exception:
@@ -1348,6 +1419,13 @@ print(json.dumps(_rows))
                         pending_modules.append(module_name)
 
                 game_modules = pending_modules
+                pending_set = set(game_modules)
+                for module_row in modules:
+                    module_name = _text(module_row.get('name', ''))
+                    if module_name and module_name not in pending_set:
+                        self._progress_node('runtime.module:' + module_name,
+                            module_name, 'runtime_module', 'runtime.modules',
+                            'INSPECTED', 2, {'checkpoint': 'previously_inspected'})
                 self.emit(u'REPL: modules discovered: %d; loaded modules selected for deep inspection: %d; already inspected and skipped: %d.' % (len(modules), len(game_modules), max(0, len([ item for item in modules if item.get('game') ]) - len(game_modules))))
                 total_batches = (len(game_modules) + MAX_REPL_BATCH - 1) // MAX_REPL_BATCH
                 for batch_index in range(total_batches):
@@ -1355,6 +1433,10 @@ print(json.dumps(_rows))
                         break
                     start = batch_index * MAX_REPL_BATCH
                     batch = game_modules[start:start + MAX_REPL_BATCH]
+                    for module_name in batch:
+                        self._progress_node('runtime.module:' + module_name,
+                            module_name, 'runtime_module', 'runtime.modules',
+                            'INSPECTING', 2)
                     script = self._build_module_scan_script(batch)
                     individual_errors = {}
                     individual_attempted = set()
@@ -1432,6 +1514,9 @@ print(json.dumps(_rows))
                                        'individual retry; module may have unloaded or '
                                        'become unavailable during inspection.')
                         self.error_reporter.save_error(category, module_name, message)
+                        self._progress_node('runtime.module:' + module_name,
+                            module_name, 'runtime_module', 'runtime.modules',
+                            'ERROR', 2, {'error': _text(message)[-500:]})
 
                     for item in results:
                         if self.stop_event.is_set():
@@ -1439,6 +1524,11 @@ print(json.dumps(_rows))
                         try:
                             self._save_module_result(item)
                             module_name = item.get('module', '')
+                            if module_name:
+                                self._progress_node('runtime.module:' + _text(module_name),
+                                    module_name, 'runtime_module', 'runtime.modules',
+                                    'PARTIAL' if item.get('truncated') else 'INSPECTED',
+                                    2, {'truncated': bool(item.get('truncated'))})
                             if module_name:
                                 module_path = module_paths.get(module_name, '')
 
@@ -1454,7 +1544,11 @@ print(json.dumps(_rows))
                                 self.error_reporter.save_error('REPL_LIMIT', item.get('module', 'unknown'), 'Module reached MAX_REPL_OBJECTS_PER_MODULE=%d.' % MAX_REPL_OBJECTS_PER_MODULE)
                         except Exception:
                             self.errors += 1
-                            self.error_reporter.save_error('REPL_MODULE', item.get('module', 'unknown'), traceback.format_exc())
+                            module_name = _text(item.get('module', 'unknown'))
+                            self._progress_node('runtime.module:' + module_name,
+                                module_name, 'runtime_module', 'runtime.modules',
+                                'ERROR', 2, {'error': _text(traceback.format_exc())[-500:]})
+                            self.error_reporter.save_error('REPL_MODULE', module_name, traceback.format_exc())
 
                     self._write_runtime_checkpoints()
                     if self.wotdata_store is not None:
@@ -1507,6 +1601,9 @@ class WoTApiBrowser(object):
         log_message(u'APP_START: browser process started; base directory=%s' % BASE_DIR)
         self.settings = Settings()
         self.tree_loading = set()
+        self.live_progress_items = {}
+        self.live_progress_data = {}
+        self.live_progress_groups = {}
         self.ui_queue = Queue.Queue()
         self.stop_event = threading.Event()
         self.scan_thread = None
@@ -2201,6 +2298,9 @@ class WoTApiBrowser(object):
             self.status_var.set(u'REPL error: %s' % message)
 
     def clear_tree(self):
+        self.live_progress_items = {}
+        self.live_progress_data = {}
+        self.live_progress_groups = {}
         for item in self.tree.get_children(''):
             self.tree.delete(item)
 
@@ -2222,6 +2322,18 @@ class WoTApiBrowser(object):
         root_id = self.add_tree_item(
             '', u'WoT Client Knowledge — Research Explorer',
             'wotdata_root', WOTDATA_DIR)
+        live_root = self.add_tree_item(root_id, u'Live Scan Progress',
+                                       'live_progress_root', WOTDATA_DIR)
+        for group_key, group_label in (
+                ('research.phases', u'Research Phases'),
+                ('runtime.modules', u'Runtime Modules'),
+                ('vfs.directories', u'VFS Directories'),
+                ('static.sources', u'Static Python Sources'),
+                ('resource.items', u'Decoded Resources')):
+            group_id = self.add_tree_item(live_root, group_label + u' (0)',
+                                          'live_progress_group', group_key)
+            self.live_progress_groups[group_key] = group_id
+        self.load_live_progress_events()
         index_path = os.path.join(WOTDATA_DIR, 'index.json')
         try:
             with open(index_path, 'rb') as stream:
@@ -2332,6 +2444,66 @@ class WoTApiBrowser(object):
             self._add_runtime_category(artifact_root, u'Static Python Script Analysis',
                 static_root, u'Canonical static analysis artifacts linked from package and module records.')
         self.tree.item(root_id, open=True)
+
+    def _live_progress_label(self, row, child_count=0):
+        status = to_unicode(row.get('status', 'UNKNOWN'))
+        name = to_unicode(row.get('name', row.get('node_id', '')))
+        suffix = u' (%d)' % child_count if child_count else u''
+        return u'[%s] %s%s' % (status, name, suffix)
+
+    def _upsert_live_progress(self, row):
+        node_id = to_unicode(row.get('node_id'))
+        if not node_id:
+            return
+        self.live_progress_data[node_id] = row
+        parent_key = to_unicode(row.get('parent_id'))
+        parent_id = self.live_progress_items.get(parent_key) or self.live_progress_groups.get(parent_key)
+        if not parent_id:
+            parent_id = self.live_progress_groups.get('research.phases')
+        item_id = self.live_progress_items.get(node_id)
+        exists = False
+        if item_id:
+            try:
+                self.tree.item(item_id)
+                exists = True
+            except Exception:
+                exists = False
+        if exists:
+            self.tree.item(item_id, text=self._live_progress_label(row))
+            self.tree_items[item_id]['data'] = row
+        else:
+            item_id = self.add_tree_item(parent_id, self._live_progress_label(row),
+                                         'live_progress_node', row)
+            self.live_progress_items[node_id] = item_id
+        self._refresh_live_progress_parent(parent_key)
+        self._refresh_live_progress_parent(node_id)
+
+    def _refresh_live_progress_parent(self, parent_key):
+        count = sum(1 for value in self.live_progress_data.values()
+                    if to_unicode(value.get('parent_id')) == parent_key)
+        if parent_key in self.live_progress_groups:
+            group_id = self.live_progress_groups[parent_key]
+            group_label = {'research.phases': u'Research Phases',
+                           'runtime.modules': u'Runtime Modules',
+                           'vfs.directories': u'VFS Directories',
+                           'static.sources': u'Static Python Sources',
+                           'resource.items': u'Decoded Resources'}.get(parent_key, parent_key)
+            self.tree.item(group_id, text=u'%s (%d)' % (group_label, count))
+        elif parent_key in self.live_progress_items:
+            parent_item = self.live_progress_items[parent_key]
+            parent_row = self.live_progress_data.get(parent_key, {})
+            self.tree.item(parent_item,
+                text=self._live_progress_label(parent_row, count))
+
+    def load_live_progress_events(self):
+        if ResearchProgress is None:
+            return
+        try:
+            journal = ResearchProgress(WOTDATA_DIR)
+            for row in journal.read_events():
+                self._upsert_live_progress(row)
+        except Exception:
+            pass
 
     def load_research_graph_roots(self, parent_id):
         """Show source scopes, then expand only relationships observed in evidence."""
@@ -2855,6 +3027,8 @@ class WoTApiBrowser(object):
             self.load_research_graph_node(item_id, info.get('data') or {})
         elif kind == 'research_graph_orphans':
             self.load_research_graph_orphans(item_id, info.get('data') or {})
+        elif kind in ('live_progress_root', 'live_progress_group'):
+            pass
         elif kind == 'taxonomy_index':
             pass
         elif kind == 'artifact_storage':
@@ -2891,6 +3065,15 @@ class WoTApiBrowser(object):
             self.show_text(u'Topic index contains predefined navigation categories and record filters. It is not the observed relationship graph.')
         elif kind == 'artifact_storage':
             self.show_text(u'Artifact storage shows saved files, checkpoints and reports. Use the Observed Research Graph to navigate evidence-backed relationships.')
+        elif kind == 'live_progress_node':
+            row = data or {}
+            self.show_text(u'Live research node\n' + u'=' * 60 +
+                u'\n\nName: %s\nID: %s\nType: %s\nStatus: %s\nParent: %s\nLevel: %s\nUpdated: %s\n\nDetails:\n%s' % (
+                    to_unicode(row.get('name')), to_unicode(row.get('node_id')),
+                    to_unicode(row.get('kind')), to_unicode(row.get('status')),
+                    to_unicode(row.get('parent_id')), to_unicode(row.get('level')),
+                    to_unicode(row.get('updated_utc')),
+                    to_unicode(json.dumps(row.get('details', {}), ensure_ascii=False, indent=2))))
         elif kind == 'taxonomy_record':
             self.show_taxonomy_record(data)
         elif kind == 'taxonomy_domain':
@@ -3109,11 +3292,44 @@ class WoTApiBrowser(object):
             self.ui_queue.put(('scan_status', u'Runtime REPL Research',
                 u'Phases 1-3: inspect the live Python runtime, native engine APIs and VFS before lower-level source analysis.',
                 0, 0, u'', 0.0, 1, 0))
+            research_progress = (ResearchProgress(WOTDATA_DIR, self.ui_queue,
+                reset=force_full) if ResearchProgress is not None else None)
+            if force_full:
+                self.ui_queue.put(('research_reset',))
+            if research_progress is not None:
+                research_progress.update('phase:runtime_baseline',
+                    'Runtime and client baseline', 'research_phase',
+                    'research.phases', 'INSPECTING', 0, {'scan_mode': mode})
+                for phase_id, phase_name in (
+                        ('native_engine', 'Native BigWorld and engine APIs'),
+                        ('vfs_inventory', 'Virtual filesystem and archive topology'),
+                        ('python_source', 'Python client implementation'),
+                        ('network_contracts', 'Entity definitions and network contracts'),
+                        ('resource_details', 'Resource formats and dependencies'),
+                        ('cross_references', 'Cross-layer architecture and execution flows'),
+                        ('api_signatures', 'Symbol-level API and signatures'),
+                        ('live_states', 'State-specific live objects'),
+                        ('diagnostics_docs', 'Tracebacks, documentation and unresolved questions')):
+                    research_progress.update('phase:' + phase_id, phase_name,
+                        'research_phase', 'research.phases',
+                        'PENDING_USER_STATE' if phase_id == 'live_states' else 'DISCOVERED',
+                        0)
             repl_worker = LiveScanner(error_reporter, self.repl_client,
                 self.stop_event, self.ui_queue, force_full, wotdata_store,
-                self.settings.client_root)
+                self.settings.client_root, research_progress)
             repl_worker.start()
             repl_worker.join()
+            if research_progress is not None:
+                terminal_status = 'PARTIAL' if self.stop_event.is_set() else 'INSPECTED'
+                phase_details = {'modules': repl_worker.modules_deep_scanned,
+                    'vfs_paths': len(repl_worker.vfs_files), 'errors': repl_worker.errors}
+                for phase_id, phase_name in (
+                        ('runtime_baseline', 'Runtime and client baseline'),
+                        ('native_engine', 'Native BigWorld and engine APIs'),
+                        ('vfs_inventory', 'Virtual filesystem and archive topology')):
+                    research_progress.update('phase:' + phase_id, phase_name,
+                        'research_phase', 'research.phases', terminal_status,
+                        0, phase_details)
             runtime_phase_status = ('partial' if self.stop_event.is_set() else
                 'complete_with_errors' if repl_worker.errors else 'complete')
             try:
@@ -3155,8 +3371,14 @@ class WoTApiBrowser(object):
                 u'Phase 4: analyze project-local res/scripts first, then remaining Python source and package members.',
                 0, 0, u'', 0.0, 1, 0))
 
+            if research_progress is not None:
+                research_progress.update('phase:python_source',
+                    'Python client implementation', 'research_phase',
+                    'research.phases', 'INSPECTING', 0,
+                    {'source_root': 'res/scripts'})
             static_worker = StaticScriptScanner(
-                RES_DIR, self.stop_event, self.ui_queue, force_full)
+                RES_DIR, self.stop_event, self.ui_queue, force_full,
+                research_progress)
             static_worker.start()
             static_worker.join()
 
@@ -3169,6 +3391,18 @@ class WoTApiBrowser(object):
             if static_worker.manifest is None:
                 raise RuntimeError('Static res research produced no manifest; resource stages were not started.')
             static_counts = static_worker.manifest.get('counts', {})
+            if research_progress is not None:
+                research_progress.update('phase:python_source',
+                    'Python client implementation', 'research_phase',
+                    'research.phases',
+                    'INSPECTED' if static_worker.manifest.get('complete') else 'PARTIAL',
+                    0, static_counts)
+            if research_progress is not None:
+                research_progress.update('phase:python_source',
+                    'Python client implementation', 'research_phase',
+                    'research.phases',
+                    'INSPECTED' if static_worker.manifest.get('complete') else 'PARTIAL',
+                    0, static_counts)
             if int(static_counts.get('errors', 0)):
                 static_errors += int(static_counts.get('errors', 0))
             try:
@@ -3258,6 +3492,16 @@ class WoTApiBrowser(object):
                 resource_started = time.time()
 
                 def resource_progress(completed, total, current, detail):
+                    if research_progress is not None and current and current != 'Research guidance':
+                        resource_path = _text(current).replace('\\', '/')
+                        resource_status = ('INSPECTING' if detail == '__INSPECTING__' else
+                            'ERROR' if _text(detail).startswith('ERROR:') else
+                            'PARTIAL' if detail else 'INSPECTED')
+                        research_progress.update('resource.item:' + resource_path,
+                            resource_path, 'decoded_resource', 'resource.items',
+                            resource_status, 1,
+                            {'completed': completed, 'total': total,
+                             'detail': _text(detail)[:500]})
                     if completed == 0 or completed % 10 == 0 or completed >= total:
                         self.ui_queue.put(('scan_status', u'Resource Research',
                             u'Resources: %d / %d; %s' % (
@@ -3317,9 +3561,26 @@ class WoTApiBrowser(object):
 
             resource_result = None
             if not self.stop_event.is_set():
+                if research_progress is not None:
+                    for phase_id, phase_name in (
+                            ('network_contracts', 'Entity definitions and network contracts'),
+                            ('resource_details', 'Resource formats and dependencies')):
+                        research_progress.update('phase:' + phase_id, phase_name,
+                            'research_phase', 'research.phases', 'INSPECTING', 0)
                 resource_result = run_local_resource_research(
                     list(repl_worker.vfs_files))
+                if research_progress is not None:
+                    research_progress.update('phase:api_signatures',
+                        'Symbol-level API and signatures', 'research_phase',
+                        'research.phases', 'INSPECTING', 0)
                 signature_result = repl_worker.run_safe_signature_probes()
+                if research_progress is not None:
+                    research_progress.update('phase:api_signatures',
+                        'Symbol-level API and signatures', 'research_phase',
+                        'research.phases',
+                        'PARTIAL' if signature_result.get('skipped') else
+                        ('ERROR' if signature_result.get('errors') else 'INSPECTED'),
+                        0, signature_result)
                 try:
                     if update_research_phase is not None:
                         signature_status = ('blocked' if signature_result.get('skipped') else
@@ -3328,6 +3589,16 @@ class WoTApiBrowser(object):
                                               signature_status, signature_result)
                 except Exception:
                     pass
+                if research_progress is not None:
+                    phase_status = ('PARTIAL' if resource_result is None else
+                        ('ERROR' if resource_result.get('errors') else
+                         'PARTIAL' if resource_result.get('pending') or resource_result.get('warnings') else 'INSPECTED'))
+                    for phase_id, phase_name in (
+                            ('network_contracts', 'Entity definitions and network contracts'),
+                            ('resource_details', 'Resource formats and dependencies')):
+                        research_progress.update('phase:' + phase_id, phase_name,
+                            'research_phase', 'research.phases', phase_status,
+                            0, resource_result or {'reason': 'No complete Scan res map'})
                 try:
                     if update_research_phase is not None:
                         if resource_result is None:
@@ -3389,6 +3660,16 @@ class WoTApiBrowser(object):
                 try:
                     self.wotdata_store.flush_index()
                     graph_index = self.wotdata_store.finalize_research_graph()
+                    if ResearchProgress is not None:
+                        final_progress = ResearchProgress(WOTDATA_DIR, self.ui_queue)
+                        final_progress.update('phase:cross_references',
+                            'Cross-layer architecture and execution flows',
+                            'research_phase', 'research.phases',
+                            'PARTIAL' if scan_status == 'paused' else
+                            ('ERROR' if scan_status == 'failed' else 'INSPECTED'),
+                            0, {'nodes': int(graph_index.get('node_count', 0)) if graph_index else 0,
+                                'relationships': int(graph_index.get('edge_count', 0)) if graph_index else 0,
+                                'layers': len(graph_index.get('layers', [])) if graph_index else 0})
                     if graph_index:
                         self.ui_queue.put(('log',
                             u'Research graph finalized: %d nodes; %d active evidence-backed relationships; %d BFS layers; static sources=%d; static symbols=%d; static links=%d.' % (
@@ -3461,6 +3742,20 @@ class WoTApiBrowser(object):
                              total, percent, elapsed, workers, slow_count))
                         else:
                             self.scan_metrics_var.set(u'Stage time: %.1f s' % elapsed)
+                elif kind == 'research_reset':
+                    self.live_progress_items = {}
+                    self.live_progress_data = {}
+                    for group_key, group_id in self.live_progress_groups.items():
+                        for child_id in self.tree.get_children(group_id):
+                            self.tree.delete(child_id)
+                        group_label = {'research.phases': u'Research Phases',
+                            'runtime.modules': u'Runtime Modules',
+                            'vfs.directories': u'VFS Directories',
+                            'static.sources': u'Static Python Sources',
+                            'resource.items': u'Decoded Resources'}.get(group_key, group_key)
+                        self.tree.item(group_id, text=group_label + u' (0)')
+                elif kind == 'research_node':
+                    self._upsert_live_progress(item[1])
                 elif kind == 'wotdata_ready':
                     self.wotdata_store = item[1]
                     self.wotdata_error = to_unicode(item[2])
