@@ -358,11 +358,14 @@ class ResearchGraph(object):
                     'level': level, 'files': files,
                     'file': files[0] if files else '',
                     'node_count': len(rows)})
+            active_edges = [edge for edge in self.edges.values()
+                            if edge.get('status') != 'SUPERSEDED']
             index = {'schema_version': 1, 'updated_utc': _now(),
-                     'node_count': len(self.nodes), 'edge_count': len(self.edges),
+                     'node_count': len(self.nodes), 'edge_count': len(active_edges),
+                     'superseded_edge_count': len(self.edges) - len(active_edges),
                      'root_count': len(roots), 'layers': layer_meta,
                      'relation_types': sorted(set(
-                         edge.get('relation_type') for edge in self.edges.values())),
+                         edge.get('relation_type') for edge in active_edges)),
                      'policy': 'Directed breadth-first layers from explicit source roots. Unreachable nodes remain level -1; no inferred edges.'}
             self._write_json(os.path.join(self.root, 'graph_index.json'), index)
             return index
