@@ -21,7 +21,7 @@ except ImportError:
 from include.repl_client import REPLClient
 from include.research_exclusions import is_excluded_vfs_path
 try:
-    from research_graph import ResearchGraph
+    from include.research_graph import ResearchGraph
     RESEARCH_GRAPH_IMPORT_ERROR = ''
 except Exception:
     ResearchGraph = None
@@ -2464,7 +2464,7 @@ class WoTApiBrowser(object):
                     to_unicode(row.get('relation_type')),
                     to_unicode(row.get('target_id')),
                     to_unicode(row.get('evidence'))))
-        self.show_text(u'\\n'.join(lines))
+        self.show_text(u'\n'.join(lines))
 
     def show_research_graph_index(self):
         path = os.path.join(
