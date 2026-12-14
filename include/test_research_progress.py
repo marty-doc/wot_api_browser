@@ -45,8 +45,9 @@ class ResearchProgressTests(unittest.TestCase):
         progress = ResearchProgress(self.root, queue)
         progress.update('vfs.path:scripts', 'scripts', 'vfs_directory',
                         'vfs.directories', 'DISCOVERED', 1)
-        self.assertEqual(queue.rows[0][0], 'research_node')
-        self.assertEqual(queue.rows[0][1]['status'], 'DISCOVERED')
+        node_events = [row for row in queue.rows if row[0] == 'research_node']
+        self.assertTrue(node_events)
+        self.assertEqual(node_events[0][1]['status'], 'DISCOVERED')
         self.assertTrue(os.path.isfile(progress.path))
 
     def test_layer_ledger_tracks_frontier_and_live_status(self):

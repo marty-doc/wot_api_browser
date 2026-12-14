@@ -166,7 +166,7 @@ class ResearchLayerLedger(object):
             current.update(row)
             self.nodes[task_id] = current
             self.updates += 1
-            publish = self.updates >= 10
+            publish = self.updates >= 100
         if publish:
             self.snapshot(force=True)
         return row

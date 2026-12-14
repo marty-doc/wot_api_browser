@@ -465,8 +465,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
     errors = 0
     warnings = 0
     total = len(pending)
-    if dispatcher is not None:
-        for _row in pending:
+    for _row in pending:
+        if dispatcher is not None and progress_callback is None:
             _priority = int(_row.get('_research_layer', 9) or 0)
             _scope = 'contracts' if _priority == 0 else 'resources'
             _level = 0 if _priority == 0 else _priority
@@ -475,9 +475,9 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 'DISCOVERED', {'path': _text(_row.get('virtual_path')),
                                'extension': _text(_row.get('extension')),
                                'priority': _priority})
-            if progress_callback is not None:
-                progress_callback(0, total, _text(_row.get('virtual_path')),
-                                  '__DISCOVERED__')
+        if progress_callback is not None:
+            progress_callback(0, total, _text(_row.get('virtual_path')),
+                              '__DISCOVERED__')
     output_root = os.path.join(wotdata_root, 'resources')
     decoded_root = os.path.join(output_root, 'decoded')
     text_root = os.path.join(output_root, 'text')
@@ -505,7 +505,7 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                 _dispatch_scope, _dispatch_level):
             raise RuntimeError('Resource layer barrier blocked priority %d in %s.' %
                                (_dispatch_level, _dispatch_scope))
-        if dispatcher is not None:
+        if dispatcher is not None and progress_callback is None:
             dispatcher.record_dispatch(_dispatch_scope, _dispatch_level,
                 'resource.item:' + _text(row.get('virtual_path')),
                 'INSPECTING', {'path': _text(row.get('virtual_path'))})
@@ -796,7 +796,7 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                     pass
             if retry_pending:
                 failed_rows.append(row)
-                if dispatcher is not None:
+                if dispatcher is not None and progress_callback is None:
                     dispatcher.record_dispatch(_dispatch_scope, _dispatch_level,
                         'resource.item:' + _text(row.get('virtual_path')),
                         'PARTIAL', {'retry_pending': True})
@@ -818,7 +818,7 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         except Exception as exc:
             errors += 1
             failed_rows.append(row)
-            if dispatcher is not None:
+            if dispatcher is not None and progress_callback is None:
                 dispatcher.record_dispatch(_dispatch_scope, _dispatch_level,
                     'resource.item:' + _text(row.get('virtual_path')),
                     'ERROR', {'error': _text(exc)[:500]})

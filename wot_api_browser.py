@@ -3591,7 +3591,8 @@ class WoTApiBrowser(object):
                              'detail': _text(detail)[:500],
                              'dispatch_scope': _dispatch_scope,
                              'dispatch_level': _dispatch_level})
-                    if completed == 0 or completed % 10 == 0 or completed >= total:
+                    if (detail != '__DISCOVERED__' and
+                            (completed == 0 or completed % 10 == 0 or completed >= total)):
                         self.ui_queue.put(('scan_status', u'Resource Research',
                             u'Resources: %d / %d; %s' % (
                                 int(completed or 0), int(total or 0),

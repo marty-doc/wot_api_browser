@@ -832,7 +832,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
     total = len(candidates)
     # Register all peers before inspection so each depth barrier knows its
     # complete sibling inventory.
-    if dispatcher is not None:
+    if dispatcher is not None and node_callback is None:
         for _item in candidates:
             _relative = _text(_item[1]).replace(chr(92), '/')
             _scope = ('static_scripts' if
@@ -854,8 +854,8 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         _dispatch_scope = ('static_scripts' if
             _logical_script_path(relative).startswith('scripts/')
             else 'static_res')
-        if dispatcher is not None and not dispatcher.can_start(
-                _dispatch_scope, _candidate_depth(item)):
+        if (dispatcher is not None and node_callback is not None and
+                not dispatcher.can_start(_dispatch_scope, _candidate_depth(item)):
             raise RuntimeError('Static layer barrier blocked depth %d in %s.' %
                                (_candidate_depth(item), _dispatch_scope))
         if node_callback is not None:
