@@ -2259,12 +2259,17 @@ class WoTApiBrowser(object):
                 u'Run a REPL Full Scan to build runtime and VFS evidence.')
         taxonomy_index = os.path.join(WOTDATA_DIR, '_index', 'tree.json')
         taxonomy_md = os.path.join(WOTDATA_DIR, '_index', 'tree_overview.md')
-        if os.path.isfile(taxonomy_md):
-            self.add_tree_item(root_id, u'Research taxonomy overview',
-                               'runtime_file', taxonomy_md)
         try:
             with open(taxonomy_index, 'rb') as stream:
                 taxonomy = json.loads(stream.read().decode('utf-8'))
+            taxonomy_root = self.add_tree_item(
+                root_id,
+                u'Topic index — categories only, not runtime relationships',
+                'taxonomy_index', taxonomy_index)
+            self.tree_items[taxonomy_root]['loaded'] = True
+            if os.path.isfile(taxonomy_md):
+                self.add_tree_item(taxonomy_root, u'Research taxonomy overview',
+                                   'runtime_file', taxonomy_md)
             for domain in taxonomy.get('domains', []):
                 if not isinstance(domain, dict):
                     continue
@@ -2283,7 +2288,7 @@ class WoTApiBrowser(object):
                         pass
                 label = u'%s (%d records)' % (
                     to_unicode(domain.get('title')), topic_count)
-                item_id = self.add_tree_item(root_id, label,
+                item_id = self.add_tree_item(taxonomy_root, label,
                     'taxonomy_domain', {
                         'id': domain_id, 'title': domain.get('title'),
                         'topics': domain.get('topics', []),
@@ -2822,6 +2827,8 @@ class WoTApiBrowser(object):
             self.load_research_graph_node(item_id, info.get('data') or {})
         elif kind == 'research_graph_orphans':
             self.load_research_graph_orphans(item_id, info.get('data') or {})
+        elif kind == 'taxonomy_index':
+            pass
         elif kind == 'taxonomy_domain':
             self.load_taxonomy_domain(item_id, info.get('data') or {})
         elif kind == 'taxonomy_topic':
@@ -2850,6 +2857,8 @@ class WoTApiBrowser(object):
             self.show_research_graph_node(data)
         elif kind == 'research_graph_cycle':
             self.show_text(u'Relationship cycle reference: ' + to_unicode(data))
+        elif kind == 'taxonomy_index':
+            self.show_text(u'Topic index contains predefined navigation categories and record filters. It is not the observed relationship graph.')
         elif kind == 'taxonomy_record':
             self.show_taxonomy_record(data)
         elif kind == 'taxonomy_domain':
