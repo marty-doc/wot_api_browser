@@ -6,7 +6,7 @@ import json
 import os
 import tempfile
 
-PLAN_VERSION = 2
+PLAN_VERSION = 3
 MAX_FILE_BYTES = 99 * 1024 * 1024
 
 # Runtime discovery is deliberately first. Static source is analyzed only after
@@ -118,6 +118,15 @@ def initialize_plan(wotdata_root, scan_mode='full'):
         'updated_utc': _now(),
         'max_file_bytes': MAX_FILE_BYTES,
         'execution_policy': 'strictly_sequential_top_down',
+        'layer_policy': {
+            'traversal': 'breadth_first_within_each_source',
+            'same_level_rule': 'finish every discovered sibling at the current depth before scheduling any child at a greater depth',
+            'advance_condition': 'all nodes at the current level are settled or explicitly classified as coverage gaps; interrupted, failed and partially inspected nodes remain resumable',
+            'relationship_rule': 'create hierarchy only from observed containment, import, inheritance, reference or other typed evidence; never invent sibling or parent links',
+            'dynamic_expansion': True,
+            'persist_node_status': True,
+            'persist_level_counters': True
+        },
         'phases': []
     }
     for phase in PHASES:

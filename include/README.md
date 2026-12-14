@@ -70,6 +70,14 @@ The **Full Scan** and **Scan** buttons use a strictly sequential top-down resear
 - The original Game `res` folder is only a read-only index/copy source. Full Scan copies each supported resource into project-local `wot_api_browser/res`, verifies it, and performs decoding and local analysis from that copy. TEMP is only decoder staging.
 - The resource pipeline is part of Full Scan / Scan. It processes `.def`/`entities.xml` contracts and structured text before models, geometry, textures, GUI, audio and effects. The Model Viewer and selected-resource tools remain available for manual, focused inspection; they use the same verified project-local res copy before TEMP staging.
 
+## Layer-by-layer traversal and dynamic relationship graph
+
+Every research source is traversed breadth-first. At a given depth, all discovered peers are inspected before any deeper child is scheduled. The VFS worker uses its durable FIFO queue to preserve this barrier; static Python analysis now sorts by source scope and then path depth, with deterministic ordering within a level. Runtime module inventory is inspected as a complete peer set before the VFS phase starts.
+
+Each node keeps its own status and provenance. Queued, discovered, inspecting, partial, failed and referenced-but-unverified nodes prevent the level from being marked settled. Explicit unknown/unavailable/unsupported outcomes are counted as coverage gaps and remain visible. Checkpoints preserve pending work across **Scan** runs. Full Scan refreshes evidence and merges results; it does not erase findings.
+
+The observed relationship graph is generated from typed, evidence-backed edges. It supports multiple incoming relationships and cycles; the GUI tree is a browsable projection, not a claim that every object has exactly one parent. The graph index stores per-level counts, status distributions, settled and pending totals, completion percentage, coverage gaps, the next open level and the deepest settled level. Sibling relationships are never guessed.
+
 ## Hierarchical knowledge tree
 
 On store initialization, `include/knowledge_taxonomy.py` creates a top-down

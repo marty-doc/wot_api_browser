@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 17
+GUIDANCE_VERSION = 18
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -25,6 +25,9 @@ GUIDANCE = {
         'Start each Full Scan with the already-running client: inventory Python runtime, native engine modules and VFS before analyzing lower-level project-local scripts and resources.',
         'Full Scan executes the ordered research plan from runtime/native/VFS to project-local res/scripts, remaining Python source, network contracts and resource details. It re-analyzes all source candidates and merges results; it does not erase prior knowledge.',
         'Scan resumes the current ordered phase from its checkpoint; later phases do not start until the preceding phase is complete.',
+        'Within every phase, traverse breadth-first by hierarchy depth: discover and inspect every sibling at the current level before descending into any child level. Do not finish one branch deeply while peer nodes at the same level remain uninspected.',
+        'The current level is settled only when each discovered node has a terminal inspection result or an explicit coverage-gap classification. Interrupted, queued, inspecting, failed, partial, and referenced-but-unverified nodes remain pending and must be resumed before advancing.',
+        'Expand the relationship tree dynamically only from observed evidence. Preserve multiple incoming links, cycles, provenance, and unresolved references; do not fabricate parent/child or sibling relationships to make the tree look complete.',
         'Knowledge files may be .md, .json, or .jsonl; every individual file must remain at or below 99 MiB.',
         'Never promote a hypothesis or a name-only discovery to a verified behavior claim.',
         'Record provenance: source, module or resource path, observation method, and timestamp.',
@@ -37,6 +40,7 @@ GUIDANCE = {
     ],
     'static_source_method': [
         'Recursively inspect the exported project-local wot_api_browser/res/scripts tree first, then all remaining loose .py/.pyc files and Python members of .pkg archives beneath project-local wot_api_browser/res.',
+        'Within each source scope, process files breadth-first by path depth: complete all candidate files at one directory depth before processing files in deeper directories. Keep deterministic alphabetical ordering within the same depth.',
         'Parse source without importing or executing client modules. Decompile supported Python 2.7 .pyc files in TEMP only; inspect .py/.pyc members of .pkg archives read-only.',
         'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors. Normalize an optional leading res/ prefix in .pkg member paths. Prefer the loose exported script when the same normalized logical path and bytes also occur in a .pkg; retain the package occurrence as a source alias to the canonical record.',
         'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Scan only loose .py/.pyc and Python members of .pkg archives; do not execute them.',
@@ -74,7 +78,7 @@ GUIDANCE = {
     'resource_research_method': [
         'Before decoding a resource, identify the engine subsystem and API evidence that appears to own or consume its type.',
         'Use runtime API findings to guide safe inspection choices, but do not assume an API name proves a file format. Preserve successful Python 2.7 .pyc decompilations as .py files in the project-local res tree; never overwrite a different existing source file, and deduplicate the retained source against its bytecode origin.',
-        'Discover the VFS root dynamically, recursively enumerate every reachable namespace, and retain known roots as fallback coverage; map extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
+        'Discover the VFS root dynamically, recursively enumerate every reachable namespace breadth-first, and retain known roots as fallback coverage; finish every directory at the current depth before processing child directories. Map extensions, virtual paths, package membership, neighboring files, references, and likely consumers.',
         'Completely exclude the client-root VFS directories mods/ and res_mods/ and all descendants from VFS directory discovery, VFS package indexing, runtime module inventory, resource classification, decoding, and knowledge output. Do not exclude legitimate nested folders such as scripts/client/gui/mods.',
         'Treat related files as a resource family; preserve their paths and package provenance.',
         'Parse .def files into structured entity contracts: preserve entity name, parent candidates, Implements interfaces, Properties fields (Type, Flags, Persistent, DatabaseLength), and ClientMethods/CellMethods/BaseMethods argument metadata. Do not infer unknown field semantics.',

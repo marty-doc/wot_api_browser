@@ -232,15 +232,28 @@ def run_tests():
             return original_decompile(
                 raw, work_root, record_id, client_root, relative)
         static_worker._decompile_pyc = fake_decompile
+        scan_order = []
+        def record_scan_order(done, total, current, analyzed, skipped, errors):
+            scan_order.append(current.replace('\\\\', '/'))
         try:
             manifest = scan_static_scripts(
-                res_root, output, temp_root=os.path.join(temp, 'temp'))
+                res_root, output, temp_root=os.path.join(temp, 'temp'),
+                progress_callback=record_scan_order)
         finally:
             static_worker._decompile_pyc = original_decompile
         counts = manifest.get('counts', {})
         _assert(manifest.get('complete'), 'First scan should complete')
         _assert(counts.get('candidates') == 7, 'Loose .py/.pyc and .pkg Python members must be scanned; mods/res_mods and .wotmod must be excluded')
         _assert(counts.get('deduplicated_sources') == 2, 'Identical loose/PKG copies and matching decompiled .py/.pyc representations must be analyzed once')
+        scope_order = [0 if path.startswith('scripts/') else 1 for path in scan_order]
+        _assert(scope_order == sorted(scope_order),
+                'The complete scripts source tree must be researched before other res Python files')
+        for scope in (0, 1):
+            depths = [len([part for part in path.split('/') if part])
+                      for path in scan_order
+                      if (0 if path.startswith('scripts/') else 1) == scope]
+            _assert(depths == sorted(depths),
+                    'Every directory level must be completed before descending; scope=%d order=%r' % (scope, depths))
         state_path = os.path.join(output, 'StaticScripts', 'scan_state.json')
         with open(state_path, 'rb') as stream:
             state = json.loads(stream.read().decode('utf-8'))

@@ -130,6 +130,32 @@ class ResearchGraphTests(unittest.TestCase):
                       for row in index['layers'])
         self.assertTrue(levels.get(1, 0) >= 2)
 
+    def test_layer_barrier_reports_sibling_completion_and_frontier(self):
+        self.graph.add_node('module:A', 'A', 'module', 'runtime', 'INSPECTED')
+        self.graph.add_edge('root:runtime', 'module:A', 'CONTAINS',
+                            'runtime module inventory', source='REPL')
+        self.graph.add_node('module:B', 'B', 'module', 'runtime', 'DISCOVERED')
+        self.graph.add_edge('root:runtime', 'module:B', 'CONTAINS',
+                            'runtime module inventory', source='REPL')
+        self.graph.add_node('symbol:A.run', 'run', 'function', 'runtime', 'DISCOVERED')
+        self.graph.add_edge('module:A', 'symbol:A.run', 'EXPOSES',
+                            'module namespace inspection', source='REPL')
+        index = self.graph.rebuild_layers()
+        layers = dict((row['level'], row) for row in index['layers'])
+        self.assertEqual(layers[1]['node_count'], 2)
+        self.assertEqual(layers[1]['pending_count'], 1)
+        self.assertEqual(layers[1]['state'], 'IN_PROGRESS')
+        self.assertEqual(index['next_open_level'], 1)
+        self.assertEqual(index['deepest_complete_level'], 0)
+        self.graph.add_node('module:B', 'B', 'module', 'runtime', 'INSPECTED')
+        self.graph.add_node('symbol:A.run', 'run', 'function', 'runtime', 'INSPECTED')
+        index = self.graph.rebuild_layers()
+        layers = dict((row['level'], row) for row in index['layers'])
+        self.assertEqual(layers[1]['state'], 'COMPLETE')
+        self.assertEqual(layers[2]['state'], 'COMPLETE')
+        self.assertIsNone(index['next_open_level'])
+        self.assertEqual(index['deepest_complete_level'], 2)
+
     def test_superseded_snapshot_links_are_not_active(self):
         self.graph.add_node('vfs.path:old', 'old', 'vfs_directory', 'vfs')
         self.graph.add_edge('root:vfs', 'vfs.path:old', 'CONTAINS',

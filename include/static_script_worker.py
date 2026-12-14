@@ -798,8 +798,16 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
             value = value[:-len('.decompiled.py')] + '.py'
         return os.path.splitext(value)[0]
 
+    def _candidate_depth(item):
+        logical = _logical_script_path(item[1]).replace('\\\\', '/')
+        return len([part for part in logical.split('/') if part and part != '.'])
+
+    # Strict breadth-first ordering within each source scope: all scripts at
+    # the same directory depth are processed before any deeper scripts. Only
+    # after the complete scripts tree do we move to the remaining res tree.
     candidates.sort(key=lambda x: (
         0 if _logical_script_path(x[1]).startswith('scripts/') else 1,
+        _candidate_depth(x),
         0 if x[0] == 'loose' else 1,
         x[3].lower(), x[1].lower()))
     candidate_keys = set(

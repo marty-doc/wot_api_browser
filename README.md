@@ -23,6 +23,14 @@ A read-only research browser for exploring the World of Tanks client, its BigWor
 
 Before using updated source files, run `build_wot_api_browser.bat` with the same Python 2.7 interpreter. The build compiles the browser and runs the repository's self-tests.
 
+## Layer-by-layer research and dynamic relationship tree
+
+The scan is hierarchical, not a depth-first walk down one attractive branch. For each source scope it discovers the current level, inspects every sibling at that level, persists each node's status and evidence, and only then descends to the next level. VFS traversal uses a breadth-first queue; project-local Python candidates are ordered by directory depth, with deterministic ordering among peers. Runtime modules at the same inventory depth are all inspected before VFS traversal begins.
+
+A level is not complete merely because its queue is empty: all discovered nodes must have a settled result. Interrupted, queued, inspecting, failed, partial, and referenced-but-unverified nodes remain pending for **Scan**. Explicit unknown, unavailable, unsupported and not-loaded results are retained as coverage gaps rather than silently treated as absence. A Full Scan re-examines evidence without deleting existing knowledge.
+
+The relationship graph is expanded dynamically from observed edges (containment, imports, inheritance, references, calls, resource loads, entity implementation and other typed relationships). Multiple parents and cycles are preserved; the visual tree is a navigation projection, not proof of a single-parent hierarchy. No inferred links are fabricated. The graph index reports per-level node counts, status counts, settled/pending counts, completion percentage, coverage gaps, the next open level and the deepest fully settled level.
+
 ## Ordered research layers
 
 1. **Runtime baseline** — Python 2.7 version/platform, executable/build context, `sys.path`, built-ins and already-loaded `sys.modules`.

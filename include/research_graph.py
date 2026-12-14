@@ -17,6 +17,18 @@ RELATION_TYPES = set((
     'DECODES', 'DESCRIBES', 'SEARCHES', 'HAS_ERROR'
 ))
 
+# A layer is not allowed to advance while any discovered sibling is still
+# queued, being inspected, failed, or awaiting verification.
+ACTIVE_NODE_STATUSES = set((
+    'DISCOVERED', 'QUEUED', 'PENDING', 'INSPECTING', 'PARTIAL', 'ERROR',
+    'FAILED', 'REFERENCED_NOT_VERIFIED', 'UNKNOWN_INCOMPLETE_INVENTORY',
+    'DISCOVERED_PATH_ONLY', 'AMBIGUOUS_REFERENCE'
+))
+COVERAGE_GAP_STATUSES = set((
+    'UNKNOWN', 'UNAVAILABLE', 'NOT_LOADED_AT_SCAN',
+    'INTROSPECTION_UNSUPPORTED', 'UNSUPPORTED', 'ERROR', 'FAILED'
+))
+
 
 def _u(value):
     try:
@@ -354,10 +366,43 @@ class ResearchGraph(object):
                     with open(path, 'wb') as stream:
                         stream.writelines(current_rows)
                     files.append(filename)
+                status_counts = {}
+                pending_count = 0
+                coverage_gap_count = 0
+                for row in rows:
+                    status = _u(row.get('status') or 'UNKNOWN').upper()
+                    status_counts[status] = status_counts.get(status, 0) + 1
+                    if status in ACTIVE_NODE_STATUSES:
+                        pending_count += 1
+                    if status in COVERAGE_GAP_STATUSES:
+                        coverage_gap_count += 1
+                settled_count = max(0, len(rows) - pending_count)
+                completion = (100.0 * settled_count / len(rows)) if rows else 100.0
+                if pending_count:
+                    layer_state = 'IN_PROGRESS'
+                elif coverage_gap_count:
+                    layer_state = 'COMPLETE_WITH_GAPS'
+                else:
+                    layer_state = 'COMPLETE'
                 layer_meta.append({
                     'level': level, 'files': files,
                     'file': files[0] if files else '',
-                    'node_count': len(rows)})
+                    'node_count': len(rows),
+                    'status_counts': status_counts,
+                    'settled_count': settled_count,
+                    'pending_count': pending_count,
+                    'coverage_gap_count': coverage_gap_count,
+                    'completion_percent': round(completion, 2),
+                    'state': layer_state})
+            reachable_layers = [row for row in layer_meta if row.get('level', -1) >= 0]
+            next_open_level = None
+            deepest_complete_level = -1
+            for layer_row in reachable_layers:
+                if layer_row.get('pending_count', 0):
+                    if next_open_level is None:
+                        next_open_level = layer_row.get('level')
+                    break
+                deepest_complete_level = layer_row.get('level', deepest_complete_level)
             active_edges = [edge for edge in self.edges.values()
                             if edge.get('status') != 'SUPERSEDED']
             error_count = sum(
@@ -378,6 +423,9 @@ class ResearchGraph(object):
                      'error_count': error_count, 'unknown_count': unknown_count,
                      'unreachable_node_count': unreachable_count,
                      'root_count': len(roots), 'layers': layer_meta,
+                     'next_open_level': next_open_level,
+                     'deepest_complete_level': deepest_complete_level,
+                     'layer_policy': 'Breadth-first barrier: inspect every discovered node at a level before advancing to deeper nodes; preserve explicit unknowns and errors as coverage gaps.',
                      'relation_types': sorted(set(
                          edge.get('relation_type') for edge in active_edges)),
                      'policy': 'Directed breadth-first layers from explicit source roots. Unreachable nodes remain level -1; no inferred edges.'}
