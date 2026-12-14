@@ -1051,7 +1051,7 @@ class WotDataStore(object):
                             'Module namespace inspected through read-only REPL.')
                         graph.add_edge(
                             'root:runtime', module_id, 'CONTAINS',
-                            'Module was present in sys.modules and inspected through REPL.',
+                            'sys.modules inventory returned this loaded module.',
                             source='live_REPL')
                         for symbol in symbols:
                             qname = _u(symbol.get('qualified_name')).strip()
