@@ -1088,6 +1088,7 @@ print(json.dumps(_environment))
                             self.error_reporter.save_error('WOTDATA_VFS', directory, store_trace)
                         except Exception:
                             pass
+                section_errors = any(section.get('error') for section in sections if isinstance(section, dict))
                 if not store_error:
                     self._progress_node('vfs.path:' + directory,
                         directory or u'VFS root', 'vfs_directory',
@@ -1102,7 +1103,13 @@ print(json.dumps(_environment))
                         parent = section_path.rsplit('/', 1)[0] if '/' in section_path else ''
                         inspected_by_parent.setdefault(parent, set()).add(section_path)
 
-                section_errors = any(section.get('error') for section in sections if isinstance(section, dict))
+                if store_error:
+                    self._progress_node('vfs.path:' + directory,
+                        directory or u'VFS root', 'vfs_directory',
+                        ('vfs.directories' if not directory else
+                         'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
+                        'ERROR', directory.count('/') + 1 if directory else 1,
+                        {'error': u'Knowledge store could not persist this directory.'})
                 if error and not directory:
                     # Some client builds do not expose readDirectory('') even
                     # though their known namespaces are readable. Preserve the
@@ -3238,18 +3245,28 @@ class WoTApiBrowser(object):
                 research_progress.update('phase:runtime_baseline',
                     'Runtime and client baseline', 'research_phase',
                     'research.phases', 'INSPECTING', 0, {'scan_mode': mode})
+                research_progress.update('phase:native_engine',
+                    'Native BigWorld and engine APIs', 'research_phase',
+                    'research.phases', 'DISCOVERED', 0)
+                research_progress.update('phase:vfs_inventory',
+                    'Virtual filesystem and archive topology', 'research_phase',
+                    'research.phases', 'DISCOVERED', 0)
             repl_worker = LiveScanner(error_reporter, self.repl_client,
                 self.stop_event, self.ui_queue, force_full, wotdata_store,
                 self.settings.client_root, research_progress)
             repl_worker.start()
             repl_worker.join()
             if research_progress is not None:
-                research_progress.update('phase:runtime_baseline',
-                    'Runtime and client baseline', 'research_phase',
-                    'research.phases', 'PARTIAL' if self.stop_event.is_set() else 'INSPECTED',
-                    0, {'modules': repl_worker.modules_deep_scanned,
-                        'vfs_paths': len(repl_worker.vfs_files),
-                        'errors': repl_worker.errors})
+                terminal_status = 'PARTIAL' if self.stop_event.is_set() else 'INSPECTED'
+                phase_details = {'modules': repl_worker.modules_deep_scanned,
+                    'vfs_paths': len(repl_worker.vfs_files), 'errors': repl_worker.errors}
+                for phase_id, phase_name in (
+                        ('runtime_baseline', 'Runtime and client baseline'),
+                        ('native_engine', 'Native BigWorld and engine APIs'),
+                        ('vfs_inventory', 'Virtual filesystem and archive topology')):
+                    research_progress.update('phase:' + phase_id, phase_name,
+                        'research_phase', 'research.phases', terminal_status,
+                        0, phase_details)
             runtime_phase_status = ('partial' if self.stop_event.is_set() else
                 'complete_with_errors' if repl_worker.errors else 'complete')
             try:
@@ -3296,6 +3313,11 @@ class WoTApiBrowser(object):
                     'Python client implementation', 'research_phase',
                     'research.phases', 'INSPECTING', 0,
                     {'source_root': 'res/scripts'})
+            if research_progress is not None:
+                research_progress.update('phase:python_source',
+                    'Python client implementation', 'research_phase',
+                    'research.phases', 'INSPECTING', 0,
+                    {'source_root': 'res/scripts'})
             static_worker = StaticScriptScanner(
                 RES_DIR, self.stop_event, self.ui_queue, force_full)
             static_worker.start()
@@ -3310,6 +3332,12 @@ class WoTApiBrowser(object):
             if static_worker.manifest is None:
                 raise RuntimeError('Static res research produced no manifest; resource stages were not started.')
             static_counts = static_worker.manifest.get('counts', {})
+            if research_progress is not None:
+                research_progress.update('phase:python_source',
+                    'Python client implementation', 'research_phase',
+                    'research.phases',
+                    'INSPECTED' if static_worker.manifest.get('complete') else 'PARTIAL',
+                    0, static_counts)
             if research_progress is not None:
                 research_progress.update('phase:python_source',
                     'Python client implementation', 'research_phase',
@@ -3467,6 +3495,13 @@ class WoTApiBrowser(object):
                 resource_result = run_local_resource_research(
                     list(repl_worker.vfs_files))
                 signature_result = repl_worker.run_safe_signature_probes()
+                if research_progress is not None:
+                    research_progress.update('phase:api_signatures',
+                        'Symbol-level API and signatures', 'research_phase',
+                        'research.phases',
+                        'PARTIAL' if signature_result.get('skipped') else
+                        ('ERROR' if signature_result.get('errors') else 'INSPECTED'),
+                        0, signature_result)
                 try:
                     if update_research_phase is not None:
                         signature_status = ('blocked' if signature_result.get('skipped') else
@@ -3475,6 +3510,16 @@ class WoTApiBrowser(object):
                                               signature_status, signature_result)
                 except Exception:
                     pass
+                if research_progress is not None:
+                    phase_status = ('PARTIAL' if resource_result is None else
+                        ('ERROR' if resource_result.get('errors') else
+                         'PARTIAL' if resource_result.get('pending') or resource_result.get('warnings') else 'INSPECTED'))
+                    for phase_id, phase_name in (
+                            ('network_contracts', 'Entity definitions and network contracts'),
+                            ('resource_details', 'Resource formats and dependencies')):
+                        research_progress.update('phase:' + phase_id, phase_name,
+                            'research_phase', 'research.phases', phase_status,
+                            0, resource_result or {'reason': 'No complete Scan res map'})
                 try:
                     if update_research_phase is not None:
                         if resource_result is None:
@@ -3536,6 +3581,16 @@ class WoTApiBrowser(object):
                 try:
                     self.wotdata_store.flush_index()
                     graph_index = self.wotdata_store.finalize_research_graph()
+                    if ResearchProgress is not None:
+                        final_progress = ResearchProgress(WOTDATA_DIR, self.ui_queue)
+                        final_progress.update('phase:cross_references',
+                            'Cross-layer architecture and execution flows',
+                            'research_phase', 'research.phases',
+                            'PARTIAL' if scan_status == 'paused' else
+                            ('ERROR' if scan_status == 'failed' else 'INSPECTED'),
+                            0, {'nodes': int(graph_index.get('node_count', 0)) if graph_index else 0,
+                                'relationships': int(graph_index.get('edge_count', 0)) if graph_index else 0,
+                                'layers': len(graph_index.get('layers', [])) if graph_index else 0})
                     if graph_index:
                         self.ui_queue.put(('log',
                             u'Research graph finalized: %d nodes; %d active evidence-backed relationships; %d BFS layers; static sources=%d; static symbols=%d; static links=%d.' % (
