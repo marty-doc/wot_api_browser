@@ -158,7 +158,7 @@ class WotDataStore(object):
             module_key = module_name.lower()
             if module_key and module_key not in module_lookup:
                 module_lookup[module_key] = source_id
-            logical_path = os.path.splitext(source_path)[0].replace('\\\\', '/')
+            logical_path = os.path.splitext(source_path)[0].replace('\\', '/')
             path_parts = [part for part in logical_path.split('/') if part]
             for offset in range(len(path_parts)):
                 dotted_name = '.'.join(path_parts[offset:]).lower()
