@@ -360,9 +360,23 @@ class ResearchGraph(object):
                     'node_count': len(rows)})
             active_edges = [edge for edge in self.edges.values()
                             if edge.get('status') != 'SUPERSEDED']
+            error_count = sum(
+                1 for node in self.nodes.values()
+                if node.get('kind') == 'research_error')
+            unknown_statuses = set((
+                'UNKNOWN', 'UNKNOWN_INCOMPLETE_INVENTORY',
+                'REFERENCED_NOT_VERIFIED', 'AMBIGUOUS_REFERENCE',
+                'DISCOVERED_PATH_ONLY', 'UNAVAILABLE',
+                'INTROSPECTION_UNSUPPORTED'))
+            unknown_count = sum(
+                1 for node in self.nodes.values()
+                if node.get('status') in unknown_statuses)
+            unreachable_count = len(by_level.get(-1, []))
             index = {'schema_version': 1, 'updated_utc': _now(),
                      'node_count': len(self.nodes), 'edge_count': len(active_edges),
                      'superseded_edge_count': len(self.edges) - len(active_edges),
+                     'error_count': error_count, 'unknown_count': unknown_count,
+                     'unreachable_node_count': unreachable_count,
                      'root_count': len(roots), 'layers': layer_meta,
                      'relation_types': sorted(set(
                          edge.get('relation_type') for edge in active_edges)),
