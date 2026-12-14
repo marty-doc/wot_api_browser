@@ -87,6 +87,8 @@ class ResearchGraphTests(unittest.TestCase):
             {'path': 'scripts/client/Vehicle.model',
              'extension': '.model', 'status': 'decoded',
              'summary': 'Decoded model metadata'})
+        store.save_error_record(
+            'REPL_MODULE', 'BigWorld', 'Controlled test error record')
         store.save_signature_probe({
             'target': 'ResMgr.readDirectory',
             'classification': 'DOC_SIGNATURE_AVAILABLE',
@@ -103,6 +105,13 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertIn(('vfs.path:scripts/client',
                        'vfs.path:scripts/client/Vehicle.pyc'), pairs)
         self.assertIn(('root:api', 'api.symbol:ResMgr.readDirectory'), pairs)
+        self.assertTrue(any(
+            row.get('kind') == 'research_error' and row.get('status') == 'ERROR'
+            for row in store.research_graph.nodes.values()))
+        self.assertTrue(any(
+            row.get('source_id') == 'runtime.module:BigWorld' and
+            row.get('relation_type') == 'HAS_ERROR'
+            for row in edges))
         self.assertTrue(any(
             source == 'root:contracts' and target.startswith('contract:scripts/entities.xml|')
             and relation == 'CONTAINS'
