@@ -12,7 +12,8 @@ SHARD_BYTES = 16 * 1024 * 1024
 RELATION_TYPES = set((
     'CONTAINS', 'IMPORTS', 'INHERITS', 'REFERENCES', 'EXPOSES',
     'CREATES', 'CALLS', 'SUBSCRIBES', 'LOADS', 'IMPLEMENTS',
-    'DECLARES', 'USES', 'RETURNS', 'HAS_PROPERTY'
+    'DECLARES', 'USES', 'RETURNS', 'HAS_PROPERTY', 'INSTANCE_OF',
+    'DECLARES_PROPERTY', 'EXPOSES_RUNTIME_INSTANCE', 'LOADED_MODULE'
 ))
 
 
@@ -203,12 +204,6 @@ class ResearchGraph(object):
         for source_id, name, kind, source in roots:
             self.add_node(source_id, name, kind, source, 'VERIFIED',
                           evidence='Application research-source root')
-        self.add_edge('root:runtime', 'root:api', 'REFERENCES',
-                      'Runtime API records are indexed in the API reference.',
-                      source='research_index')
-        self.add_edge('root:static', 'root:api', 'REFERENCES',
-                      'Static API records are indexed in the API reference.',
-                      source='research_index')
 
     def rebuild_layers(self):
         """Recompute shortest directed BFS layers; never invent links between siblings."""
