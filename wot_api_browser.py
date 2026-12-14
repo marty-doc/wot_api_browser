@@ -21,6 +21,13 @@ except ImportError:
 from include.repl_client import REPLClient
 from include.research_exclusions import is_excluded_vfs_path
 try:
+    from research_graph import ResearchGraph
+    RESEARCH_GRAPH_IMPORT_ERROR = ''
+except Exception:
+    ResearchGraph = None
+    RESEARCH_GRAPH_IMPORT_ERROR = traceback.format_exc()
+
+try:
     from include.research_plan import initialize_plan as initialize_research_plan
     from include.research_plan import update_phase as update_research_phase
 except Exception:
@@ -849,9 +856,13 @@ print(json.dumps(_environment))
         # research scope. Never seed mods/res_mods into the VFS work queue.
         # Discover every root namespace dynamically first. Known roots remain
         # as fallback coverage if a client build does not expose root listing.
-        roots = ['', 'scripts', 'gui', 'maps', 'vehicles', 'content',
-                 'particles', 'objects', 'spaces', 'text', 'audio', 'fonts',
-                 'system', 'shaders', 'environment', 'flora', 'res/packages']
+        # Begin at the VFS root. Child directories are appended only after
+        # their immediate parent listing has been completely received.
+        roots = ['']
+        fallback_roots = (
+            'scripts', 'gui', 'maps', 'vehicles', 'content', 'particles',
+            'objects', 'spaces', 'text', 'audio', 'fonts', 'system',
+            'shaders', 'environment', 'flora', 'res/packages')
         state_dir = os.path.join(self.checkpoint_root, 'vfs')
         if not os.path.isdir(state_dir):
             os.makedirs(state_dir)
@@ -1056,6 +1067,11 @@ print(json.dumps(_environment))
                     except Exception:
                         pass
                     self.emit(u'REPL: VFS root listing unavailable; continuing with known roots: %s' % to_unicode(root_discovery_error[:300]))
+                    for fallback_root in fallback_roots:
+                        if (fallback_root not in queued and
+                                not _is_excluded_vfs_path(fallback_root)):
+                            queued.add(fallback_root)
+                            pending.append(fallback_root)
                 elif error or section_errors or store_error:
                     failures += 1
                     failed_paths.append(directory)
@@ -1448,6 +1464,17 @@ print(json.dumps(_rows))
                             self.emit(u'WARNING: could not refresh runtime-informed research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
                     self.emit(u'REPL: Core/runtime discovery stage finished; starting ResMgr directory discovery.')
                     self._run_vfs_research(self.full_scan)
+                if self.wotdata_store is not None:
+                    try:
+                        self.wotdata_store.flush_index()
+                        graph_index = self.wotdata_store.finalize_research_graph()
+                        if graph_index:
+                            self.emit(u'REPL: research graph rebuilt; nodes=%d; evidence-backed relationships=%d; BFS layers=%d.' % (
+                                int(graph_index.get('node_count', 0)),
+                                int(graph_index.get('edge_count', 0)),
+                                len(graph_index.get('layers', []))))
+                    except Exception:
+                        self.emit(u'WARNING: research graph finalization failed: %s' % to_unicode(traceback.format_exc()[-900:]))
                 if self.stop_event.is_set():
                     self.emit(u'REPL: inspection stopped by user.')
                 else:
