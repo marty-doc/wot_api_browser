@@ -799,7 +799,7 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
         return os.path.splitext(value)[0]
 
     def _candidate_depth(item):
-        logical = _logical_script_path(item[1]).replace('\\\\', '/')
+        logical = _logical_script_path(item[1])
         return len([part for part in logical.split('/') if part and part != '.'])
 
     # Strict breadth-first ordering within each source scope: all scripts at

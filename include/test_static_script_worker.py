@@ -234,7 +234,10 @@ def run_tests():
         static_worker._decompile_pyc = fake_decompile
         scan_order = []
         def record_scan_order(done, total, current, analyzed, skipped, errors):
-            scan_order.append(current.replace('\\\\', '/'))
+            path = current.replace(chr(92), '/').lstrip('/')
+            if path.lower().startswith('res/'):
+                path = path[4:]
+            scan_order.append(path)
         try:
             manifest = scan_static_scripts(
                 res_root, output, temp_root=os.path.join(temp, 'temp'),
