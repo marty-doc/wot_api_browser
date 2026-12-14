@@ -488,6 +488,8 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         copy_path = os.path.join(work_root, resource_id + extension)
         output_path = ''
         retry_pending = False
+        if progress_callback is not None:
+            progress_callback(processed, total, source_rel, '__INSPECTING__')
         try:
             declared_size = int(row.get('size_bytes', 0) or 0)
             if declared_size > MAX_RESOURCE_BYTES or (extension in SUPPORTED_TEXT and declared_size > MAX_TEXT_BYTES):
