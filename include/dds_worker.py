@@ -195,9 +195,11 @@ def _write_json(path, document):
     folder = os.path.dirname(os.path.abspath(path))
     if not os.path.isdir(folder):
         os.makedirs(folder)
-    with io.open(path, "w", encoding="utf-8") as handle:
-        json.dump(document, handle, ensure_ascii=True, indent=2, sort_keys=True)
-        handle.write(u"\n")
+    payload = json.dumps(
+        document, ensure_ascii=True, indent=2, sort_keys=True).encode("utf-8")
+    with open(path, "wb") as handle:
+        handle.write(payload)
+        handle.write(b"\\n")
 
 def _read_json(path):
     with io.open(path, "r", encoding="utf-8-sig") as handle:
