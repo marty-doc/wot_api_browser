@@ -81,7 +81,7 @@ class ResearchGraphTests(unittest.TestCase):
             'doc': 'readDirectory(path)'
         })
         index = store.finalize_research_graph()
-        self.assertGreaterEqual(index['edge_count'], 7)
+        self.assertGreaterEqual(index['edge_count'], 6)
         edges = list(store.research_graph.edges.values())
         pairs = set((row['source_id'], row['target_id']) for row in edges)
         self.assertIn(('root:runtime', 'runtime.module:BigWorld'), pairs)
@@ -93,6 +93,23 @@ class ResearchGraphTests(unittest.TestCase):
         levels = dict((row['level'], row['node_count'])
                       for row in index['layers'])
         self.assertTrue(levels.get(1, 0) >= 2)
+
+    def test_superseded_snapshot_links_are_not_active(self):
+        self.graph.add_node('vfs.path:old', 'old', 'vfs_directory', 'vfs')
+        self.graph.add_edge('root:vfs', 'vfs.path:old', 'CONTAINS',
+                            'first directory snapshot', source='live_REPL')
+        self.graph.supersede_outgoing('root:vfs', ['CONTAINS'])
+        self.assertEqual(self.graph.outgoing_edges('root:vfs'), [])
+        self.assertEqual(
+            self.graph.outgoing_edges('root:vfs', include_superseded=True)[0]['status'],
+            'SUPERSEDED')
+        self.graph.add_edge('root:vfs', 'vfs.path:new', 'CONTAINS',
+                            'second directory snapshot', source='live_REPL')
+        index = self.graph.rebuild_layers()
+        self.assertEqual(index['edge_count'], 1)
+        self.assertEqual(
+            self.graph.nodes[self.graph.node_id('vfs.path:old')]['source_id'],
+            'vfs.path:old')
 
     def test_static_source_imports_and_inheritance_are_joined(self):
         from wotdata_store import WotDataStore
