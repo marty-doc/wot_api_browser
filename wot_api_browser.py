@@ -3556,8 +3556,8 @@ class WoTApiBrowser(object):
                             'INSPECTING' if detail == '__INSPECTING__' else
                             'ERROR' if _detail_text.startswith('ERROR:') else
                             'PARTIAL' if _detail_text.startswith('__RETRY_PENDING__:') else
-                            'SKIPPED' if ('skipped' in _detail_lower or
-                                'encrypted' in _detail_lower or
+                            'UNSUPPORTED' if 'encrypted' in _detail_lower else
+                            'UNAVAILABLE' if ('skipped' in _detail_lower or
                                 'exceeds the configured' in _detail_lower) else
                             'INSPECTED')
                         _lower_path = resource_path.lower()

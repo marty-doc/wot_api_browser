@@ -100,6 +100,18 @@ class ResearchProgressTests(unittest.TestCase):
                                'INSPECTED')
         self.assertTrue(ledger.can_start('resources', 1))
 
+    def test_snapshot_preserves_dispatch_scopes(self):
+        progress = ResearchProgress(self.root)
+        ledger = progress.layers
+        ledger.record_dispatch('contracts', 0, 'resource.item:entities.xml',
+                               'INSPECTED')
+        ledger.record_dispatch('resources', 1, 'resource.item:vehicles/a.model',
+                               'DISCOVERED')
+        snapshot = ledger.snapshot(force=True)
+        scopes = set(row['scope'] for row in snapshot['scopes'])
+        self.assertIn('contracts', scopes)
+        self.assertIn('resources', scopes)
+
     def test_scope_state_reports_open_tasks(self):
         progress = ResearchProgress(self.root)
         ledger = progress.layers

@@ -93,7 +93,9 @@ class ResearchLayerLedger(object):
         with self.lock:
             grouped = {}
             for node_id, row in self.nodes.items():
-                scope = _scope(node_id)
+                scope = _text(row.get('scope') or
+                    row.get('details', {}).get('dispatch_scope') or
+                    _scope(node_id))
                 try:
                     level = max(0, int(row.get('level', 0) or 0))
                 except Exception:
