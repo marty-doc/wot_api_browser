@@ -188,7 +188,9 @@ class ResearchGraph(object):
                'updated_utc': _now()}
         with self.lock:
             if edge_id in self.edges:
-                return edge_id
+                existing = self.edges[edge_id]
+                if existing.get('status') != 'SUPERSEDED':
+                    return edge_id
             self.edges[edge_id] = row
             self.outgoing_index.setdefault(source_id, []).append(row)
             self.incoming_index.setdefault(target_id, []).append(row)
@@ -209,11 +211,45 @@ class ResearchGraph(object):
             self.outgoing_index.setdefault(edge.get('source_id'), []).append(edge)
             self.incoming_index.setdefault(edge.get('target_id'), []).append(edge)
 
-    def outgoing_edges(self, source_id):
-        return list(self.outgoing_index.get(_u(source_id), []))
+    def outgoing_edges(self, source_id, include_superseded=False):
+        rows = self.outgoing_index.get(_u(source_id), [])
+        if include_superseded:
+            return list(rows)
+        return [row for row in rows if row.get('status') != 'SUPERSEDED']
 
-    def incoming_edges(self, target_id):
-        return list(self.incoming_index.get(_u(target_id), []))
+    def incoming_edges(self, target_id, include_superseded=False):
+        rows = self.incoming_index.get(_u(target_id), [])
+        if include_superseded:
+            return list(rows)
+        return [row for row in rows if row.get('status') != 'SUPERSEDED']
+
+    def supersede_outgoing(self, source_id, relation_types=None):
+        """Mark prior observed links inactive before replacing a source snapshot."""
+        source_id = _u(source_id)
+        allowed = set(_u(value).upper() for value in relation_types or [])
+        changed = 0
+        for edge in list(self.outgoing_index.get(source_id, [])):
+            if edge.get('status') == 'SUPERSEDED':
+                continue
+            if allowed and edge.get('relation_type') not in allowed:
+                continue
+            updated = dict(edge)
+            updated['status'] = 'SUPERSEDED'
+            updated['superseded_utc'] = _now()
+            self.edges[updated['id']] = updated
+            self._append('edges', updated)
+            changed += 1
+        if changed:
+            self._reindex_edges()
+        return changed
+
+    def supersede_outgoing_prefix(self, source_prefix):
+        source_prefix = _u(source_prefix)
+        changed = 0
+        for source_id in list(self.outgoing_index.keys()):
+            if source_id.startswith(source_prefix):
+                changed += self.supersede_outgoing(source_id)
+        return changed
 
     def _ensure_roots(self):
         roots = (
@@ -233,6 +269,8 @@ class ResearchGraph(object):
             adjacency = {}
             incoming = {}
             for edge in self.edges.values():
+                if edge.get('status') == 'SUPERSEDED':
+                    continue
                 adjacency.setdefault(edge['source_id'], []).append(edge)
                 incoming.setdefault(edge['target_id'], []).append(edge)
             roots = sorted(source_id for source_id in (
