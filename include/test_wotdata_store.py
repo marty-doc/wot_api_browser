@@ -193,7 +193,7 @@ def run():
         assert len(rehydrated.get('symbols', [])) == 41
 
         store.save_error_record('TEST', 'selftest', 'expected test diagnostic')
-        error_path = os.path.join(root, 'ResearchErrors', 'ResearchErrors.json')
+        error_path = store._paths('ResearchErrors')[1]
         errors = _read(error_path)
         assert any('expected test diagnostic' in row.get('claim', '') for row in errors['findings'])
 
