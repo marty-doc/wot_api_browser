@@ -619,6 +619,22 @@ def _safe_list(values):
         result.append(_safe_text(value))
     return result
 
+def _safe_hook_rows(values):
+    result = []
+    for index, value in enumerate(values):
+        try:
+            cls = type(value)
+            module_name = _safe_text(getattr(cls, "__module__", "") or "")
+            class_name = _safe_text(getattr(cls, "__name__", "") or "")
+            result.append({
+                "index": int(index),
+                "type": (module_name + "." + class_name).strip("."),
+                "doc": _safe_text(getattr(cls, "__doc__", "") or "")[:1000]
+            })
+        except Exception:
+            result.append({"index": int(index), "type": "unknown", "doc": ""})
+    return result
+
 _environment = {
     'python_version': _safe_text(sys.version),
     'python_version_info': list(getattr(sys, 'version_info', ())),
@@ -629,6 +645,8 @@ _environment = {
     'exec_prefix': _safe_text(getattr(sys, 'exec_prefix', '')),
     'current_working_directory': _safe_text(os.getcwd()),
     'sys_path': _safe_list(getattr(sys, 'path', [])),
+    'sys_meta_path': _safe_hook_rows(getattr(sys, 'meta_path', [])),
+    'sys_path_hooks': _safe_hook_rows(getattr(sys, 'path_hooks', [])),
     'builtin_module_names': sorted(_safe_list(getattr(sys, 'builtin_module_names', ()))),
     'loaded_module_count': len(getattr(sys, 'modules', {})),
     'environment_variable_names': sorted(_safe_list(os.environ.keys())),
