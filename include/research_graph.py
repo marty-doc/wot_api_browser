@@ -132,14 +132,18 @@ class ResearchGraph(object):
             name = '%s.%04d.jsonl' % (prefix, len(shards) + 1)
             path = os.path.join(self.root, name)
             size = 0
-        if name not in shards:
+        new_shard = name not in shards
+        if new_shard:
             shards.append(name)
         with open(path, 'ab') as stream:
             stream.write(payload)
             stream.flush()
-        self._write_json(os.path.join(self.root, 'graph_store.json'), {
-            'schema_version': 1, 'node_shards': self.node_shards,
-            'edge_shards': self.edge_shards, 'updated_utc': _now()})
+        # The shard manifest changes only when a new shard is created.
+        # Avoid rewriting graph_store.json for every individual graph row.
+        if new_shard:
+            self._write_json(os.path.join(self.root, 'graph_store.json'), {
+                'schema_version': 1, 'node_shards': self.node_shards,
+                'edge_shards': self.edge_shards, 'updated_utc': _now()})
 
     def add_node(self, source_id, name, kind, source, status='DISCOVERED',
                  attributes=None, evidence=''):
