@@ -360,7 +360,8 @@ def run():
         assert not os.path.exists(store._paths('Resources.py.test')[1])
         assert not os.path.exists(store._paths('Resources.pyc.test')[1])
         index_after_purge = _read(store.index_json)
-        assert not any(_u(row.get('id')).startswith(('Resources.py.', 'Resources.pyc.'))
+        assert not any((row.get('id') or '').startswith(
+                           ('Resources.py.', 'Resources.pyc.'))
                        for row in index_after_purge.get('modules', []))
 
         print('PASS: JSON/Markdown/JSONL store, merge, evidence, diagnostics and 99 MiB policy')
