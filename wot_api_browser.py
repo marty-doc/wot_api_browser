@@ -1464,17 +1464,6 @@ print(json.dumps(_rows))
                             self.emit(u'WARNING: could not refresh runtime-informed research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
                     self.emit(u'REPL: Core/runtime discovery stage finished; starting ResMgr directory discovery.')
                     self._run_vfs_research(self.full_scan)
-                if self.wotdata_store is not None:
-                    try:
-                        self.wotdata_store.flush_index()
-                        graph_index = self.wotdata_store.finalize_research_graph()
-                        if graph_index:
-                            self.emit(u'REPL: research graph rebuilt; nodes=%d; evidence-backed relationships=%d; BFS layers=%d.' % (
-                                int(graph_index.get('node_count', 0)),
-                                int(graph_index.get('edge_count', 0)),
-                                len(graph_index.get('layers', []))))
-                    except Exception:
-                        self.emit(u'WARNING: research graph finalization failed: %s' % to_unicode(traceback.format_exc()[-900:]))
                 if self.stop_event.is_set():
                     self.emit(u'REPL: inspection stopped by user.')
                 else:
@@ -3293,7 +3282,7 @@ class WoTApiBrowser(object):
                         update_research_phase(WOTDATA_DIR, 'resource_details',
                                               phase_status, phase_details)
                         update_research_phase(WOTDATA_DIR, 'cross_references',
-                            'partial', {'note': 'Static imports/calls, runtime relationships and resource provenance are collected in their canonical artifacts; a complete semantic cross-layer graph remains a follow-up phase.'})
+                            'running', {'note': 'Evidence-backed runtime, VFS, static-source, contract and resource graph is finalized after all scan stages.'})
                 except Exception:
                     self.ui_queue.put(('log', u'WARNING: resource phase status could not be updated: %s' % to_unicode(traceback.format_exc()[-500:])))
             if self.stop_event.is_set():
@@ -3334,6 +3323,33 @@ class WoTApiBrowser(object):
                 pass
             self.ui_queue.put(('log', u'Research scan failed: %s' % to_unicode(error_text[-1600:])))
         finally:
+            if scan_status != 'awaiting_repl' and self.wotdata_store is not None:
+                try:
+                    self.wotdata_store.flush_index()
+                    graph_index = self.wotdata_store.finalize_research_graph()
+                    if graph_index:
+                        self.ui_queue.put(('log',
+                            u'Research graph finalized: %d nodes; %d active evidence-backed relationships; %d BFS layers; static sources=%d; static symbols=%d; static links=%d.' % (
+                                int(graph_index.get('node_count', 0)),
+                                int(graph_index.get('edge_count', 0)),
+                                len(graph_index.get('layers', [])),
+                                int(graph_index.get('static_ingestion', {}).get('sources', 0)),
+                                int(graph_index.get('static_ingestion', {}).get('symbols', 0)),
+                                int(graph_index.get('static_ingestion', {}).get('relationships', 0)))))
+                    if update_research_phase is not None and scan_status != 'failed':
+                        graph_status = ('partial' if scan_status == 'paused' else
+                            'complete_with_errors' if scan_status == 'complete_with_errors'
+                            else 'complete')
+                        update_research_phase(WOTDATA_DIR, 'cross_references',
+                            graph_status, {
+                                'nodes': int(graph_index.get('node_count', 0)) if graph_index else 0,
+                                'active_relationships': int(graph_index.get('edge_count', 0)) if graph_index else 0,
+                                'layers': len(graph_index.get('layers', [])) if graph_index else 0,
+                                'static_ingestion': graph_index.get('static_ingestion', {}) if graph_index else {}})
+                except Exception:
+                    self.ui_queue.put(('log',
+                        u'WARNING: final research graph build failed: %s' %
+                        to_unicode(traceback.format_exc()[-900:])))
             try:
                 RuntimeCheckpointStore(WOTDATA_DIR).flush(scan_status, {'last_scan_status': scan_status})
             except Exception:
