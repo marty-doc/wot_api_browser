@@ -857,6 +857,9 @@ class WotDataStore(object):
                 try:
                     graph = self.research_graph
                     if name == 'runtime.modules':
+                        if not item.get('truncated'):
+                            graph.supersede_outgoing(
+                                'root:runtime', ['CONTAINS'])
                         for symbol in symbols:
                             qname = _u(symbol.get('qualified_name'))
                             prefix = 'runtime.modules.'
@@ -878,6 +881,10 @@ class WotDataStore(object):
                                 source='live_REPL')
                     else:
                         module_id = 'runtime.module:' + name
+                        if not item.get('truncated'):
+                            graph.supersede_outgoing(module_id)
+                            graph.supersede_outgoing_prefix(
+                                'runtime.symbol:' + name + '.')
                         graph.add_node(
                             module_id, name, 'runtime_module', 'runtime',
                             'PARTIAL' if item.get('truncated') else 'INSPECTED',
@@ -1424,6 +1431,9 @@ class WotDataStore(object):
                     normalized_directory = _u(directory).replace('\\', '/').strip('/')
                     parent_id = ('vfs.path:' + normalized_directory
                                  if normalized_directory else 'root:vfs')
+                    if not error:
+                        graph.supersede_outgoing(
+                            parent_id, ['CONTAINS'])
                     if normalized_directory:
                         graph.add_node(
                             parent_id, normalized_directory, 'vfs_directory',
