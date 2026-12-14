@@ -623,7 +623,7 @@ def _safe_hook_rows(values):
     result = []
     for index, value in enumerate(values):
         try:
-            cls = type(value)
+            cls = value if isinstance(value, type) else type(value)
             module_name = _safe_text(getattr(cls, "__module__", "") or "")
             class_name = _safe_text(getattr(cls, "__name__", "") or "")
             result.append({
