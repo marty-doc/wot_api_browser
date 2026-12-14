@@ -39,6 +39,61 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertEqual(node['status'], 'REFERENCED_NOT_VERIFIED')
         self.assertEqual(node['incoming'][0]['relation_type'], 'IMPORTS')
 
+    def test_wotdata_store_ingests_repl_and_vfs_evidence(self):
+        from wotdata_store import WotDataStore
+        store = WotDataStore(self.root)
+        store.save_loaded_modules([
+            {'name': 'BigWorld', 'path': '<built-in>'}
+        ])
+        store.save_runtime_module({
+            'module': 'BigWorld', 'path': '<built-in>',
+            'objects': [{
+                'qualified_name': 'BigWorld.player',
+                'name': 'player', 'kind': 'function',
+                'signature': 'player()',
+                'doc': 'Return the current player object.',
+                'verification_status': 'INSPECTED'
+            }],
+            'relationships': [{
+                'source_name': 'BigWorld',
+                'target_name': 'BigWorld.player',
+                'relation_type': 'EXPOSES',
+                'evidence': 'Module namespace inventory'
+            }],
+            'truncated': False
+        }, update_index=False)
+        store.save_resource_batch('', [
+            {'path': 'scripts', 'name': 'scripts', 'kind': 'directory',
+             'extension': ''}
+        ], update_index=False)
+        store.save_resource_batch('scripts', [
+            {'path': 'scripts/client', 'name': 'client',
+             'kind': 'directory', 'extension': ''}
+        ], update_index=False)
+        store.save_resource_batch('scripts/client', [
+            {'path': 'scripts/client/Vehicle.pyc', 'name': 'Vehicle.pyc',
+             'kind': 'file', 'extension': '.pyc'}
+        ], update_index=False)
+        store.save_signature_probe({
+            'target': 'ResMgr.readDirectory',
+            'classification': 'DOC_SIGNATURE_AVAILABLE',
+            'verification_status': 'DOC_SIGNATURE_AVAILABLE',
+            'doc': 'readDirectory(path)'
+        })
+        index = store.finalize_research_graph()
+        self.assertGreaterEqual(index['edge_count'], 7)
+        edges = list(store.research_graph.edges.values())
+        pairs = set((row['source_id'], row['target_id']) for row in edges)
+        self.assertIn(('root:runtime', 'runtime.module:BigWorld'), pairs)
+        self.assertIn(('root:vfs', 'vfs.path:scripts'), pairs)
+        self.assertIn(('vfs.path:scripts', 'vfs.path:scripts/client'), pairs)
+        self.assertIn(('vfs.path:scripts/client',
+                       'vfs.path:scripts/client/Vehicle.pyc'), pairs)
+        self.assertIn(('root:api', 'api.symbol:ResMgr.readDirectory'), pairs)
+        levels = dict((row['level'], row['node_count'])
+                      for row in index['layers'])
+        self.assertTrue(levels.get(1, 0) >= 2)
+
     def test_unproven_edge_rejected_and_reload(self):
         self.assertIsNone(self.graph.add_edge(
             'a', 'b', 'GUESSED', ''))
