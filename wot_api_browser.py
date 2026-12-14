@@ -1536,7 +1536,11 @@ print(json.dumps(_rows))
                                 self.error_reporter.save_error('REPL_LIMIT', item.get('module', 'unknown'), 'Module reached MAX_REPL_OBJECTS_PER_MODULE=%d.' % MAX_REPL_OBJECTS_PER_MODULE)
                         except Exception:
                             self.errors += 1
-                            self.error_reporter.save_error('REPL_MODULE', item.get('module', 'unknown'), traceback.format_exc())
+                            module_name = _text(item.get('module', 'unknown'))
+                            self._progress_node('runtime.module:' + module_name,
+                                module_name, 'runtime_module', 'runtime.modules',
+                                'ERROR', 2, {'error': _text(traceback.format_exc())[-500:]})
+                            self.error_reporter.save_error('REPL_MODULE', module_name, traceback.format_exc())
 
                     self._write_runtime_checkpoints()
                     if self.wotdata_store is not None:
@@ -2316,7 +2320,8 @@ class WoTApiBrowser(object):
                 ('research.phases', u'Research Phases'),
                 ('runtime.modules', u'Runtime Modules'),
                 ('vfs.directories', u'VFS Directories'),
-                ('static.sources', u'Static Python Sources')):
+                ('static.sources', u'Static Python Sources'),
+                ('resource.items', u'Decoded Resources')):
             group_id = self.add_tree_item(live_root, group_label + u' (0)',
                                           'live_progress_group', group_key)
             self.live_progress_groups[group_key] = group_id
@@ -2473,7 +2478,8 @@ class WoTApiBrowser(object):
             group_label = {'research.phases': u'Research Phases',
                            'runtime.modules': u'Runtime Modules',
                            'vfs.directories': u'VFS Directories',
-                           'static.sources': u'Static Python Sources'}.get(parent_key, parent_key)
+                           'static.sources': u'Static Python Sources',
+                           'resource.items': u'Decoded Resources'}.get(parent_key, parent_key)
             self.tree.item(group_id, text=u'%s (%d)' % (group_label, count))
         elif parent_key in self.live_progress_items:
             parent_item = self.live_progress_items[parent_key]
@@ -3468,6 +3474,13 @@ class WoTApiBrowser(object):
                 resource_started = time.time()
 
                 def resource_progress(completed, total, current, detail):
+                    if research_progress is not None and current:
+                        resource_path = _text(current).replace('\\\\', '/')
+                        research_progress.update('resource.item:' + resource_path,
+                            resource_path, 'decoded_resource', 'resource.items',
+                            'INSPECTED' if completed else 'DISCOVERED', 1,
+                            {'completed': completed, 'total': total,
+                             'detail': _text(detail)[:500]})
                     if completed == 0 or completed % 10 == 0 or completed >= total:
                         self.ui_queue.put(('scan_status', u'Resource Research',
                             u'Resources: %d / %d; %s' % (
