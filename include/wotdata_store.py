@@ -1381,6 +1381,10 @@ class WotDataStore(object):
                         'root:api', target_id, 'CONTAINS',
                         'API signature evidence was persisted from a reviewed probe.',
                         source='signature_probe', status=verification)
+                    graph.add_edge(
+                        target_id, 'runtime.symbol:' + target, 'DESCRIBES',
+                        'Reviewed signature probe resolved this exact attribute from an already-loaded module namespace.',
+                        source='signature_probe', status='OBSERVED')
                     self._graph_dirty = True
                 except Exception:
                     pass
