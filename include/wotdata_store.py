@@ -469,6 +469,8 @@ class WotDataStore(object):
         result = self.research_graph.rebuild_layers()
         result['runtime_ingestion'] = runtime_counts
         result['static_ingestion'] = static_counts
+        self.research_graph._write_json(
+            os.path.join(self.research_graph.root, 'graph_index.json'), result)
         self._graph_dirty = False
         return result
 
