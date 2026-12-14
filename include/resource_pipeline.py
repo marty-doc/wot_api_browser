@@ -783,7 +783,7 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
             errors += 1
             failed_rows.append(row)
             if progress_callback is not None:
-                progress_callback(processed, total, source_rel, _text(exc)[:500])
+                progress_callback(processed, total, source_rel, 'ERROR: ' + _text(exc)[:500])
             try:
                 store.save_error_record('RESOURCE_DECODE', source_rel, traceback.format_exc())
             except Exception:
