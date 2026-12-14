@@ -3486,7 +3486,7 @@ class WoTApiBrowser(object):
                         resource_path = _text(current).replace('\\\\', '/')
                         research_progress.update('resource.item:' + resource_path,
                             resource_path, 'decoded_resource', 'resource.items',
-                            'INSPECTED' if completed else 'DISCOVERED', 1,
+                            'INSPECTING' if detail == '__INSPECTING__' else 'INSPECTED', 1,
                             {'completed': completed, 'total': total,
                              'detail': _text(detail)[:500]})
                     if completed == 0 or completed % 10 == 0 or completed >= total:
