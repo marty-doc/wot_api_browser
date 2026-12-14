@@ -143,6 +143,14 @@ class ResearchGraphTests(unittest.TestCase):
         store = WotDataStore(self.root)
         store.save_loaded_modules([{'name': 'sys', 'path': '<built-in>'}])
         store.save_runtime_environment({
+            'python_version': '2.7.18',
+            'platform': 'win32',
+            'os_name': 'nt',
+            'executable': 'WorldOfTanks.exe',
+            'machine': 'x86',
+            'architecture': '32bit',
+            'loaded_module_count': 1,
+            'environment_variable_names': [],
             'builtin_module_names': ['sys', '_ast'],
             'sys_path': ['scripts/client'],
             'sys_meta_path': [],
