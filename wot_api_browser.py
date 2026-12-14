@@ -2227,6 +2227,29 @@ class WoTApiBrowser(object):
         index_md = os.path.join(WOTDATA_DIR, 'index.md')
         if os.path.isfile(index_md):
             self.add_tree_item(root_id, u'index.md', 'runtime_file', index_md)
+        self.research_graph = None
+        graph_store_path = os.path.join(
+            WOTDATA_DIR, '_index', 'research_graph', 'graph_store.json')
+        if ResearchGraph is not None and os.path.isfile(graph_store_path):
+            try:
+                self.research_graph = ResearchGraph(WOTDATA_DIR)
+                graph_index_path = os.path.join(
+                    WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
+                if not os.path.isfile(graph_index_path):
+                    self.research_graph.rebuild_layers()
+                graph_id = self.add_tree_item(
+                    root_id, u'Observed Research Graph — evidence-backed BFS',
+                    'research_graph_index', graph_index_path)
+                self.tree.insert(graph_id, tk.END, text=u'Expand to browse discovered sources and relationships...')
+                self.tree_items[graph_id]['loaded'] = False
+            except Exception as exc:
+                self.add_tree_item(root_id,
+                    u'[Research graph unavailable: %s]' % to_unicode(exc), 'info')
+        elif ResearchGraph is not None:
+            graph_id = self.add_tree_item(
+                root_id, u'Observed Research Graph — not populated yet',
+                'info',
+                u'Run a REPL Full Scan to build runtime and VFS evidence.')
         taxonomy_index = os.path.join(WOTDATA_DIR, '_index', 'tree.json')
         taxonomy_md = os.path.join(WOTDATA_DIR, '_index', 'tree_overview.md')
         if os.path.isfile(taxonomy_md):
@@ -2278,6 +2301,193 @@ class WoTApiBrowser(object):
             self._add_runtime_category(root_id, u'Static Python Script Analysis',
                 static_root, u'Canonical static analysis artifacts linked from package and module records.')
         self.tree.item(root_id, open=True)
+
+    def load_research_graph_roots(self, parent_id):
+        """Show source scopes, then expand only relationships observed in evidence."""
+        graph = getattr(self, 'research_graph', None)
+        if graph is None:
+            self.add_tree_item(parent_id, u'Research graph is unavailable.', 'info')
+            return
+        root_ids = (
+            'root:runtime', 'root:vfs', 'root:static',
+            'root:resources', 'root:contracts', 'root:api')
+        for source_id in root_ids:
+            node = graph.nodes.get(graph.node_id(source_id))
+            if not node:
+                continue
+            self._add_research_graph_node(parent_id, node, [], None)
+        reachable = set(root_ids)
+        queue = list(root_ids)
+        adjacency = {}
+        for edge in graph.edges.values():
+            adjacency.setdefault(edge.get('source_id'), []).append(edge.get('target_id'))
+        cursor = 0
+        while cursor < len(queue):
+            current = queue[cursor]
+            cursor += 1
+            for target in adjacency.get(current, []):
+                if target not in reachable:
+                    reachable.add(target)
+                    queue.append(target)
+        orphan_nodes = [
+            node for node in graph.nodes.values()
+            if node.get('source_id') not in reachable and
+               not node.get('source_id', '').startswith('root:')
+        ]
+        if orphan_nodes:
+            orphan_id = self.add_tree_item(
+                parent_id,
+                u'Unlinked / unresolved nodes (%d)' % len(orphan_nodes),
+                'research_graph_orphans',
+                {'nodes': orphan_nodes})
+            self.tree.insert(orphan_id, tk.END, text=u'Expand...')
+            self.tree_items[orphan_id]['loaded'] = False
+
+    def _add_research_graph_node(self, parent_id, node, ancestors, edge):
+        source_id = to_unicode(node.get('source_id'))
+        name = to_unicode(node.get('name') or source_id)
+        kind = to_unicode(node.get('kind') or 'unknown')
+        status = to_unicode(node.get('status') or 'UNKNOWN')
+        outgoing_count = sum(
+            1 for row in self.research_graph.edges.values()
+            if row.get('source_id') == source_id)
+        label = u'%s [%s | %s]' % (name, kind, status)
+        if edge:
+            label = u'%s — %s → %s' % (
+                to_unicode(edge.get('relation_type')),
+                name, status)
+        if outgoing_count:
+            label += u' (%d links)' % outgoing_count
+        data = {'node': node, 'source_id': source_id,
+                'ancestors': list(ancestors), 'edge': edge}
+        item_id = self.add_tree_item(
+            parent_id, label, 'research_graph_node', data)
+        if outgoing_count and source_id not in ancestors:
+            self.tree.insert(item_id, tk.END, text=u'Expand observed relationships...')
+            self.tree_items[item_id]['loaded'] = False
+        return item_id
+
+    def load_research_graph_node(self, parent_id, data):
+        graph = getattr(self, 'research_graph', None)
+        if graph is None:
+            return
+        source_id = to_unicode((data or {}).get('source_id'))
+        ancestors = list((data or {}).get('ancestors') or [])
+        if source_id in ancestors:
+            self.add_tree_item(parent_id, u'[Cycle — see the existing node above]',
+                               'research_graph_cycle', source_id)
+            return
+        next_ancestors = ancestors + [source_id]
+        edges = [
+            edge for edge in graph.edges.values()
+            if edge.get('source_id') == source_id
+        ]
+        edges.sort(key=lambda row: (
+            to_unicode(row.get('relation_type')).lower(),
+            to_unicode(row.get('target_id')).lower(),
+            to_unicode(row.get('evidence')).lower()))
+        seen = set()
+        for edge in edges:
+            target_id = to_unicode(edge.get('target_id'))
+            key = (target_id, to_unicode(edge.get('relation_type')))
+            if key in seen:
+                continue
+            seen.add(key)
+            target_node = graph.nodes.get(graph.node_id(target_id))
+            if not target_node:
+                continue
+            if target_id in next_ancestors:
+                cycle_id = self.add_tree_item(
+                    parent_id,
+                    u'%s → %s [cycle]' % (
+                        to_unicode(edge.get('relation_type')),
+                        to_unicode(target_node.get('name'))),
+                    'research_graph_cycle', target_id)
+                continue
+            self._add_research_graph_node(
+                parent_id, target_node, next_ancestors, edge)
+
+    def load_research_graph_orphans(self, parent_id, data):
+        graph = getattr(self, 'research_graph', None)
+        if graph is None:
+            return
+        rows = (data or {}).get('nodes', [])
+        rows = sorted(rows, key=lambda row: (
+            to_unicode(row.get('source')).lower(),
+            to_unicode(row.get('kind')).lower(),
+            to_unicode(row.get('name')).lower()))
+        for node in rows:
+            self._add_research_graph_node(parent_id, node, [], None)
+
+    def show_research_graph_node(self, data):
+        graph = getattr(self, 'research_graph', None)
+        node = (data or {}).get('node') or {}
+        edge = (data or {}).get('edge')
+        source_id = to_unicode(node.get('source_id'))
+        lines = [
+            u'Research graph node', u'=' * 72,
+            u'Name: ' + to_unicode(node.get('name')),
+            u'ID: ' + source_id,
+            u'Kind: ' + to_unicode(node.get('kind')),
+            u'Source: ' + to_unicode(node.get('source')),
+            u'Status: ' + to_unicode(node.get('status')),
+            u'Updated: ' + to_unicode(node.get('updated_utc')),
+            u'', u'Evidence:', to_unicode(node.get('evidence') or u'Not supplied.')
+        ]
+        if edge:
+            lines.extend([
+                u'', u'How this node was reached:',
+                to_unicode(edge.get('source_id')) + u' —' +
+                to_unicode(edge.get('relation_type')) + u'→ ' + source_id,
+                u'Edge source: ' + to_unicode(edge.get('source')),
+                u'Edge status: ' + to_unicode(edge.get('status')),
+                u'Edge evidence: ' + to_unicode(edge.get('evidence'))])
+        attributes = node.get('attributes') or {}
+        if attributes:
+            lines.extend([u'', u'Attributes:',
+                to_unicode(json.dumps(attributes, ensure_ascii=False,
+                                      indent=2, sort_keys=True))])
+        if graph is not None:
+            incoming = [row for row in graph.edges.values()
+                        if row.get('target_id') == source_id]
+            outgoing = [row for row in graph.edges.values()
+                        if row.get('source_id') == source_id]
+            lines.extend([u'', u'Incoming relationships (%d):' % len(incoming)])
+            for row in incoming[:100]:
+                lines.append(u'- %s — %s (%s)' % (
+                    to_unicode(row.get('source_id')),
+                    to_unicode(row.get('relation_type')),
+                    to_unicode(row.get('evidence'))))
+            lines.extend([u'', u'Outgoing relationships (%d):' % len(outgoing)])
+            for row in outgoing[:100]:
+                lines.append(u'- %s — %s (%s)' % (
+                    to_unicode(row.get('relation_type')),
+                    to_unicode(row.get('target_id')),
+                    to_unicode(row.get('evidence'))))
+        self.show_text(u'\\n'.join(lines))
+
+    def show_research_graph_index(self):
+        path = os.path.join(
+            WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
+        try:
+            with open(path, 'rb') as stream:
+                index = json.loads(stream.read().decode('utf-8'))
+            lines = [
+                u'Evidence-backed Research Graph', u'=' * 72,
+                u'Nodes: %d' % int(index.get('node_count', 0)),
+                u'Relationships: %d' % int(index.get('edge_count', 0)),
+                u'Source roots: %d' % int(index.get('root_count', 0)),
+                u'', u'Breadth-first layers:']
+            for layer in index.get('layers', []):
+                lines.append(u'- Level %s: %s nodes' % (
+                    to_unicode(layer.get('level')),
+                    to_unicode(layer.get('node_count'))))
+            lines.extend([u'', to_unicode(index.get('policy', '')),
+                u'', u'Only evidence-backed directed relationships create graph edges.'])
+            self.show_text(u'\\n'.join(lines))
+        except Exception:
+            self.show_text(u'Research graph index is unavailable: ' +
+                           to_unicode(traceback.format_exc()))
 
     def load_taxonomy_domain(self, parent_id, data):
         """Show permanent topics, including empty topics that remain research targets."""
@@ -2605,6 +2815,12 @@ class WoTApiBrowser(object):
             self.load_runtime_folder(item_id, info.get('data'))
         elif kind == 'runtime_category':
             self.load_runtime_category(item_id, info.get('data'))
+        elif kind == 'research_graph_index':
+            self.load_research_graph_roots(item_id)
+        elif kind == 'research_graph_node':
+            self.load_research_graph_node(item_id, info.get('data') or {})
+        elif kind == 'research_graph_orphans':
+            self.load_research_graph_orphans(item_id, info.get('data') or {})
         elif kind == 'taxonomy_domain':
             self.load_taxonomy_domain(item_id, info.get('data') or {})
         elif kind == 'taxonomy_topic':
@@ -2627,6 +2843,12 @@ class WoTApiBrowser(object):
         data = info.get('data')
         if kind == 'runtime_file':
             self.show_runtime_file(data)
+        elif kind == 'research_graph_index':
+            self.show_research_graph_index()
+        elif kind == 'research_graph_node':
+            self.show_research_graph_node(data)
+        elif kind == 'research_graph_cycle':
+            self.show_text(u'Relationship cycle reference: ' + to_unicode(data))
         elif kind == 'taxonomy_record':
             self.show_taxonomy_record(data)
         elif kind == 'taxonomy_domain':
