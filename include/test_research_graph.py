@@ -33,6 +33,12 @@ class ResearchGraphTests(unittest.TestCase):
         layer_files = dict((row['level'], row['file']) for row in index['layers'])
         rows = self.graph.read_layer(layer_files[1])
         print('DEBUG graph layers:', index.get('layers'))
+        debug_path = os.path.join(self.graph.layer_root, layer_files[1])
+        print('DEBUG layer file:', debug_path, os.path.isfile(debug_path),
+              os.path.getsize(debug_path) if os.path.isfile(debug_path) else -1)
+        if os.path.isfile(debug_path):
+            with open(debug_path, 'rb') as debug_stream:
+                print('DEBUG layer raw:', repr(debug_stream.read()))
         print('DEBUG layer one rows:', [(row.get('source_id'), row.get('level')) for row in rows])
         print('DEBUG active edges:', [(row.get('source_id'), row.get('target_id'), row.get('status')) for row in self.graph.edges.values()])
         self.assertTrue(any(row.get('source_id') == 'module:A' for row in rows))
