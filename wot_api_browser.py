@@ -1156,7 +1156,7 @@ print(json.dumps(_environment))
                         ('vfs.directories' if not directory else
                          'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
                         'ERROR' if (error or section_errors) else 'INSPECTED',
-                        directory.count('/') + 1 if directory else 1,
+                        directory.count('/') + 1 if directory else 0,
                         {'entries': len(entries), 'sections': len(sections),
                          'error': _text(error)[:500]})
                     for section_path in successful_section_paths:
@@ -1169,7 +1169,7 @@ print(json.dumps(_environment))
                         directory or u'VFS root', 'vfs_directory',
                         ('vfs.directories' if not directory else
                          'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
-                        'ERROR', directory.count('/') + 1 if directory else 1,
+                        'ERROR', directory.count('/') + 1 if directory else 0,
                         {'error': u'Knowledge store could not persist this directory.'})
                 if error and not directory:
                     # Some client builds do not expose readDirectory('') even
