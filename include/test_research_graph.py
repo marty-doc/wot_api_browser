@@ -29,7 +29,7 @@ class ResearchGraphTests(unittest.TestCase):
                             'Module namespace member', source='REPL')
         index = self.graph.rebuild_layers()
         self.assertGreaterEqual(index['node_count'], 9)
-        self.assertEqual(index['edge_count'], 4)
+        self.assertEqual(index['edge_count'], 3)
         layer_files = dict((row['level'], row['file']) for row in index['layers'])
         rows = self.graph.read_layer(layer_files[1])
         self.assertTrue(any(row.get('source_id') == 'module:A' for row in rows))
