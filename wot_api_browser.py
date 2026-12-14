@@ -348,7 +348,7 @@ class Settings(object):
 class StaticScriptScanner(threading.Thread):
     """Ordered Python source phase: analyze project-local res/scripts after runtime/VFS discovery."""
 
-    def __init__(self, res_root, stop_event, ui_queue, full_scan=False, research_progress=None):
+    def __init__(self, res_root, stop_event, ui_queue, full_scan=False, research_progress=None, dispatcher=None):
         threading.Thread.__init__(self)
         self.daemon = True
         self.res_root = _text(res_root)
@@ -356,6 +356,7 @@ class StaticScriptScanner(threading.Thread):
         self.ui_queue = ui_queue
         self.full_scan = bool(full_scan)
         self.research_progress = research_progress
+        self.dispatcher = dispatcher
         self.manifest = None
         self.error = ''
 
@@ -390,12 +391,15 @@ class StaticScriptScanner(threading.Thread):
                     'static_directory', parent_key, 'DISCOVERED',
                     len(accumulated), {'path': folder_path})
                 parent_key = folder_id
+            _dispatch_scope = ('static_scripts' if
+                relative.lower().startswith('scripts/') else 'static_res')
             self.research_progress.update('static.source:' + relative,
                 parts[-1] if parts else relative, 'static_source',
                 parent_key, status, len(parts),
                 dict({'path': relative, 'source_type': source_type,
                       'package_path': package_path, 'index': index,
-                      'total': total}, **(details or {})))
+                      'total': total, 'dispatch_scope': _dispatch_scope,
+                      'dispatch_level': len(parts)}, **(details or {})))
 
         def _static_progress(done, total, current, analyzed, skipped, errors):
             _static_node('INSPECTED', current, 'unknown', '', done, total,
@@ -413,7 +417,8 @@ class StaticScriptScanner(threading.Thread):
                 stop_event=self.stop_event,
                 full_scan=self.full_scan,
                 temp_root=TEMP_DIR,
-                node_callback=_static_node)
+                node_callback=_static_node,
+                dispatcher=self.dispatcher)
             counts = self.manifest.get('counts', {})
             total = int(counts.get('candidates', 0))
             finished = (int(counts.get('analyzed_this_run', 0)) +
@@ -544,6 +549,13 @@ class LiveScanner(threading.Thread):
     def _progress_node(self, node_id, name, kind, parent_id, status, level=0, details=None):
         if self.research_progress is not None:
             try:
+                details = dict(details or {})
+                if node_id.startswith('runtime.module:'):
+                    details['dispatch_scope'] = 'runtime'
+                    details['dispatch_level'] = int(level or 2)
+                elif node_id.startswith('vfs.path:'):
+                    details['dispatch_scope'] = 'vfs'
+                    details['dispatch_level'] = int(level or 1)
                 self.research_progress.update(node_id, name, kind, parent_id,
                                               status, level, details)
             except Exception:
@@ -1023,6 +1035,15 @@ print(json.dumps(_environment))
             _write_vfs_checkpoint()
             _save_vfs_state(status)
 
+        if self.research_progress is not None:
+            for _seed_path in pending:
+                _seed = _text(_seed_path).strip('/')
+                _seed_depth = _seed.count('/') + 1 if _seed else 1
+                self._progress_node('vfs.path:' + _seed,
+                    _seed or u'VFS root', 'vfs_directory', 'vfs.directories',
+                    'DISCOVERED', _seed_depth,
+                    {'dispatch_scope': 'vfs',
+                     'dispatch_level': _seed_depth})
         self.emit(u'REPL: starting complete ResMgr VFS inventory; one directory request per REPL round trip.')
         while (pending_index < len(pending) or request_buffer) and not self.stop_event.is_set():
             if MAX_REPL_VFS_DIRECTORIES and processed_this_run >= MAX_REPL_VFS_DIRECTORIES:
@@ -1035,6 +1056,16 @@ print(json.dumps(_environment))
                         batch_limit,
                         max(0, MAX_REPL_VFS_DIRECTORIES - processed_this_run))
                 request_directories = pending[pending_index:pending_index + batch_limit]
+                if request_directories:
+                    _first = _text(request_directories[0]).strip('/')
+                    _batch_depth = _first.count('/') + 1 if _first else 1
+                    request_directories = [path for path in request_directories
+                        if ((_text(path).strip('/').count('/') + 1
+                             if _text(path).strip('/') else 1) == _batch_depth)]
+                    if (self.research_progress is not None and
+                            not self.research_progress.can_start_layer('vfs', _batch_depth)):
+                        self.emit(u'REPL: VFS layer barrier blocked depth %d; preserving the queue.' % _batch_depth)
+                        break
                 if not request_directories:
                     break
                 commands = []
@@ -1433,6 +1464,10 @@ print(json.dumps(_rows))
                         break
                     start = batch_index * MAX_REPL_BATCH
                     batch = game_modules[start:start + MAX_REPL_BATCH]
+                    if (self.research_progress is not None and
+                            not self.research_progress.can_start_layer('runtime', 2)):
+                        self.emit(u'REPL: runtime layer barrier is still open; lower-level work is blocked.')
+                        break
                     for module_name in batch:
                         self._progress_node('runtime.module:' + module_name,
                             module_name, 'runtime_module', 'runtime.modules',
@@ -3320,6 +3355,23 @@ class WoTApiBrowser(object):
             repl_worker.start()
             repl_worker.join()
             if research_progress is not None:
+                _runtime_state = research_progress.scope_state('runtime')
+                _vfs_state = research_progress.scope_state('vfs')
+                if ((_runtime_state and _runtime_state.get('pending')) or
+                        (_vfs_state and _vfs_state.get('pending'))):
+                    _open = []
+                    if _runtime_state and _runtime_state.get('pending'):
+                        _open.append('runtime %d' % _runtime_state.get('pending'))
+                    if _vfs_state and _vfs_state.get('pending'):
+                        _open.append('VFS %d' % _vfs_state.get('pending'))
+                    self.ui_queue.put(('log',
+                        u'Layer dispatcher paused before Python source: unfinished same-level tasks remain (%s). Scan will resume them before descending.' %
+                        to_unicode(', '.join(_open))))
+                    checkpoints.write_checkpoint({
+                        'status': 'paused', 'stage': 'runtime_vfs_layer_barrier',
+                        'scan_mode': mode, 'open_scopes': _open})
+                    scan_status = 'paused'
+                    return
                 terminal_status = 'PARTIAL' if self.stop_event.is_set() else 'INSPECTED'
                 phase_details = {'modules': repl_worker.modules_deep_scanned,
                     'vfs_paths': len(repl_worker.vfs_files), 'errors': repl_worker.errors}
@@ -3378,7 +3430,8 @@ class WoTApiBrowser(object):
                     {'source_root': 'res/scripts'})
             static_worker = StaticScriptScanner(
                 RES_DIR, self.stop_event, self.ui_queue, force_full,
-                research_progress)
+                research_progress,
+                research_progress.layers if research_progress is not None else None)
             static_worker.start()
             static_worker.join()
 
@@ -3494,14 +3547,41 @@ class WoTApiBrowser(object):
                 def resource_progress(completed, total, current, detail):
                     if research_progress is not None and current and current != 'Research guidance':
                         resource_path = _text(current).replace('\\', '/')
-                        resource_status = ('INSPECTING' if detail == '__INSPECTING__' else
+                        resource_status = ('DISCOVERED' if detail == '__DISCOVERED__' else
+                            'INSPECTING' if detail == '__INSPECTING__' else
                             'ERROR' if _text(detail).startswith('ERROR:') else
                             'PARTIAL' if detail else 'INSPECTED')
+                        _lower_path = resource_path.lower()
+                        _ext = os.path.splitext(_lower_path)[1]
+                        if (_ext == '.def' or _lower_path.endswith('/entities.xml') or
+                                _lower_path == 'entities.xml' or
+                                '/entity_defs/' in ('/' + _lower_path.strip('/') + '/')):
+                            _dispatch_scope, _dispatch_level = 'contracts', 0
+                        elif '/vehicles/' in ('/' + _lower_path.strip('/') + '/') or '/items/' in ('/' + _lower_path.strip('/') + '/'):
+                            _dispatch_scope, _dispatch_level = 'resources', 1
+                        elif '/maps/' in ('/' + _lower_path.strip('/') + '/') or '/spaces/' in ('/' + _lower_path.strip('/') + '/'):
+                            _dispatch_scope, _dispatch_level = 'resources', 2
+                        elif _ext in ('.xml', '.xml_processed', '.visual', '.gui', '.json', '.ini', '.txt', '.mfm'):
+                            _dispatch_scope, _dispatch_level = 'resources', 3
+                        elif _ext in ('.model', '.visual_processed', '.primitives_processed'):
+                            _dispatch_scope, _dispatch_level = 'resources', 4
+                        elif _ext in ('.dds', '.fx', '.hlsl', '.vsh', '.psh', '.shader'):
+                            _dispatch_scope, _dispatch_level = 'resources', 5
+                        elif '/gui/' in ('/' + _lower_path.strip('/') + '/'):
+                            _dispatch_scope, _dispatch_level = 'resources', 6
+                        elif '/sound/' in ('/' + _lower_path.strip('/') + '/') or '/audio/' in ('/' + _lower_path.strip('/') + '/'):
+                            _dispatch_scope, _dispatch_level = 'resources', 7
+                        elif '/particles/' in ('/' + _lower_path.strip('/') + '/') or '/effects/' in ('/' + _lower_path.strip('/') + '/'):
+                            _dispatch_scope, _dispatch_level = 'resources', 8
+                        else:
+                            _dispatch_scope, _dispatch_level = 'resources', 9
                         research_progress.update('resource.item:' + resource_path,
                             resource_path, 'decoded_resource', 'resource.items',
-                            resource_status, 1,
+                            resource_status, _dispatch_level,
                             {'completed': completed, 'total': total,
-                             'detail': _text(detail)[:500]})
+                             'detail': _text(detail)[:500],
+                             'dispatch_scope': _dispatch_scope,
+                             'dispatch_level': _dispatch_level})
                     if completed == 0 or completed % 10 == 0 or completed >= total:
                         self.ui_queue.put(('scan_status', u'Resource Research',
                             u'Resources: %d / %d; %s' % (
@@ -3524,7 +3604,9 @@ class WoTApiBrowser(object):
                         max_items=None,
                         runtime_resources=runtime_resources,
                         project_res_root=RES_DIR,
-                        full_scan=force_full)
+                        full_scan=force_full,
+                        dispatcher=(research_progress.layers
+                            if research_progress is not None else None))
                     result['map_package_errors'] = map_package_errors
                     result['warnings'] = int(result.get('warnings', 0)) + map_package_errors
                     if map_package_errors and result.get('status') == 'complete':

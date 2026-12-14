@@ -66,7 +66,7 @@ MAX_RESOURCE_BYTES = _configured_limit(
 MAX_TEXT_BYTES = _configured_limit(
     'max_text_resource_bytes', 16 * 1024 * 1024)
 MAX_ITEMS_PER_RUN = None
-RESOURCE_PIPELINE_VERSION = 11
+RESOURCE_PIPELINE_VERSION = 12
 FLUSH_EVERY = 20
 
 
@@ -207,6 +207,7 @@ def _load_candidates(map_paths):
                 if row['id'] in seen:
                     continue
                 seen.add(row['id'])
+                row['_research_layer'] = research_priority(row)
                 candidates.append(row)
 
     def research_priority(row):
@@ -358,7 +359,8 @@ def _save_text_artifact(output_path, value):
 def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                           include_dir, store, python_exe, stop_event=None,
                           progress_callback=None, max_items=MAX_ITEMS_PER_RUN,
-                          runtime_resources=None, project_res_root=None, full_scan=False):
+                          runtime_resources=None, project_res_root=None, full_scan=False,
+                          dispatcher=None):
     """Copy selected resources into project res, then inspect only those copies."""
     client_root = os.path.realpath(os.path.abspath(client_root))
     temp_root = os.path.realpath(os.path.abspath(temp_root))
@@ -462,6 +464,19 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
     errors = 0
     warnings = 0
     total = len(pending)
+    if dispatcher is not None:
+        for _row in pending:
+            _priority = int(_row.get('_research_layer', 9) or 0)
+            _scope = 'contracts' if _priority == 0 else 'resources'
+            _level = 0 if _priority == 0 else _priority
+            dispatcher.record_dispatch(_scope, _level,
+                'resource.item:' + _text(_row.get('virtual_path')),
+                'DISCOVERED', {'path': _text(_row.get('virtual_path')),
+                               'extension': _text(_row.get('extension')),
+                               'priority': _priority})
+            if progress_callback is not None:
+                progress_callback(0, total, _text(_row.get('virtual_path')),
+                                  '__DISCOVERED__')
     output_root = os.path.join(wotdata_root, 'resources')
     decoded_root = os.path.join(output_root, 'decoded')
     text_root = os.path.join(output_root, 'text')
@@ -482,6 +497,17 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
             continue
         attempted += 1
         resource_id = row.get('id') or _candidate_id(row)
+        _priority = int(row.get('_research_layer', 9) or 0)
+        _dispatch_scope = 'contracts' if _priority == 0 else 'resources'
+        _dispatch_level = 0 if _priority == 0 else _priority
+        if dispatcher is not None and not dispatcher.can_start(
+                _dispatch_scope, _dispatch_level):
+            raise RuntimeError('Resource layer barrier blocked priority %d in %s.' %
+                               (_dispatch_level, _dispatch_scope))
+        if dispatcher is not None:
+            dispatcher.record_dispatch(_dispatch_scope, _dispatch_level,
+                'resource.item:' + _text(row.get('virtual_path')),
+                'INSPECTING', {'path': _text(row.get('virtual_path'))})
         extension = row.get('extension') or os.path.splitext(row.get('virtual_path', ''))[1].lower()
         source_rel = row.get('virtual_path', '')
         source_type = row.get('source_type')
@@ -769,8 +795,16 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
                     pass
             if retry_pending:
                 failed_rows.append(row)
+                if dispatcher is not None:
+                    dispatcher.record_dispatch(_dispatch_scope, _dispatch_level,
+                        'resource.item:' + _text(row.get('virtual_path')),
+                        'PARTIAL', {'retry_pending': True})
             else:
                 completed_ids.add(resource_id)
+                if dispatcher is not None:
+                    dispatcher.record_dispatch(_dispatch_scope, _dispatch_level,
+                        'resource.item:' + _text(row.get('virtual_path')),
+                        'INSPECTED', {'retry_pending': False})
             processed += 1
             # Cleanup is deliberately last: artifact and knowledge metadata are saved.
             # Unsupported .pyc is not a completed job: preserve its TEMP copy for retry.
@@ -782,6 +816,10 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
         except Exception as exc:
             errors += 1
             failed_rows.append(row)
+            if dispatcher is not None:
+                dispatcher.record_dispatch(_dispatch_scope, _dispatch_level,
+                    'resource.item:' + _text(row.get('virtual_path')),
+                    'ERROR', {'error': _text(exc)[:500]})
             if progress_callback is not None:
                 progress_callback(processed, total, source_rel, 'ERROR: ' + _text(exc)[:500])
             try:

@@ -80,6 +80,42 @@ class ResearchProgressTests(unittest.TestCase):
         self.assertIsNone(runtime['next_open_level'])
         self.assertTrue(runtime['advance_allowed'])
 
+    def test_dispatcher_blocks_deeper_layer_until_all_peers_settle(self):
+        progress = ResearchProgress(self.root)
+        ledger = progress.layers
+        ledger.record_dispatch('vfs', 1, 'vfs.path:a', 'DISCOVERED')
+        ledger.record_dispatch('vfs', 1, 'vfs.path:b', 'INSPECTED')
+        self.assertFalse(ledger.can_start('vfs', 2))
+        ledger.record_dispatch('vfs', 1, 'vfs.path:a', 'INSPECTED')
+        self.assertTrue(ledger.can_start('vfs', 2))
+
+    def test_contract_layer_blocks_resource_layers(self):
+        progress = ResearchProgress(self.root)
+        ledger = progress.layers
+        ledger.record_dispatch('contracts', 0, 'resource.item:entities.xml',
+                               'INSPECTING')
+        self.assertFalse(ledger.can_start('resources', 1))
+        ledger.record_dispatch('contracts', 0, 'resource.item:entities.xml',
+                               'INSPECTED')
+        self.assertTrue(ledger.can_start('resources', 1))
+
+    def test_scope_state_reports_open_tasks(self):
+        progress = ResearchProgress(self.root)
+        ledger = progress.layers
+        ledger.record_dispatch('runtime', 2, 'runtime.module:Alpha',
+                               'INSPECTING')
+        self.assertEqual(ledger.scope_state('runtime')['pending'], 1)
+        ledger.record_dispatch('runtime', 2, 'runtime.module:Alpha',
+                               'INSPECTED')
+        self.assertEqual(ledger.scope_state('runtime')['pending'], 0)
+
+    def test_dispatch_errors_are_terminal_coverage_gaps(self):
+        progress = ResearchProgress(self.root)
+        ledger = progress.layers
+        ledger.record_dispatch('static_scripts', 1, 'static.source:a.py',
+                               'ERROR')
+        self.assertTrue(ledger.can_start('static_scripts', 2))
+
     def test_layer_ledger_recovers_from_append_only_journal(self):
         progress = ResearchProgress(self.root)
         progress.update('static.source:a.py', 'a.py', 'source',

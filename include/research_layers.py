@@ -10,7 +10,7 @@ import threading
 ACTIVE = set((
     'DISCOVERED', 'QUEUED', 'PENDING', 'PENDING_USER_STATE',
     'INSPECTING', 'PARTIAL',
-    'ERROR', 'FAILED', 'REFERENCED_NOT_VERIFIED',
+    'REFERENCED_NOT_VERIFIED',
     'UNKNOWN_INCOMPLETE_INVENTORY', 'DISCOVERED_PATH_ONLY',
     'AMBIGUOUS_REFERENCE'
 ))
@@ -154,6 +154,84 @@ class ResearchLayerLedger(object):
                 if self.ui_queue is not None:
                     self.ui_queue.put(('research_layers', payload))
             return payload
+
+    def record_dispatch(self, scope, level, task_id, status, details=None):
+        """Register/update a task in the shared execution queue."""
+        task_id = _text(task_id)
+        row = {'node_id': task_id, 'status': _text(status).upper(),
+               'scope': _text(scope), 'level': max(0, int(level or 0)),
+               'details': dict(details or {})}
+        with self.lock:
+            current = self.nodes.get(task_id, {})
+            current.update(row)
+            self.nodes[task_id] = current
+            self.updates += 1
+        return row
+
+    def can_start(self, scope, level):
+        """Block deeper work until all lower layers are settled."""
+        scope = _text(scope)
+        level = max(0, int(level or 0))
+        with self.lock:
+            for row in self.nodes.values():
+                row_scope = _text(row.get('scope') or
+                    row.get('details', {}).get('dispatch_scope') or
+                    _scope(row.get('node_id')))
+                try:
+                    row_level = int(row.get('level', 0) or
+                        row.get('details', {}).get('dispatch_level', 0) or 0)
+                except Exception:
+                    row_level = 0
+                if row_scope == scope and row_level < level:
+                    if _text(row.get('status') or 'UNKNOWN').upper() in ACTIVE:
+                        return False
+            if scope == 'resources' and level > 0:
+                for row in self.nodes.values():
+                    row_scope = _text(row.get('scope') or
+                        row.get('details', {}).get('dispatch_scope') or
+                        _scope(row.get('node_id')))
+                    if row_scope == 'contracts' and _text(
+                            row.get('status') or 'UNKNOWN').upper() in ACTIVE:
+                        return False
+            return True
+
+    def layer_state(self, scope, level):
+        scope = _text(scope)
+        level = max(0, int(level or 0))
+        rows = []
+        with self.lock:
+            for row in self.nodes.values():
+                row_scope = _text(row.get('scope') or
+                    row.get('details', {}).get('dispatch_scope') or
+                    _scope(row.get('node_id')))
+                try:
+                    row_level = int(row.get('level', 0) or
+                        row.get('details', {}).get('dispatch_level', 0) or 0)
+                except Exception:
+                    row_level = 0
+                if row_scope == scope and row_level == level:
+                    rows.append(row)
+        pending = [row for row in rows
+                   if _text(row.get('status') or 'UNKNOWN').upper() in ACTIVE]
+        return {'scope': scope, 'level': level, 'total': len(rows),
+                'pending': len(pending), 'complete': bool(rows) and not pending,
+                'advance_allowed': not pending}
+
+    def scope_state(self, scope):
+        scope = _text(scope)
+        rows = []
+        with self.lock:
+            for row in self.nodes.values():
+                row_scope = _text(row.get('scope') or
+                    row.get('details', {}).get('dispatch_scope') or
+                    _scope(row.get('node_id')))
+                if row_scope == scope:
+                    rows.append(row)
+        pending = [row for row in rows
+                   if _text(row.get('status') or 'UNKNOWN').upper() in ACTIVE]
+        return {'scope': scope, 'total': len(rows), 'pending': len(pending),
+                'settled': len(rows) - len(pending),
+                'complete': bool(rows) and not pending}
 
     def _write(self, payload):
         raw = json.dumps(payload, ensure_ascii=True, sort_keys=True,

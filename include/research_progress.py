@@ -58,7 +58,13 @@ class ResearchProgress(object):
                 stream.close()
         if self.layers is not None:
             try:
-                self.layers.record(row)
+                dispatch_scope = row['details'].get('dispatch_scope')
+                if dispatch_scope is not None:
+                    self.layers.record_dispatch(dispatch_scope,
+                        row['details'].get('dispatch_level', level),
+                        node_id, row['status'], row['details'])
+                else:
+                    self.layers.record(row)
             except Exception:
                 pass
         if self.ui_queue is not None:
@@ -82,6 +88,18 @@ class ResearchProgress(object):
         except IOError:
             pass
         return rows
+
+    def can_start_layer(self, scope, level):
+        return (self.layers.can_start(scope, level)
+                if self.layers is not None else True)
+
+    def layer_state(self, scope, level):
+        return (self.layers.layer_state(scope, level)
+                if self.layers is not None else None)
+
+    def scope_state(self, scope):
+        return (self.layers.scope_state(scope)
+                if self.layers is not None else None)
 
     def flush_layers(self):
         if self.layers is not None:
