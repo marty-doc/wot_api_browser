@@ -238,7 +238,8 @@ class KnowledgeTaxonomy(object):
    lines.extend(['## '+did+' — '+dtitle,''])
    for tid,title in topics: lines.append('- ['+tid+']('+did+'/'+tid+'/topic.md) — '+title)
    lines.append('')
-  _atomic(os.path.join(index_dir,'tree_overview.md'),('\n'.join(lines)+'\n').encode('utf-8'),self.limit)
+  overview = u'\n'.join(_u(line) for line in lines) + u'\n'
+  _atomic(os.path.join(index_dir,'tree_overview.md'),overview.encode('utf-8'),self.limit)
 
  def _load(self,key,folder):
   if key in self.seen:return
