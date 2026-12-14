@@ -138,6 +138,47 @@ class ResearchGraphTests(unittest.TestCase):
             self.graph.nodes[self.graph.node_id('vfs.path:old')]['source_id'],
             'vfs.path:old')
 
+    def test_runtime_builtin_paths_and_import_hooks_are_joined(self):
+        from wotdata_store import WotDataStore
+        store = WotDataStore(self.root)
+        store.save_loaded_modules([{'name': 'sys', 'path': '<built-in>'}])
+        store.save_runtime_environment({
+            'builtin_module_names': ['sys', '_ast'],
+            'sys_path': ['scripts/client'],
+            'sys_meta_path': [],
+            'sys_path_hooks': [{
+                'index': 0, 'type': 'ResMgr.ResMgrImportHook',
+                'doc': 'Resource manager import hook'
+            }]
+        })
+        store.save_resource_batch('', [
+            {'path': 'scripts', 'name': 'scripts',
+             'kind': 'directory', 'extension': ''}
+        ], update_index=False)
+        store.save_resource_batch('scripts', [
+            {'path': 'scripts/client', 'name': 'client',
+             'kind': 'directory', 'extension': ''}
+        ], update_index=False)
+        store.finalize_research_graph()
+        graph = store.research_graph
+        self.assertEqual(
+            graph.nodes[graph.node_id('runtime.builtin_module:sys')]['status'],
+            'BUILTIN_LOADED')
+        self.assertEqual(
+            graph.nodes[graph.node_id('runtime.builtin_module:_ast')]['status'],
+            'NOT_LOADED_AT_SCAN')
+        pairs = set((row['source_id'], row['target_id'],
+                     row['relation_type']) for row in graph.edges.values()
+                    if row.get('status') != 'SUPERSEDED')
+        self.assertIn(('runtime.search_path:0000:scripts/client',
+                       'vfs.path:scripts/client', 'REFERENCES'), pairs)
+        self.assertIn(('runtime.importer_registry:sys.path_hooks',
+                       'runtime.import_hook:sys.path_hooks:0000:ResMgr.ResMgrImportHook',
+                       'CONTAINS'), pairs)
+        self.assertIn(('runtime.import_hook:sys.path_hooks:0000:ResMgr.ResMgrImportHook',
+                       'runtime.symbol:ResMgr.ResMgrImportHook',
+                       'INSTANCE_OF'), pairs)
+
     def test_static_source_imports_and_inheritance_are_joined(self):
         from wotdata_store import WotDataStore
         static_root = os.path.join(self.root, 'StaticScripts')
