@@ -118,6 +118,14 @@ class WotDataStore(object):
             return {'sources': 0, 'symbols': 0, 'relationships': 0}
         records = []
         module_lookup = {}
+
+        def _add_unique(mapping, key, value):
+            if not key:
+                return
+            values = mapping.setdefault(key, [])
+            if value not in values:
+                values.append(value)
+
         if state.get('complete'):
             graph.supersede_outgoing('root:static', ['CONTAINS'])
         for key in sorted(entries):
@@ -156,14 +164,12 @@ class WotDataStore(object):
                 source='static_AST', status='OBSERVED_STATIC')
             records.append((record_id, source_path, module_name))
             module_key = module_name.lower()
-            if module_key and module_key not in module_lookup:
-                module_lookup[module_key] = source_id
+            _add_unique(module_lookup, module_key, source_id)
             logical_path = os.path.splitext(source_path)[0].replace('\\', '/')
             path_parts = [part for part in logical_path.split('/') if part]
             for offset in range(len(path_parts)):
                 dotted_name = '.'.join(path_parts[offset:]).lower()
-                if dotted_name and dotted_name not in module_lookup:
-                    module_lookup[dotted_name] = source_id
+                _add_unique(module_lookup, dotted_name, source_id)
         symbol_lookup = {}
         symbol_count = 0
         for record_id, source_path, module_name in records:
@@ -198,7 +204,7 @@ class WotDataStore(object):
                     source='static_AST', status='OBSERVED_STATIC')
                 for lookup_key in (qname.lower(),
                                    (module_name + '.' + qname).lower()):
-                    symbol_lookup.setdefault(lookup_key, symbol_id)
+                    _add_unique(symbol_lookup, lookup_key, symbol_id)
                 symbol_count += 1
         relationship_count = 0
         for record_id, source_path, module_name in records:
@@ -224,29 +230,56 @@ class WotDataStore(object):
                         os.path.splitext(os.path.basename(source_path))[0].lower()):
                     relation_source_id = source_id
                 else:
-                    relation_source_id = (
-                        symbol_lookup.get((module_name + '.' + source_name).lower()) or
-                        symbol_lookup.get(source_name.lower()) or source_id)
+                    local_source_name = source_name
+                    module_prefix = module_name + '.'
+                    if local_source_name.lower().startswith(module_prefix.lower()):
+                        local_source_name = local_source_name[len(module_prefix):]
+                    local_source_id = ('static.symbol:' + source_path + '::' +
+                                       local_source_name)
+                    if graph.node_id(local_source_id) in graph.nodes:
+                        relation_source_id = local_source_id
+                    else:
+                        source_candidates = (
+                            symbol_lookup.get((module_name + '.' + source_name).lower(), []) or
+                            symbol_lookup.get(source_name.lower(), []))
+                        relation_source_id = (source_candidates[0]
+                            if len(source_candidates) == 1 else source_id)
                 if relation_type == 'IMPORTS':
                     normalized_target = target_name.lstrip('.').lower()
-                    target_id = module_lookup.get(normalized_target)
-                    if target_id is None:
+                    target_candidates = module_lookup.get(normalized_target, [])
+                    if len(target_candidates) == 1:
+                        target_id = target_candidates[0]
+                    else:
                         target_id = 'static.reference:module:' + target_name
                         graph.add_node(
                             target_id, target_name, 'module_reference',
-                            'static', 'REFERENCED_NOT_VERIFIED',
-                            {'reference_kind': 'import'},
-                            'Import expression found in source; target source was not matched in the current project inventory.')
+                            'static',
+                            'AMBIGUOUS_REFERENCE' if len(target_candidates) > 1
+                            else 'REFERENCED_NOT_VERIFIED',
+                            {'reference_kind': 'import',
+                             'candidate_sources': target_candidates[:50]},
+                            'Import expression found in source; target was not uniquely resolved in the current project inventory.')
                 else:
-                    target_id = (symbol_lookup.get(target_name.lower()) or
-                        symbol_lookup.get((module_name + '.' + target_name).lower()))
-                    if target_id is None:
-                        target_id = 'static.reference:symbol:' + target_name
-                        graph.add_node(
-                            target_id, target_name, 'symbol_reference',
-                            'static', 'REFERENCED_NOT_VERIFIED',
-                            {'reference_kind': relation_type.lower()},
-                            'Static relationship target was named in source but not independently resolved.')
+                    local_target_id = ('static.symbol:' + source_path + '::' +
+                                       target_name)
+                    if graph.node_id(local_target_id) in graph.nodes:
+                        target_id = local_target_id
+                    else:
+                        target_candidates = (
+                            symbol_lookup.get(target_name.lower(), []) or
+                            symbol_lookup.get((module_name + '.' + target_name).lower(), []))
+                        if len(target_candidates) == 1:
+                            target_id = target_candidates[0]
+                        else:
+                            target_id = 'static.reference:symbol:' + target_name
+                            graph.add_node(
+                                target_id, target_name, 'symbol_reference',
+                                'static',
+                                'AMBIGUOUS_REFERENCE' if len(target_candidates) > 1
+                                else 'REFERENCED_NOT_VERIFIED',
+                                {'reference_kind': relation_type.lower(),
+                                 'candidate_symbols': target_candidates[:50]},
+                                'Static relationship target was named in source but was not uniquely resolved.')
                 line_number = int(relation.get('line_number', 0) or 0)
                 evidence = _u(relation.get('evidence') or
                               'Static AST relationship.') + ' (%s:%d)' % (
