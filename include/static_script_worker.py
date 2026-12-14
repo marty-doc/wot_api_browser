@@ -880,6 +880,9 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                     'duplicate_of': canonical_record_id}
                 skipped += 1
                 deduplicated += 1
+                if node_callback is not None:
+                    node_callback('INSPECTED', relative, source_type, package_path,
+                                  index + 1, total, {'status': 'DUPLICATE_CONTENT'})
                 if progress_callback is not None:
                     progress_callback(index + 1, total, relative,
                                       analyzed, skipped, errors)
@@ -983,6 +986,9 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                         'duplicate_reason': 'same_logical_module_and_normalized_source'}
                     skipped += 1
                     deduplicated += 1
+                    if node_callback is not None:
+                        node_callback('INSPECTED', relative, source_type, package_path,
+                                      index + 1, total, {'status': 'DUPLICATE_DECOMPILED_SOURCE'})
                     if progress_callback is not None:
                         progress_callback(index + 1, total, relative,
                                           analyzed, skipped, errors)
