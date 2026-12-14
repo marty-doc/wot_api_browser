@@ -154,14 +154,19 @@ class WotDataStore(object):
                 'root:static', source_id, 'CONTAINS',
                 'StaticScripts scan_state references this source record: ' + source_path,
                 source='static_AST', status='OBSERVED_STATIC')
-            records.append((record_id, source_path, module_name, record))
+            records.append((record_id, source_path, module_name))
             module_key = module_name.lower()
             if module_key and module_key not in module_lookup:
                 module_lookup[module_key] = source_id
         symbol_lookup = {}
         symbol_count = 0
-        for record_id, source_path, module_name, record in records:
+        for record_id, source_path, module_name in records:
             source_id = 'static.source:' + source_path
+            record_path = os.path.join(files_root, record_id + '.json')
+            try:
+                record = self._read(record_path, {})
+            except Exception:
+                continue
             for symbol in record.get('symbols', []) or []:
                 if not isinstance(symbol, dict):
                     continue
@@ -190,8 +195,13 @@ class WotDataStore(object):
                     symbol_lookup.setdefault(lookup_key, symbol_id)
                 symbol_count += 1
         relationship_count = 0
-        for record_id, source_path, module_name, record in records:
+        for record_id, source_path, module_name in records:
             source_id = 'static.source:' + source_path
+            record_path = os.path.join(files_root, record_id + '.json')
+            try:
+                record = self._read(record_path, {})
+            except Exception:
+                continue
             relation_rows = list(record.get('relationships', []) or [])
             relation_rows.extend(record.get('calls', []) or [])
             for relation in relation_rows:
