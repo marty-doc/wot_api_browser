@@ -303,8 +303,8 @@ class Settings(object):
                     data = json.loads(stream.read().decode('utf-8'))
             except Exception:
                 data = {}
-        self.host = data.get('host', self.host)
-        self.port = int(data.get('port', self.port))
+        self.host = data.get('repl_host', data.get('host', self.host))
+        self.port = int(data.get('repl_port', data.get('port', self.port)))
         self.repl_timeout = float(data.get('repl_timeout', self.repl_timeout))
         self.client_root = _text(data.get('client_root', self.client_root))
         self.res_root = _text(data.get('res_root', self.res_root))
@@ -322,8 +322,8 @@ class Settings(object):
 
     def save(self):
         APP_CONFIG.update_user_settings({
-            'host': self.host,
-            'port': self.port,
+            'repl_host': self.host,
+            'repl_port': self.port,
             'repl_timeout': self.repl_timeout,
             'client_root': self.client_root,
             'res_root': self.res_root,
