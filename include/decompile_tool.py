@@ -176,6 +176,8 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
     if _within(res_root, temp_root) or _within(temp_root, res_root):
         raise ValueError('Decompiler TEMP and res folders must be separate.')
 
+    if not os.path.isdir(temp_root):
+        os.makedirs(temp_root)
     pyc_files = collect_pyc_files(res_root)
     output_root = os.path.join(temp_root, 'decompiled_res')
     if not os.path.isdir(output_root):
@@ -196,7 +198,6 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
         if stop_event is not None and stop_event.is_set():
             stats['stopped'] = True
             break
-        relative = os.path.relpath(source, res_root)
         relative = os.path.relpath(source, res_root)
         output = os.path.join(output_root, os.path.splitext(relative)[0] + '.py')
         if not overwrite_existing and os.path.isfile(output):
@@ -463,26 +464,6 @@ class DecompileToolWindow(object):
                             path, path + 'c', sys.exc_info()[1].__class__.__name__,
                             sys.exc_info()[1], traceback.format_exc())))
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
-            elif operation == 'delete_pyc' or operation == 'delete_py':
-                extension = '.pyc' if operation == 'delete_pyc' else '.py'
-                files = collect_files(self.res_root, extension)
-                stats['found'] = len(files)
-                for index, path in enumerate(files):
-                    if self.stop_event.is_set():
-                        break
-                    try:
-                        if not _within(self.res_root, path):
-                            raise ValueError('Refusing to delete outside application res: ' + path)
-                        os.remove(path)
-                        stats['success'] += 1
-                        self.queue.put(('log', 'DELETED: %s' % os.path.relpath(path, self.res_root)))
-                    except Exception:
-                        stats['errors'] += 1
-                        self.queue.put(('log', _format_error_log(
-                            'Delete .pyc' if extension == '.pyc' else 'Delete .py',
-                            path, '<deleted source>', sys.exc_info()[1].__class__.__name__,
-                            sys.exc_info()[1], traceback.format_exc())))
-                    self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
             elif operation in ('decompile_file', 'decompile_dir',
                                'decompile_all', 'decompile_missing'):
                 files = [target] if operation == 'decompile_file' else collect_files(target, '.pyc')
@@ -558,35 +539,9 @@ class DecompileToolWindow(object):
                     finally:
                         shutil.rmtree(job_dir, ignore_errors=True)
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
-            elif operation == 'keep_only_python':
-                all_files = collect_files(self.res_root)
-                candidates = [path for path in all_files
-                              if not path.lower().endswith(('.py', '.pyc'))]
-                stats['found'] = len(candidates)
-                stats['kept'] = len(all_files) - len(candidates)
-                for index, path in enumerate(candidates):
-                    if self.stop_event.is_set():
-                        break
-                    try:
-                        if not _within(self.res_root, path):
-                            raise ValueError('Refusing to delete outside application res: ' + path)
-                        os.remove(path)
-                        stats['success'] += 1
-                        self.queue.put(('log', 'DELETED: %s' % os.path.relpath(path, self.res_root)))
-                    except Exception:
-                        stats['errors'] += 1
-                        self.queue.put(('log', _format_error_log(
-                            'Keep only .pyc .py', path, '<deleted file>',
-                            sys.exc_info()[1].__class__.__name__, sys.exc_info()[1],
-                            traceback.format_exc())))
-                    self.queue.put(('progress', index + 1, len(candidates), path, dict(stats)))
-            if operation == 'keep_only_python':
-                self.queue.put(('log', '%s finished: %d .py/.pyc files kept, %d files deleted, %d errors.' % (
-                    title, stats.get('kept', 0), stats['success'], stats['errors'])))
-            else:
-                self.queue.put(('log', '%s finished: %d OK, %d skipped, %d replaced, %d errors.' % (
-                    title, stats['success'], stats.get('skipped', 0),
-                    stats.get('replaced', 0), stats['errors'])))
+            self.queue.put(('log', '%s finished: %d OK, %d skipped, %d replaced, %d errors.' % (
+                title, stats['success'], stats.get('skipped', 0),
+                stats.get('replaced', 0), stats['errors'])))
             self.queue.put(('finished', stats, ''))
         except Exception:
             self.queue.put(('finished', stats, traceback.format_exc()))
@@ -741,16 +696,10 @@ class DecompileToolWindow(object):
                         self.status_var.set('Failed')
                         self._append_log(error)
                     else:
-                        if self.current_operation == 'keep_only_python':
-                            self.status_var.set(
-                                'Finished: %d .py/.pyc kept, %d deleted, %d errors' % (
-                                    stats.get('kept', 0), stats.get('success', 0),
-                                    stats.get('errors', 0)))
-                        else:
-                            self.status_var.set(
-                                'Finished: %d OK, %d skipped, %d unsupported, %d errors' % (
-                                    stats.get('success', 0), stats.get('skipped', 0),
-                                    stats.get('unsupported', 0), stats.get('errors', 0)))
+                        self.status_var.set(
+                            'Finished: %d OK, %d skipped, %d unsupported, %d errors' % (
+                                stats.get('success', 0), stats.get('skipped', 0),
+                                stats.get('unsupported', 0), stats.get('errors', 0)))
                         if stats.get('found', 0) == 0:
                             self.progress['value'] = 100
                     self.thread = None
