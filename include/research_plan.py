@@ -6,7 +6,7 @@ import json
 import os
 import tempfile
 
-PLAN_VERSION = 4
+PLAN_VERSION = 5
 MAX_FILE_BYTES = 99 * 1024 * 1024
 
 # Runtime discovery is deliberately first. Static source is analyzed only after
@@ -14,57 +14,31 @@ MAX_FILE_BYTES = 99 * 1024 * 1024
 # forced: the user must put the client into a state voluntarily.
 PHASES = [
     {'id': 'runtime_baseline', 'order': 1,
-     'title': 'Runtime and client baseline',
-     'scope': 'Python 2.7, executable/build, platform, sys.path, builtins, sys.modules, loaded native modules',
-     'method': 'read-only REPL inventory; no imports of unloaded client modules',
-     'automatic': True, 'requires_repl': True, 'requires': [], 'outputs': ['runtime_environment.json', 'runtime_modules']},
+     'title': 'Process and embedded runtime',
+     'scope': 'Executable path reported by sys.executable, Python version/platform, process context, sys.path and already-loaded sys.modules',
+     'method': 'Read-only live REPL inventory; no unloaded client modules are imported',
+     'automatic': True, 'requires_repl': True, 'requires': [],
+     'outputs': ['runtime_environment', 'loaded_module_inventory']},
     {'id': 'native_engine', 'order': 2,
-     'title': 'Native BigWorld and engine APIs',
-     'scope': 'BigWorld, ResMgr, Math, GUI, Physics, Keys, sound and Wargaming/Lesta extensions',
-     'method': 'module dictionaries, native types, docstrings, safe metadata and reviewed read-only probes',
-     'automatic': True, 'requires_repl': True, 'requires': ['runtime_baseline'], 'outputs': ['native_module_records', 'native_types', 'native_signatures']},
-    {'id': 'vfs_inventory', 'order': 3,
-     'title': 'Virtual filesystem and archive topology',
-     'scope': 'VFS roots, directories, files, PKG membership, path provenance and resource families',
-     'method': 'read-only ResMgr traversal; mods/ and res_mods/ roots excluded',
-     'automatic': True, 'requires_repl': True, 'requires': ['runtime_baseline', 'native_engine'], 'outputs': ['vfs_map', 'directory_records', 'package_members']},
-    {'id': 'python_source', 'order': 4,
-     'title': 'Python client implementation',
-     'scope': 'Project-local res/scripts first, then all other .py/.pyc files under project-local res and Python members of .pkg',
-     'method': 'static AST and Python 2.7 bytecode analysis; never import or execute client scripts',
-     'automatic': True, 'requires_repl': False, 'requires': ['vfs_inventory'], 'source_priority': ['res/scripts', 'remaining_res_python', 'pkg_python_members'], 'deduplicate': 'same_logical_path_and_content_hash', 'outputs': ['StaticScripts/manifest.json', 'topic_source_indexes']},
-    {'id': 'network_contracts', 'order': 5,
-     'title': 'Entity definitions and network contracts',
-     'scope': '.def schemas, entities.xml, interfaces, Properties, Client/Cell/Base methods and replication flags',
-     'method': 'schema parsing and cross-reference to Python implementations',
-     'automatic': True, 'requires_repl': False, 'requires': ['python_source'], 'outputs': ['entity_def_schemas', 'entities_xml_registry', 'rpc_contracts']},
-    {'id': 'resource_details', 'order': 6,
-     'title': 'Resource formats and dependencies',
-     'scope': 'DataSection/XML, models, visual_processed, primitives_processed, DDS, GUI, audio, maps, effects and unknown formats',
-     'method': 'format identification, bounded decoding and references to consumers',
-     'automatic': True, 'requires_repl': False, 'requires': ['network_contracts'], 'outputs': ['resource_artifacts', 'resource_dependencies', 'unknown_formats']},
-    {'id': 'cross_references', 'order': 7,
-     'title': 'Cross-layer architecture and execution flows',
-     'scope': 'imports, inheritance, call sites, callbacks, event subscriptions, UI transitions, resource loaders and RPC flows',
-     'method': 'join source, runtime, VFS, resource and .def evidence without copying canonical artifacts',
-     'automatic': True, 'requires_repl': False, 'requires': ['resource_details'], 'outputs': ['cross_layer_relationships']},
-    {'id': 'api_signatures', 'order': 8,
-     'title': 'Symbol-level API and signatures',
-     'scope': 'Python code signatures, native docstrings, overloads, descriptors, defaults, exceptions and constants',
-     'method': 'metadata first; narrowly allowlisted binding-level TypeError probes only',
-     'automatic': True, 'requires_repl': True, 'requires': ['cross_references'], 'outputs': ['signature_candidates', 'reviewed_signature_evidence']},
-    {'id': 'live_states', 'order': 9,
-     'title': 'State-specific live objects',
-     'scope': 'login, hangar, battle, replay/observer and UI/controller instances',
-     'method': 'inspect only the state currently presented by the user; never enter battle or change game mode',
-     'automatic': False, 'requires_repl': True, 'requires': ['api_signatures'], 'outputs': ['state_specific_object_metadata']},
-    {'id': 'diagnostics_docs', 'order': 10,
-     'title': 'Tracebacks, documentation and unresolved questions',
-     'scope': 'bounded stack metadata, official/community references, unsupported formats and coverage gaps',
-     'method': 'redacted diagnostics, source provenance and explicit UNKNOWN/UNAVAILABLE statuses',
-     'automatic': True, 'requires_repl': False, 'requires': ['api_signatures'], 'outputs': ['redacted_diagnostics', 'documentation_refs', 'coverage_gaps']}
+     'title': 'Loaded modules and exported names',
+     'scope': 'Already-loaded Python and native modules, module namespace names, runtime types, classes and safe structural metadata',
+     'method': 'Enumerate sys.modules and module dictionaries; do not invoke arbitrary callables or evaluate descriptors',
+     'automatic': True, 'requires_repl': True, 'requires': ['runtime_baseline'],
+     'outputs': ['module_records', 'module_member_inventory']},
+    {'id': 'component_registries', 'order': 3,
+     'title': 'Component and entity registries',
+     'scope': 'scripts/components.xml and scripts/entities.xml DataSection child hierarchy, names, indices and child counts',
+     'method': 'Open only these whitelisted structural registries; do not read scalar leaf values',
+     'automatic': True, 'requires_repl': True, 'requires': ['native_engine'],
+     'outputs': ['component_registry_tree', 'entity_registry_tree']},
+    {'id': 'vfs_inventory', 'order': 4,
+     'title': 'VFS directories and file paths',
+     'scope': 'Virtual roots, directories, immediate entries, file paths, extensions and package/archive names',
+     'method': 'Serialized ResMgr.readDirectory/isDir/isFile traversal; never open, copy, parse or decode leaf files; exclude client-root mods/ and res_mods/',
+     'automatic': True, 'requires_repl': True,
+     'requires': ['runtime_baseline', 'native_engine'],
+     'outputs': ['vfs_directories', 'vfs_file_inventory']}
 ]
-
 
 def _now():
     return datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')

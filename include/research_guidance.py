@@ -13,18 +13,18 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 18
+GUIDANCE_VERSION = 19
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
     'purpose': (
-        'Research the WoT client strictly top-down: establish the live Python/runtime and native engine surface, map VFS, analyze project-local scripts, then inspect contracts/resources and deepen symbol-level evidence.'
+        'Inventory the live WoT process/runtime, already-loaded modules and exported names, whitelisted component/entity DataSection registries, and VFS directory/file paths. Do not read leaf resource file contents.'
     ),
     'evidence_rules': [
         'Separate static source findings, runtime REPL observations, documentation, and hypotheses.',
-        'Start each Full Scan with the already-running client: inventory Python runtime, native engine modules and VFS before analyzing lower-level project-local scripts and resources.',
-        'Full Scan executes the ordered research plan from runtime/native/VFS to project-local res/scripts, remaining Python source, network contracts and resource details. It re-analyzes all source candidates and merges results; it does not erase prior knowledge.',
-        'Scan resumes the current ordered phase from its checkpoint; later phases do not start until the preceding phase is complete.',
+        'Full Scan uses the already-running client to inventory process/runtime, loaded modules, structural registries and VFS paths only.',
+        'Full Scan does not analyze Python source files or resource contents. It records names, paths, runtime types, structural registry nodes and observed relationships only.',
+        'There is one scan action: Full Scan. Refresh Tree is a separate user-triggered action that loads saved knowledge.',
         'Within every phase, traverse breadth-first by hierarchy depth: discover and inspect every sibling at the current level before descending into any child level. Do not finish one branch deeply while peer nodes at the same level remain uninspected.',
         'The current level is settled only when each discovered node has a terminal inspection result or an explicit coverage-gap classification. Interrupted, queued, inspecting, failed, partial, and referenced-but-unverified nodes remain pending and must be resumed before advancing.',
         'Expand the relationship tree dynamically only from observed evidence. Preserve multiple incoming links, cycles, provenance, and unresolved references; do not fabricate parent/child or sibling relationships to make the tree look complete.',
@@ -38,28 +38,14 @@ GUIDANCE = {
         'If a module disappears between inventory and inspection, record a bounded diagnostic and do not classify its API as absent.',
         'Never research, document, introspect, recommend, or invoke BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces; filter these names from static and runtime API results.'
     ],
-    'static_source_method': [
-        'Recursively inspect the exported project-local wot_api_browser/res/scripts tree first, then all remaining loose .py/.pyc files and Python members of .pkg archives beneath project-local wot_api_browser/res.',
-        'Within each source scope, process files breadth-first by path depth: complete all candidate files at one directory depth before processing files in deeper directories. Keep deterministic alphabetical ordering within the same depth.',
-        'Parse source without importing or executing client modules. Decompile supported Python 2.7 .pyc files in TEMP only; inspect .py/.pyc members of .pkg archives read-only.',
-        'Record project-res-relative path, SHA-1, analysis version, line numbers, symbols, imports, inheritance, calls, attributes, assignments, control flow and parse errors. Normalize an optional leading res/ prefix in .pkg member paths. Prefer the loose exported script when the same normalized logical path and bytes also occur in a .pkg; retain the package occurrence as a source alias to the canonical record.',
-        'Treat static references as source evidence only; do not claim that a module is loaded or that a function behaves as its name suggests. Scan only loose .py/.pyc and Python members of .pkg archives; do not execute them.',
-        'Write large AST collections as newline-delimited JSONL shards; keep every knowledge artifact at or below 99 MiB.',
-        'After static analysis, index each canonical source record in its package/topic JSONL shard using artifact pointers; never copy full AST payloads into multiple topics.',
-        'When .py and .pyc representations of the same logical module produce identical normalized decoded source (line endings normalized), keep one canonical analysis record and retain the alternate file as an alias with its own raw hash; keep both when decoded source differs or bytecode cannot be decompiled.',
-        'Full Scan re-analyzes all project-local Python candidates and .pkg members; Scan uses source hashes and checkpoints to resume unfinished work.',
-        'Do not create static symbols, call records, attribute records, or runtime API records for the forbidden BigWorld lifecycle/reset functions.'
-    ],
+    'static_source_method': [],
+
     'safe_probe_allowlist': [
-        'BigWorld.player() may be called only as an explicitly reviewed read-only probe to identify the returned object type and non-sensitive attribute names; never persist live values.',
-        'Signature-only zero-argument TypeError probes are limited to ResMgr.isFile, ResMgr.isDir, ResMgr.openSection, ResMgr.resolveToAbsolutePath, BigWorld.isKeyDown, BigWorld.wg_getHardPointMatrix, BigWorld.wg_collideSegment and BigWorld.getGraphicsSetting.',
-        'Run those probes only after runtime/VFS, static scripts and resource research. Inspect already-loaded native callables only; skip Python functions, methods and constructors; supply no dummy argument values.',
-        'A zero-argument call is permitted only for the explicit read-only allowlist and only when the docstring does not already expose a signature. Save raw TypeError and traceback metadata without frame locals.',
-        'Do not call any other discovered engine function unless a separate probe has been reviewed, justified, bounded, and recorded.',
-        'The following BigWorld functions are permanently excluded from research and execution: quit, restartGame, disconnect, resetEntityManager, clearAllSpaces.'
+        'No signature probes are run during Architecture Full Scan. The explicit BigWorld.player() read-only type probe remains separately allowlisted.'
     ],
+
     'runtime_safety': [
-        'Default to read-only introspection.',
+        'Default to read-only introspection. Never open, read, copy, parse or decode leaf resource files during Architecture Full Scan.',
         'Do not invoke arbitrary functions, properties, descriptors, callbacks, constructors, or setters.',
         'Do not enumerate or persist live account, player, authentication, session, or other personal values.',
         'Use a narrowly reviewed allowlist for harmless probes; record every invoked probe and its result.',

@@ -15,32 +15,27 @@ def run():
         with open(path, 'rb') as stream:
             data = json.loads(stream.read().decode('utf-8'))
         ids = [row.get('id') for row in data.get('phases', [])]
-        expected = ['runtime_baseline', 'native_engine', 'vfs_inventory',
-                    'python_source', 'network_contracts', 'resource_details',
-                    'cross_references', 'api_signatures', 'live_states',
-                    'diagnostics_docs']
+        expected = ['runtime_baseline', 'native_engine',
+                    'component_registries', 'vfs_inventory']
         assert ids == expected
-        assert [row.get('order') for row in data['phases']] == list(range(1, 11))
+        assert [row.get('order') for row in data['phases']] == list(range(1, 5))
         rows_by_id = dict((row['id'], row) for row in data['phases'])
-        assert rows_by_id['python_source']['source_priority'][0] == 'res/scripts'
-        assert rows_by_id['network_contracts']['requires'] == ['python_source']
-        assert rows_by_id['resource_details']['requires'] == ['network_contracts']
-        assert rows_by_id['api_signatures']['requires'] == ['cross_references']
+        assert rows_by_id['component_registries']['requires'] == ['native_engine']
+        assert rows_by_id['vfs_inventory']['requires'] == ['runtime_baseline', 'native_engine']
         update_phase(root, 'runtime_baseline', 'complete', {'loaded_modules': 12})
-        update_phase(root, 'python_source', 'running', {'source_root': 'res/scripts'})
+        update_phase(root, 'component_registries', 'running', {'registries': 2})
         with open(path, 'rb') as stream:
             data = json.loads(stream.read().decode('utf-8'))
         rows = dict((row['id'], row) for row in data['phases'])
         assert rows['runtime_baseline']['status'] == 'complete'
         assert rows['runtime_baseline']['details']['loaded_modules'] == 12
-        assert rows['python_source']['status'] == 'running'
-        assert rows['live_states']['status'] == 'pending_user_state'
+        assert rows['component_registries']['status'] == 'running'
         resumed_path = initialize_plan(root, 'incremental')
         with open(resumed_path, 'rb') as stream:
             resumed = json.loads(stream.read().decode('utf-8'))
         resumed_rows = dict((row['id'], row) for row in resumed['phases'])
         assert resumed_rows['runtime_baseline']['status'] == 'complete'
-        assert resumed_rows['python_source']['status'] == 'running'
+        assert resumed_rows['component_registries']['status'] == 'running'
         assert os.path.getsize(path) < 99 * 1024 * 1024
         print('PASS: ordered top-down research plan and phase checkpoints')
     finally:

@@ -913,15 +913,198 @@ print(json.dumps(_environment))
         if self.wotdata_store is not None:
             self.wotdata_store.save_runtime_module(item, update_index=False)
 
+    def _scan_structural_registries(self):
+        """Inventory component/entity registry names and indices, never leaf values."""
+        registry_paths = ('scripts/components.xml', 'scripts/entities.xml')
+        directory = os.path.join(WOTDATA_DIR, '_system', 'runtime_discovery', 'structural_registries')
+        if not os.path.isdir(directory):
+            os.makedirs(directory)
+        graph = (self.wotdata_store.research_graph
+                 if self.wotdata_store is not None else None)
+        for registry_path in registry_paths:
+            if self.stop_event.is_set():
+                return
+            script = '''
+import sys, json
+_path = %s
+_out = {"path": _path, "nodes": [], "status": "DISCOVERED", "error": ""}
+_ResMgr = sys.modules.get("ResMgr")
+if _ResMgr is None:
+    _out["status"] = "UNAVAILABLE"
+    _out["error"] = "ResMgr is not already loaded"
+else:
+    try:
+        _root = _ResMgr.openSection(_path)
+        if _root is None:
+            raise RuntimeError("openSection returned None")
+        _stack = [(_root, "", "", 0)]
+        while _stack:
+            _section, _parent_path, _parent_index_path, _depth = _stack.pop()
+            _children = []
+            for _index in range(len(_section)):
+                _child = _section.child(_index)
+                _name = unicode(_child.name)
+                _node_path = (_parent_path + "/" if _parent_path else "") + _name
+                _index_path = (_parent_index_path + "/" if _parent_index_path else "") + str(_index)
+                _out["nodes"].append({
+                    "name": _name, "path": _node_path,
+                    "parent_path": _parent_path,
+                    "parent_index_path": _parent_index_path,
+                    "index_path": _index_path,
+                    "index": int(_index), "depth": int(_depth + 1),
+                    "child_count": int(len(_child))
+                })
+                _children.append((_child, _node_path, _index_path, _depth + 1))
+                if len(_out["nodes"]) >= %d:
+                    raise RuntimeError("Structural registry node limit reached")
+            _stack.extend(reversed(_children))
+        _out["status"] = "ENUMERATED"
+    except Exception as _exc:
+        _out["status"] = "PARTIAL" if _out["nodes"] else "FAILED"
+        _out["error"] = unicode(type(_exc).__name__) + ": " + unicode(_exc)[:1000]
+print(json.dumps(_out, ensure_ascii=True))
+''' % (repr(_text(registry_path)), int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY) * 10)
+            try:
+                result = self._remote_exec(script)
+                if not isinstance(result, dict):
+                    raise ValueError('Unexpected structural registry response')
+            except Exception:
+                result = {'path': registry_path, 'nodes': [],
+                          'status': 'FAILED',
+                          'error': to_unicode(traceback.format_exc()[-1000:])}
+            json_path = os.path.join(directory, _safe_id(registry_path) + '.json')
+            _atomic_write(json_path, _json_bytes(result))
+            nodes = result.get('nodes', []) or []
+            if result.get('status') != 'ENUMERATED':
+                self.errors += 1
+                self.error_reporter.save_error(
+                    'STRUCTURAL_REGISTRY', registry_path,
+                    result.get('error') or result.get('status'))
+            if graph is not None:
+                root_id = 'contract.registry:' + registry_path
+                try:
+                    graph.supersede_outgoing(root_id)
+                    graph.add_node(
+                        root_id, registry_path, 'structural_registry',
+                        'live_REPL', result.get('status', 'UNKNOWN'),
+                        {'node_count': len(nodes)},
+                        'DataSection names, indices and child counts only; no scalar values read.')
+                    graph.add_edge(
+                        'root:contracts', root_id, 'CONTAINS',
+                        'Whitelisted structural registry opened through ResMgr.',
+                        source_kind='research_root',
+                        target_kind='structural_registry',
+                        source='live_REPL', status='OBSERVED')
+                    node_ids = {}
+                    for node in nodes:
+                        index_path = _text(node.get('index_path'))
+                        source_id = root_id + '#' + index_path
+                        parent_index_path = _text(node.get('parent_index_path'))
+                        parent_id = (node_ids.get(parent_index_path)
+                                     if parent_index_path else root_id)
+                        graph.add_node(
+                            source_id, node.get('name', ''),
+                            'registry_section', 'live_REPL', 'ENUMERATED',
+                            {'path': node.get('path', ''),
+                             'parent_path': node.get('parent_path', ''),
+                             'index_path': index_path,
+                             'index': node.get('index'),
+                             'depth': node.get('depth'),
+                             'child_count': node.get('child_count')},
+                            'Observed DataSection child(index), name and child count.')
+                        if parent_id:
+                            graph.add_edge(
+                                parent_id, source_id, 'CONTAINS',
+                                'Observed child(index) relationship; index path preserves duplicate names.',
+                                source_kind='registry_section',
+                                target_kind='registry_section',
+                                source='live_REPL', status='OBSERVED')
+                        if self.research_progress is not None:
+                            self.research_progress.update(
+                                source_id, node.get('name', ''),
+                                'registry_section', 'architecture.registries',
+                                'ENUMERATED', int(node.get('depth', 0) or 0),
+                                {'registry': registry_path,
+                                 'path': node.get('path', ''),
+                                 'index_path': index_path,
+                                 'child_count': node.get('child_count')})
+                        node_ids[index_path] = source_id
+                except Exception:
+                    self.emit(u'WARNING: could not add %s to the research graph: %s' % (
+                        to_unicode(registry_path),
+                        to_unicode(traceback.format_exc()[-500:])))
+            self.emit(u'REPL: structural registry %s: %d nodes; status=%s.' % (
+                to_unicode(registry_path), len(nodes),
+                to_unicode(result.get('status'))))
+        return True
+
     def _build_vfs_directory_script(self, directory, inspected_paths = None):
-        """Build one small, read-only ResMgr inventory job."""
-        return '''\nimport json, os\n_result = {"directory": %s, "entries": [], "sections": [], "error": ""}\n_skip_paths = set(%s)\ntry:\n    import sys\n    ResMgr = sys.modules.get("ResMgr")\n    if ResMgr is None:\n        raise ImportError("ResMgr is not already loaded; no import was attempted")\nexcept Exception as _exc:\n    _result["error"] = "ResMgr unavailable: " + str(_exc)\n    print(json.dumps(_result, ensure_ascii=True))\nelse:\n    _path = %s\n    try:\n        try:\n            _raw = ResMgr.readDirectory(_path)\n        except Exception as _read_error:\n            if _path:\n                raise\n            # Some BigWorld builds do not expose readDirectory('') but do\n            # expose the root DataSection. Enumerate it by index as a fallback.\n            try:\n                _root_section = ResMgr.openSection("")\n                _root_keys = list(_root_section.keys())\n                _raw = []\n                for _root_index in range(len(_root_keys)):\n                    _root_child = _root_section.child(_root_index)\n                    _raw.append(_root_child.name)\n            except Exception:\n                raise _read_error\n        if not _path and not _raw:\n            try:\n                _root_section = ResMgr.openSection("")\n                _root_keys = list(_root_section.keys())\n                if not _root_keys:\n                    raise RuntimeError("Root DataSection has no entries")\n                _raw = []\n                for _root_index in range(len(_root_keys)):\n                    _root_child = _root_section.child(_root_index)\n                    _raw.append(_root_child.name)\n            except Exception as _fallback_error:\n                raise RuntimeError("Root listing and DataSection fallback unavailable: " + str(_fallback_error))\n        _items = []\n        if isinstance(_raw, (list, tuple)):\n            for _part in _raw:\n                if isinstance(_part, (list, tuple)):\n                    _items.extend(list(_part))\n                else:\n                    _items.append(_part)\n        elif _raw:\n            _items = [_raw]\n        _seen = set()\n        _files = []\n        for _entry in _items:\n            try:\n                if isinstance(_entry, unicode):\n                    _name = _entry\n                else:\n                    _name = unicode(_entry, "utf-8", "replace")\n            except Exception:\n                _name = str(_entry)\n            _name = _name.strip().replace(chr(92), "/")\n            if not _name or _name in _seen:\n                continue\n            _seen.add(_name)\n            _clean_name = _name.strip("/")\n            _base = _path.rstrip("/")\n            if _base and (_clean_name == _base or _clean_name.startswith(_base + "/")):\n                _full = _clean_name\n            else:\n                _full = (_base + "/" if _base else "") + _clean_name\n            _parts = [part.lower() for part in _full.replace(chr(92), "/").strip("/").split("/") if part and part != "."]\n            if any(part == ".." for part in _parts):\n                continue\n            if _parts and _parts[0] in ("mods", "res_mods"):\n                continue\n            try:\n                _is_dir = bool(ResMgr.isDir(_full))\n            except Exception:\n                _is_dir = _name.endswith("/")\n            try:\n                _is_file = bool(ResMgr.isFile(_full))\n            except Exception:\n                _is_file = not _is_dir\n            _ext = os.path.splitext(_name)[1].lower()\n            _kind = "directory" if _is_dir else ("file" if _is_file else "unknown")\n            _result["entries"].append({\n                "name": _name, "path": _full, "kind": _kind,\n                "extension": _ext\n            })\n            if (_is_file and _full not in _skip_paths and\n                    _ext in (".xml", ".gui", ".def", ".json", ".visual", ".model", ".visual_processed", ".xml_processed", ".primitives_processed")):\n                pass  # Detailed resource inspection is deferred to the offline resource pipeline.\n            if %d and len(_result["entries"]) >= %d:\n                break\n\n        def _safe_value(_section):\n            try:\n                _method = getattr(_section, "asString", None)\n                _value = _method() if callable(_method) else _method\n                if _value is None:\n                    return ""\n                if isinstance(_value, unicode):\n                    return _value[:500]\n                return unicode(_value, "utf-8", "replace")[:500]\n            except Exception:\n                return ""\n\n        def _walk(_root, _prefix, _out):\n            # Iterative traversal avoids arbitrary node/depth caps and Python\n            # recursion limits while keeping each REPL request serialized.\n            _stack = [(_root, _prefix)]\n            while _stack:\n                _section, _section_prefix = _stack.pop()\n                try:\n                    _keys = list(_section.keys())\n                except Exception:\n                    _keys = []\n                _children = []\n                for _index in range(len(_keys) - 1, -1, -1):\n                    try:\n                        _key_text = unicode(_keys[_index])\n                        _child = _section.child(_index)\n                    except Exception:\n                        continue\n                    _child_path = _section_prefix + "/" + _key_text\n                    _value = _safe_value(_child)\n                    if _value:\n                        _out.append({"path": _child_path, "value": _value})\n                    _children.append((_child, _child_path))\n                _stack.extend(_children)\n\n        # Prioritise primitive sections for inventory; detailed decoding runs in the offline resource pipeline.
-        _files.sort(key=lambda _item: (0 if _item.lower().endswith('.primitives_processed') else 1, _item.lower()))
-        for _file_path in _files:\n            _section_result = {"path": _file_path, "nodes": [], "error": ""}\n            try:\n                _section = ResMgr.openSection(_file_path)\n                if _section is None:\n                    _section_result["error"] = "openSection returned None"\n                else:\n                    _walk(_section, "", _section_result["nodes"])\n            except Exception as _exc:\n                _section_result["error"] = str(_exc)[:1000]\n            _result["sections"].append(_section_result)\n    except Exception as _exc:\n        _result["error"] = str(_exc)[:2000]\nprint(json.dumps(_result, ensure_ascii=True))\n''' % (repr(_text(directory)),
-         repr(list(inspected_paths or [])),
-         repr(_text(directory)),
-         int(bool(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY)),
-         int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY))
+        """List immediate VFS entries only. No leaf file is opened or read."""
+        return '''
+import sys, os, json
+_path = %s
+_result = {"directory": _path, "entries": [], "sections": [], "error": ""}
+_ResMgr = sys.modules.get("ResMgr")
+if _ResMgr is None:
+    _result["error"] = "ResMgr is not already loaded"
+else:
+    try:
+        _raw = _ResMgr.readDirectory(_path)
+        _items = []
+        if isinstance(_raw, (list, tuple)):
+            for _part in _raw:
+                if isinstance(_part, (list, tuple)):
+                    _items.extend(list(_part))
+                else:
+                    _items.append(_part)
+        elif _raw:
+            _items = [_raw]
+        if not _path and not _items:
+            _root = _ResMgr.openSection("")
+            if _root is not None:
+                for _root_index in range(len(_root)):
+                    _items.append(_root.child(_root_index).name)
+        for _index, _entry in enumerate(_items):
+            try:
+                _name = unicode(_entry)
+            except Exception:
+                _name = str(_entry)
+            _name = _name.strip().replace(chr(92), "/")
+            if not _name:
+                continue
+            _clean = _name.strip("/")
+            _base = _path.rstrip("/")
+            if _base and (_clean == _base or _clean.startswith(_base + "/")):
+                _full = _clean
+            else:
+                _full = (_base + "/" if _base else "") + _clean
+            _parts = [part.lower() for part in _full.split("/") if part]
+            if any(part == ".." for part in _parts):
+                continue
+            if _parts and _parts[0] in ("mods", "res_mods"):
+                continue
+            try:
+                _is_dir = bool(_ResMgr.isDir(_full))
+            except Exception:
+                _is_dir = _name.endswith("/")
+            try:
+                _is_file = bool(_ResMgr.isFile(_full))
+            except Exception:
+                _is_file = not _is_dir
+            _kind = "directory" if _is_dir else ("file" if _is_file else "unknown")
+            _result["entries"].append({
+                "name": _name, "path": _full, "kind": _kind,
+                "extension": os.path.splitext(_name)[1].lower(),
+                "index": int(_index)
+            })
+            if %d and len(_result["entries"]) >= %d:
+                break
+    except Exception as _exc:
+        _result["error"] = str(_exc)[:2000]
+print(json.dumps(_result, ensure_ascii=True))
+''' % (repr(_text(directory)),
+       int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY),
+       int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY))
 
     def _run_vfs_research(self, force_full = False):
         """Breadth-first VFS inventory with serialized requests and durable checkpoints."""
@@ -1053,7 +1236,7 @@ print(json.dumps(_environment))
                 self.emit(u'REPL: per-run VFS directory limit reached (%d); remaining paths were saved for the next Scan.' % MAX_REPL_VFS_DIRECTORIES)
                 break
             if not request_buffer:
-                batch_limit = MAX_REPL_VFS_REQUEST_BATCH
+                batch_limit = 1
                 if MAX_REPL_VFS_DIRECTORIES:
                     batch_limit = min(
                         batch_limit,
@@ -1606,6 +1789,8 @@ print(json.dumps(_rows))
                         time.sleep(REPL_PAUSE_SECONDS)
 
                 if not self.stop_event.is_set():
+                    self._scan_structural_registries()
+                if not self.stop_event.is_set():
                     if write_research_guidance is not None:
                         try:
                             guidance_path = write_research_guidance(WOTDATA_DIR)
@@ -1639,6 +1824,7 @@ class WoTApiBrowser(object):
         log_message(u'APP_START: browser process started; base directory=%s' % BASE_DIR)
         self.settings = Settings()
         self.tree_loading = set()
+        self.tree_loaded = False
         self.live_progress_items = {}
         self.live_progress_data = {}
         self.live_progress_groups = {}
@@ -1683,8 +1869,7 @@ class WoTApiBrowser(object):
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
         maintenance_thread.daemon = True
         maintenance_thread.start()
-        self.show_text(u'WoT API Browser is ready.\n\nThe selected Game res folder is a read-only source used to export .py/.pyc files into the separate project-local wot_api_browser\\res folder. Full Scan starts with live runtime/native/VFS discovery, then analyzes res\\scripts, remaining Python source, contracts and resources. Scan resumes the current ordered phase. Existing knowledge is merged, not erased. Use reset_knowledge_base.py for a clean baseline while preserving settings and resource maps. The game client is never closed, restarted, or moved into battle.')
-        self.load_tree()
+        self.show_text(u'WoT API Browser is ready.\n\nFull Scan inventories the live process/runtime, already-loaded modules and exported names, structural component/entity registries, and VFS directories and file paths. It does not open or read leaf resource files, import unloaded modules, or invoke arbitrary client functions. The installed game client remains read-only. Use Refresh Tree to load saved knowledge when you choose.')
         self.root.after(100, self.process_queue)
         self.root.protocol('WM_DELETE_WINDOW', self.on_close)
         return
@@ -1720,8 +1905,6 @@ class WoTApiBrowser(object):
         self.repl_status_label.pack(side=tk.LEFT, padx=5)
         self.full_scan_button = ttk.Button(top, text=u'Full Scan', command=lambda : self.start_scan('full'), state=tk.DISABLED)
         self.full_scan_button.pack(side=tk.LEFT, padx=3)
-        self.scan_button = ttk.Button(top, text=u'Scan', command=lambda : self.start_scan('incremental'), state=tk.DISABLED)
-        self.scan_button.pack(side=tk.LEFT, padx=3)
         self.stop_button = ttk.Button(top, text=u'Stop Scan', command=self.stop_scan, state=tk.DISABLED)
         self.stop_button.pack(side=tk.LEFT)
         self.tool_button = ttk.Button(top, text=u'Tool', command=self.open_tools)
@@ -1734,32 +1917,8 @@ class WoTApiBrowser(object):
         search_entry = ttk.Entry(second, textvariable=self.search_var, width=40)
         search_entry.pack(side=tk.LEFT, padx=5)
         self.search_after_id = None
-        search_entry.bind('<KeyRelease>', self.schedule_search)
         ttk.Button(second, text=u'Refresh Tree', command=self.load_tree).pack(side=tk.LEFT, padx=5)
-        client_frame = ttk.LabelFrame(self.root, text=u'Game Client Resource Maps', padding=5)
-        client_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
-        ttk.Label(client_frame, text=u'Game res folder (source):').pack(side=tk.LEFT)
-        ttk.Entry(client_frame, textvariable=self.res_root_var, state='readonly').pack(
-            side=tk.LEFT, fill=tk.X, expand=True, padx=5)
-        ttk.Button(client_frame, text=u'Choose res', command=self.choose_res_folder).pack(
-            side=tk.LEFT, padx=2)
-        self.pkg_scan_button = ttk.Button(
-            client_frame, text=u'Scan res', command=self.start_client_map_scan,
-            state=tk.DISABLED)
-        self.pkg_scan_button.pack(side=tk.LEFT, padx=2)
-        self.view_res_map_button = ttk.Button(
-            client_frame, text=u'View res map', command=self.show_client_maps,
-            state=tk.DISABLED)
-        self.view_res_map_button.pack(side=tk.LEFT, padx=2)
-        self.export_scripts_button = ttk.Button(client_frame, text=u'Export Python to project res', command=self.export_python_scripts, state=tk.DISABLED)
-        self.export_scripts_button.pack(side=tk.LEFT, padx=2)
-        python_frame = ttk.LabelFrame(self.root, text=u'Python 2.7', padding=5)
-        python_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
-        ttk.Label(python_frame, text=u'Interpreter:').pack(side=tk.LEFT)
-        ttk.Entry(python_frame, textvariable=self.python27_var).pack(side=tk.LEFT, fill=tk.X, expand=True, padx=5)
-        ttk.Button(python_frame, text=u'Choose Python 2.7', command=self.choose_python27).pack(side=tk.LEFT, padx=2)
-        ttk.Button(python_frame, text=u'Save Path', command=self.save_python27_path).pack(side=tk.LEFT, padx=2)
-        self.scan_readiness_label = ttk.Label(self.root, text=u'Select client folder and build maps first')
+        self.scan_readiness_label = ttk.Label(self.root, text=u'Full Scan uses the connected live client; no local resource export is required.')
         self.scan_readiness_label.pack(anchor=tk.W, padx=8, pady=(0, 3))
         scan_status = ttk.LabelFrame(self.root, text=u'Scan Status', padding=6)
         scan_status.pack(fill=tk.X, padx=5, pady=(0, 4))
@@ -1769,9 +1928,6 @@ class WoTApiBrowser(object):
         ttk.Label(scan_status, textvariable=self.scan_metrics_var).pack(anchor=tk.W, pady=(2, 0))
         self.scan_progressbar = ttk.Progressbar(scan_status, orient=tk.HORIZONTAL, mode='determinate', maximum=100)
         self.scan_progressbar.pack(fill=tk.X, pady=(5, 0))
-        ttk.Label(scan_status, textvariable=self.static_metrics_var).pack(anchor=tk.W, pady=(5, 0))
-        self.static_progressbar = ttk.Progressbar(scan_status, orient=tk.HORIZONTAL, mode='determinate', maximum=100)
-        self.static_progressbar.pack(fill=tk.X, pady=(2, 0))
         main = ttk.PanedWindow(self.root, orient=tk.HORIZONTAL)
         main.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)
         left = ttk.Frame(main)
@@ -2107,21 +2263,14 @@ class WoTApiBrowser(object):
         if hasattr(self, 'export_scripts_button'):
             export_state = tk.NORMAL if self.client_map_valid and not self.resource_export_active and not self.client_map_active and not self.scan_active else tk.DISABLED
             self.export_scripts_button.configure(state=export_state)
-        enabled = (not self.scan_active and not self.client_map_active and
-                   not self.resource_export_active and
-                   self.wotdata_ready and self.wotdata_store is not None)
+        enabled = (not self.scan_active and self.wotdata_ready and
+                   self.wotdata_store is not None)
         state = tk.NORMAL if enabled else tk.DISABLED
-        if hasattr(self, 'scan_button'):
-            self.scan_button.configure(state=state)
+        if hasattr(self, 'full_scan_button'):
             self.full_scan_button.configure(state=state)
         if hasattr(self, 'scan_readiness_label'):
-            if self.client_map_valid:
-                message = u'res resource map: ready'
-            elif res_valid:
-                message = u'res folder selected; run Scan res to build the resource map'
-            else:
-                message = u'Select the game res folder (containing packages) to enable Scan res'
-            self.scan_readiness_label.configure(text=message)
+            self.scan_readiness_label.configure(
+                text=u'Full Scan uses the connected live client; leaf resource files are not read.')
 
     def choose_res_folder(self):
         initial = self.res_root_var.get().strip()
@@ -2352,8 +2501,10 @@ class WoTApiBrowser(object):
         return item_id
 
     def load_tree(self):
+        self.tree_loaded = False
         self.clear_tree()
         self.load_wotdata_tree(self.search_var.get().strip())
+        self.tree_loaded = True
 
     def load_wotdata_tree(self, query=''):
         """Build the tree from taxonomy domains/topics, not a flat A-Z module index."""
@@ -2365,9 +2516,9 @@ class WoTApiBrowser(object):
         for group_key, group_label in (
                 ('research.phases', u'Research Phases'),
                 ('runtime.modules', u'Runtime Modules'),
+                ('architecture.registries', u'Component and Entity Registries'),
                 ('vfs.directories', u'VFS Directories'),
-                ('static.sources', u'Static Python Sources'),
-                ('resource.items', u'Decoded Resources')):
+                ('vfs.files', u'VFS Files')):
             group_id = self.add_tree_item(live_root, group_label + u' (0)',
                                           'live_progress_group', group_key)
             self.live_progress_groups[group_key] = group_id
@@ -2523,9 +2674,9 @@ class WoTApiBrowser(object):
             group_id = self.live_progress_groups[parent_key]
             group_label = {'research.phases': u'Research Phases',
                            'runtime.modules': u'Runtime Modules',
+                           'architecture.registries': u'Component and Entity Registries',
                            'vfs.directories': u'VFS Directories',
-                           'static.sources': u'Static Python Sources',
-                           'resource.items': u'Decoded Resources'}.get(parent_key, parent_key)
+                           'vfs.files': u'VFS Files'}.get(parent_key, parent_key)
             self.tree.item(group_id, text=u'%s (%d)' % (group_label, count))
         elif parent_key in self.live_progress_items:
             parent_item = self.live_progress_items[parent_key]
@@ -2549,9 +2700,7 @@ class WoTApiBrowser(object):
         if graph is None:
             self.add_tree_item(parent_id, u'Research graph is unavailable.', 'info')
             return
-        root_ids = (
-            'root:runtime', 'root:vfs', 'root:static',
-            'root:resources', 'root:contracts', 'root:api')
+        root_ids = ('root:runtime', 'root:contracts', 'root:vfs')
         for source_id in root_ids:
             node = graph.nodes.get(graph.node_id(source_id))
             if not node:
@@ -3043,7 +3192,7 @@ class WoTApiBrowser(object):
 
     def perform_search(self):
         self.search_after_id = None
-        self.load_tree()
+        self.status_var.set(u'Click Refresh Tree to apply the current search filter.')
 
     def on_tree_open(self, event = None):
         item_id = self.tree.focus()
@@ -3172,7 +3321,6 @@ class WoTApiBrowser(object):
         self.scan_active = active
         if active:
             self.full_scan_button.configure(state=tk.DISABLED)
-            self.scan_button.configure(state=tk.DISABLED)
             self.stop_button.configure(state=tk.NORMAL)
         else:
             self.stop_button.configure(state=tk.DISABLED)
@@ -3180,28 +3328,32 @@ class WoTApiBrowser(object):
             self.refresh_scan_readiness()
         return
 
-    def start_scan(self, mode = 'incremental'):
+    def start_scan(self, mode='full'):
         if self.scan_active:
             return
-        if mode not in ('full', 'incremental'):
-            raise ValueError('Unknown scan mode: %s' % mode)
         if not self.wotdata_ready:
-            tkMessageBox.showinfo(APP_TITLE, u'The knowledge store is still being checked or repaired. Try again when initialization finishes.')
+            tkMessageBox.showinfo(APP_TITLE,
+                u'The knowledge store is still initializing. Try again when it is ready.')
             return
         if self.wotdata_store is None:
-            tkMessageBox.showerror(APP_TITLE, u'The wotdata knowledge store could not be initialized:\n%s' % self.wotdata_error[-1500:])
+            tkMessageBox.showerror(APP_TITLE,
+                u'The wotdata knowledge store is unavailable:\n%s' % self.wotdata_error[-1500:])
             return
-        if mode == 'full':
-            if not tkMessageBox.askyesno(APP_TITLE,
-                    u'Full Scan runs strictly top-down: (1) live Python runtime and native engine APIs, (2) VFS inventory, (3) project-local res\\scripts and remaining Python source, (4) .def/data/resource inspection. Existing knowledge is merged, not erased. For a clean baseline, first clear the old knowledge data while preserving the client res export and the Scan res map. Continue?'):
-                return
+        if not self.repl_connected:
+            tkMessageBox.showinfo(APP_TITLE,
+                u'Connect to the running World of Tanks client through REPL before starting Full Scan.')
+            return
+        if not tkMessageBox.askyesno(APP_TITLE,
+                u'Full Scan inventories the live process/runtime, already-loaded modules and their exported names, the component/entity registries, and VFS directories/file paths. It does not open or read leaf resource files, import unloaded client modules, or invoke arbitrary client functions. Existing knowledge is preserved. For a clean knowledge base, run reset_knowledge_base.py first. Continue?'):
+            return
         try:
             self.settings.host = self.host_var.get().strip()
             self.settings.port = int(self.port_var.get())
             if not self.settings.host or self.settings.port < 1 or self.settings.port > 65535:
                 raise ValueError('Invalid REPL endpoint')
         except Exception as exc:
-            tkMessageBox.showerror(APP_TITLE, u'Invalid REPL settings: %s' % to_unicode(exc))
+            tkMessageBox.showerror(APP_TITLE,
+                u'Invalid REPL settings: %s' % to_unicode(exc))
             return
         if self.client_root_var.get().strip():
             self.settings.client_root = self.client_root_var.get().strip()
@@ -3211,57 +3363,23 @@ class WoTApiBrowser(object):
                                      ('client maps', CLIENT_MAP_DIR)):
                 if _path_is_within(self.settings.client_root, workspace):
                     tkMessageBox.showerror(APP_TITLE,
-                        u'Scan blocked: %s is inside the original WoT client folder. '
-                        u'Move the browser project/workspaces outside the game installation '
-                        u'before scanning. The client must remain read-only.' % label)
+                        u'Scan blocked: %s is inside the original WoT client folder. The installed client must remain read-only.' % label)
                     return
-        if not os.path.isdir(RES_DIR):
-            tkMessageBox.showerror(APP_TITLE,
-                u'Research source folder is missing: %s\\nExpected the project folder wot_api_browser\\res.' % RES_DIR)
-            return
-        scripts_root = os.path.join(RES_DIR, 'scripts')
-        if not os.path.isdir(scripts_root):
-            tkMessageBox.showerror(APP_TITLE,
-                u'Project-local scripts folder is missing: %s\\nExport/decompile the client Python scripts into wot_api_browser\\res\\scripts before scanning.' % scripts_root)
-            return
-        scripts_count = 0
-        for current, _dirs, names in os.walk(scripts_root):
-            scripts_count += sum(1 for name in names
-                                 if name.lower().endswith(('.py', '.pyc')))
-        if not scripts_count:
-            tkMessageBox.showerror(APP_TITLE,
-                u'No decompiled .py/.pyc scripts were found under wot_api_browser\\res\\scripts. The top-down knowledge scan is blocked to avoid creating an incomplete baseline.')
-            return
-        python_sources = 0
-        for current, _dirs, names in os.walk(RES_DIR):
-            python_sources += sum(1 for name in names
-                                  if name.lower().endswith(('.py', '.pyc', '.pkg')))
-        if not python_sources:
-            tkMessageBox.showwarning(
-                APP_TITLE,
-                u'No Python source or bytecode was found in the project-local wot_api_browser\\res folder. '
-                u'Select the original Game res folder, run Scan res, then click Export Python to project res.')
-            return
-        if scan_static_scripts is None:
-            tkMessageBox.showerror(APP_TITLE,
-                u'Static Python research worker is unavailable. Check include\\static_script_worker.py.')
-            return
         self.settings.save()
         self.repl_client.set_endpoint(self.settings.host, self.settings.port)
-        self.scan_mode = mode
+        self.scan_mode = 'full'
         self.stop_event.clear()
         self.set_scan_controls(True)
-        mode_label = u'Full Scan' if mode == 'full' else u'Scan'
-        self.status_var.set(u'Starting %s...' % mode_label)
+        self.status_var.set(u'Starting Full Scan...')
         self.progress_var.set('')
-        self.scan_stage_var.set(u'Preparing top-down runtime and VFS discovery')
-        self.scan_detail_var.set(u'Ordered phases: runtime baseline → native engine → VFS → res/scripts Python source → .def contracts and resources. REPL requests remain serialized.')
+        self.scan_stage_var.set(u'Preparing live architecture inventory')
+        self.scan_detail_var.set(
+            u'Process/runtime → modules and members → component/entity registries → VFS directories and files. Leaf file contents are not read.')
         self.scan_file_var.set(u'')
         self.scan_metrics_var.set(u'')
         self.scan_progressbar['value'] = 0
-        self.static_progressbar['value'] = 0
-        self.static_metrics_var.set(u'Static scripts: starting')
-        self.scan_thread = threading.Thread(target=self.scan_coordinator, args=(mode,))
+        self.scan_thread = threading.Thread(
+            target=self.scan_coordinator, args=('full',))
         self.scan_thread.daemon = True
         self.scan_thread.start()
 
@@ -3272,10 +3390,10 @@ class WoTApiBrowser(object):
         self.stop_event.set()
         self.status_var.set(u'Stopping. The current operation may finish first.')
 
-    def scan_coordinator(self, mode = 'incremental'):
-        """Coordinate read-only REPL discovery and selective local resource processing."""
-        force_full = mode == 'full'
+    def scan_coordinator(self, mode='full'):
+        """Run live process/module/registry/VFS inventory only."""
         scan_status = 'failed'
+        checkpoints = RuntimeCheckpointStore(WOTDATA_DIR)
         try:
             client_root_guard = self.settings.client_root
             if client_root_guard and os.path.isdir(client_root_guard):
@@ -3283,511 +3401,121 @@ class WoTApiBrowser(object):
                                          ('TEMP', TEMP_DIR),
                                          ('client maps', CLIENT_MAP_DIR)):
                     if _path_is_within(client_root_guard, workspace):
-                        raise RuntimeError('%s is inside the original WoT client folder; refusing to write there.' % label)
+                        raise RuntimeError(
+                            '%s is inside the original WoT client folder; refusing to write there.' % label)
             if self.wotdata_store is None:
                 raise RuntimeError('wotdata knowledge store is unavailable: ' + self.wotdata_error)
-            wotdata_store = self.wotdata_store
-            checkpoints = RuntimeCheckpointStore(WOTDATA_DIR)
-            error_reporter = KnowledgeErrorReporter(wotdata_store)
-            try:
-                if initialize_research_plan is not None:
-                    initialize_research_plan(WOTDATA_DIR, mode)
-                    update_research_phase(WOTDATA_DIR, 'runtime_baseline', 'running',
-                                          {'scan_mode': mode})
-            except Exception:
-                self.ui_queue.put(('log', u'WARNING: top-down research plan could not be initialized: %s' % to_unicode(traceback.format_exc()[-500:])))
-            checkpoints.flush('scanning', {'scan_mode': mode,
-                'stage': 'runtime_baseline',
-                'runtime_repl': True,
-                'storage': 'wotdata-json-markdown-jsonl',
-                'research_order': 'runtime_native_vfs_then_python_then_resources',
-                'full_scan_reexamines_all_project_python': mode == 'full',
-                'full_scan_preserves_existing': True})
-            checkpoints.write_checkpoint({'status': 'running',
-                'stage': 'runtime_baseline', 'scan_mode': mode,
-                'source_root': RES_DIR})
-
             if not self.repl_connected:
                 scan_status = 'awaiting_repl'
                 checkpoints.write_checkpoint({
-                    'status': 'awaiting_repl',
-                    'stage': 'runtime_baseline',
-                    'scan_mode': mode,
-                    'note': 'Top-down research starts with live Python/BigWorld runtime and VFS discovery. Connect to the running client, then press Scan. Lower-level stages have not started.'})
-                try:
+                    'status': scan_status, 'stage': 'live_architecture_inventory',
+                    'scan_mode': 'full',
+                    'note': 'Connect to the running WoT client through REPL, then press Full Scan.'})
+                self.ui_queue.put(('log',
+                    u'Full Scan is waiting for the live client. Connect through REPL, then click Full Scan.'))
+                return
+
+            try:
+                if initialize_research_plan is not None:
+                    initialize_research_plan(WOTDATA_DIR, 'full')
                     if update_research_phase is not None:
                         update_research_phase(WOTDATA_DIR, 'runtime_baseline',
-                            'pending_user_state', {'reason': 'REPL is not connected'})
-                except Exception:
-                    pass
+                            'running', {'method': 'read-only live REPL inventory'})
+            except Exception:
                 self.ui_queue.put(('log',
-                    u'Top-down scan is waiting for the live client. Connect through REPL, then press Scan; static scripts and resources will be scanned after runtime/VFS discovery.'))
-                return
+                    u'WARNING: research plan initialization failed: %s' %
+                    to_unicode(traceback.format_exc()[-500:])))
 
-            checkpoints.write_checkpoint({'status': 'running',
-                'stage': 'runtime_baseline', 'scan_mode': mode,
-                'research_order': 'runtime_native_vfs_then_python_then_resources'})
-            self.ui_queue.put(('scan_status', u'Runtime REPL Research',
-                u'Phases 1-3: inspect the live Python runtime, native engine APIs and VFS before lower-level source analysis.',
-                0, 0, u'', 0.0, 1, 0))
-            research_progress = (ResearchProgress(WOTDATA_DIR, self.ui_queue,
-                reset=force_full) if ResearchProgress is not None else None)
-            if force_full:
-                self.ui_queue.put(('research_reset',))
-            if research_progress is not None:
-                research_progress.update('phase:runtime_baseline',
-                    'Runtime and client baseline', 'research_phase',
-                    'research.phases', 'INSPECTING', 0, {'scan_mode': mode})
-                for phase_id, phase_name in (
-                        ('native_engine', 'Native BigWorld and engine APIs'),
-                        ('vfs_inventory', 'Virtual filesystem and archive topology'),
-                        ('python_source', 'Python client implementation'),
-                        ('network_contracts', 'Entity definitions and network contracts'),
-                        ('resource_details', 'Resource formats and dependencies'),
-                        ('cross_references', 'Cross-layer architecture and execution flows'),
-                        ('api_signatures', 'Symbol-level API and signatures'),
-                        ('live_states', 'State-specific live objects'),
-                        ('diagnostics_docs', 'Tracebacks, documentation and unresolved questions')):
-                    research_progress.update('phase:' + phase_id, phase_name,
-                        'research_phase', 'research.phases',
-                        'PENDING_USER_STATE' if phase_id == 'live_states' else 'DISCOVERED',
-                        0)
-            repl_worker = LiveScanner(error_reporter, self.repl_client,
-                self.stop_event, self.ui_queue, force_full, wotdata_store,
-                self.settings.client_root, research_progress)
-            repl_worker.start()
-            repl_worker.join()
-            if research_progress is not None:
-                _runtime_state = research_progress.scope_state('runtime')
-                _vfs_state = research_progress.scope_state('vfs')
-                if ((_runtime_state and _runtime_state.get('pending')) or
-                        (_vfs_state and _vfs_state.get('pending'))):
-                    _open = []
-                    if _runtime_state and _runtime_state.get('pending'):
-                        _open.append('runtime %d' % _runtime_state.get('pending'))
-                    if _vfs_state and _vfs_state.get('pending'):
-                        _open.append('VFS %d' % _vfs_state.get('pending'))
-                    self.ui_queue.put(('log',
-                        u'Layer dispatcher paused before Python source: unfinished same-level tasks remain (%s). Scan will resume them before descending.' %
-                        to_unicode(', '.join(_open))))
-                    checkpoints.write_checkpoint({
-                        'status': 'paused', 'stage': 'runtime_vfs_layer_barrier',
-                        'scan_mode': mode, 'open_scopes': _open})
-                    scan_status = 'paused'
-                    return
-                terminal_status = 'PARTIAL' if self.stop_event.is_set() else 'INSPECTED'
-                phase_details = {'modules': repl_worker.modules_deep_scanned,
-                    'vfs_paths': len(repl_worker.vfs_files), 'errors': repl_worker.errors}
-                for phase_id, phase_name in (
-                        ('runtime_baseline', 'Runtime and client baseline'),
-                        ('native_engine', 'Native BigWorld and engine APIs'),
-                        ('vfs_inventory', 'Virtual filesystem and archive topology')):
-                    research_progress.update('phase:' + phase_id, phase_name,
-                        'research_phase', 'research.phases', terminal_status,
-                        0, phase_details)
-            runtime_phase_status = ('partial' if self.stop_event.is_set() else
-                'complete_with_errors' if repl_worker.errors else 'complete')
-            try:
-                runtime_environment = getattr(repl_worker, 'runtime_environment', {}) or {}
-                runtime_version_lines = _text(
-                    runtime_environment.get('python_version')).splitlines()
-                phase_details = {'loaded_modules': repl_worker.modules_seen,
-                    'deep_inspected_modules': repl_worker.modules_deep_scanned,
-                    'vfs_paths': len(repl_worker.vfs_files),
-                    'runtime_environment_saved': bool(runtime_environment),
-                    'python_version': runtime_version_lines[0][:100] if runtime_version_lines else '',
-                    'platform': _text(runtime_environment.get('platform')),
-                    'errors': repl_worker.errors}
-                if update_research_phase is not None:
-                    update_research_phase(WOTDATA_DIR, 'runtime_baseline', runtime_phase_status, phase_details)
-                    update_research_phase(WOTDATA_DIR, 'native_engine', runtime_phase_status, phase_details)
-                    update_research_phase(WOTDATA_DIR, 'vfs_inventory', runtime_phase_status, phase_details)
-            except Exception:
-                self.ui_queue.put(('log', u'WARNING: research phase status could not be updated: %s' % to_unicode(traceback.format_exc()[-500:])))
-            if self.stop_event.is_set():
-                scan_status = 'paused'
-                checkpoints.write_checkpoint({'status': 'paused', 'stage': 'runtime_baseline',
-                    'note': 'Runtime/VFS stage paused. Lower-level source and resource stages were not started.'})
-                return
+            checkpoints.write_checkpoint({
+                'status': 'running', 'stage': 'live_architecture_inventory',
+                'scan_mode': 'full',
+                'scope': 'process, loaded modules, structural registries, VFS directories and file names only',
+                'leaf_file_content_read': False,
+                'unloaded_modules_imported': False,
+                'arbitrary_client_callables_invoked': False})
 
-            if repl_worker.client_disconnected:
-                self.ui_queue.put(('repl_connection', False, u'REPL transport disconnected; game client was not closed or restarted.'))
-
-            checkpoints.write_checkpoint({'status': 'running',
-                'stage': 'python_source', 'scan_mode': mode,
-                'source_root': RES_DIR})
-            try:
-                if update_research_phase is not None:
-                    update_research_phase(WOTDATA_DIR, 'python_source', 'running',
-                        {'source_root': 'res/scripts', 'scan_root': 'res'})
-            except Exception:
-                pass
-            self.ui_queue.put(('scan_status', u'Python Source Research',
-                u'Phase 4: analyze project-local res/scripts first, then remaining Python source and package members.',
+            research_progress = (ResearchProgress(
+                WOTDATA_DIR, self.ui_queue, reset=True)
+                if ResearchProgress is not None else None)
+            error_reporter = KnowledgeErrorReporter(self.wotdata_store)
+            self.ui_queue.put(('scan_status',
+                u'Live Architecture Inventory',
+                u'Process/runtime → loaded modules and members → component/entity registries → VFS directories and file names. Leaf file contents are not read.',
                 0, 0, u'', 0.0, 1, 0))
 
-            if research_progress is not None:
-                research_progress.update('phase:python_source',
-                    'Python client implementation', 'research_phase',
-                    'research.phases', 'INSPECTING', 0,
-                    {'source_root': 'res/scripts'})
-            static_worker = StaticScriptScanner(
-                RES_DIR, self.stop_event, self.ui_queue, force_full,
-                research_progress,
-                research_progress.layers if research_progress is not None else None)
-            static_worker.start()
-            static_worker.join()
+            worker = LiveScanner(
+                error_reporter, self.repl_client, self.stop_event,
+                self.ui_queue, full_scan=True,
+                wotdata_store=self.wotdata_store,
+                client_root=self.settings.client_root,
+                research_progress=research_progress)
+            worker.run()
 
-            static_errors = 0
-            if static_worker.error:
-                static_errors += 1
-                error_reporter.save_error(
-                    'STATIC_SCRIPT_SCAN', RES_DIR, static_worker.error)
-                raise RuntimeError('Static Python source analysis did not finish; later research phases were not started.')
-            if static_worker.manifest is None:
-                raise RuntimeError('Static res research produced no manifest; resource stages were not started.')
-            static_counts = static_worker.manifest.get('counts', {})
-            if research_progress is not None:
-                research_progress.update('phase:python_source',
-                    'Python client implementation', 'research_phase',
-                    'research.phases',
-                    'INSPECTED' if static_worker.manifest.get('complete') else 'PARTIAL',
-                    0, static_counts)
-            if research_progress is not None:
-                research_progress.update('phase:python_source',
-                    'Python client implementation', 'research_phase',
-                    'research.phases',
-                    'INSPECTED' if static_worker.manifest.get('complete') else 'PARTIAL',
-                    0, static_counts)
-            if int(static_counts.get('errors', 0)):
-                static_errors += int(static_counts.get('errors', 0))
-            try:
-                taxonomy_store = getattr(wotdata_store, 'taxonomy', None)
-                if taxonomy_store is not None:
-                    taxonomy_store.register_static_manifest(
-                        static_worker.manifest, 'StaticScripts/manifest.json')
-                    indexed_sources = int(getattr(
-                        taxonomy_store, 'last_static_source_index_count', 0) or 0)
-                    self.ui_queue.put(('log',
-                        u'Python source topic index: added/updated %d canonical records; '
-                        u'%d duplicate source representations deduplicated.' % (
-                            indexed_sources,
-                            int(static_counts.get('deduplicated_sources', 0)))))
-                wotdata_store.register_external_source(
-                    'static_python_scripts', 'Static Python Scripts',
-                    'StaticScripts/manifest.json',
-                    'complete' if static_worker.manifest.get('complete') else 'paused',
-                    record_count=int(static_counts.get('candidates', 0)),
-                    counts=static_counts,
-                    description=('Static analysis of .py/.pyc files and Python members of .pkg archives under the '
-                                 'project-local wot_api_browser/res tree; source code is never executed.'))
-            except Exception:
-                static_errors += 1
-                error_reporter.save_error(
-                    'KNOWLEDGE_INDEX', 'StaticScripts', traceback.format_exc())
-
-            if self.stop_event.is_set() or not static_worker.manifest.get('complete'):
+            if self.stop_event.is_set() or worker.client_disconnected:
                 scan_status = 'paused'
-                try:
-                    if update_research_phase is not None:
-                        update_research_phase(WOTDATA_DIR, 'python_source', 'partial',
-                            {'reason': 'Stopped or incomplete source checkpoint'})
-                except Exception:
-                    pass
-                checkpoints.write_checkpoint({'status': 'paused',
-                    'stage': 'static_source_analysis', 'scan_mode': mode,
-                    'note': 'Python source stage paused; Scan resumes from its source checkpoint. Resource research has not started.'})
-                self.ui_queue.put(('log',
-                    u'Scan paused during Python source analysis. Completed runtime, source records and checkpoints were preserved; resource research was not started.'))
-                return
-
-            try:
-                if update_research_phase is not None:
-                    update_research_phase(WOTDATA_DIR, 'python_source',
-                        'complete_with_errors' if static_errors else 'complete',
-                        {'candidates': int(static_counts.get('candidates', 0)),
-                         'analyzed': int(static_counts.get('analyzed_this_run', 0)),
-                         'skipped': int(static_counts.get('unchanged_or_skipped', 0)),
-                         'errors': int(static_counts.get('errors', 0))})
-            except Exception:
-                pass
-
-            def run_local_resource_research(runtime_resources=None):
-                """Decode every supported mapped resource, preserving per-item checkpoints."""
-                if run_resource_pipeline is None:
-                    self.ui_queue.put(('log', u'Resource research is unavailable: %s' %
-                                       to_unicode(RESOURCE_PIPELINE_IMPORT_ERROR[-900:])))
-                    return {'status': 'error', 'errors': 1, 'pending': 0}
-                res_root = _text(self.settings.res_root).strip()
-                if not res_root or not os.path.isdir(res_root):
-                    self.ui_queue.put(('log',
-                        u'Resource research skipped: select the original Game res source and run Scan res first.'))
-                    return None
-                manifest_path = os.path.join(
-                    CLIENT_MAP_DIR, 'client_map_manifest.json')
-                try:
-                    with open(manifest_path, 'rb') as manifest_stream:
-                        map_manifest = json.loads(
-                            manifest_stream.read().decode('utf-8'))
-                except Exception:
-                    self.ui_queue.put(('log',
-                        u'Resource research skipped: no readable client resource map. Run Scan res first.'))
-                    return None
-                if (int(map_manifest.get('schema_version', 0) or 0) < 2 or
-                        not map_manifest.get('complete') or
-                        os.path.normcase(os.path.realpath(
-                            map_manifest.get('client_root', ''))) !=
-                        os.path.normcase(os.path.realpath(res_root))):
-                    self.ui_queue.put(('log',
-                        u'Resource research skipped: the res map is incomplete or belongs to another installation. Run Scan res again.'))
-                    return None
-                map_package_errors = len(map_manifest.get('package_errors', []) or [])
-                if map_package_errors:
-                    self.ui_queue.put(('log',
-                        u'Resource map contains %d unreadable PKG archive(s); their members are not included in decoding.' % map_package_errors))
-                resource_started = time.time()
-
-                def resource_progress(completed, total, current, detail):
-                    if research_progress is not None and current and current != 'Research guidance':
-                        resource_path = _text(current).replace('\\', '/')
-                        _detail_text = _text(detail)
-                        _detail_lower = _detail_text.lower()
-                        resource_status = ('DISCOVERED' if detail == '__DISCOVERED__' else
-                            'INSPECTING' if detail == '__INSPECTING__' else
-                            'ERROR' if _detail_text.startswith('ERROR:') else
-                            'PARTIAL' if _detail_text.startswith('__RETRY_PENDING__:') else
-                            'UNSUPPORTED' if 'encrypted' in _detail_lower else
-                            'UNAVAILABLE' if ('skipped' in _detail_lower or
-                                'exceeds the configured' in _detail_lower) else
-                            'INSPECTED')
-                        _lower_path = resource_path.lower()
-                        _ext = os.path.splitext(_lower_path)[1]
-                        if (_ext == '.def' or _lower_path.endswith('/entities.xml') or
-                                _lower_path == 'entities.xml' or
-                                '/entity_defs/' in ('/' + _lower_path.strip('/') + '/')):
-                            _dispatch_scope, _dispatch_level = 'contracts', 0
-                        elif '/vehicles/' in ('/' + _lower_path.strip('/') + '/') or '/items/' in ('/' + _lower_path.strip('/') + '/'):
-                            _dispatch_scope, _dispatch_level = 'resources', 1
-                        elif '/maps/' in ('/' + _lower_path.strip('/') + '/') or '/spaces/' in ('/' + _lower_path.strip('/') + '/'):
-                            _dispatch_scope, _dispatch_level = 'resources', 2
-                        elif _ext in ('.xml', '.xml_processed', '.visual', '.gui', '.json', '.ini', '.txt', '.mfm'):
-                            _dispatch_scope, _dispatch_level = 'resources', 3
-                        elif _ext in ('.model', '.visual_processed', '.primitives_processed'):
-                            _dispatch_scope, _dispatch_level = 'resources', 4
-                        elif _ext in ('.dds', '.fx', '.hlsl', '.vsh', '.psh', '.shader'):
-                            _dispatch_scope, _dispatch_level = 'resources', 5
-                        elif '/gui/' in ('/' + _lower_path.strip('/') + '/'):
-                            _dispatch_scope, _dispatch_level = 'resources', 6
-                        elif '/sound/' in ('/' + _lower_path.strip('/') + '/') or '/audio/' in ('/' + _lower_path.strip('/') + '/'):
-                            _dispatch_scope, _dispatch_level = 'resources', 7
-                        elif '/particles/' in ('/' + _lower_path.strip('/') + '/') or '/effects/' in ('/' + _lower_path.strip('/') + '/'):
-                            _dispatch_scope, _dispatch_level = 'resources', 8
-                        else:
-                            _dispatch_scope, _dispatch_level = 'resources', 9
-                        research_progress.update('resource.item:' + resource_path,
-                            resource_path, 'decoded_resource', 'resource.items',
-                            resource_status, _dispatch_level,
-                            {'completed': completed, 'total': total,
-                             'detail': _text(detail)[:500],
-                             'dispatch_scope': _dispatch_scope,
-                             'dispatch_level': _dispatch_level})
-                    if (detail != '__DISCOVERED__' and
-                            (completed == 0 or completed % 10 == 0 or completed >= total)):
-                        self.ui_queue.put(('scan_status', u'Resource Research',
-                            u'Resources: %d / %d; %s' % (
-                                int(completed or 0), int(total or 0),
-                                to_unicode(detail or current or '')),
-                            int(completed or 0), int(total or 0),
-                            to_unicode(current or ''),
-                            time.time() - resource_started, 1,
-                            1 if detail else 0))
-
-                self.ui_queue.put(('log',
-                    u'Resource research: copying supported resources into project-local res, then decoding only those verified copies.'))
-                try:
-                    result = run_resource_pipeline(
-                        res_root, CLIENT_MAP_DIR, TEMP_DIR, WOTDATA_DIR,
-                        _INCLUDE_DIR, wotdata_store,
-                        self.settings.python27_path,
-                        stop_event=self.stop_event,
-                        progress_callback=resource_progress,
-                        max_items=None,
-                        runtime_resources=runtime_resources,
-                        project_res_root=RES_DIR,
-                        full_scan=force_full,
-                        dispatcher=(research_progress.layers
-                            if research_progress is not None else None))
-                    result['map_package_errors'] = map_package_errors
-                    result['warnings'] = int(result.get('warnings', 0)) + map_package_errors
-                    if map_package_errors and result.get('status') == 'complete':
-                        result['status'] = 'complete_with_warnings'
-                    wotdata_store.register_external_source(
-                        'resource_pipeline', 'Decoded and inspected resources',
-                        '_system/checkpoints/resource_scan.json',
-                        result.get('status', 'unknown'),
-                        record_count=result.get('total', 0),
-                        counts=result,
-                        description=('Resumable read-only inspection of every supported '
-                                     'loose resource and PKG member from all virtual-map shards.'))
-                    if result.get('errors'):
-                        error_reporter.save_error(
-                            'RESOURCE_PIPELINE', 'resource_scan',
-                            json.dumps(result, ensure_ascii=True, sort_keys=True))
-                    self.ui_queue.put(('log',
-                        u'Resource research %s: processed %d / %d; pending %d; errors %d; warnings %d.' % (
-                            to_unicode(result.get('status', 'unknown')),
-                            int(result.get('processed', 0)),
-                            int(result.get('total', 0)),
-                            int(result.get('pending', 0)),
-                            int(result.get('errors', 0)),
-                            int(result.get('warnings', 0)))))
-                    return result
-                except Exception:
-                    error_text = traceback.format_exc()
-                    error_reporter.save_error(
-                        'RESOURCE_PIPELINE', 'resource_scan', error_text)
-                    self.ui_queue.put(('log',
-                        u'Resource research failed; other knowledge remains saved: %s' %
-                        to_unicode(error_text[-1200:])))
-                    return {'status': 'error', 'errors': 1, 'pending': 0}
-
-            resource_result = None
-            if not self.stop_event.is_set():
-                if research_progress is not None:
-                    for phase_id, phase_name in (
-                            ('network_contracts', 'Entity definitions and network contracts'),
-                            ('resource_details', 'Resource formats and dependencies')):
-                        research_progress.update('phase:' + phase_id, phase_name,
-                            'research_phase', 'research.phases', 'INSPECTING', 0)
-                resource_result = run_local_resource_research(
-                    list(repl_worker.vfs_files))
-                if research_progress is not None:
-                    research_progress.update('phase:api_signatures',
-                        'Symbol-level API and signatures', 'research_phase',
-                        'research.phases', 'INSPECTING', 0)
-                signature_result = repl_worker.run_safe_signature_probes()
-                if research_progress is not None:
-                    research_progress.update('phase:api_signatures',
-                        'Symbol-level API and signatures', 'research_phase',
-                        'research.phases',
-                        'PARTIAL' if signature_result.get('skipped') else
-                        ('ERROR' if signature_result.get('errors') else 'INSPECTED'),
-                        0, signature_result)
-                try:
-                    if update_research_phase is not None:
-                        signature_status = ('blocked' if signature_result.get('skipped') else
-                            'complete_with_errors' if signature_result.get('errors') else 'complete')
-                        update_research_phase(WOTDATA_DIR, 'api_signatures',
-                                              signature_status, signature_result)
-                except Exception:
-                    pass
-                if research_progress is not None:
-                    phase_status = ('PARTIAL' if resource_result is None else
-                        ('ERROR' if resource_result.get('errors') else
-                         'PARTIAL' if resource_result.get('pending') or resource_result.get('warnings') else 'INSPECTED'))
-                    for phase_id, phase_name in (
-                            ('network_contracts', 'Entity definitions and network contracts'),
-                            ('resource_details', 'Resource formats and dependencies')):
-                        research_progress.update('phase:' + phase_id, phase_name,
-                            'research_phase', 'research.phases', phase_status,
-                            0, resource_result or {'reason': 'No complete Scan res map'})
-                try:
-                    if update_research_phase is not None:
-                        if resource_result is None:
-                            phase_status = 'skipped'
-                            phase_details = {'reason': 'No complete Scan res map was available'}
-                        else:
-                            phase_status = 'complete_with_errors' if (
-                                resource_result.get('errors') or
-                                resource_result.get('pending') or
-                                resource_result.get('warnings')) else 'complete'
-                            phase_details = resource_result
-                        update_research_phase(WOTDATA_DIR, 'network_contracts',
-                                              phase_status, phase_details)
-                        update_research_phase(WOTDATA_DIR, 'resource_details',
-                                              phase_status, phase_details)
-                        update_research_phase(WOTDATA_DIR, 'cross_references',
-                            'running', {'note': 'Evidence-backed runtime, VFS, static-source, contract and resource graph is finalized after all scan stages.'})
-                except Exception:
-                    self.ui_queue.put(('log', u'WARNING: resource phase status could not be updated: %s' % to_unicode(traceback.format_exc()[-500:])))
-            if self.stop_event.is_set():
-                scan_status = 'paused'
-                checkpoints.write_checkpoint({'status': 'paused', 'stage': 'interrupted',
-                    'note': 'Completed REPL observations and wotdata JSON/Markdown/JSONL records are preserved.'})
-                self.ui_queue.put(('log', u'Scan paused. Completed observations and knowledge files were preserved.'))
+            elif worker.errors:
+                scan_status = 'complete_with_errors'
             else:
-                resource_errors = int(resource_result.get('errors', 0)) if resource_result else 0
-                resource_pending = int(resource_result.get('pending', 0)) if resource_result else 0
-                resource_warnings = (int(resource_result.get('warnings', 0))
-                                     if resource_result else 1)
-                scan_status = 'complete_with_errors' if (
-                    repl_worker.errors or static_errors or resource_errors or
-                    resource_pending or resource_warnings) else 'complete'
-                checkpoints.write_checkpoint({'status': scan_status, 'stage': 'finished',
-                    'static_source_analysis': 'complete',
-                    'runtime_modules_inspected': repl_worker.modules_deep_scanned,
-                    'runtime_vfs_paths': len(repl_worker.vfs_files),
-                    'resource_research': resource_result or {'status': 'skipped_no_map'}})
-                self.ui_queue.put(('log', u'Research completed. Python files analyzed: %d; runtime modules inspected: %d; VFS paths: %d; resources processed: %d; resource pending: %d; errors: %d.' % (
-                    int(static_counts.get('analyzed_this_run', 0)),
-                    repl_worker.modules_deep_scanned, len(repl_worker.vfs_files),
-                    int(resource_result.get('processed', 0)) if resource_result else 0,
-                    resource_pending,
-                    repl_worker.errors + static_errors + resource_errors)))
+                scan_status = 'complete'
+
+            phase_status = ('partial' if scan_status == 'paused' else
+                'complete_with_errors' if scan_status == 'complete_with_errors'
+                else 'complete')
+            if update_research_phase is not None:
+                for phase_id in ('runtime_baseline', 'native_engine',
+                                 'component_registries', 'vfs_inventory'):
+                    try:
+                        update_research_phase(WOTDATA_DIR, phase_id,
+                            phase_status, {
+                                'loaded_modules': worker.modules_seen,
+                                'inspected_modules': worker.modules_deep_scanned,
+                                'vfs_paths': len(worker.vfs_files),
+                                'errors': worker.errors})
+                    except Exception:
+                        pass
+
+            try:
+                self.wotdata_store.flush_index()
+                graph_index = self.wotdata_store.finalize_research_graph()
+            except Exception:
+                graph_index = {}
+                self.ui_queue.put(('log',
+                    u'WARNING: architecture graph finalization failed: %s' %
+                    to_unicode(traceback.format_exc()[-700:])))
+
+            checkpoints.write_checkpoint({
+                'status': scan_status, 'stage': 'finished',
+                'scan_mode': 'full',
+                'runtime_modules_discovered': worker.modules_seen,
+                'runtime_modules_inspected': worker.modules_deep_scanned,
+                'vfs_paths_discovered': len(worker.vfs_files),
+                'leaf_file_content_read': False,
+                'errors': worker.errors,
+                'graph_nodes': int(graph_index.get('node_count', 0) or 0),
+                'graph_edges': int(graph_index.get('edge_count', 0) or 0)})
+            self.ui_queue.put(('log',
+                u'Architecture inventory finished: modules=%d; inspected=%d; VFS files=%d; runtime objects=%d; relationships=%d; errors=%d. Click Refresh Tree to load the saved hierarchy.' % (
+                    worker.modules_seen, worker.modules_deep_scanned,
+                    len(worker.vfs_files), worker.objects_saved,
+                    worker.relationships_saved, worker.errors)))
         except Exception:
             error_text = traceback.format_exc()
             log_message(error_text)
+            scan_status = 'failed'
             try:
-                RuntimeCheckpointStore(WOTDATA_DIR).write_checkpoint({'status': 'error', 'error': error_text[-4000:]})
+                checkpoints.write_checkpoint({
+                    'status': scan_status, 'stage': 'live_architecture_inventory',
+                    'error': error_text[-4000:]})
             except Exception:
                 pass
-            try:
-                if WotDataStore is not None:
-                    WotDataStore(WOTDATA_DIR).save_error_record('SCAN_COORDINATOR', 'two_stage_research', error_text)
-            except Exception:
-                pass
-            self.ui_queue.put(('log', u'Research scan failed: %s' % to_unicode(error_text[-1600:])))
+            self.ui_queue.put(('log',
+                u'Architecture Full Scan failed: %s' %
+                to_unicode(error_text[-1500:])))
         finally:
-            if scan_status != 'awaiting_repl' and self.wotdata_store is not None:
-                try:
-                    self.wotdata_store.flush_index()
-                    graph_index = self.wotdata_store.finalize_research_graph()
-                    if ResearchProgress is not None:
-                        final_progress = ResearchProgress(WOTDATA_DIR, self.ui_queue)
-                        final_progress.update('phase:cross_references',
-                            'Cross-layer architecture and execution flows',
-                            'research_phase', 'research.phases',
-                            'PARTIAL' if scan_status == 'paused' else
-                            ('ERROR' if scan_status == 'failed' else 'INSPECTED'),
-                            0, {'nodes': int(graph_index.get('node_count', 0)) if graph_index else 0,
-                                'relationships': int(graph_index.get('edge_count', 0)) if graph_index else 0,
-                                'layers': len(graph_index.get('layers', [])) if graph_index else 0})
-                        final_progress.flush_layers()
-                    if graph_index:
-                        self.ui_queue.put(('log',
-                            u'Research graph finalized: %d nodes; %d active evidence-backed relationships; %d BFS layers; static sources=%d; static symbols=%d; static links=%d.' % (
-                                int(graph_index.get('node_count', 0)),
-                                int(graph_index.get('edge_count', 0)),
-                                len(graph_index.get('layers', [])),
-                                int(graph_index.get('static_ingestion', {}).get('sources', 0)),
-                                int(graph_index.get('static_ingestion', {}).get('symbols', 0)),
-                                int(graph_index.get('static_ingestion', {}).get('relationships', 0)))))
-                    if update_research_phase is not None and scan_status != 'failed':
-                        graph_status = ('partial' if scan_status == 'paused' else
-                            'complete_with_errors' if scan_status == 'complete_with_errors'
-                            else 'complete')
-                        update_research_phase(WOTDATA_DIR, 'cross_references',
-                            graph_status, {
-                                'nodes': int(graph_index.get('node_count', 0)) if graph_index else 0,
-                                'active_relationships': int(graph_index.get('edge_count', 0)) if graph_index else 0,
-                                'layers': len(graph_index.get('layers', [])) if graph_index else 0,
-                                'static_ingestion': graph_index.get('static_ingestion', {}) if graph_index else {}})
-                except Exception:
-                    self.ui_queue.put(('log',
-                        u'WARNING: final research graph build failed: %s' %
-                        to_unicode(traceback.format_exc()[-900:])))
             try:
-                RuntimeCheckpointStore(WOTDATA_DIR).flush(scan_status, {'last_scan_status': scan_status})
+                checkpoints.flush(scan_status, {
+                    'last_scan_status': scan_status,
+                    'scan_scope': 'architecture_and_vfs_names_only'})
             except Exception:
                 pass
             self.ui_queue.put(('scan_finished', scan_status))
@@ -3843,12 +3571,13 @@ class WoTApiBrowser(object):
                             self.tree.delete(child_id)
                         group_label = {'research.phases': u'Research Phases',
                             'runtime.modules': u'Runtime Modules',
+                            'architecture.registries': u'Component and Entity Registries',
                             'vfs.directories': u'VFS Directories',
-                            'static.sources': u'Static Python Sources',
-                            'resource.items': u'Decoded Resources'}.get(group_key, group_key)
+                            'vfs.files': u'VFS Files'}.get(group_key, group_key)
                         self.tree.item(group_id, text=group_label + u' (0)')
                 elif kind == 'research_node':
-                    self._upsert_live_progress(item[1])
+                    if self.tree_loaded:
+                        self._upsert_live_progress(item[1])
                 elif kind == 'research_layers':
                     open_layers = []
                     for layer_scope in item[1].get('scopes', []):
@@ -3866,11 +3595,10 @@ class WoTApiBrowser(object):
                     self.wotdata_error = to_unicode(item[2])
                     self.wotdata_ready = True
                     if self.wotdata_store is not None:
-                        self.status_var.set(u'Knowledge store ready. Full Scan starts with live runtime/native API and VFS discovery, then analyzes project-local scripts and resources.')
+                        self.status_var.set(u'Knowledge store ready. Connect to the running client and click Full Scan to inventory its architecture and VFS paths.')
                     else:
                         self.status_var.set(u'Knowledge store maintenance failed: %s' % self.wotdata_error[-300:])
                     self.refresh_scan_readiness()
-                    self.load_tree()
                 elif kind == 'client_map_progress':
                     completed, total, current, item_error = item[1], item[2], item[3], item[4]
                     percent = (completed * 100.0 / total) if total else 0
@@ -3935,22 +3663,21 @@ class WoTApiBrowser(object):
                     final_status = item[1] if len(item) > 1 else 'complete'
                     self.progress_var.set('')
                     if final_status == 'awaiting_repl':
-                        self.status_var.set(u'Static Python source/bytecode analysis completed; REPL research is waiting.')
-                        self.scan_stage_var.set(u'Static analysis completed')
-                        self.scan_detail_var.set(u'Connect to the running WoT client through REPL, then press Scan to continue with runtime research.')
+                        self.status_var.set(u'REPL connection required.')
+                        self.scan_stage_var.set(u'Waiting for client connection')
+                        self.scan_detail_var.set(u'Connect to the running WoT client, then click Full Scan.')
                     elif final_status == 'paused':
-                        self.status_var.set(u'Scan paused. Press Scan to continue.')
-                        self.scan_stage_var.set(u'Scan paused')
-                        self.scan_detail_var.set(u'Completed findings and checkpoints were saved. Scan will resume unfinished work.')
+                        self.status_var.set(u'Full Scan paused or REPL disconnected.')
+                        self.scan_stage_var.set(u'Inventory incomplete')
+                        self.scan_detail_var.set(u'Completed findings were saved. Click Full Scan to run a fresh inventory.')
                     elif final_status == 'complete':
-                        self.status_var.set(u'Scanning completed.')
-                        self.scan_stage_var.set(u'Scanning completed')
-                        self.scan_detail_var.set(u'Scan finished. Refreshing the JSON/Markdown/JSONL knowledge tree...')
+                        self.status_var.set(u'Architecture inventory completed.')
+                        self.scan_stage_var.set(u'Full Scan completed')
+                        self.scan_detail_var.set(u'Click Refresh Tree to load the saved architecture hierarchy.')
                     else:
-                        self.status_var.set(u'Scan ended: %s' % to_unicode(final_status))
-                        self.scan_stage_var.set(u'Scan ended')
-                        self.scan_detail_var.set(u'Check the scan log and saved checkpoints before continuing with Scan.')
-                    self.load_tree()
+                        self.status_var.set(u'Full Scan ended: %s' % to_unicode(final_status))
+                        self.scan_stage_var.set(u'Full Scan ended')
+                        self.scan_detail_var.set(u'Check the scan log and saved architecture inventory.')
 
         except Queue.Empty:
             pass
