@@ -177,6 +177,9 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
         raise ValueError('Decompiler TEMP and res folders must be separate.')
 
     pyc_files = collect_pyc_files(res_root)
+    output_root = os.path.join(temp_root, 'decompiled_res')
+    if not os.path.isdir(output_root):
+        os.makedirs(output_root)
     stats = {'found': len(pyc_files), 'success': 0, 'errors': 0,
              'unsupported': 0, 'skipped_existing': 0, 'replaced': 0,
              'stopped': False}
@@ -194,7 +197,8 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
             stats['stopped'] = True
             break
         relative = os.path.relpath(source, res_root)
-        output = os.path.splitext(source)[0] + '.py'
+        relative = os.path.relpath(source, res_root)
+        output = os.path.join(output_root, os.path.splitext(relative)[0] + '.py')
         if not overwrite_existing and os.path.isfile(output):
             stats['skipped_existing'] += 1
             if log_callback:
@@ -222,8 +226,8 @@ def decompile_tree(res_root, temp_root, progress_callback=None,
                 if backup_path:
                     stats['replaced'] += 1
                 if log_callback:
-                    log_callback('OK: %s -> %s%s' % (
-                        relative, os.path.relpath(output, res_root),
+                    log_callback('OK: %s -> TEMP/decompiled_res/%s%s' % (
+                        relative, os.path.relpath(output, output_root),
                         ' [REPLACED; backup=' + backup_path + ']' if backup_path else ''))
             elif status == 'unsupported':
                 stats['unsupported'] += 1
@@ -283,15 +287,12 @@ class DecompileToolWindow(object):
 
     def _build_ui(self):
         res_actions = ttk.LabelFrame(
-            self.window, text='wot_api_browser\\res', padding=6)
+            self.window, text='Read-only source res — decompile results go to TEMP', padding=6)
         res_actions.pack(fill=tk.X, padx=8, pady=(8, 6))
         self.res_action_buttons = []
         res_action_items = [
-            ('Decompile all .pyc', self.decompile_all_res),
-            ('Decompile .pyc', self.decompile_missing_res),
-            ('Delete .pyc', self.delete_pyc_in_res),
-            ('Delete .py', self.delete_py_in_res),
-            ('Keep only .pyc .py', self.keep_only_python_files)]
+            ('Decompile all .pyc to TEMP', self.decompile_all_res),
+            ('Decompile missing .py to TEMP', self.decompile_missing_res)]
         for column in range(len(res_action_items)):
             res_actions.columnconfigure(column, weight=1)
         for column, (label, command) in enumerate(res_action_items):
@@ -326,7 +327,7 @@ class DecompileToolWindow(object):
         self.save_button = ttk.Button(
             controls, text='Save log', command=self.save_log)
         self.save_button.pack(side=tk.LEFT, padx=4)
-        ttk.Label(self.window, text='Application res: ' + self.res_root).pack(
+        ttk.Label(self.window, text='Read-only source res: ' + self.res_root).pack(
             anchor=tk.W, padx=10, pady=(0, 4))
         frame = ttk.Frame(self.window, padding=(8, 2, 8, 6))
         frame.pack(fill=tk.BOTH, expand=True)
@@ -347,7 +348,7 @@ class DecompileToolWindow(object):
         self.progress = ttk.Progressbar(
             self.window, orient=tk.HORIZONTAL, mode='determinate', maximum=100)
         self.progress.pack(fill=tk.X, padx=8, pady=(0, 8))
-        self._append_log('Ready. Original .pyc files will not be changed.')
+        self._append_log('Ready. Source res is read-only; all generated .py files are written under TEMP/decompiled_res.')
 
     def _append_log(self, message):
         line = _unicode(message)
@@ -382,8 +383,9 @@ class DecompileToolWindow(object):
         for button in self.action_buttons:
             button.config(state=tk.DISABLED)
         self.save_button.config(state=tk.DISABLED)
-        self._append_log('Decompiling application resources: %s' % self.res_root)
-        self._append_log('Existing .py files: %s' % (
+        self._append_log('Reading source bytecode: %s' % self.res_root)
+        self._append_log('Output folder: %s' % os.path.join(self.temp_root, 'decompiled_res'))
+        self._append_log('Existing TEMP outputs: %s' % (
             'will be replaced with TEMP backups' if overwrite_existing else 'will be preserved and skipped'))
         self.thread = threading.Thread(target=self._worker, args=(overwrite_existing,))
         self.thread.daemon = True
@@ -435,7 +437,11 @@ class DecompileToolWindow(object):
         try:
             if not os.path.isdir(self.temp_root):
                 os.makedirs(self.temp_root)
+            if operation in ('delete_pyc', 'delete_py', 'keep_only_python'):
+                raise ValueError('Destructive operations on source res are disabled; source res is read-only.')
             if operation == 'compile_file' or operation == 'compile_dir':
+                if _within(self.res_root, target):
+                    raise ValueError('Compilation inside source res is disabled; source res is read-only.')
                 files = [target] if operation == 'compile_file' else collect_files(target, '.py')
                 stats['found'] = len(files)
                 import py_compile
@@ -479,26 +485,36 @@ class DecompileToolWindow(object):
                     self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
             elif operation in ('decompile_file', 'decompile_dir',
                                'decompile_all', 'decompile_missing'):
-                files = [target] if operation in ('decompile_file',) else collect_files(target, '.pyc')
+                files = [target] if operation == 'decompile_file' else collect_files(target, '.pyc')
                 stats['found'] = len(files)
+                if operation in ('decompile_all', 'decompile_missing'):
+                    operation_root = self.res_root
+                    output_root = os.path.join(self.temp_root, 'decompiled_res')
+                elif operation == 'decompile_dir':
+                    operation_root = target
+                    output_root = os.path.join(self.temp_root, 'external_decompiled')
+                else:
+                    operation_root = os.path.dirname(target)
+                    output_root = os.path.join(self.temp_root, 'external_decompiled')
                 for index, path in enumerate(files):
                     if self.stop_event.is_set():
                         break
-                    final_path = os.path.splitext(path)[0] + '.py'
-                    if operation == 'decompile_missing' and os.path.isfile(final_path):
-                        stats['skipped'] += 1
-                        self.queue.put(('log', 'SKIPPED (source already exists): %s' %
-                                        os.path.relpath(path, self.res_root)))
-                        self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
-                        continue
-                    operation_root = (self.res_root if operation in
-                                      ('decompile_all', 'decompile_missing') else
-                                      (target if os.path.isdir(target) else os.path.dirname(target)))
                     if not _within(operation_root, path):
                         stats['errors'] += 1
                         self.queue.put(('log', 'REFUSED outside operation folder: %s' % path))
                         self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
                         continue
+                    relative = os.path.relpath(path, operation_root)
+                    final_path = os.path.join(
+                        output_root, os.path.splitext(relative)[0] + '.py')
+                    if operation == 'decompile_missing' and os.path.isfile(final_path):
+                        stats['skipped'] += 1
+                        self.queue.put(('log', 'SKIPPED (TEMP output already exists): %s' % relative))
+                        self.queue.put(('progress', index + 1, len(files), path, dict(stats)))
+                        continue
+                    final_parent = os.path.dirname(final_path)
+                    if not os.path.isdir(final_parent):
+                        os.makedirs(final_parent)
                     job_dir = tempfile.mkdtemp(prefix='external_pyc_', dir=self.temp_root)
                     try:
                         copied = os.path.join(job_dir, os.path.basename(path))
@@ -509,7 +525,7 @@ class DecompileToolWindow(object):
                             'temp_root': job_dir, 'client_root': path
                         })
                         if result.get('status') == 'success' and os.path.isfile(output):
-                            backup_base = self.res_root if operation in ('decompile_all', 'decompile_missing') else (target if os.path.isdir(target) else os.path.dirname(target))
+                            backup_base = output_root
                             backup_relative = os.path.relpath(final_path, backup_base)
                             backup_path = _backup_and_install(
                                 output, final_path,
@@ -610,7 +626,7 @@ class DecompileToolWindow(object):
         if not tkMessageBox.askyesno(
                 'Confirm decompilation',
                 'Decompile all %d .pyc files under:\\n%s\\n\\n'
-                'Existing .py files will be replaced. Backups are kept in project TEMP.' %
+                'Source files will not be modified. Output is written under TEMP/decompiled_res.' %
                 (count, self.res_root), parent=self.window):
             return
         self._begin_external_operation(
@@ -621,8 +637,10 @@ class DecompileToolWindow(object):
             tkMessageBox.showerror('Missing res folder', self.res_root, parent=self.window)
             return
         pyc_files = collect_pyc_files(self.res_root)
+        output_root = os.path.join(self.temp_root, 'decompiled_res')
         pending = [path for path in pyc_files
-                   if not os.path.isfile(os.path.splitext(path)[0] + '.py')]
+                   if not os.path.isfile(os.path.join(
+                       output_root, os.path.splitext(os.path.relpath(path, self.res_root))[0] + '.py'))]
         if not pending:
             tkMessageBox.showinfo(
                 'Nothing to decompile',
@@ -631,11 +649,11 @@ class DecompileToolWindow(object):
             return
         if not tkMessageBox.askyesno(
                 'Confirm decompilation',
-                'Decompile %d .pyc files that do not have a matching .py file?\\n\\n%s' %
+                'Decompile %d .pyc files that do not yet have an output in TEMP/decompiled_res?\\n\\n%s' %
                 (len(pending), self.res_root), parent=self.window):
             return
         self._begin_external_operation(
-            'Decompile .pyc (missing .py only)', self.res_root, 'decompile_missing')
+            'Decompile .pyc (missing TEMP output only)', self.res_root, 'decompile_missing')
 
     def keep_only_python_files(self):
         if self.thread is not None and self.thread.is_alive():
