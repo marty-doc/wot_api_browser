@@ -171,19 +171,11 @@ Structured results are stored in the `NetworkContracts` knowledge record (with J
 
 ## File extension catalog
 
-- `client_map_worker.py` builds `wotdata/FileTypes/catalog.json` and `catalog.md` from the local and virtual resource maps.
-- The catalog records extension, on-disk file count, PKG member count and total occurrences. Files without an extension use the `[no extension]` bucket.
-- Local files are counted once; PKG members are counted per archive entry. PKG containers themselves are counted as local `.pkg` files. No package payload is extracted to create these statistics.
-
-
-## res Resource Map
-
-- The GUI stores a dedicated `res_root` setting. Choose the actual `res` directory (for example `D:\\World_of_Tanks_EU\\res`); it must contain `packages/`. The game-root setting remains the parent directory for selected-resource tools and runtime client-safety checks. The Python/API Full Scan reads only the separate project-local `wot_api_browser\\res` directory.
-- `Scan res` first inventories files under the selected `res` directory, then recursively indexes `.pkg` archives only beneath `res/packages/`. The game installation is read-only.
-- `.wotmod` files are excluded from this resource-map scan. PKG payloads are not extracted to build the map; only archive directory metadata is read.
-- `resource_tree.json` merges package members into the same logical folder paths as loose files. Matching folder paths are merged case-insensitively; source package and member paths remain in the detailed local/PKG JSONL source maps; the display tree stores only folder/file names to reduce memory use.
-- Empty directories from the physical `res` tree are retained. The logical tree is shown in the separate resizable `res - Resource Map` window, with a horizontally/vertically scrollable tree on the left and a fixed-width, vertically scrollable File types list on the right. The tree JSON is streamed to disk rather than assembled as one large JSON string.
-- `View res map` stays disabled until the selected res path matches a completed scan and both the logical tree and extension catalog are present.
+- The complete client resource scanner, index builder, file-type catalog and viewer are integrated into `client_res_browser.py`.
+- The scanner inventories loose files and recursively reads PKG central-directory metadata without extracting archive payloads. The installed game `res` directory is read-only.
+- The catalog records resource extensions and counts. `.pkg` containers are not shown as exportable resource types; their members are indexed under their virtual paths.
+- The GUI is one `View Wot res` window: a lazy-loaded resource tree on the left and a vertically scrollable, sortable Export / File type / Total found list on the right.
+- Long scans and exports run in background workers so the Tkinter interface remains responsive. Existing project `res` files are skipped and never overwritten.
 - The extension catalog counts physical files (including `.pkg` containers) and PKG member occurrences. It also feeds the existing file-extension dictionary.
 
 ## Compact client dictionaries
