@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 from __future__ import print_function
 
-"""Embedded browser for a selected World of Tanks client res directory.
+"""WoT client res scanner, file-type viewer and selective exporter.
 
-The game res tree is a read-only source. Selected files are exported into the
-project's separate res directory, preserving their relative paths.
+The installed game res directory is a read-only source. Exports are written
+only to the project's separate res directory and never replace existing files.
 """
 
 import json
@@ -60,79 +60,175 @@ def _read_json(path):
         stream.close()
 
 
+def _extension(path):
+    value = os.path.splitext(path)[1].lower()
+    return value if value else u'(no extension)'
+
+
+class ClientResViewer(tk.Toplevel):
+    """Separate file-type-oriented view over the completed client res map."""
+
+    def __init__(self, browser):
+        tk.Toplevel.__init__(self, browser.winfo_toplevel())
+        self.browser = browser
+        self.title(u'View Wot res')
+        self.geometry('1050x650')
+        self.minsize(760, 420)
+        self.type_var = tk.StringVar(value=u'All file types')
+        self.filter_var = tk.StringVar(value=u'')
+        self.count_var = tk.StringVar(value=u'')
+        self._build()
+        self.refresh_types()
+        self.refresh_files()
+
+    def _build(self):
+        top = ttk.Frame(self, padding=6)
+        top.pack(fill=tk.X)
+        ttk.Label(top, text=u'File type:').pack(side=tk.LEFT)
+        self.type_box = ttk.Combobox(
+            top, textvariable=self.type_var, state='readonly', width=22)
+        self.type_box.pack(side=tk.LEFT, padx=(5, 12))
+        self.type_box.bind('<<ComboboxSelected>>', self._type_changed)
+        ttk.Label(top, text=u'Filter path/name:').pack(side=tk.LEFT)
+        filter_entry = ttk.Entry(top, textvariable=self.filter_var)
+        filter_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=5)
+        filter_entry.bind('<KeyRelease>', self._filter_changed)
+        ttk.Label(top, textvariable=self.count_var).pack(side=tk.RIGHT, padx=8)
+
+        body = ttk.Frame(self, padding=(6, 0, 6, 6))
+        body.pack(fill=tk.BOTH, expand=True)
+        self.files = ttk.Treeview(
+            body, columns=('path', 'source'), show='headings',
+            selectmode='extended')
+        self.files.heading('path', text=u'Relative path')
+        self.files.heading('source', text=u'Source')
+        self.files.column('path', width=760, anchor=tk.W)
+        self.files.column('source', width=130, anchor=tk.W)
+        ybar = ttk.Scrollbar(
+            body, orient=tk.VERTICAL, command=self.files.yview)
+        xbar = ttk.Scrollbar(
+            body, orient=tk.HORIZONTAL, command=self.files.xview)
+        self.files.configure(yscrollcommand=ybar.set, xscrollcommand=xbar.set)
+        self.files.grid(row=0, column=0, sticky='nsew')
+        ybar.grid(row=0, column=1, sticky='ns')
+        xbar.grid(row=1, column=0, sticky='ew')
+        body.rowconfigure(0, weight=1)
+        body.columnconfigure(0, weight=1)
+
+        bottom = ttk.Frame(self, padding=6)
+        bottom.pack(fill=tk.X)
+        ttk.Label(
+            bottom, text=u'Export destination: %s' %
+            self.browser.destination_root).pack(side=tk.LEFT, fill=tk.X, expand=True)
+        self.export_button = ttk.Button(
+            bottom, text=u'Export selected to project res',
+            command=self.export_selected, state=tk.DISABLED)
+        self.export_button.pack(side=tk.RIGHT, padx=(6, 0))
+        ttk.Button(bottom, text=u'Close', command=self.destroy).pack(
+            side=tk.RIGHT)
+
+    def refresh_types(self):
+        extensions = sorted(
+            set(_extension(path) for path in self.browser.candidates),
+            key=lambda value: value.lower())
+        values = [u'All file types'] + extensions
+        self.type_box.configure(values=values)
+        if self.type_var.get() not in values:
+            self.type_var.set(u'All file types')
+
+    def _type_changed(self, event=None):
+        self.refresh_files()
+
+    def _filter_changed(self, event=None):
+        self.refresh_files()
+
+    def refresh_files(self):
+        if not self.winfo_exists():
+            return
+        self.files.delete(*self.files.get_children(''))
+        wanted = self.type_var.get()
+        query = self.filter_var.get().strip().lower()
+        rows = []
+        for key, record in self.browser.candidates.items():
+            path = record.get('virtual_path') or record.get('source_path') or key
+            path = _safe_relative(path)
+            ext = _extension(path)
+            if wanted != u'All file types' and ext != wanted:
+                continue
+            if query and query not in path.lower():
+                continue
+            source = u'Game res' if record.get('source_type') == 'local' else u'PKG archive'
+            rows.append((path, source, key))
+        rows.sort(key=lambda row: row[0].lower())
+        for path, source, key in rows:
+            self.files.insert('', tk.END, iid=key, values=(path, source))
+        self.count_var.set(u'%d files shown' % len(rows))
+        self._selection_changed()
+
+    def _selection_changed(self, event=None):
+        try:
+            selected = self.files.selection()
+            self.export_button.configure(
+                state=tk.NORMAL if selected and not self.browser.is_busy()
+                else tk.DISABLED)
+        except Exception:
+            pass
+
+    def export_selected(self):
+        selected = self.files.selection()
+        paths = []
+        for iid in selected:
+            item = self.files.item(iid, 'values')
+            if item:
+                paths.append(item[0])
+        self.browser.export_paths(paths, self)
+
+
 class ClientResBrowserFrame(ttk.LabelFrame):
-    """Scan a game res folder, display its file map and export selected files."""
+    """Compact main-GUI controls for scanning and viewing installed WoT res."""
 
     def __init__(self, parent, map_dir, catalog_dir, destination_root,
                  initial_res_root='', on_root_changed=None):
         ttk.LabelFrame.__init__(
-            self, parent, text=u'Client res map / selective export', padding=5)
+            self, parent, text=u'Wot client res', padding=5)
         self.map_dir = map_dir
         self.catalog_dir = catalog_dir
         self.destination_root = destination_root
         self.on_root_changed = on_root_changed
         self.res_root_var = tk.StringVar(value=initial_res_root or '')
-        self.status_var = tk.StringVar(value=u'Select the installed WoT res folder, then click Scan / Refresh.')
+        self.status_var = tk.StringVar(
+            value=u'Select the installed World of Tanks res folder.')
         self.progress_var = tk.StringVar(value=u'')
         self.queue = Queue.Queue()
         self.scan_thread = None
         self.export_thread = None
         self.stop_event = threading.Event()
-        self.tree_paths = {}
         self.candidates = {}
+        self.viewer = None
         self._build()
         self.after(120, self._poll)
 
     def _build(self):
         path_row = ttk.Frame(self)
-        path_row.pack(fill=tk.X, pady=(0, 4))
-        ttk.Label(path_row, text=u'Game res:').pack(side=tk.LEFT)
-        ttk.Entry(path_row, textvariable=self.res_root_var).pack(
-            side=tk.LEFT, fill=tk.X, expand=True, padx=5)
-        ttk.Button(path_row, text=u'Browse...', command=self.choose_res).pack(
-            side=tk.LEFT, padx=2)
+        path_row.pack(fill=tk.X, pady=(0, 3))
+        ttk.Label(path_row, text=u'Wot client res:').pack(side=tk.LEFT)
+        ttk.Entry(
+            path_row, textvariable=self.res_root_var).pack(
+                side=tk.LEFT, fill=tk.X, expand=True, padx=5)
+        ttk.Button(
+            path_row, text=u'Browse...', command=self.choose_res).pack(
+                side=tk.LEFT, padx=2)
         self.scan_button = ttk.Button(
-            path_row, text=u'Scan / Refresh', command=self.start_scan)
+            path_row, text=u'Scan Wot res', command=self.start_scan)
         self.scan_button.pack(side=tk.LEFT, padx=2)
+        self.view_button = ttk.Button(
+            path_row, text=u'View Wot res', command=self.open_viewer,
+            state=tk.DISABLED)
+        self.view_button.pack(side=tk.LEFT, padx=2)
         self.stop_button = ttk.Button(
-            path_row, text=u'Stop', command=self.stop_scan, state=tk.DISABLED)
+            path_row, text=u'Stop', command=self.stop_scan,
+            state=tk.DISABLED)
         self.stop_button.pack(side=tk.LEFT, padx=2)
-        self.export_button = ttk.Button(
-            path_row, text=u'Export selected to project res',
-            command=self.export_selected, state=tk.DISABLED)
-        self.export_button.pack(side=tk.LEFT, padx=2)
-
-        panes = ttk.PanedWindow(self, orient=tk.HORIZONTAL)
-        panes.pack(fill=tk.BOTH, expand=True)
-        tree_frame = ttk.Frame(panes)
-        panes.add(tree_frame, weight=1)
-        self.tree = ttk.Treeview(
-            tree_frame, show='tree', selectmode='extended', height=7)
-        ybar = ttk.Scrollbar(
-            tree_frame, orient=tk.VERTICAL, command=self.tree.yview)
-        xbar = ttk.Scrollbar(
-            tree_frame, orient=tk.HORIZONTAL, command=self.tree.xview)
-        self.tree.configure(yscrollcommand=ybar.set, xscrollcommand=xbar.set)
-        self.tree.grid(row=0, column=0, sticky='nsew')
-        ybar.grid(row=0, column=1, sticky='ns')
-        xbar.grid(row=1, column=0, sticky='ew')
-        tree_frame.rowconfigure(0, weight=1)
-        tree_frame.columnconfigure(0, weight=1)
-        self.tree.bind('<<TreeviewSelect>>', self._selection_changed)
-
-        details = ttk.Frame(panes, width=245)
-        panes.add(details, weight=0)
-        ttk.Label(details, text=u'Export destination').pack(anchor=tk.W)
-        ttk.Label(
-            details, text=self.destination_root, wraplength=230,
-            justify=tk.LEFT).pack(fill=tk.X, anchor=tk.W, pady=(2, 8))
-        ttk.Label(
-            details,
-            text=(u'Select one or more files in the map. The original game res '
-                  u'is read-only. Existing project files are skipped; the '
-                  u'export keeps each file’s relative directory path.'),
-            wraplength=230, justify=tk.LEFT).pack(fill=tk.X, anchor=tk.W)
-        ttk.Separator(self, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=4)
         ttk.Label(self, textvariable=self.status_var).pack(
             fill=tk.X, anchor=tk.W)
         ttk.Label(self, textvariable=self.progress_var).pack(
@@ -155,11 +251,13 @@ class ClientResBrowserFrame(ttk.LabelFrame):
         if selected:
             if not self._valid_res_root(selected):
                 tkMessageBox.showwarning(
-                    u'Client res map',
+                    u'Wot client res',
                     u'Select the installed client res folder containing packages.',
                     parent=self)
                 return
             self.res_root_var.set(selected)
+            self.candidates = {}
+            self.view_button.configure(state=tk.DISABLED)
             if self.on_root_changed is not None:
                 self.on_root_changed(selected)
 
@@ -181,13 +279,12 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                 'Project res destination and original game res must be separate.')
 
     def _set_busy(self, busy):
-        state = tk.DISABLED if busy else tk.NORMAL
-        self.scan_button.configure(state=state)
+        self.scan_button.configure(state=tk.DISABLED if busy else tk.NORMAL)
+        self.view_button.configure(
+            state=tk.DISABLED if busy or not self.candidates else tk.NORMAL)
         self.stop_button.configure(
             state=tk.NORMAL if busy and self.scan_thread and
             self.scan_thread.is_alive() else tk.DISABLED)
-        self.export_button.configure(
-            state=tk.NORMAL if not busy and self.tree_paths else tk.DISABLED)
 
     def is_busy(self):
         return bool(
@@ -196,7 +293,7 @@ class ClientResBrowserFrame(ttk.LabelFrame):
 
     def stop_scan(self):
         self.stop_event.set()
-        self.status_var.set(u'Stopping client res scan...')
+        self.status_var.set(u'Stopping Wot client res operation...')
 
     def start_scan(self):
         if self.is_busy():
@@ -204,15 +301,14 @@ class ClientResBrowserFrame(ttk.LabelFrame):
         res_root = self.res_root_var.get().strip()
         if not self._valid_res_root(res_root):
             tkMessageBox.showwarning(
-                u'Client res map',
+                u'Wot client res',
                 u'Select the installed res folder containing packages first.',
                 parent=self)
             return
         try:
             self._workspace_guard(res_root)
         except Exception as exc:
-            tkMessageBox.showerror(
-                u'Client res map', str(exc), parent=self)
+            tkMessageBox.showerror(u'Wot client res', str(exc), parent=self)
             return
         if self.on_root_changed is not None:
             self.on_root_changed(res_root)
@@ -220,10 +316,10 @@ class ClientResBrowserFrame(ttk.LabelFrame):
         self._set_busy(True)
         self.progress_var.set(u'')
         self.status_var.set(
-            u'Scanning game res: loose files and PKG directory entries...')
+            u'Scanning selected Wot client res: loose files and PKG entries...')
         self.scan_thread = threading.Thread(
             target=self._scan_worker, args=(res_root,),
-            name='ClientResMapScanner')
+            name='WotClientResScanner')
         self.scan_thread.daemon = True
         self.scan_thread.start()
 
@@ -232,13 +328,11 @@ class ClientResBrowserFrame(ttk.LabelFrame):
             def progress(done, total, current, error):
                 self.queue.put(('scan_progress', done, total, current, error))
 
-            # An explicit refresh rebuilds the map from the selected source.
             result = scan_client(
                 res_root, self.map_dir, progress,
                 stop_event=self.stop_event, resume=False)
             if not result.get('complete'):
-                self.queue.put(('scan_finished', None,
-                                'Scan stopped or incomplete.'))
+                self.queue.put(('scan_finished', None, 'Scan stopped or incomplete.'))
                 return
             local_names = result.get(
                 'local_maps', [result.get('local_map')])
@@ -256,8 +350,7 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                 local_paths, virtual_paths,
                 os.path.join(self.map_dir, 'resource_tree.json'), res_root)
             result['file_type_catalog'] = catalog
-            result['logical_file_count'] = tree.get(
-                'logical_file_count', 0)
+            result['logical_file_count'] = tree.get('logical_file_count', 0)
             self.queue.put(('scan_finished', result, ''))
         except Exception:
             self.queue.put(('scan_finished', None, traceback.format_exc()))
@@ -268,7 +361,6 @@ class ClientResBrowserFrame(ttk.LabelFrame):
             'local_maps', [manifest.get('local_map')])
         virtual_names = manifest.get(
             'virtual_maps', [manifest.get('virtual_map')])
-
         for name in local_names:
             if not name:
                 continue
@@ -283,7 +375,6 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                     row['source_path'] = relative
                     row['virtual_path'] = relative
                     candidates.setdefault(relative.lower(), row)
-
         for name in virtual_names:
             if not name:
                 continue
@@ -301,109 +392,108 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                     candidates.setdefault(relative.lower(), row)
         return candidates
 
-    def _insert_node(self, parent_id, node, prefix):
-        if not isinstance(node, dict):
-            return
-        name = node.get('name', '')
-        kind = node.get('kind', 'directory')
-        parts = prefix + ([name] if name else [])
-        relative = '/'.join(parts)
-        if kind == 'directory':
-            iid = self.tree.insert(
-                parent_id, tk.END, text=u'%s/' % name, open=False)
-            for child in node.get('children', []):
-                self._insert_node(iid, child, parts)
-        else:
-            iid = self.tree.insert(parent_id, tk.END, text=name)
-            if relative:
-                self.tree_paths[iid] = relative
-
     def _load_map(self, result):
-        tree_path = os.path.join(self.map_dir, 'resource_tree.json')
-        payload = _read_json(tree_path)
         manifest = _read_json(os.path.join(
             self.map_dir, 'client_map_manifest.json'))
         self.candidates = self._load_candidates(manifest)
-        self.tree.delete(*self.tree.get_children(''))
-        self.tree_paths = {}
-        root_node = payload.get('root', {})
-        root_id = self.tree.insert(
-            '', tk.END, text=u'%s/' % root_node.get('name', 'res'),
-            open=True)
-        for child in root_node.get('children', []):
-            self._insert_node(root_id, child, [])
-        self.tree.item(root_id, open=True)
         self.status_var.set(
-            u'Scan complete: %d physical files, %d package entries, '
-            u'%d logical files.' % (
+            u'Wot client res scan complete: %d loose files, '
+            u'%d PKG entries, %d logical files, %d file types.' % (
                 result.get('local_file_count', 0),
                 result.get('virtual_candidate_count', 0),
-                result.get('logical_file_count', 0)))
+                result.get('logical_file_count', 0),
+                len(result.get('file_type_catalog', {}).get('extensions', []))))
         self.progress_var.set(
-            u'Map ready. Select files and export them into project res.')
+            u'Open View Wot res to browse files by type and export selected resources.')
+        self.view_button.configure(state=tk.NORMAL if self.candidates else tk.DISABLED)
+        if self.viewer is not None:
+            try:
+                if self.viewer.winfo_exists():
+                    self.viewer.refresh_types()
+                    self.viewer.refresh_files()
+            except Exception:
+                self.viewer = None
 
-    def _selection_changed(self, event=None):
-        selected = self.tree.selection()
-        file_count = sum(1 for iid in selected if iid in self.tree_paths)
-        self.export_button.configure(
-            state=tk.NORMAL if file_count and not self.is_busy()
-            else tk.DISABLED)
-        self.progress_var.set(
-            u'Selected files: %d' % file_count if file_count else u'')
-
-    def export_selected(self):
-        if self.is_busy():
-            return
-        selected_paths = []
-        selected_rows = []
-        for iid in self.tree.selection():
-            relative = self.tree_paths.get(iid)
-            if not relative:
-                continue
-            row = self.candidates.get(relative.lower())
-            if row is not None:
-                selected_paths.append(relative)
-                selected_rows.append(row)
-        if not selected_rows:
+    def open_viewer(self):
+        if not self.candidates:
             tkMessageBox.showinfo(
-                u'Resource export', u'Select one or more files in the map.',
+                u'View Wot res',
+                u'Run Scan Wot res first to create the resource map.',
                 parent=self)
             return
+        try:
+            if self.viewer is not None and self.viewer.winfo_exists():
+                self.viewer.deiconify()
+                self.viewer.lift()
+                self.viewer.refresh_types()
+                self.viewer.refresh_files()
+                return
+        except Exception:
+            self.viewer = None
+        self.viewer = ClientResViewer(self)
+
+    def export_paths(self, paths, parent=None):
+        if self.is_busy():
+            return
+        unique = []
+        rows = []
+        seen = set()
+        for value in paths:
+            relative = _safe_relative(value)
+            key = relative.lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            row = self.candidates.get(key)
+            if row is not None:
+                unique.append(relative)
+                rows.append(row)
+        if not rows:
+            tkMessageBox.showinfo(
+                u'Resource export', u'Select one or more files first.',
+                parent=parent or self)
+            return
         res_root = self.res_root_var.get().strip()
+        if not self._valid_res_root(res_root):
+            tkMessageBox.showerror(
+                u'Resource export', u'The selected Wot client res folder is invalid.',
+                parent=parent or self)
+            return
         try:
             self._workspace_guard(res_root)
         except Exception as exc:
             tkMessageBox.showerror(
-                u'Resource export', str(exc), parent=self)
+                u'Resource export', str(exc), parent=parent or self)
             return
         if not tkMessageBox.askyesno(
                 u'Export selected resources',
                 u'Export %d selected file(s) into the project res folder?\n\n'
                 u'%s\n\nExisting destination files will be skipped, not '
                 u'overwritten. The installed game res remains read-only.' %
-                (len(selected_rows), self.destination_root), parent=self):
+                (len(rows), self.destination_root), parent=parent or self):
             return
         self._set_busy(True)
+        self.status_var.set(u'Exporting selected Wot client resources...')
         self.progress_var.set(u'')
-        self.status_var.set(u'Exporting selected resources...')
 
-        def worker(rows, paths):
+        def worker(export_rows, export_paths):
             counts = {'copied': 0, 'skipped_existing': 0,
                       'errors': 0, 'bytes': 0}
             errors = []
             try:
                 if not os.path.isdir(self.destination_root):
                     os.makedirs(self.destination_root)
-                for index, row in enumerate(rows):
+                for index, row in enumerate(export_rows):
                     if self.stop_event.is_set():
                         break
-                    relative = paths[index]
+                    relative = export_paths[index]
                     target = os.path.realpath(os.path.join(
                         self.destination_root, *relative.split('/')))
                     if not _inside(self.destination_root, target):
                         raise ValueError(
                             'Export path escaped project res: ' + relative)
-                    if os.path.exists(target):
+                    # Never replace files already present in project res.
+                    if os.path.lexists(target):
                         counts['skipped_existing'] += 1
                     else:
                         result = copy_resource_candidate(
@@ -419,8 +509,14 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                             counts['skipped_existing'] += 1
                         elif status == 'stopped':
                             break
+                        elif status == 'replaced':
+                            # Defensive accounting; a race must not be treated
+                            # as a successful non-destructive export.
+                            counts['errors'] += 1
+                            errors.append(
+                                'Destination changed during export: ' + relative)
                     self.queue.put((
-                        'export_progress', index + 1, len(rows),
+                        'export_progress', index + 1, len(export_rows),
                         relative, dict(counts)))
             except Exception:
                 errors.append(traceback.format_exc())
@@ -429,8 +525,7 @@ class ClientResBrowserFrame(ttk.LabelFrame):
 
         self.stop_event.clear()
         self.export_thread = threading.Thread(
-            target=worker, args=(selected_rows, selected_paths),
-            name='ClientResExportWorker')
+            target=worker, args=(rows, unique), name='WotClientResExport')
         self.export_thread.daemon = True
         self.export_thread.start()
 
@@ -442,10 +537,9 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                     _kind, done, total, current, error = item
                     percent = done * 100.0 / total if total else 0
                     self.status_var.set(
-                        u'Indexing PKG archives: %d / %d (%.1f%%)' %
+                        u'Scanning Wot res packages: %d / %d (%.1f%%)' %
                         (done, total, percent))
-                    self.progress_var.set(unicode(current) if 'unicode' in globals()
-                                          else str(current))
+                    self.progress_var.set(str(current))
                     if error:
                         self.progress_var.set(u'Warning: %s' % error)
                 elif item[0] == 'scan_finished':
@@ -453,12 +547,11 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                     if result is not None and result.get('complete'):
                         self._load_map(result)
                     else:
-                        self.status_var.set(u'Scan failed or incomplete.')
-                        self.progress_var.set(error[-1200:] if error else
-                                               u'Scan stopped.')
+                        self.status_var.set(u'Wot client res scan failed or incomplete.')
+                        self.progress_var.set(error[-1200:] if error else u'Scan stopped.')
                         if error:
                             tkMessageBox.showerror(
-                                u'Client res map', error[-1600:], parent=self)
+                                u'Wot client res', error[-1600:], parent=self)
                     self._set_busy(False)
                 elif item[0] == 'export_progress':
                     _kind, done, total, current, counts = item
@@ -479,6 +572,11 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                     self.progress_var.set(
                         u'Written: %.2f MB' %
                         (counts['bytes'] / (1024.0 * 1024.0)))
+                    if self.viewer is not None:
+                        try:
+                            self.viewer._selection_changed()
+                        except Exception:
+                            pass
                     if errors:
                         tkMessageBox.showerror(
                             u'Resource export', errors[0][-1600:], parent=self)
