@@ -21,8 +21,8 @@ import zlib
 import traceback
 import xml.etree.ElementTree as ET
 
-from client_map_worker import remove_temp_copy
-from resource_copy_worker import copy_resource_candidate
+from client_res_browser import remove_temp_copy
+from client_res_browser import copy_resource_candidate
 
 from model_catalog_worker import build_model_catalog
 from research_exclusions import is_excluded_vfs_path

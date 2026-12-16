@@ -9,8 +9,8 @@ import sys
 import tempfile
 import zipfile
 
-import client_map_worker
-from client_map_worker import scan_client
+import client_res_browser as client_map_worker
+from client_res_browser import scan_client
 from resource_pipeline import run_resource_pipeline, SUPPORTED_BINARY, SUPPORTED_TEXT
 from packed_section_worker import encode_xml_bytes
 
