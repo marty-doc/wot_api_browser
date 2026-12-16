@@ -1261,7 +1261,7 @@ class WotDataStore(object):
                     if name == 'runtime.modules':
                         if not item.get('truncated'):
                             graph.supersede_outgoing(
-                                'root:runtime', ['CONTAINS'])
+                                'runtime.sys.modules', ['CONTAINS'])
                         for symbol in symbols:
                             qname = _u(symbol.get('qualified_name'))
                             prefix = 'runtime.modules.'
@@ -1278,7 +1278,7 @@ class WotDataStore(object):
                                  'inventory': 'sys.modules'},
                                 'Observed in sys.modules during live REPL inventory.')
                             graph.add_edge(
-                                'root:runtime', module_id, 'CONTAINS',
+                                'runtime.sys.modules', module_id, 'CONTAINS',
                                 'sys.modules inventory returned this loaded module.',
                                 source='live_REPL')
                     else:
@@ -1429,6 +1429,52 @@ class WotDataStore(object):
                             'variable_count': len(environment.get('environment_variable_names', [])),
                             'values_collected': False,
                             'artifact': artifact})
+                except Exception:
+                    pass
+            if self.research_graph is not None:
+                try:
+                    graph = self.research_graph
+                    process_id = 'runtime.process'
+                    python_id = 'runtime.python'
+                    modules_id = 'runtime.sys.modules'
+                    executable = _u(environment.get('executable'))
+                    graph.add_node(
+                        process_id, 'WoT client process context',
+                        'process_context', 'live_REPL', 'INSPECTED',
+                        {'pid': environment.get('process_id'),
+                         'executable_reported_by_sys_executable': executable,
+                         'working_directory': _u(environment.get('current_working_directory')),
+                         'os_name': _u(environment.get('os_name')),
+                         'platform': _u(environment.get('platform'))},
+                        'Process context observed from embedded Python; executable path is sys.executable, not an independently queried OS process image.')
+                    graph.add_edge(
+                        'root:runtime', process_id, 'CONTAINS',
+                        'The embedded Python runtime reported this process context.',
+                        source='live_REPL', status='OBSERVED')
+                    graph.add_node(
+                        python_id, 'Embedded Python runtime',
+                        'python_runtime', 'live_REPL', 'INSPECTED',
+                        {'version': _u(environment.get('python_version')),
+                         'prefix': _u(environment.get('prefix')),
+                         'exec_prefix': _u(environment.get('exec_prefix')),
+                         'byteorder': _u(environment.get('byteorder')),
+                         'default_encoding': _u(environment.get('default_encoding'))},
+                        'Runtime metadata returned by sys and platform.')
+                    graph.add_edge(
+                        process_id, python_id, 'CONTAINS',
+                        'The process context exposes this embedded Python runtime.',
+                        source='live_REPL', status='OBSERVED')
+                    graph.add_node(
+                        modules_id, 'sys.modules',
+                        'loaded_module_registry', 'live_REPL', 'INSPECTED',
+                        {'module_count': int(environment.get('loaded_module_count', 0) or 0),
+                         'inventory_source': 'sys.modules'},
+                        'Loaded module registry enumerated from the live embedded Python runtime.')
+                    graph.add_edge(
+                        python_id, modules_id, 'CONTAINS',
+                        'The embedded Python runtime exposes sys.modules.',
+                        source='live_REPL', status='OBSERVED')
+                    self._graph_dirty = True
                 except Exception:
                     pass
             return saved_path

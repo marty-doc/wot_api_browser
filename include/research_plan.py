@@ -14,8 +14,8 @@ MAX_FILE_BYTES = 99 * 1024 * 1024
 PHASES = [
     {'id': 'runtime_baseline', 'order': 1,
      'title': 'Process and embedded runtime',
-     'scope': 'Executable path reported by sys.executable, Python version/platform, process context, sys.path and already-loaded sys.modules',
-     'method': 'Read-only live REPL inventory; no unloaded client modules are imported',
+     'scope': 'Process ID and executable path reported by embedded sys.executable, Python version/platform, process context, sys.path and already-loaded sys.modules',
+     'method': 'Read-only live REPL inventory; records process context → embedded Python runtime → sys.modules; no unloaded client modules are imported',
      'automatic': True, 'requires_repl': True, 'requires': [],
      'outputs': ['runtime_environment', 'loaded_module_inventory']},
     {'id': 'native_engine', 'order': 2,

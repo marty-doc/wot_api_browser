@@ -6,9 +6,9 @@ A read-only research browser for mapping the live World of Tanks client architec
 
 Full Scan builds an evidence-backed inventory from the already-running client. It proceeds top-down:
 
-1. **Process and runtime** — executable path reported by the embedded runtime, Python version/platform, process context, search paths and already-loaded modules.
-2. **Modules and exported names** — enumerate each already-loaded module and its namespace members, recording names and runtime types. Do not import unloaded game modules.
-3. **Component and entity registries** — structurally enumerate only `scripts/components.xml` and `scripts/entities.xml` through `ResMgr.openSection`. Record DataSection child names, indices and child counts. Duplicate names and original child indices are preserved.
+1. **Process and runtime** — observed process context (PID and executable path reported by embedded `sys.executable`) → embedded Python runtime → `sys.modules`. The executable path is recorded as reported by Python, not independently verified as the operating-system process image.
+2. **Modules and exported names** — enumerate each already-loaded module under `sys.modules` and its namespace members, recording names and runtime types. Do not import unloaded game modules or invoke discovered callables.
+3. **Component and entity registries** — locate `scripts/components.xml` and `scripts/entities.xml` under the VFS `scripts/` directory, then structurally enumerate them through `ResMgr.openSection`. Record DataSection child names, indices and child counts. Duplicate names and original child indices are preserved.
 4. **VFS topology** — breadth-first inventory of virtual directories and immediate child entries through serialized `ResMgr.readDirectory`, `ResMgr.isDir` and `ResMgr.isFile` requests. Record file paths, extensions and archive names.
 
 The observed relationship graph preserves parent/child links and source evidence. A name or path discovery is not proof of behavior or of a complete hidden API.
@@ -19,7 +19,7 @@ The observed relationship graph preserves parent/child links and source evidence
 - Do not parse Python source or bytecode.
 - Do not inspect resource formats, models, textures, audio or maps.
 - Do not import unloaded client modules.
-- Do not invoke arbitrary discovered functions, methods, descriptors or constructors.
+- Do not invoke discovered functions, methods, descriptors or constructors. Full Scan does not call `BigWorld.player()` or any other runtime accessor.
 - Do not scan the client-root `mods/` or `res_mods/` trees.
 
 The separate resource-map, export, model and format tools are not called by Full Scan. The existing explicitly reviewed read-only BigWorld.player() accessor may be called only to identify the returned object type and structural attribute names; live values are not saved.
