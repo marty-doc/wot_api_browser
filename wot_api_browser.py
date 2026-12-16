@@ -721,8 +721,6 @@ class WoTApiBrowser(object):
         self.settings.python27_path = path
         try:
             self.settings.save()
-            config_path = os.path.join(CONFIG_DIR, 'python27_path.txt')
-            _atomic_write(config_path, path.encode('utf-8', 'replace'))
             self.status_var.set(u'Python interpreter path saved. Build script will verify that it is Python 2.7.')
             log_message(u'PYTHON27_PATH_SAVED: %s' % path)
             return True
@@ -1992,9 +1990,6 @@ class WoTApiBrowser(object):
             self.settings.res_root = self.res_root_var.get().strip()
             self.settings.python27_path = self.python27_var.get().strip()
             self.settings.save()
-            if self.settings.python27_path and os.path.isfile(self.settings.python27_path):
-                _atomic_write(os.path.join(CONFIG_DIR, 'python27_path.txt'),
-                              self.settings.python27_path.encode('utf-8', 'replace'))
         except Exception:
             pass
 
