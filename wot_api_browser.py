@@ -307,7 +307,7 @@ class Settings(object):
             ('port', 'repl_port', DEFAULT_PORT),
             ('repl_timeout', 'repl_timeout', REPL_TIMEOUT),
             ('client_root', 'client_root', ''),
-            ('res_root', 'res_root', ''),
+            ('res_root', 'wot_client_res_root', ''),
             ('python27_path', 'python27_path', u'C:\\Python27\\python.exe')
         )
         for old_key, new_key, default_value in migration:
@@ -319,7 +319,8 @@ class Settings(object):
         self.port = int(data.get('repl_port', data.get('port', self.port)))
         self.repl_timeout = float(data.get('repl_timeout', self.repl_timeout))
         self.client_root = _text(data.get('client_root', self.client_root))
-        self.res_root = _text(data.get('res_root', self.res_root))
+        self.res_root = _text(data.get(
+            'wot_client_res_root', data.get('res_root', self.res_root)))
         if not self.res_root and self.client_root:
             if os.path.basename(os.path.normpath(self.client_root)).lower() == 'res':
                 self.res_root = self.client_root
@@ -338,7 +339,7 @@ class Settings(object):
             'repl_port': self.port,
             'repl_timeout': self.repl_timeout,
             'client_root': self.client_root,
-            'res_root': self.res_root,
+            'wot_client_res_root': self.res_root,
             'python27_path': self.python27_path
         })
 
