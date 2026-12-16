@@ -30,6 +30,7 @@ except ImportError:
 from client_map_worker import (
     scan_client, build_file_type_catalog, build_resource_tree)
 from resource_copy_worker import copy_resource_candidate
+from app_config import AppConfig
 
 
 def _inside(root, path):
@@ -188,14 +189,21 @@ class ClientResViewer(tk.Toplevel):
 class ClientResBrowserFrame(ttk.LabelFrame):
     """Compact main-GUI controls for scanning and viewing installed WoT res."""
 
-    def __init__(self, parent, map_dir, catalog_dir, destination_root,
-                 initial_res_root='', on_root_changed=None):
+    def __init__(self, parent, config_path, on_root_changed=None):
         ttk.LabelFrame.__init__(
             self, parent, text=u'Wot client res', padding=5)
-        self.map_dir = map_dir
-        self.catalog_dir = catalog_dir
-        self.destination_root = destination_root
+        self.config = AppConfig(config_path)
+        self.config_path = config_path
+        self.map_dir = self.config.get_path('client_map_root')
+        self.catalog_dir = self.config.get_path('file_type_catalog_root')
+        self.destination_root = self.config.get_path('project_res_root')
+        if not self.map_dir or not self.catalog_dir or not self.destination_root:
+            raise ValueError(
+                'config.json must define client_map_root, '
+                'file_type_catalog_root and project_res_root.')
         self.on_root_changed = on_root_changed
+        user_settings = self.config.get_user_settings()
+        initial_res_root = user_settings.get('res_root', '')
         self.res_root_var = tk.StringVar(value=initial_res_root or '')
         self.status_var = tk.StringVar(
             value=u'Select the installed World of Tanks res folder.')
@@ -235,6 +243,15 @@ class ClientResBrowserFrame(ttk.LabelFrame):
         ttk.Label(self, textvariable=self.progress_var).pack(
             fill=tk.X, anchor=tk.W)
 
+    def _persist_res_root(self, path):
+        path = os.path.normpath(os.path.abspath(path))
+        self.config.update_user_settings({
+            'res_root': path,
+            'client_root': os.path.dirname(path)
+        })
+        if self.on_root_changed is not None:
+            self.on_root_changed(path)
+
     def _valid_res_root(self, path):
         path = (path or '').strip()
         return bool(
@@ -259,8 +276,7 @@ class ClientResBrowserFrame(ttk.LabelFrame):
             self.res_root_var.set(selected)
             self.candidates = {}
             self.view_button.configure(state=tk.DISABLED)
-            if self.on_root_changed is not None:
-                self.on_root_changed(selected)
+            self._persist_res_root(selected)
 
     def _workspace_guard(self, res_root):
         game_root = os.path.dirname(os.path.normpath(res_root))
@@ -311,8 +327,7 @@ class ClientResBrowserFrame(ttk.LabelFrame):
         except Exception as exc:
             tkMessageBox.showerror(u'Wot client res', str(exc), parent=self)
             return
-        if self.on_root_changed is not None:
-            self.on_root_changed(res_root)
+        self._persist_res_root(res_root)
         self.stop_event.clear()
         self._set_busy(True)
         self.progress_var.set(u'')
