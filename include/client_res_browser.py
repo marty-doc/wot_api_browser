@@ -295,8 +295,11 @@ class ClientResBrowserFrame(ttk.LabelFrame):
     def _workspace_guard(self, res_root):
         game_root = os.path.dirname(os.path.normpath(res_root))
         workspaces = (
+            ('client resource browser workspace', self.workspace_root),
             ('resource map', self.map_dir),
             ('file type catalog', self.catalog_dir),
+            ('client resource browser logs', self.logs_dir),
+            ('client resource browser temp', self.temp_dir),
             ('project res destination', self.destination_root))
         for label, path in workspaces:
             if _inside(game_root, path):
