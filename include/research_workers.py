@@ -865,7 +865,7 @@ _output.append({
     })
 
 print(json.dumps(_output, ensure_ascii=True))
-'''' % (json.dumps(module_names), int(MAX_REPL_OBJECTS_PER_MODULE), repr(list(self.SENSITIVE_NAME_PARTS)))
+''' % (json.dumps(module_names), int(MAX_REPL_OBJECTS_PER_MODULE), repr(list(self.SENSITIVE_NAME_PARTS)))
         return script
 
     def _save_batch(self, source_path, file_type, objects, relationships, examples, raw_payload):
