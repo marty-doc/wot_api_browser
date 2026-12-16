@@ -4,8 +4,10 @@ from __future__ import print_function
 import os
 import socket
 import traceback
+import time
 
 MAX_REPL_VFS_DIRECTORIES = 0
+REPL_PAUSE_SECONDS = 0.0
 MAX_REPL_VFS_ENTRIES_PER_DIRECTORY = 0
 
 try:
