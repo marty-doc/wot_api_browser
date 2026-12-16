@@ -19,7 +19,8 @@ except ImportError:
     import queue as Queue
 
 from include.repl_client import REPLClient
-from include.research_workers import StaticScriptScanner, LiveScanner
+from include.research_workers import LiveScanner
+from include.static_research_worker import StaticScriptScanner
 from include.research_exclusions import is_excluded_vfs_path
 try:
     from include.research_graph import ResearchGraph
