@@ -650,7 +650,7 @@ class WoTApiBrowser(object):
             def task(model, resources):
                 from model_viewer_worker import export_model_resources
                 result = export_model_resources(model, resources, self.settings.res_root,
-                    TEMP_DIR, destination, project_res_root=RES_DIR)
+                    TEMP_DIR, destination, project_res_root=MODEL_RESOURCE_DIR)
                 return {'message': result.get('message', 'Export finished'),
                         'lines': result.get('lines', [])}
             run_background(task, u'Export completed')
