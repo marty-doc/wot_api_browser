@@ -73,8 +73,7 @@ def _source_temp(resource, client_root, temp_root, project_res_root=None):
     if source_type not in ('loose', 'local', 'package'):
         raise ValueError('Resource source is not locally extractable: %s' % source_type)
     if project_res_root is None:
-        project_res_root = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res')
+        project_res_root = os.path.join(temp_root, 'model_resource_copies')
     result = copy_resource_candidate(
         client_root, {
             'source_type': source_type,
