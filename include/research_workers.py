@@ -108,17 +108,6 @@ except Exception:
         WotDataStore = None
 
 try:
-    from .static_script_worker import scan_static_scripts
-    STATIC_SCRIPT_IMPORT_ERROR = ''
-except Exception:
-    try:
-        from static_script_worker import scan_static_scripts
-        STATIC_SCRIPT_IMPORT_ERROR = ''
-    except Exception:
-        scan_static_scripts = None
-        STATIC_SCRIPT_IMPORT_ERROR = traceback.format_exc()
-
-try:
     from .research_guidance import write_research_guidance
 except Exception:
     try:
