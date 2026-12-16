@@ -65,13 +65,23 @@ class AppConfig(object):
                 stream.flush()
             finally:
                 stream.close()
-            if os.path.exists(self.config_path):
-                try:
-                    os.remove(self.config_path)
-                except Exception:
-                    pass
-            os.rename(temp_path, self.config_path)
-            temp_path = None
+            backup_path = self.config_path + '.bak'
+            had_original = os.path.exists(self.config_path)
+            if had_original:
+                if os.path.exists(backup_path):
+                    os.remove(backup_path)
+                os.rename(self.config_path, backup_path)
+            try:
+                os.rename(temp_path, self.config_path)
+                temp_path = None
+                if os.path.exists(backup_path):
+                    os.remove(backup_path)
+            except Exception:
+                if had_original and os.path.exists(backup_path):
+                    if os.path.exists(self.config_path):
+                        os.remove(self.config_path)
+                    os.rename(backup_path, self.config_path)
+                raise
         finally:
             if temp_path and os.path.exists(temp_path):
                 os.remove(temp_path)
