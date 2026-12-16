@@ -70,31 +70,22 @@ def _atomic(path, payload):
 
 
 def initialize_plan(wotdata_root, scan_mode='full'):
-    """Create/update the plan without deleting findings or user annotations."""
+    """Initialize a fresh Full Scan plan; never restore previous phase states."""
     index_root = os.path.join(os.path.abspath(wotdata_root), '_index')
     if not os.path.isdir(index_root):
         os.makedirs(index_root)
     path = os.path.join(index_root, 'research_plan.json')
-    previous = {}
-    if scan_mode != 'full' and os.path.isfile(path):
-        try:
-            with open(path, 'rb') as stream:
-                old_payload = json.loads(stream.read().decode('utf-8'))
-            previous = dict((row.get('id'), row) for row in
-                            old_payload.get('phases', [])
-                            if isinstance(row, dict) and row.get('id'))
-        except Exception:
-            previous = {}
     payload = {
         'schema_version': PLAN_VERSION,
-        'scan_mode': scan_mode,
+        'scan_mode': 'full',
+        'run_policy': 'always_start_from_root_ignore_legacy_checkpoints',
         'updated_utc': _now(),
         'max_file_bytes': MAX_FILE_BYTES,
-        'execution_policy': 'strictly_sequential_top_down',
+        'execution_policy': 'fresh_strictly_sequential_top_down_each_run',
         'layer_policy': {
             'traversal': 'breadth_first_within_each_source',
             'same_level_rule': 'finish every discovered sibling at the current depth before scheduling any child at a greater depth',
-            'advance_condition': 'all nodes at the current level are settled or explicitly classified as coverage gaps; interrupted, failed and partially inspected nodes remain resumable',
+            'advance_condition': 'all nodes at the current level are settled or explicitly classified as coverage gaps; interrupted and failed nodes remain visibly incomplete',
             'relationship_rule': 'create hierarchy only from observed containment, import, inheritance, reference or other typed evidence; never invent sibling or parent links',
             'dynamic_expansion': True,
             'persist_node_status': True,
@@ -102,18 +93,15 @@ def initialize_plan(wotdata_root, scan_mode='full'):
             'shared_dispatcher': True,
             'worker_scopes': ['runtime', 'vfs', 'static_scripts', 'static_res', 'contracts', 'resources'],
             'worker_barriers': 'all lower-depth siblings must settle before deeper tasks; contracts priority zero must settle before resource priorities',
-            'resume_rule': 'discovered, queued, inspecting and partial tasks remain open; explicit errors and unsupported outcomes are terminal coverage gaps'
         },
         'phases': []
     }
     for phase in PHASES:
         row = dict(phase)
-        old_row = previous.get(row.get('id'), {})
-        row['status'] = old_row.get(
-            'status', 'pending' if row.get('automatic') else 'pending_user_state')
-        row['started_utc'] = old_row.get('started_utc', '')
-        row['completed_utc'] = old_row.get('completed_utc', '')
-        row['details'] = old_row.get('details', {})
+        row['status'] = 'pending' if row.get('automatic') else 'pending_user_state'
+        row['started_utc'] = ''
+        row['completed_utc'] = ''
+        row['details'] = {}
         payload['phases'].append(row)
     _atomic(path, json.dumps(payload, ensure_ascii=True, indent=2,
                              sort_keys=True).encode('utf-8'))
