@@ -1686,7 +1686,7 @@ print(json.dumps(_rows))
                         except Exception:
                             self.emit(u'WARNING: could not refresh runtime-informed research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
                     self.emit(u'REPL: Core/runtime discovery stage finished; starting ResMgr directory discovery.')
-                    self._run_vfs_research(self.full_scan)
+                    self._run_vfs_research()
                 if self.stop_event.is_set():
                     self.emit(u'REPL: inspection stopped by user.')
                 else:
