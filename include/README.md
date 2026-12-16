@@ -42,7 +42,7 @@ The browser client follows the protocol implemented by `repl/mod_tcpserver.py` a
 
 The selected **Game res folder** is the original client `res` directory and is a read-only export source. Use **Scan res** to build its resource index, then **Export Python to project res** to copy loose `.py`/`.pyc` files and Python members from indexed PKG archives into the separate `wot_api_browser\\res` folder. All local static analysis then runs only against that project-local copy. The original game `res` path is never used as the static-analysis root.
 
-The **Full Scan** and **Scan** buttons use a strictly sequential top-down research plan: live runtime baseline, native engine API, VFS inventory, project-local Python implementation, network contracts/resource details, cross-layer references and reviewed signature probes. A later phase does not start until its prerequisite phase has completed. **Full Scan** re-examines all source and resource candidates but merges knowledge; it never deletes existing findings.
+The **Full Scan** action starts a new live architecture inventory from the runtime and VFS roots on every click. It does not restore a prior queue, phase state or inspected-path list. **Stop Scan** ends the current run; **Refresh Tree** is the only action that reloads the saved hierarchy into the GUI. Historical findings remain in the knowledge store but are never used to skip runtime modules or VFS directories.
 
 1. **Runtime baseline and native API discovery** start first and require the existing REPL connection. The scanner inventories the current Python runtime, loaded modules, native engine modules and their metadata without importing unloaded modules or invoking arbitrary callables.
 2. **VFS inventory** follows native discovery and recursively enumerates reachable virtual roots/directories through the serialized read-only REPL. The client-root `mods/` and `res_mods/` trees remain excluded.
@@ -72,9 +72,9 @@ The **Full Scan** and **Scan** buttons use a strictly sequential top-down resear
 
 ## Layer-by-layer traversal and dynamic relationship graph
 
-Every research source is traversed breadth-first. At a given depth, all discovered peers are inspected before any deeper child is scheduled. The VFS worker uses its durable FIFO queue to preserve this barrier; static Python analysis now sorts by source scope and then path depth, with deterministic ordering within a level. Runtime module inventory is inspected as a complete peer set before the VFS phase starts.
+Every research source is traversed breadth-first. At a given depth, all discovered peers are inspected before any deeper child is scheduled. The VFS worker uses an in-memory FIFO queue for the current run only; no queue is written to disk or restored by a later Full Scan. Static Python analysis sorts by source scope and then path depth, with deterministic ordering within a level. Runtime module inventory is inspected as a complete peer set before the VFS phase starts.
 
-Each node keeps its own status and provenance. The shared `research_layers.py` ledger consumes live progress events from runtime, VFS, static-source and resource workers, groups them by source scope and reported depth, and persists per-level status counts, settled/pending totals, coverage gaps and the next open level in `wotdata/_index/research_layers.json`. It rebuilds its in-memory state from the append-only progress journal after restart. This ledger provides unified progress and barrier visibility; it does not yet dispatch or pause work across the separate worker queues. Queued, discovered, inspecting, partial, failed and referenced-but-unverified nodes prevent the level from being marked settled. Explicit unknown/unavailable/unsupported outcomes are counted as coverage gaps and remain visible. Checkpoints preserve pending work across **Scan** runs. Full Scan refreshes evidence and merges results; it does not erase findings.
+Each node keeps its own status and provenance. The shared `research_layers.py` ledger consumes live progress events from runtime, VFS, static-source and resource workers, groups them by source scope and reported depth, and persists per-level status counts, settled/pending totals, coverage gaps and the next open level in `wotdata/_index/research_layers.json`. It rebuilds its in-memory state from the append-only progress journal after restart. This ledger provides unified progress and barrier visibility; it does not yet dispatch or pause work across the separate worker queues. Queued, discovered, inspecting, partial, failed and referenced-but-unverified nodes prevent the level from being marked settled. Explicit unknown/unavailable/unsupported outcomes are counted as coverage gaps and remain visible. The run ledger is reset at the start of each Full Scan. Historical knowledge records are retained, but pending work and prior node statuses are not restored.
 
 The observed relationship graph is generated from typed, evidence-backed edges. It supports multiple incoming relationships and cycles; the GUI tree is a browsable projection, not a claim that every object has exactly one parent. The graph index stores per-level counts, status distributions, settled and pending totals, completion percentage, coverage gaps, the next open level and the deepest settled level. Sibling relationships are never guessed.
 
@@ -190,12 +190,12 @@ Structured results are stored in the `NetworkContracts` knowledge record (with J
 
 `_dictionaries/` stores one evolving record per observed data type or file extension plus grouped unresolved observations. Repeated scans merge into existing records, update observed minimum/maximum values, and retain bounded representative examples. Observed bounds are never presented as confirmed type limits. Unknown groups use a structural family key; a similarity group is not proof of semantic identity.
 
-## Unlimited discovery and resumability
+## Unlimited discovery and fresh Full Scan runs
 
 - Runtime inventory and deep inspection cover already-loaded modules in `sys.modules`, excluding modules whose files are under the client-root `mods/` or `res_mods/` trees. The scanner does not import unloaded modules because imports may execute code or alter client state.
 - Module-object, total-module, VFS-directory, per-directory-entry, DataSection-section and DataSection-node count caps are disabled. DataSection trees are traversed iteratively.
 - The REPL still uses one request at a time, bounded module batches and a 256 MiB response-frame safety limit.
-- Stop checkpoints static source analysis and runtime module/VFS research. Scan resumes these research queues. The separate `Scan res` action manages the original-client resource map; after that, **Export Python to project res** copies `.py` and `.pyc` files into the project-local analysis folder; Full Scan then processes all supported mapped resources.
+- Stop ends the active Full Scan; it does not save a resumable runtime/VFS queue. The separate `Scan res` action manages the original-client resource map; after that, **Export Python to project res** copies `.py` and `.pyc` files into the project-local analysis folder.
 - `pyc_decompiler_worker.py` is retained for explicit on-demand resource decompilation only; it is not part of the static `.py` scan.
 
 
@@ -209,7 +209,7 @@ Readers for the logical resource tree and file-type catalog process every listed
 ### Complete runtime VFS discovery
 
 - VFS discovery is inventory-only: one `ResMgr.readDirectory` request per REPL round trip. Requests are not pipelined into the game client.
-- The VFS queue is checkpointed every 10 completed directories. A disconnect preserves completed paths and pending work for **Scan**.
+- The VFS queue exists only in memory for one Full Scan. A disconnect or stop leaves the run incomplete; the next Full Scan starts from the VFS root and rediscovers paths.
 - The root is discovered dynamically, with known-root fallbacks. Client-root `mods/` and `res_mods/` paths are excluded before queueing and before persistence.
 - `.py`, `.pyc`, `.pyd`, `.dll`, `.so` and `.dylib` paths are recorded as `DISCOVERED_PATH_ONLY` module candidates, not as proof that a module is loaded or importable.
 - Detailed resource decoding is deferred to the separate resource pipeline; VFS enumeration does not open every resource as a DataSection.
