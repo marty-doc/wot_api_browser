@@ -1970,8 +1970,10 @@ class WoTApiBrowser(object):
 
             if self.stop_event.is_set():
                 scan_status = 'stopped'
-            elif worker.client_disconnected:
+            elif worker.client_disconnected or worker.coverage_incomplete:
                 scan_status = 'incomplete'
+            elif worker.fatal_error:
+                scan_status = 'failed'
             elif worker.errors:
                 scan_status = 'complete_with_errors'
             else:
