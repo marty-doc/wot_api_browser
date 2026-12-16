@@ -7,6 +7,10 @@ This folder contains helper code and runtime configuration used by the WoT API B
 - repl_client.py: standalone Python 2.7-compatible persistent framed TCP REPL client. The main browser imports this class, preserving the existing `wot_api_browser.REPLClient` access path.
 - wotdata_store.py: active Python 2.7-compatible JSON/Markdown knowledge writer; JSONL shards are supported for large collections.
 - dictionary_worker.py: compact, merge-oriented dictionaries for observed types, file extensions and grouped unknowns.
+- research_workers.py: runtime and native-module inventory worker; contains no Tkinter UI code.
+- vfs_inventory_worker.py: read-only ResMgr directory traversal mixin, isolated from runtime module inspection.
+- static_research_worker.py: separate thread wrapper for project-local Python source analysis.
+- run_status.py: stores only the current run's status and diagnostics; it never stores a traversal queue.
 - config.json: storage limits, read-only client safety and worker limits.
 - research_profiles.json: reusable research priorities.
 
