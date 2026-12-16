@@ -26,7 +26,7 @@ GUIDANCE = {
         'Full Scan does not analyze Python source files or resource contents. It records names, paths, runtime types, structural registry nodes and observed relationships only.',
         'There is one scan action: Full Scan. Refresh Tree is a separate user-triggered action that loads saved knowledge.',
         'Within every phase, traverse breadth-first by hierarchy depth: discover and inspect every sibling at the current level before descending into any child level. Do not finish one branch deeply while peer nodes at the same level remain uninspected.',
-        'The current level is settled only when each discovered node has a terminal inspection result or an explicit coverage-gap classification. Interrupted, queued, inspecting, failed, partial, and referenced-but-unverified nodes remain pending and must be resumed before advancing.',
+        'The current level is settled only when each discovered node has a terminal inspection result or an explicit coverage-gap classification. Interrupted, queued, inspecting, failed, partial, and referenced-but-unverified nodes prevent the current run from being marked complete. A later Full Scan starts from the roots and re-discovers them; it does not resume a saved queue.',
         'Expand the relationship tree dynamically only from observed evidence. Preserve multiple incoming links, cycles, provenance, and unresolved references; do not fabricate parent/child or sibling relationships to make the tree look complete.',
         'Knowledge files may be .md, .json, or .jsonl; every individual file must remain at or below 99 MiB.',
         'Never promote a hypothesis or a name-only discovery to a verified behavior claim.',
@@ -51,7 +51,7 @@ GUIDANCE = {
         'Use a narrowly reviewed allowlist for harmless probes; record every invoked probe and its result.',
         'Keep REPL requests sequential over the existing persistent TCP session.',
         'Never generate or send a REPL expression that invokes BigWorld.quit, BigWorld.restartGame, BigWorld.disconnect, BigWorld.resetEntityManager, or BigWorld.clearAllSpaces.',
-        'Stop or checkpoint on timeout, disconnect, malformed response, or resource limit; do not restart or alter the game client.'
+        'Stop the current run and mark it incomplete on timeout, disconnect, malformed response, or resource limit; a later Full Scan starts from the roots. Do not restart or alter the game client.'
     ],
     'discovery_method': [
         'Inventory only already-loaded Python builtins, runtime modules, types, exceptions, and module namespaces; do not import unloaded modules during discovery.',
