@@ -373,7 +373,7 @@ class StaticScriptScanner(threading.Thread):
             self.error = STATIC_SCRIPT_IMPORT_ERROR or 'Static script worker is unavailable.'
             self.emit(u'STATIC: unavailable: %s' % to_unicode(self.error[-700:]))
             return
-        mode = 'Full Scan' if self.full_scan else 'Scan / resume'
+        mode = 'Full Scan'
         self.emit(u'STATIC: %s started; source=%s' % (mode, to_unicode(self.res_root)))
         def _static_node(status, relative, source_type, package_path,
                          index, total, details):
@@ -410,7 +410,7 @@ class StaticScriptScanner(threading.Thread):
             if done == 1 or done % 100 == 0 or done == total:
                 self.ui_queue.put(('scan_status',
                     u'STATIC: project res analysis',
-                    u'Analyzed: %d; unchanged/checkpointed: %d; errors: %d' % (
+                    u'Analyzed: %d; skipped: %d; errors: %d' % (
                         analyzed, skipped, errors),
                     done, total, current, time.time() - started, 1, errors))
         try:
@@ -429,7 +429,7 @@ class StaticScriptScanner(threading.Thread):
                         int(counts.get('errors', 0)))
             self.ui_queue.put(('scan_status',
                 u'STATIC: project res analysis',
-                u'Finished: analyzed %d; checkpointed/skipped %d; errors %d; complete %s' % (
+                u'Finished: analyzed %d; skipped %d; errors %d; complete %s' % (
                     int(counts.get('analyzed_this_run', 0)),
                     int(counts.get('unchanged_or_skipped', 0)),
                     int(counts.get('errors', 0)),
@@ -1121,7 +1121,7 @@ print(json.dumps(_result, ensure_ascii=True))
        int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY))
 
     def _run_vfs_research(self, force_full = False):
-        """Breadth-first VFS inventory with serialized requests and durable checkpoints."""
+        """Breadth-first VFS inventory with serialized requests; no queue is persisted."""
         # User-installed client modifications are deliberately outside the
         # research scope. Never seed mods/res_mods into the VFS work queue.
         # Discover every root namespace dynamically first. Known roots remain
@@ -3190,7 +3190,7 @@ class WoTApiBrowser(object):
         elif kind == 'taxonomy_index':
             self.show_text(u'Topic index contains predefined navigation categories and record filters. It is not the observed relationship graph.')
         elif kind == 'artifact_storage':
-            self.show_text(u'Artifact storage shows saved files, checkpoints and reports. Use the Observed Research Graph to navigate evidence-backed relationships.')
+            self.show_text(u'Artifact storage shows saved findings, run diagnostics and reports. Use the Observed Research Graph to navigate evidence-backed relationships.')
         elif kind == 'live_progress_node':
             row = data or {}
             self.show_text(u'Live research node\n' + u'=' * 60 +
