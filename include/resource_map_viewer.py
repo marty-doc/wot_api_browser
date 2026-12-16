@@ -54,6 +54,11 @@ class ResourceMapWindow(object):
         self.tree = None
         self.type_canvas = None
         self.type_rows = None
+        self.type_items = []
+        self.sort_key = 'count'
+        self.sort_reverse = True
+        self.file_type_header = None
+        self.total_found_header = None
         self.status_var = tk.StringVar()
         self.copy_queue = Queue.Queue()
         self.copy_thread = None
@@ -79,7 +84,8 @@ class ResourceMapWindow(object):
                 continue
             count = int(row.get('total_count', 0) or 0)
             lines.append((extension, count))
-        lines.sort(key=lambda item: (-item[1], item[0].lower()))
+        self.type_items = list(lines)
+        self._sort_type_items()
         font = tkFont.nametofont('TkFixedFont')
         max_pixels = max([font.measure(u'%s - %d' % item)
                           for item in lines] or [160])
@@ -138,19 +144,23 @@ class ResourceMapWindow(object):
         self.type_rows.bind('<Configure>', self._types_configured)
         self.type_canvas.bind('<Configure>', self._types_canvas_configured)
 
-        for extension, count in lines:
-            row = ttk.Frame(self.type_rows)
-            row.pack(fill=tk.X, padx=2, pady=1)
-            button = ttk.Button(
-                row, text=u'Export', width=8,
-                command=lambda ext=extension: self.copy_type(ext))
-            button.pack(side=tk.LEFT, padx=(0, 8))
-            ttk.Label(row, text=extension,
-                      font='TkFixedFont', width=14).pack(
-                          side=tk.LEFT, anchor=tk.W)
-            ttk.Label(row, text=u'%d' % count,
-                      font='TkFixedFont', anchor=tk.E).pack(
-                          side=tk.RIGHT, padx=(4, 8))
+        header = ttk.Frame(self.type_rows)
+        header.pack(fill=tk.X, padx=2, pady=(0, 3))
+        ttk.Label(header, text=u'').pack(side=tk.LEFT, padx=(0, 8))
+        self.file_type_header = ttk.Label(
+            header, text=u'File type', cursor='hand2',
+            font=('TkDefaultFont', 9, 'bold'))
+        self.file_type_header.pack(side=tk.LEFT, anchor=tk.W)
+        self.file_type_header.bind(
+            '<Button-1>', lambda event: self._sort_types('extension'))
+        self.total_found_header = ttk.Label(
+            header, text=u'Total found', cursor='hand2',
+            font=('TkDefaultFont', 9, 'bold'), anchor=tk.E)
+        self.total_found_header.pack(side=tk.RIGHT, padx=(4, 8))
+        self.total_found_header.bind(
+            '<Button-1>', lambda event: self._sort_types('count'))
+        self._render_type_rows()
+
 
         ttk.Separator(right, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=5)
         ttk.Label(right, textvariable=self.status_var,
@@ -164,6 +174,57 @@ class ResourceMapWindow(object):
         self.window.bind_all('<Button-4>', self._wheel_up, add='+')
         self.window.bind_all('<Button-5>', self._wheel_down, add='+')
         self.window.after(100, self._poll_copy_queue)
+
+    def _sort_type_items(self):
+        if self.sort_key == 'extension':
+            self.type_items.sort(
+                key=lambda item: item[0].lower(),
+                reverse=self.sort_reverse)
+        else:
+            self.type_items.sort(
+                key=lambda item: (item[1], item[0].lower()),
+                reverse=self.sort_reverse)
+
+    def _sort_types(self, key):
+        if self.sort_key == key:
+            self.sort_reverse = not self.sort_reverse
+        else:
+            self.sort_key = key
+            self.sort_reverse = (key == 'count')
+        self._sort_type_items()
+        self._render_type_rows()
+
+    def _render_type_rows(self):
+        for child in self.type_rows.winfo_children():
+            if child not in (self.file_type_header, self.total_found_header):
+                child.destroy()
+        # Keep the header row and recreate only resource rows.
+        header = self.file_type_header.master
+        header.pack_forget()
+        header.pack(fill=tk.X, padx=2, pady=(0, 3))
+        if self.sort_key == 'extension':
+            file_arrow = u' ↓' if self.sort_reverse else u' ↑'
+            count_arrow = u''
+        else:
+            file_arrow = u''
+            count_arrow = u' ↓' if self.sort_reverse else u' ↑'
+        self.file_type_header.configure(text=u'File type' + file_arrow)
+        self.total_found_header.configure(text=u'Total found' + count_arrow)
+        for extension, count in self.type_items:
+            row = ttk.Frame(self.type_rows)
+            row.pack(fill=tk.X, padx=2, pady=1)
+            button = ttk.Button(
+                row, text=u'Export', width=8,
+                command=lambda ext=extension: self.copy_type(ext))
+            button.pack(side=tk.LEFT, padx=(0, 8))
+            ttk.Label(row, text=extension,
+                      font='TkFixedFont', width=14).pack(
+                          side=tk.LEFT, anchor=tk.W)
+            ttk.Label(row, text=u'%d' % count,
+                      font='TkFixedFont', anchor=tk.E).pack(
+                          side=tk.RIGHT, padx=(4, 8))
+        self.type_rows.update_idletasks()
+        self.type_canvas.configure(scrollregion=self.type_canvas.bbox('all'))
 
     def _types_configured(self, event):
         self.type_canvas.configure(scrollregion=self.type_canvas.bbox('all'))
@@ -192,21 +253,19 @@ class ResourceMapWindow(object):
 
     def _wheel_target(self, event):
         try:
-            pointer_widget = self.window.winfo_containing(event.x_root, event.y_root)
-            if pointer_widget is None or pointer_widget.winfo_toplevel() is not self.window:
-                return None
             x, y = event.x_root, event.y_root
-            lx, ly = self.tree_frame.winfo_rootx(), self.tree_frame.winfo_rooty()
-            if (lx <= x < lx + self.tree_frame.winfo_width() and
-                    ly <= y < ly + self.tree_frame.winfo_height()):
+            wx, wy = self.window.winfo_rootx(), self.window.winfo_rooty()
+            ww, wh = self.window.winfo_width(), self.window.winfo_height()
+            if not (wx <= x < wx + ww and wy <= y < wy + wh):
+                return None
+            # The whole window responds: left side scrolls the resource tree;
+            # right side, headers, divider and status area scroll file types.
+            split_x = self.list_frame.winfo_rootx()
+            if x < split_x:
                 return 'tree'
-            rx, ry = self.list_frame.winfo_rootx(), self.list_frame.winfo_rooty()
-            if (rx <= x < rx + self.list_frame.winfo_width() and
-                    ry <= y < ry + self.list_frame.winfo_height()):
-                return 'types'
+            return 'types'
         except Exception:
             return None
-        return None
 
     def _scroll_wheel(self, event, direction=None):
         target = self._wheel_target(event)
