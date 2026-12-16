@@ -109,6 +109,7 @@ class ClientResViewer(tk.Toplevel):
         xbar = ttk.Scrollbar(
             body, orient=tk.HORIZONTAL, command=self.files.xview)
         self.files.configure(yscrollcommand=ybar.set, xscrollcommand=xbar.set)
+        self.files.bind('<<TreeviewSelect>>', self._selection_changed)
         self.files.grid(row=0, column=0, sticky='nsew')
         ybar.grid(row=0, column=1, sticky='ns')
         xbar.grid(row=1, column=0, sticky='ew')
