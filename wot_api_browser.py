@@ -1581,8 +1581,8 @@ print(json.dumps(_rows))
                     if module_name and module_name not in pending_set:
                         self._progress_node('runtime.module:' + module_name,
                             module_name, 'runtime_module', 'runtime.modules',
-                            'INSPECTED', 2, {'checkpoint': 'previously_inspected'})
-                self.emit(u'REPL: modules discovered: %d; loaded modules selected for deep inspection: %d; already inspected and skipped: %d.' % (len(modules), len(game_modules), max(0, len([ item for item in modules if item.get('game') ]) - len(game_modules))))
+                            'DISCOVERED', 2, {'scheduled_for_this_run': True})
+                self.emit(u'REPL: modules discovered: %d; loaded modules scheduled for fresh deep inspection: %d.' % (len(modules), len(game_modules)))
                 total_batches = (len(game_modules) + MAX_REPL_BATCH - 1) // MAX_REPL_BATCH
                 for batch_index in range(total_batches):
                     if self.stop_event.is_set():
