@@ -12,7 +12,7 @@ class AppConfig(object):
 
     def __init__(self, config_path):
         self.config_path = os.path.realpath(os.path.abspath(config_path))
-        self.base_dir = os.path.dirname(os.path.dirname(self.config_path))
+        self.base_dir = os.path.dirname(self.config_path)
         self.data = {}
         self.load()
 
