@@ -19,8 +19,7 @@ import re
 import shutil
 import traceback
 
-from client_map_worker import remove_temp_copy
-from resource_copy_worker import copy_resource_candidate
+from client_res_browser import remove_temp_copy, copy_resource_candidate
 
 CORE_WORKERS = {
     '.model': ('model_worker', 'model'),
