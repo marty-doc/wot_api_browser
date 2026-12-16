@@ -76,6 +76,10 @@ class ClientResViewer(tk.Toplevel):
         self.geometry('650x650')
         self.minsize(480, 360)
         self.type_rows = {}
+        self.type_counts = {}
+        self.sort_key = 'extension'
+        self.sort_reverse = False
+        self._wheel_remainder = 0
         self._build()
         self.refresh_types()
 
@@ -85,11 +89,14 @@ class ClientResViewer(tk.Toplevel):
         ttk.Label(
             header, text=u'Export', width=13,
             anchor=tk.CENTER).pack(side=tk.LEFT)
-        ttk.Label(
-            header, text=u'File type', anchor=tk.W).pack(
-                side=tk.LEFT, padx=(8, 0))
-        ttk.Label(
-            header, text=u'Total found', anchor=tk.E).pack(side=tk.RIGHT, padx=12)
+        self.file_type_button = ttk.Button(
+            header, text=u'File type', width=16,
+            command=lambda: self._sort_types('extension'))
+        self.file_type_button.pack(side=tk.LEFT, padx=(8, 0))
+        self.total_found_button = ttk.Button(
+            header, text=u'Total found', width=16,
+            command=lambda: self._sort_types('count'))
+        self.total_found_button.pack(side=tk.RIGHT, padx=12)
 
         body = ttk.Frame(self, padding=(8, 0, 8, 8))
         body.pack(fill=tk.BOTH, expand=True)
@@ -105,9 +112,12 @@ class ClientResViewer(tk.Toplevel):
             (0, 0), window=self.rows_frame, anchor='nw')
         self.rows_frame.bind('<Configure>', self._update_scroll_region)
         self.canvas.bind('<Configure>', self._resize_rows_frame)
-        self.canvas.bind('<MouseWheel>', self._mousewheel)
-        self.canvas.bind('<Button-4>', self._mousewheel)
-        self.canvas.bind('<Button-5>', self._mousewheel)
+        # Bind at application level, then accept wheel events only while the
+        # pointer is inside this Toplevel. This includes buttons, labels,
+        # header, scrollbar and the blank area around the rows.
+        self.bind_all('<MouseWheel>', self._mousewheel, add='+')
+        self.bind_all('<Button-4>', self._mousewheel, add='+')
+        self.bind_all('<Button-5>', self._mousewheel, add='+')
 
         bottom = ttk.Frame(self, padding=8)
         bottom.pack(fill=tk.X)
@@ -125,22 +135,86 @@ class ClientResViewer(tk.Toplevel):
         self.canvas.itemconfigure(self.rows_window, width=event.width)
 
     def _mousewheel(self, event):
-        if getattr(event, 'num', None) == 4:
-            self.canvas.yview_scroll(-1, 'units')
-        elif getattr(event, 'num', None) == 5:
-            self.canvas.yview_scroll(1, 'units')
+        try:
+            if not self.winfo_exists():
+                return None
+            x, y = event.x_root, event.y_root
+            left, top = self.winfo_rootx(), self.winfo_rooty()
+            if not (left <= x < left + self.winfo_width() and
+                    top <= y < top + self.winfo_height()):
+                return None
+            number = getattr(event, 'num', None)
+            if number == 4:
+                units = -3
+            elif number == 5:
+                units = 3
+            else:
+                delta = getattr(event, 'delta', 0)
+                if not delta:
+                    return 'break'
+                self._wheel_remainder += delta
+                steps = int(self._wheel_remainder / 120.0)
+                self._wheel_remainder -= steps * 120
+                units = -steps * 3
+            if units:
+                self.canvas.yview_scroll(units, 'units')
+            return 'break'
+        except Exception:
+            return None
+
+    def _sort_types(self, key):
+        if self.sort_key == key:
+            self.sort_reverse = not self.sort_reverse
         else:
-            delta = getattr(event, 'delta', 0)
-            if delta:
-                self.canvas.yview_scroll(int(-delta / 120), 'units')
+            self.sort_key = key
+            self.sort_reverse = (key == 'count')
+        self._render_types()
+
+    def _render_types(self):
+        if self.sort_key == 'extension':
+            self.type_file_order = sorted(
+                self.type_counts,
+                key=lambda value: value.lower(),
+                reverse=self.sort_reverse)
+            file_arrow = u' ↓' if self.sort_reverse else u' ↑'
+            count_arrow = u''
+        else:
+            self.type_file_order = sorted(
+                self.type_counts,
+                key=lambda value: (self.type_counts[value], value.lower()),
+                reverse=self.sort_reverse)
+            file_arrow = u''
+            count_arrow = u' ↓' if self.sort_reverse else u' ↑'
+        self.file_type_button.configure(text=u'File type' + file_arrow)
+        self.total_found_button.configure(text=u'Total found' + count_arrow)
+        for child in self.rows_frame.winfo_children():
+            child.destroy()
+        self.type_rows = {}
+        for ext in self.type_file_order:
+            row = ttk.Frame(self.rows_frame, padding=(2, 3))
+            row.pack(fill=tk.X)
+            ttk.Separator(self.rows_frame, orient=tk.HORIZONTAL).pack(
+                fill=tk.X, before=row)
+            export_button = ttk.Button(
+                row, text=u'Export',
+                command=lambda value=ext: self._export_type(value),
+                width=11)
+            export_button.pack(side=tk.LEFT)
+            ttk.Label(row, text=ext, anchor=tk.W).pack(
+                side=tk.LEFT, padx=(12, 8), fill=tk.X, expand=True)
+            ttk.Label(
+                row, text=u'{:,}'.format(self.type_counts[ext]), anchor=tk.E,
+                width=14).pack(side=tk.RIGHT, padx=12)
+            self.type_rows[ext] = export_button
+        if not self.type_counts:
+            ttk.Label(
+                self.rows_frame, text=u'No indexed file types found.',
+                padding=12).pack(fill=tk.X)
+        self._update_scroll_region()
 
     def refresh_types(self):
         if not self.winfo_exists():
             return
-        for child in self.rows_frame.winfo_children():
-            child.destroy()
-        self.type_rows = {}
-
         counts = {}
         for key, record in self.browser.candidates.items():
             path = (record.get('virtual_path') or
@@ -152,31 +226,8 @@ class ClientResViewer(tk.Toplevel):
                 continue
             counts[ext] = counts.get(ext, 0) + 1
 
-        for index, ext in enumerate(sorted(counts, key=lambda value: value.lower())):
-            row = ttk.Frame(self.rows_frame, padding=(2, 3))
-            row.pack(fill=tk.X)
-            ttk.Separator(self.rows_frame, orient=tk.HORIZONTAL).pack(
-                fill=tk.X, before=row)
-
-            export_button = ttk.Button(
-                row, text=u'Export',
-                command=lambda value=ext: self._export_type(value),
-                width=11)
-            export_button.pack(side=tk.LEFT)
-
-            ttk.Label(row, text=ext, anchor=tk.W).pack(
-                side=tk.LEFT, padx=(12, 8), fill=tk.X, expand=True)
-            ttk.Label(
-                row, text=u'{:,}'.format(counts[ext]), anchor=tk.E,
-                width=14).pack(side=tk.RIGHT, padx=12)
-            self.type_rows[ext] = export_button
-
-        if not counts:
-            ttk.Label(
-                self.rows_frame, text=u'No indexed file types found.',
-                padding=12).pack(fill=tk.X)
-
-        self._update_scroll_region()
+        self.type_counts = counts
+        self._render_types()
 
     def _export_type(self, extension):
         if self.browser.is_busy():
