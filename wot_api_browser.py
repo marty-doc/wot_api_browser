@@ -160,16 +160,25 @@ APP_TITLE = 'WoT Client Research Browser'
 DEFAULT_HOST = '127.0.0.1'
 DEFAULT_PORT = 2222
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-WOTDATA_DIR = os.path.join(BASE_DIR, 'wotdata')
-DATA_DIR = os.path.join(WOTDATA_DIR, '_system')
-TEMP_DIR = os.path.join(BASE_DIR, 'temp')
-RES_DIR = os.path.join(BASE_DIR, 'res')  # Project export destination; preserve existing files.
-MODEL_RESOURCE_DIR = os.path.join(TEMP_DIR, 'model_resource_copies')
-PACKAGE_INDEX_PATH = os.path.join(DATA_DIR, 'packages_index.json')
-CLIENT_MAP_DIR = os.path.join(DATA_DIR, 'client_maps')
 _INCLUDE_DIR = os.path.join(BASE_DIR, 'include')
 if _INCLUDE_DIR not in sys.path:
     sys.path.insert(0, _INCLUDE_DIR)
+from app_config import AppConfig
+
+CONFIG_PATH = os.path.join(_INCLUDE_DIR, 'config.json')
+APP_CONFIG = AppConfig(CONFIG_PATH)
+WOTDATA_DIR = APP_CONFIG.get_path(
+    'knowledge_root', os.path.join(BASE_DIR, 'wotdata'))
+DATA_DIR = os.path.join(WOTDATA_DIR, '_system')
+TEMP_DIR = APP_CONFIG.get_path('temp_root', os.path.join(BASE_DIR, 'temp'))
+RES_DIR = APP_CONFIG.get_path(
+    'project_res_root', os.path.join(BASE_DIR, 'res'))
+MODEL_RESOURCE_DIR = os.path.join(TEMP_DIR, 'model_resource_copies')
+PACKAGE_INDEX_PATH = os.path.join(DATA_DIR, 'packages_index.json')
+CLIENT_MAP_DIR = APP_CONFIG.get_path(
+    'client_map_root', os.path.join(DATA_DIR, 'client_maps'))
+FILE_TYPE_CATALOG_DIR = APP_CONFIG.get_path(
+    'file_type_catalog_root', os.path.join(WOTDATA_DIR, 'FileTypes'))
 try:
     from wotdata_store import WotDataStore
     WOTDATA_IMPORT_ERROR = ''
@@ -207,8 +216,7 @@ except Exception:
     DecompileToolWindow = None
     DECOMPILE_TOOL_IMPORT_ERROR = traceback.format_exc()
 CONFIG_DIR = os.path.join(DATA_DIR, 'config')
-LOG_DIR = os.path.join(DATA_DIR, 'logs')
-SETTINGS_PATH = os.path.join(CONFIG_DIR, 'settings.json')
+LOG_DIR = APP_CONFIG.get_path('logs', os.path.join(DATA_DIR, 'logs'))
 LOG_PATH = os.path.join(LOG_DIR, 'application.log')
 CONNECT_TIMEOUT = 5.0
 REPL_TIMEOUT = 300.0
@@ -284,36 +292,43 @@ class Settings(object):
         self.load()
 
     def load(self):
-        try:
-            with open(SETTINGS_PATH, 'rb') as stream:
-                raw = stream.read()
-            data = json.loads(raw.decode('utf-8'))
-            self.host = data.get('host', self.host)
-            self.port = int(data.get('port', self.port))
-            self.repl_timeout = float(data.get('repl_timeout', REPL_TIMEOUT))
-            self.client_root = _text(data.get('client_root', self.client_root))
-            self.res_root = _text(data.get('res_root', self.res_root))
-            if not self.res_root and self.client_root:
-                if os.path.basename(os.path.normpath(self.client_root)).lower() == 'res':
-                    self.res_root = self.client_root
-                else:
-                    candidate = os.path.join(self.client_root, 'res')
-                    if os.path.isdir(candidate):
-                        self.res_root = candidate
-            if not self.client_root and self.res_root:
-                self.client_root = os.path.dirname(os.path.normpath(self.res_root))
-            self.python27_path = _text(data.get('python27_path', self.python27_path))
-        except Exception:
-            pass
+        data = APP_CONFIG.get_user_settings()
+        # Read legacy settings once for backward compatibility. New writes go
+        # only to the shared include/config.json.
+        if not data:
+            legacy_path = APP_CONFIG.get_path(
+                'settings', os.path.join(DATA_DIR, 'config', 'settings.json'))
+            try:
+                with open(legacy_path, 'rb') as stream:
+                    data = json.loads(stream.read().decode('utf-8'))
+            except Exception:
+                data = {}
+        self.host = data.get('host', self.host)
+        self.port = int(data.get('port', self.port))
+        self.repl_timeout = float(data.get('repl_timeout', self.repl_timeout))
+        self.client_root = _text(data.get('client_root', self.client_root))
+        self.res_root = _text(data.get('res_root', self.res_root))
+        if not self.res_root and self.client_root:
+            if os.path.basename(os.path.normpath(self.client_root)).lower() == 'res':
+                self.res_root = self.client_root
+            else:
+                candidate = os.path.join(self.client_root, 'res')
+                if os.path.isdir(candidate):
+                    self.res_root = candidate
+        if not self.client_root and self.res_root:
+            self.client_root = os.path.dirname(os.path.normpath(self.res_root))
+        self.python27_path = _text(
+            data.get('python27_path', self.python27_path))
 
     def save(self):
-        data = {'host': self.host, 'port': self.port,
-                'repl_timeout': self.repl_timeout,
-                'client_root': self.client_root,
-                'res_root': self.res_root,
-                'python27_path': self.python27_path}
-        _atomic_write(SETTINGS_PATH, json.dumps(
-            data, indent=2, sort_keys=True).encode('utf-8'))
+        APP_CONFIG.update_user_settings({
+            'host': self.host,
+            'port': self.port,
+            'repl_timeout': self.repl_timeout,
+            'client_root': self.client_root,
+            'res_root': self.res_root,
+            'python27_path': self.python27_path
+        })
 
 
 class WoTApiBrowser(object):
@@ -426,9 +441,7 @@ class WoTApiBrowser(object):
         self.scan_progressbar.pack(fill=tk.X, pady=(5, 0))
         if ClientResBrowserFrame is not None:
             self.client_res_panel = ClientResBrowserFrame(
-                self.root, CLIENT_MAP_DIR,
-                os.path.join(WOTDATA_DIR, 'FileTypes'), RES_DIR,
-                initial_res_root=self.settings.res_root,
+                self.root, CONFIG_PATH,
                 on_root_changed=self.on_res_root_changed)
             self.client_res_panel.pack(fill=tk.X, padx=5, pady=(0, 4))
         else:
