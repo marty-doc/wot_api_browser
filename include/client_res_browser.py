@@ -67,126 +67,127 @@ def _extension(path):
 
 
 class ClientResViewer(tk.Toplevel):
-    """Separate file-type-oriented view over the completed client res map."""
+    """Vertical file-type list with per-type selective export."""
 
     def __init__(self, browser):
         tk.Toplevel.__init__(self, browser.winfo_toplevel())
         self.browser = browser
         self.title(u'View Wot res')
-        self.geometry('1050x650')
-        self.minsize(760, 420)
-        self.type_var = tk.StringVar(value=u'All file types')
-        self.filter_var = tk.StringVar(value=u'')
-        self.count_var = tk.StringVar(value=u'')
+        self.geometry('650x650')
+        self.minsize(480, 360)
+        self.type_rows = {}
         self._build()
         self.refresh_types()
-        self.refresh_files()
 
     def _build(self):
-        top = ttk.Frame(self, padding=6)
-        top.pack(fill=tk.X)
-        ttk.Label(top, text=u'File type:').pack(side=tk.LEFT)
-        self.type_box = ttk.Combobox(
-            top, textvariable=self.type_var, state='readonly', width=22)
-        self.type_box.pack(side=tk.LEFT, padx=(5, 12))
-        self.type_box.bind('<<ComboboxSelected>>', self._type_changed)
-        ttk.Label(top, text=u'Filter path/name:').pack(side=tk.LEFT)
-        filter_entry = ttk.Entry(top, textvariable=self.filter_var)
-        filter_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=5)
-        filter_entry.bind('<KeyRelease>', self._filter_changed)
-        ttk.Label(top, textvariable=self.count_var).pack(side=tk.RIGHT, padx=8)
+        header = ttk.Frame(self, padding=(8, 8, 8, 5))
+        header.pack(fill=tk.X)
+        ttk.Label(
+            header, text=u'Export', width=13,
+            anchor=tk.CENTER).pack(side=tk.LEFT)
+        ttk.Label(
+            header, text=u'File type', anchor=tk.W).pack(
+                side=tk.LEFT, padx=(8, 0))
+        ttk.Label(
+            header, text=u'Total found', anchor=tk.E).pack(side=tk.RIGHT, padx=12)
 
-        body = ttk.Frame(self, padding=(6, 0, 6, 6))
+        body = ttk.Frame(self, padding=(8, 0, 8, 8))
         body.pack(fill=tk.BOTH, expand=True)
-        self.files = ttk.Treeview(
-            body, columns=('path', 'source'), show='headings',
-            selectmode='extended')
-        self.files.heading('path', text=u'Relative path')
-        self.files.heading('source', text=u'Source')
-        self.files.column('path', width=760, anchor=tk.W)
-        self.files.column('source', width=130, anchor=tk.W)
-        ybar = ttk.Scrollbar(
-            body, orient=tk.VERTICAL, command=self.files.yview)
-        xbar = ttk.Scrollbar(
-            body, orient=tk.HORIZONTAL, command=self.files.xview)
-        self.files.configure(yscrollcommand=ybar.set, xscrollcommand=xbar.set)
-        self.files.bind('<<TreeviewSelect>>', self._selection_changed)
-        self.files.grid(row=0, column=0, sticky='nsew')
-        ybar.grid(row=0, column=1, sticky='ns')
-        xbar.grid(row=1, column=0, sticky='ew')
-        body.rowconfigure(0, weight=1)
-        body.columnconfigure(0, weight=1)
+        self.canvas = tk.Canvas(body, highlightthickness=0)
+        self.scrollbar = ttk.Scrollbar(
+            body, orient=tk.VERTICAL, command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.scrollbar.set)
+        self.scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
-        bottom = ttk.Frame(self, padding=6)
+        self.rows_frame = ttk.Frame(self.canvas)
+        self.rows_window = self.canvas.create_window(
+            (0, 0), window=self.rows_frame, anchor='nw')
+        self.rows_frame.bind('<Configure>', self._update_scroll_region)
+        self.canvas.bind('<Configure>', self._resize_rows_frame)
+        self.canvas.bind('<MouseWheel>', self._mousewheel)
+        self.canvas.bind('<Button-4>', self._mousewheel)
+        self.canvas.bind('<Button-5>', self._mousewheel)
+
+        bottom = ttk.Frame(self, padding=8)
         bottom.pack(fill=tk.X)
         ttk.Label(
             bottom, text=u'Export destination: %s' %
-            self.browser.destination_root).pack(side=tk.LEFT, fill=tk.X, expand=True)
-        self.export_button = ttk.Button(
-            bottom, text=u'Export selected to project res',
-            command=self.export_selected, state=tk.DISABLED)
-        self.export_button.pack(side=tk.RIGHT, padx=(6, 0))
-        ttk.Button(bottom, text=u'Close', command=self.destroy).pack(
-            side=tk.RIGHT)
+            self.browser.destination_root).pack(
+                side=tk.LEFT, fill=tk.X, expand=True)
+        ttk.Button(
+            bottom, text=u'Close', command=self.destroy).pack(side=tk.RIGHT)
+
+    def _update_scroll_region(self, event=None):
+        self.canvas.configure(scrollregion=self.canvas.bbox('all'))
+
+    def _resize_rows_frame(self, event):
+        self.canvas.itemconfigure(self.rows_window, width=event.width)
+
+    def _mousewheel(self, event):
+        if getattr(event, 'num', None) == 4:
+            self.canvas.yview_scroll(-1, 'units')
+        elif getattr(event, 'num', None) == 5:
+            self.canvas.yview_scroll(1, 'units')
+        else:
+            delta = getattr(event, 'delta', 0)
+            if delta:
+                self.canvas.yview_scroll(int(-delta / 120), 'units')
 
     def refresh_types(self):
-        extensions = sorted(
-            set(_extension(path) for path in self.browser.candidates),
-            key=lambda value: value.lower())
-        values = [u'All file types'] + extensions
-        values = [value for value in values if value.lower() != u'.pkg']
-        self.type_box.configure(values=values)
-        if self.type_var.get() not in values:
-            self.type_var.set(u'All file types')
-
-    def _type_changed(self, event=None):
-        self.refresh_files()
-
-    def _filter_changed(self, event=None):
-        self.refresh_files()
-
-    def refresh_files(self):
         if not self.winfo_exists():
             return
-        self.files.delete(*self.files.get_children(''))
-        wanted = self.type_var.get()
-        query = self.filter_var.get().strip().lower()
-        rows = []
+        for child in self.rows_frame.winfo_children():
+            child.destroy()
+        self.type_rows = {}
+
+        counts = {}
         for key, record in self.browser.candidates.items():
-            path = record.get('virtual_path') or record.get('source_path') or key
+            path = (record.get('virtual_path') or
+                    record.get('source_path') or key)
             path = _safe_relative(path)
             ext = _extension(path)
-            # PKG files are containers; show their members, not the archive itself.
+            # PKG files are containers; list their members, not the archives.
             if ext == u'.pkg':
                 continue
-            if wanted != u'All file types' and ext != wanted:
-                continue
-            if query and query not in path.lower():
-                continue
-            source = u'Wot client res' if record.get('source_type') == 'local' else u'PKG archive'
-            rows.append((path, source, key))
-        rows.sort(key=lambda row: row[0].lower())
-        for path, source, key in rows:
-            self.files.insert('', tk.END, iid=key, values=(path, source))
-        self.count_var.set(u'%d files shown' % len(rows))
-        self._selection_changed()
+            counts[ext] = counts.get(ext, 0) + 1
 
-    def _selection_changed(self, event=None):
-        try:
-            selected = self.files.selection()
-            self.export_button.configure(
-                state=tk.NORMAL if selected and not self.browser.is_busy()
-                else tk.DISABLED)
-        except Exception:
-            pass
+        for index, ext in enumerate(sorted(counts, key=lambda value: value.lower())):
+            row = ttk.Frame(self.rows_frame, padding=(2, 3))
+            row.pack(fill=tk.X)
+            ttk.Separator(self.rows_frame, orient=tk.HORIZONTAL).pack(
+                fill=tk.X, before=row)
 
-    def export_selected(self):
-        selected = self.files.selection()
+            export_button = ttk.Button(
+                row, text=u'Export',
+                command=lambda value=ext: self._export_type(value),
+                width=11)
+            export_button.pack(side=tk.LEFT)
+
+            ttk.Label(row, text=ext, anchor=tk.W).pack(
+                side=tk.LEFT, padx=(12, 8), fill=tk.X, expand=True)
+            ttk.Label(
+                row, text=u'{:,}'.format(counts[ext]), anchor=tk.E,
+                width=14).pack(side=tk.RIGHT, padx=12)
+            self.type_rows[ext] = export_button
+
+        if not counts:
+            ttk.Label(
+                self.rows_frame, text=u'No indexed file types found.',
+                padding=12).pack(fill=tk.X)
+
+        self._update_scroll_region()
+
+    def _export_type(self, extension):
+        if self.browser.is_busy():
+            return
         paths = []
-        for iid in selected:
-            item = self.files.item(iid, 'values')
-            if item:
-                paths.append(item[0])
+        for key, record in self.browser.candidates.items():
+            path = (record.get('virtual_path') or
+                    record.get('source_path') or key)
+            path = _safe_relative(path)
+            if _extension(path) == extension:
+                paths.append(path)
         self.browser.export_paths(paths, self)
 
 
