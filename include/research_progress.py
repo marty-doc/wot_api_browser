@@ -53,7 +53,6 @@ class ResearchProgress(object):
                     stream.write(payload.encode('utf-8'))
                 except Exception:
                     stream.write(payload)
-                stream.flush()
             finally:
                 stream.close()
         if self.layers is not None:
