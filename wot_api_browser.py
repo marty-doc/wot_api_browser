@@ -433,7 +433,7 @@ class WoTApiBrowser(object):
             self.client_res_panel.pack(fill=tk.X, padx=5, pady=(0, 4))
         else:
             res_panel_error = ttk.LabelFrame(
-                self.root, text=u'Client res map / selective export', padding=5)
+                self.root, text=u'Wot client res', padding=5)
             res_panel_error.pack(fill=tk.X, padx=5, pady=(0, 4))
             ttk.Label(
                 res_panel_error,
