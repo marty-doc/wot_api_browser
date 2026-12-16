@@ -2196,6 +2196,10 @@ class WoTApiBrowser(object):
                         self.status_var.set(u'Full Scan interrupted: REPL disconnected.')
                         self.scan_stage_var.set(u'Inventory incomplete')
                         self.scan_detail_var.set(u'Reconnect to the client and start a new Full Scan. The old traversal is not resumed.')
+                    elif final_status == 'failed':
+                        self.status_var.set(u'Full Scan failed.')
+                        self.scan_stage_var.set(u'Full Scan failed')
+                        self.scan_detail_var.set(u'A fatal error stopped the inventory. Check application.log before starting a new Full Scan.')
                     elif final_status == 'complete_with_errors':
                         self.status_var.set(u'Full Scan completed with errors.')
                         self.scan_stage_var.set(u'Completed with coverage gaps')
