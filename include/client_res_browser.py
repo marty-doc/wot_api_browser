@@ -203,7 +203,7 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                 'file_type_catalog_root and project_res_root.')
         self.on_root_changed = on_root_changed
         user_settings = self.config.get_user_settings()
-        initial_res_root = user_settings.get('res_root', '')
+        initial_res_root = user_settings.get('wot_client_res_root', user_settings.get('res_root', ''))
         self.res_root_var = tk.StringVar(value=initial_res_root or '')
         self.status_var = tk.StringVar(
             value=u'Select the installed World of Tanks res folder.')
@@ -246,7 +246,7 @@ class ClientResBrowserFrame(ttk.LabelFrame):
     def _persist_res_root(self, path):
         path = os.path.normpath(os.path.abspath(path))
         self.config.update_user_settings({
-            'res_root': path,
+            'wot_client_res_root': path,
             'client_root': os.path.dirname(path)
         })
         if self.on_root_changed is not None:
