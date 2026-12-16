@@ -163,7 +163,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WOTDATA_DIR = os.path.join(BASE_DIR, 'wotdata')
 DATA_DIR = os.path.join(WOTDATA_DIR, '_system')
 TEMP_DIR = os.path.join(BASE_DIR, 'temp')
-RES_DIR = os.path.join(BASE_DIR, 'res')  # Read-only source tree; never use as an output directory.\nMODEL_RESOURCE_DIR = os.path.join(TEMP_DIR, 'model_resource_copies')\nPYTHON_EXPORT_DIR = os.path.join(TEMP_DIR, 'python_script_exports')
+RES_DIR = os.path.join(BASE_DIR, 'res')  # Project export destination; preserve existing files.
+MODEL_RESOURCE_DIR = os.path.join(TEMP_DIR, 'model_resource_copies')
 PACKAGE_INDEX_PATH = os.path.join(DATA_DIR, 'packages_index.json')
 CLIENT_MAP_DIR = os.path.join(DATA_DIR, 'client_maps')
 _INCLUDE_DIR = os.path.join(BASE_DIR, 'include')
@@ -182,20 +183,11 @@ except Exception:
     scan_packages = None
     PKG_SCANNER_IMPORT_ERROR = traceback.format_exc()
 try:
-    from client_map_worker import (
-        scan_client, build_file_type_catalog, build_resource_tree)
-    CLIENT_MAP_IMPORT_ERROR = ''
+    from client_res_browser import ClientResBrowserFrame
+    CLIENT_RES_BROWSER_IMPORT_ERROR = ''
 except Exception:
-    scan_client = None
-    build_file_type_catalog = None
-    build_resource_tree = None
-    CLIENT_MAP_IMPORT_ERROR = traceback.format_exc()
-try:
-    from resource_map_viewer import open_resource_map
-    RESOURCE_MAP_VIEWER_IMPORT_ERROR = ''
-except Exception:
-    open_resource_map = None
-    RESOURCE_MAP_VIEWER_IMPORT_ERROR = traceback.format_exc()
+    ClientResBrowserFrame = None
+    CLIENT_RES_BROWSER_IMPORT_ERROR = traceback.format_exc()
 try:
     from resource_pipeline import run_resource_pipeline
     RESOURCE_PIPELINE_IMPORT_ERROR = ''
@@ -356,13 +348,7 @@ class WoTApiBrowser(object):
         self.client_root_var = tk.StringVar(value=self.settings.client_root)
         self.res_root_var = tk.StringVar(value=self.settings.res_root)
         self.python27_var = tk.StringVar(value=self.settings.python27_path)
-        self.client_map_valid = False
-        self.package_scan_active = False
-        self.package_scan_thread = None
-        self.client_map_active = False
-        self.client_map_thread = None
-        self.resource_export_active = False
-        self.resource_export_thread = None
+        self.client_res_panel = None
         self.status_var = tk.StringVar(value=u'Ready')
         self.progress_var = tk.StringVar(value='')
         self.scan_stage_var = tk.StringVar(value=u'Idle')
@@ -438,6 +424,22 @@ class WoTApiBrowser(object):
         ttk.Label(scan_status, textvariable=self.scan_metrics_var).pack(anchor=tk.W, pady=(2, 0))
         self.scan_progressbar = ttk.Progressbar(scan_status, orient=tk.HORIZONTAL, mode='determinate', maximum=100)
         self.scan_progressbar.pack(fill=tk.X, pady=(5, 0))
+        if ClientResBrowserFrame is not None:
+            self.client_res_panel = ClientResBrowserFrame(
+                self.root, CLIENT_MAP_DIR,
+                os.path.join(WOTDATA_DIR, 'FileTypes'), RES_DIR,
+                initial_res_root=self.settings.res_root,
+                on_root_changed=self.on_res_root_changed)
+            self.client_res_panel.pack(fill=tk.X, padx=5, pady=(0, 4))
+        else:
+            res_panel_error = ttk.LabelFrame(
+                self.root, text=u'Client res map / selective export', padding=5)
+            res_panel_error.pack(fill=tk.X, padx=5, pady=(0, 4))
+            ttk.Label(
+                res_panel_error,
+                text=u'Client res panel unavailable: %s' %
+                to_unicode(CLIENT_RES_BROWSER_IMPORT_ERROR[-900:]),
+                wraplength=1100).pack(anchor=tk.W)
         main = ttk.PanedWindow(self.root, orient=tk.HORIZONTAL)
         main.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)
         left = ttk.Frame(main)
@@ -718,61 +720,16 @@ class WoTApiBrowser(object):
     def on_client_root_changed(self, *args):
         self.refresh_scan_readiness()
 
-    def _is_valid_res_root(self, path):
-        path = _text(path).strip()
-        return bool(path and os.path.isdir(path) and
-                    os.path.isdir(os.path.join(path, 'packages')) and
-                    os.path.basename(os.path.normpath(path)).lower() == 'res')
-
-    def _client_map_matches_selected_root(self):
-        selected = self.res_root_var.get().strip()
-        manifest_path = os.path.join(CLIENT_MAP_DIR, 'client_map_manifest.json')
-        if not self._is_valid_res_root(selected) or not os.path.isfile(manifest_path):
-            return False
-        if os.path.isfile(os.path.join(CLIENT_MAP_DIR, 'client_map_incomplete.json')):
-            return False
-        try:
-            with open(manifest_path, 'rb') as stream:
-                manifest = json.loads(stream.read().decode('utf-8'))
-            mapped_root = manifest.get('client_root', '')
-            if not manifest.get('complete', False):
-                return False
-            if int(manifest.get('schema_version', 0) or 0) < 2:
-                return False
-            if os.path.normcase(os.path.realpath(selected)) != os.path.normcase(os.path.realpath(mapped_root)):
-                return False
-            map_names = (
-                manifest.get('local_maps', [manifest.get('local_map', '')]) +
-                manifest.get('virtual_maps', [manifest.get('virtual_map', '')]))
-            for name in map_names:
-                if not name or os.path.basename(name) != name:
-                    return False
-                if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, name)):
-                    return False
-            if not os.path.isfile(os.path.join(CLIENT_MAP_DIR, 'resource_tree.json')):
-                return False
-            if not os.path.isfile(os.path.join(WOTDATA_DIR, 'FileTypes', 'catalog.json')):
-                return False
-            return ('local_file_count' in manifest and
-                    'virtual_candidate_count' in manifest)
-        except Exception:
-            return False
+    def on_res_root_changed(self, path):
+        self.res_root_var.set(path)
+        self.client_root_var.set(os.path.dirname(os.path.normpath(path)))
+        self.settings.res_root = path
+        self.settings.client_root = self.client_root_var.get()
+        self.settings.save()
+        self.status_var.set(
+            u'Game res source saved. The installed client is read-only; selected files export into project res.')
 
     def refresh_scan_readiness(self):
-        self.client_map_valid = self._client_map_matches_selected_root()
-        res_valid = self._is_valid_res_root(self.res_root_var.get())
-        scan_state = (tk.NORMAL if res_valid and not self.client_map_active and
-                      not self.resource_export_active and not self.scan_active else tk.DISABLED)
-        view_state = (tk.NORMAL if self.client_map_valid and
-                      not self.client_map_active and not self.resource_export_active and not self.scan_active
-                      else tk.DISABLED)
-        if hasattr(self, 'pkg_scan_button'):
-            self.pkg_scan_button.configure(state=scan_state)
-        if hasattr(self, 'view_res_map_button'):
-            self.view_res_map_button.configure(state=view_state)
-        if hasattr(self, 'export_scripts_button'):
-            export_state = tk.NORMAL if self.client_map_valid and not self.resource_export_active and not self.client_map_active and not self.scan_active else tk.DISABLED
-            self.export_scripts_button.configure(state=export_state)
         enabled = (not self.scan_active and self.wotdata_ready and
                    self.wotdata_store is not None)
         state = tk.NORMAL if enabled else tk.DISABLED
@@ -780,176 +737,7 @@ class WoTApiBrowser(object):
             self.full_scan_button.configure(state=state)
         if hasattr(self, 'scan_readiness_label'):
             self.scan_readiness_label.configure(
-                text=u'Full Scan uses the connected live client; leaf resource files are not read.')
-
-    def choose_res_folder(self):
-        initial = self.res_root_var.get().strip()
-        if not os.path.isdir(initial):
-            initial = BASE_DIR
-        selected = tkFileDialog.askdirectory(
-            parent=self.root, title=u'Select World of Tanks res folder',
-            initialdir=initial, mustexist=True)
-        if selected:
-            if not self._is_valid_res_root(selected):
-                tkMessageBox.showwarning(
-                    APP_TITLE,
-                    u'Select the existing source res folder. It must contain a packages directory; the folder is read-only.')
-                return
-            self.res_root_var.set(selected)
-            self.client_root_var.set(os.path.dirname(os.path.normpath(selected)))
-            self.settings.client_root = os.path.dirname(os.path.normpath(selected))
-            self.settings.res_root = selected
-            self.settings.save()
-            self.status_var.set(u'Game res source saved. Scanning reads it only; exports and processed resources go to TEMP.')
-
-    def start_client_map_scan(self):
-        if self.client_map_active or self.resource_export_active:
-            return
-        if scan_client is None or build_file_type_catalog is None or build_resource_tree is None:
-            tkMessageBox.showerror(APP_TITLE,
-                u'The client map worker could not be loaded:\\n%s' % to_unicode(CLIENT_MAP_IMPORT_ERROR[-1200:]))
-            return
-        res_root = self.res_root_var.get().strip()
-        if not self._is_valid_res_root(res_root):
-            tkMessageBox.showerror(
-                APP_TITLE,
-                u'Select the existing res folder containing the packages directory.')
-            return
-        game_root = os.path.dirname(os.path.normpath(res_root))
-        for label, workspace in (('wotdata', WOTDATA_DIR),
-                                 ('TEMP', TEMP_DIR),
-                                 ('client maps', CLIENT_MAP_DIR),
-                                 ('model resource staging', MODEL_RESOURCE_DIR)):
-            if _path_is_within(game_root, workspace):
-                tkMessageBox.showerror(
-                    APP_TITLE,
-                    u'Scan blocked: %s is inside the original WoT installation. '
-                    u'Move the browser project and its workspaces outside the game folder. '
-                    u'The original client must remain read-only.' % label)
-                return
-        self.settings.res_root = res_root
-        self.settings.client_root = os.path.dirname(os.path.normpath(res_root))
-        self.client_root_var.set(self.settings.client_root)
-        self.settings.save()
-        self.client_map_active = True
-        self.refresh_scan_readiness()
-        self.status_var.set(u'Indexing original res source: loose paths first, then PKG directory tables...')
-        self.scan_stage_var.set(u'Scan res')
-        self.scan_detail_var.set(
-            u'Indexing original res paths and PKG directory tables only. '
-            u'Supported resource payloads are staged under TEMP before analysis; source res remains read-only.')
-        self.scan_progressbar['value'] = 0
-        self.client_map_thread = threading.Thread(
-            target=self.client_map_worker, args=(res_root,))
-        self.client_map_thread.daemon = True
-        self.client_map_thread.start()
-
-    def client_map_worker(self, res_root):
-        try:
-            def progress(completed, total, current, error):
-                self.ui_queue.put(('client_map_progress', completed, total, current, error))
-            # Scan res is an explicit refresh: always rebuild the source index
-            # so client updates and newly added/removed PKG members are visible.
-            result = scan_client(res_root, CLIENT_MAP_DIR, progress)
-            local_paths = [os.path.join(CLIENT_MAP_DIR, name)
-                           for name in result.get('local_maps', [result['local_map']])]
-            virtual_paths = [os.path.join(CLIENT_MAP_DIR, name)
-                             for name in result.get('virtual_maps', [result['virtual_map']])]
-            catalog = build_file_type_catalog(
-                local_paths, virtual_paths, os.path.join(WOTDATA_DIR, 'FileTypes'))
-            tree = build_resource_tree(
-                local_paths, virtual_paths,
-                os.path.join(CLIENT_MAP_DIR, 'resource_tree.json'), res_root)
-            result['file_type_catalog'] = catalog
-            result['logical_file_count'] = tree.get('logical_file_count', 0)
-            result['resource_tree'] = 'resource_tree.json'
-            self.ui_queue.put(('client_map_finished', result, ''))
-        except Exception:
-            self.ui_queue.put(('client_map_finished', None, traceback.format_exc()))
-
-    def export_python_scripts(self):
-        """Copy .py and .pyc files from selected game res into project-local res/."""
-        if self.resource_export_active or self.client_map_active or self.scan_active:
-            return
-        source_root = self.res_root_var.get().strip()
-        destination_root = PYTHON_EXPORT_DIR
-        if not self._client_map_matches_selected_root():
-            tkMessageBox.showwarning(
-                APP_TITLE,
-                u'Run Scan res first so the exporter can identify loose and PKG Python scripts.')
-            return
-        if not os.path.isdir(destination_root):
-            os.makedirs(destination_root)
-        if os.path.normcase(os.path.realpath(source_root)) == os.path.normcase(os.path.realpath(destination_root)):
-            tkMessageBox.showerror(APP_TITLE,
-                u'The original game res and project-local res folders must be different.')
-            return
-        if not tkMessageBox.askyesno(
-                APP_TITLE,
-                u'Copy Python sources and bytecode (.py and .pyc) from the selected source res into TEMP:\n%s\n\n'
-                u'Existing files in this TEMP export folder may be replaced. '
-                u'The source res folder will not be modified. Continue?' % destination_root):
-            return
-        self.resource_export_active = True
-        self.refresh_scan_readiness()
-        self.status_var.set(u'Exporting Python scripts to TEMP...')
-        self.scan_stage_var.set(u'Export Python scripts')
-        self.scan_detail_var.set(u'Copying loose .py/.pyc files and Python members from indexed PKG archives.')
-        def worker():
-            try:
-                from resource_copy_worker import copy_resource_type
-                manifest_path = os.path.join(
-                    CLIENT_MAP_DIR, 'client_map_manifest.json')
-                source_result = copy_resource_type(
-                    source_root, CLIENT_MAP_DIR, manifest_path,
-                    '.py', destination_root)
-                bytecode_result = copy_resource_type(
-                    source_root, CLIENT_MAP_DIR, manifest_path,
-                    '.pyc', destination_root)
-                result = {
-                    'extensions': ['.py', '.pyc'],
-                    'source': source_result,
-                    'bytecode': bytecode_result,
-                    'matched': source_result.get('matched', 0) + bytecode_result.get('matched', 0),
-                    'copied': source_result.get('copied', 0) + bytecode_result.get('copied', 0),
-                    'replaced': source_result.get('replaced', 0) + bytecode_result.get('replaced', 0),
-                    'skipped_existing': source_result.get('skipped_existing', 0) + bytecode_result.get('skipped_existing', 0),
-                    'errors': source_result.get('errors', 0) + bytecode_result.get('errors', 0),
-                    'bytes': source_result.get('bytes', 0) + bytecode_result.get('bytes', 0),
-                    'errors_detail': (source_result.get('errors_detail', []) +
-                                     bytecode_result.get('errors_detail', []))[:100]
-                }
-                self.ui_queue.put(('resource_export_finished', result, ''))
-            except Exception:
-                self.ui_queue.put(('resource_export_finished', None, traceback.format_exc()))
-        self.resource_export_thread = threading.Thread(
-            target=worker, name='PythonScriptExportWorker')
-        self.resource_export_thread.daemon = True
-        self.resource_export_thread.start()
-
-    def show_client_maps(self):
-        if not self._client_map_matches_selected_root():
-            tkMessageBox.showinfo(
-                APP_TITLE,
-                u'No complete res resource map is available. Select the res folder and click Scan res.')
-            self.refresh_scan_readiness()
-            return
-        if open_resource_map is None:
-            tkMessageBox.showerror(
-                APP_TITLE,
-                u'The Resource Map window could not be loaded:\\n%s' %
-                to_unicode(RESOURCE_MAP_VIEWER_IMPORT_ERROR[-1200:]))
-            return
-        try:
-            open_resource_map(
-                self.root, CLIENT_MAP_DIR,
-                os.path.join(WOTDATA_DIR, 'FileTypes', 'catalog.json'),
-                self.res_root_var.get().strip(), os.path.join(BASE_DIR, 'res'))
-        except Exception:
-            tkMessageBox.showerror(
-                APP_TITLE,
-                u'Could not open res Resource Map:\\n%s' %
-                to_unicode(traceback.format_exc()[-1500:]))
+                text=u'Full Scan inventories the connected live client; the res map is a separate local-client tool.')
 
     def connect_repl(self):
         if self.repl_connecting or self.closing:
@@ -1860,7 +1648,8 @@ class WoTApiBrowser(object):
         if self.settings.client_root and os.path.isdir(self.settings.client_root):
             for label, workspace in (('wotdata', WOTDATA_DIR),
                                      ('TEMP', TEMP_DIR),
-                                     ('client maps', CLIENT_MAP_DIR)):
+                                     ('client maps', CLIENT_MAP_DIR),
+                                     ('project res', RES_DIR)):
                 if _path_is_within(self.settings.client_root, workspace):
                     tkMessageBox.showerror(APP_TITLE,
                         u'Scan blocked: %s is inside the original WoT client folder. The installed client must remain read-only.' % label)
@@ -2106,63 +1895,6 @@ class WoTApiBrowser(object):
                     else:
                         self.status_var.set(u'Knowledge store maintenance failed: %s' % self.wotdata_error[-300:])
                     self.refresh_scan_readiness()
-                elif kind == 'client_map_progress':
-                    completed, total, current, item_error = item[1], item[2], item[3], item[4]
-                    percent = (completed * 100.0 / total) if total else 0
-                    self.scan_progressbar.configure(maximum=100)
-                    self.scan_progressbar['value'] = percent
-                    self.scan_file_var.set(u'Package: %s' % to_unicode(current))
-                    self.scan_metrics_var.set(u'PKG archives indexed: %d / %d (%.1f%%)' % (completed, total, percent))
-                    if item_error:
-                        self.scan_detail_var.set(u'Package warning: %s' % to_unicode(item_error))
-                elif kind == 'client_map_finished':
-                    self.client_map_active = False
-                    result, error = item[1], to_unicode(item[2])
-                    self.refresh_scan_readiness()
-                    if result is not None and result.get('complete'):
-                        self.status_var.set(
-                            u'Scan res completed: %d physical files, %d package entries, %d logical files.' % (
-                                result.get('local_file_count', 0),
-                                result.get('virtual_candidate_count', 0),
-                                result.get('logical_file_count', 0)))
-                        self.scan_stage_var.set(u'Scan res completed')
-                        self.scan_detail_var.set(
-                            u'res tree and File types catalog saved. Click View res map to open the separate window.')
-                        log_message(u'RES_MAP_COMPLETE: local=%d virtual=%d logical=%d packages=%d errors=%d' % (
-                            result.get('local_file_count', 0),
-                            result.get('virtual_candidate_count', 0),
-                            result.get('logical_file_count', 0),
-                            result.get('package_count', 0),
-                            result.get('package_errors', 0)))
-                    else:
-                        self.status_var.set(u'Scan res failed or incomplete.')
-                        self.scan_stage_var.set(u'Scan res incomplete')
-                        self.scan_detail_var.set(error[-1500:] if error else
-                            u'Scan was interrupted; View res map remains disabled.')
-                        log_message(u'RES_MAP_FAILED_OR_INCOMPLETE: %s' % error)
-                        if error:
-                            tkMessageBox.showerror(APP_TITLE, u'Scan res failed:\\n%s' % error[-1500:])
-                elif kind == 'resource_export_finished':
-                    self.resource_export_active = False
-                    self.refresh_scan_readiness()
-                    result, error = item[1], to_unicode(item[2])
-                    if result is not None:
-                        self.status_var.set(
-                            u'Python source/bytecode TEMP export completed: %d copied, %d replaced, %d errors.' % (
-                                result.get('copied', 0), result.get('replaced', 0),
-                                result.get('errors', 0)))
-                        self.scan_stage_var.set(u'Python source/bytecode export completed')
-                        self.scan_detail_var.set(
-                            u'Exported .py/.pyc files are in TEMP/python_script_exports. Select that folder as the static-analysis source if needed.')
-                        log_message(u'PYTHON_SCRIPT_EXPORT: %s' % to_unicode(result))
-                        if result.get('errors'):
-                            tkMessageBox.showwarning(APP_TITLE,
-                                u'Export completed with %d errors. See application.log.' % result.get('errors'))
-                    else:
-                        self.status_var.set(u'Python script export failed.')
-                        self.scan_detail_var.set(error[-1500:])
-                        log_message(u'PYTHON_SCRIPT_EXPORT_FAILED: %s' % error)
-                        tkMessageBox.showerror(APP_TITLE, u'Python script export failed:\n%s' % error[-1500:])
                 elif kind == 'repl_connection':
                     self.update_repl_connection_status(item[1], item[2])
                 elif kind == 'scan_finished':
@@ -2209,12 +1941,17 @@ class WoTApiBrowser(object):
             self.root.after(100, self.process_queue)
 
     def on_close(self):
-        if (self.scan_active or self.package_scan_active or
-                self.client_map_active or self.resource_export_active):
-            if not tkMessageBox.askyesno(APP_TITLE, u'Scanning, package indexing or resource export is still running.\nWait for the current background operation to finish and close the application?'):
+        panel_busy = (self.client_res_panel is not None and
+                      self.client_res_panel.is_busy())
+        if self.scan_active or panel_busy:
+            if not tkMessageBox.askyesno(
+                    APP_TITLE,
+                    u'A scan or resource export is still running.\nWait for it to finish and close the application?'):
                 return
             if self.scan_active:
                 self.stop_event.set()
+            if panel_busy:
+                self.client_res_panel.stop_scan()
             self.closing = True
             self.root.after(200, self.check_shutdown)
             return
@@ -2224,10 +1961,10 @@ class WoTApiBrowser(object):
         self.finish_close()
 
     def check_shutdown(self):
+        panel_busy = (self.client_res_panel is not None and
+                      self.client_res_panel.is_busy())
         scan_running = ((self.scan_thread and self.scan_thread.is_alive()) or
-                        (self.package_scan_thread and self.package_scan_thread.is_alive()) or
-                        (self.client_map_thread and self.client_map_thread.is_alive()) or
-                        (self.resource_export_thread and self.resource_export_thread.is_alive()))
+                        panel_busy)
         if scan_running:
             self.root.after(200, self.check_shutdown)
             return
