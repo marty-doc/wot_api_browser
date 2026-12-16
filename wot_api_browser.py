@@ -546,7 +546,6 @@ class LiveScanner(threading.Thread):
         self.errors = 0
         self.client_disconnected = False
         self.vfs_inspected_sections = set()
-        self.runtime_inspected_modules = {}
         self.research_progress = research_progress
 
     def _progress_node(self, node_id, name, kind, parent_id, status, level=0, details=None):
@@ -570,27 +569,9 @@ class LiveScanner(threading.Thread):
             os.makedirs(directory)
         return os.path.join(directory, name)
 
-    def _read_checkpoint(self, name, default_value):
-        path = self._checkpoint_path(name)
-        try:
-            with open(path, 'rb') as stream:
-                return json.loads(stream.read().decode('utf-8'))
-        except Exception:
-            return default_value
-
     def _write_checkpoint(self, name, payload):
         path = self._checkpoint_path(name)
         _atomic_write(path, _json_bytes(payload))
-
-    def _load_runtime_checkpoints(self):
-        # Every Full Scan is a new in-memory traversal. Legacy checkpoint files
-        # are deliberately ignored and never influence the work queue.
-        self.vfs_inspected_sections = set()
-        self.runtime_inspected_modules = {}
-
-    def _write_runtime_checkpoints(self):
-        # Traversal checkpoints are intentionally disabled.
-        return
 
     def emit(self, message):
         self.ui_queue.put(('log', message))
@@ -1510,7 +1491,6 @@ print(json.dumps(_rows))
             try:
                 # Ignore all legacy checkpoint files. Every run starts fresh.
                 self.vfs_inspected_sections = set()
-                self.runtime_inspected_modules = {}
                 if write_research_guidance is not None:
                     try:
                         guidance_path = write_research_guidance(WOTDATA_DIR)
@@ -1559,30 +1539,9 @@ print(json.dumps(_rows))
                     self.CORE_MODULE_ORDER.index(name)
                     if name in self.CORE_MODULE_ORDER else len(self.CORE_MODULE_ORDER),
                     name.lower()))
-                pending_modules = []
-                for module_name in game_modules:
-                    module_path = module_paths.get(module_name, '')
-
-                    needs_review = False
-                    if self.wotdata_store is not None:
-                        try:
-                            needs_review = self.wotdata_store.module_needs_review(module_name)
-                        except Exception:
-                            needs_review = False
-                    if (self.full_scan or
-                            self.runtime_inspected_modules.get(module_name) != module_path or
-                            needs_review):
-                        pending_modules.append(module_name)
-
-                game_modules = pending_modules
-                pending_set = set(game_modules)
-                for module_row in modules:
-                    module_name = _text(module_row.get('name', ''))
-                    if module_name and module_name not in pending_set:
-                        self._progress_node('runtime.module:' + module_name,
-                            module_name, 'runtime_module', 'runtime.modules',
-                            'DISCOVERED', 2, {'scheduled_for_this_run': True})
-                self.emit(u'REPL: modules discovered: %d; loaded modules scheduled for fresh deep inspection: %d.' % (len(modules), len(game_modules)))
+                # Full Scan inspects every module already present in sys.modules.
+                # No prior findings or checkpoint files are used to skip modules.
+                self.emit(u'REPL: modules discovered: %d; all loaded modules scheduled for fresh deep inspection.' % len(modules))
                 total_batches = (len(game_modules) + MAX_REPL_BATCH - 1) // MAX_REPL_BATCH
                 for batch_index in range(total_batches):
                     if self.stop_event.is_set():
@@ -1689,15 +1648,6 @@ print(json.dumps(_rows))
                                     module_name, 'runtime_module', 'runtime.modules',
                                     'PARTIAL' if item.get('truncated') else 'INSPECTED',
                                     2, {'truncated': bool(item.get('truncated'))})
-                            if module_name:
-                                module_path = module_paths.get(module_name, '')
-
-                                # Only checkpoint a module after an untruncated pass.
-                                # A truncated module remains eligible for the next Scan.
-                                if item.get('truncated'):
-                                    self.runtime_inspected_modules.pop(module_name, None)
-                                else:
-                                    self.runtime_inspected_modules[module_name] = module_path
                             self.modules_deep_scanned += 1
                             if item.get('truncated'):
                                 self.errors += 1
@@ -1710,7 +1660,6 @@ print(json.dumps(_rows))
                                 'ERROR', 2, {'error': _text(traceback.format_exc())[-500:]})
                             self.error_reporter.save_error('REPL_MODULE', module_name, traceback.format_exc())
 
-                    self._write_runtime_checkpoints()
                     if self.wotdata_store is not None:
                         try:
                             self.wotdata_store.flush_index()
