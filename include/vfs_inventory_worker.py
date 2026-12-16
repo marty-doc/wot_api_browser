@@ -352,6 +352,8 @@ class VFSInventoryMixin(object):
             pending_count = len(request_buffer) + max(0, len(pending) - pending_index)
             if failed_paths or pending_count:
                 self.errors += max(1, failures)
+            if pending_count:
+                self.coverage_incomplete = True
             final_status = ('stopped' if self.stop_event.is_set() else
                             'partial' if failed_paths or pending_count else 'complete')
             self.emit(u'REPL: VFS inventory ended. Directories processed: %d; not reached: %d; errors: %d.%s' % (
