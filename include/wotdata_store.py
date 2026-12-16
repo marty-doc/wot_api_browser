@@ -72,7 +72,7 @@ class WotDataStore(object):
                 '- Store concise findings, not copies of scripts, XML or binary assets.\n'
                 '- Knowledge uses JSON and Markdown records; large collections may use JSONL shards.\n'
                 '- Every individual knowledge file is limited to 99 MiB.\n'
-                '- Preserve existing findings, unknowns and pending tasks. Full Scan never erases.\n'
+                '- Preserve historical findings and evidence; a Full Scan creates a fresh traversal and never resumes old queues.\n'
             ).encode('utf-8'))
         self.index_dirty_path = os.path.join(self.root, '_system', 'index_dirty.json')
         needs_rebuild = os.path.isfile(self.index_dirty_path)
