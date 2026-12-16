@@ -64,14 +64,16 @@ def run_tests():
             _assert(stream.read() == b'fake-bytecode',
                     'Original .pyc must remain unchanged')
         with open(existing_py, 'rb') as stream:
-            _assert(stream.read() == b'# decompiled output\n',
-                    'Existing .py must be replaced by fresh output')
+            _assert(stream.read() == b'# keep existing source\n',
+                    'Existing source .py must remain unchanged')
+        existing_output = os.path.join(
+            output_root, 'scripts', 'client', 'nested', 'already.py')
+        _assert(os.path.isfile(existing_output),
+                'Existing source .pyc must also be decompiled into TEMP')
         backup = os.path.join(temp_root, 'existing_py_backups',
                               os.path.join('scripts', 'client', 'nested', 'already.py.bak'))
-        _assert(os.path.isfile(backup), 'Previous .py must be backed up in TEMP')
-        with open(backup, 'rb') as stream:
-            _assert(stream.read() == b'# keep existing source\n',
-                    'Backup must contain the previous .py')
+        _assert(not os.path.exists(backup),
+                'Source .py must never be replaced or backed up')
         _assert(stats.get('found') == 2 and stats.get('success') == 2,
                 'Incorrect decompilation statistics')
         _assert(stats.get('replaced') == 1,
