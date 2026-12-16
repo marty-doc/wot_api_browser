@@ -22,7 +22,7 @@ The observed relationship graph preserves parent/child links and source evidence
 - Do not invoke arbitrary discovered functions, methods, descriptors or constructors.
 - Do not scan the client-root `mods/` or `res_mods/` trees.
 
-The separate resource-map, export, model and format tools are not called by Full Scan.
+The separate resource-map, export, model and format tools are not called by Full Scan. The existing explicitly reviewed read-only BigWorld.player() accessor may be called only to identify the returned object type and structural attribute names; live values are not saved.
 
 ## User interface
 

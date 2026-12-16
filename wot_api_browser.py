@@ -963,7 +963,7 @@ else:
         _out["status"] = "PARTIAL" if _out["nodes"] else "FAILED"
         _out["error"] = unicode(type(_exc).__name__) + ": " + unicode(_exc)[:1000]
 print(json.dumps(_out, ensure_ascii=True))
-''' % (repr(_text(registry_path)), int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY) * 10)
+''' % (repr(_text(registry_path)), int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY) * 10 or 500000)
             try:
                 result = self._remote_exec(script)
                 if not isinstance(result, dict):

@@ -9,9 +9,8 @@ import tempfile
 PLAN_VERSION = 5
 MAX_FILE_BYTES = 99 * 1024 * 1024
 
-# Runtime discovery is deliberately first. Static source is analyzed only after
-# the live engine/VFS surface has been inventoried. State-specific work is never
-# forced: the user must put the client into a state voluntarily.
+# Full Scan stops at live architecture and path inventory. It does not analyze
+# source files or leaf resources. State-specific work is never forced.
 PHASES = [
     {'id': 'runtime_baseline', 'order': 1,
      'title': 'Process and embedded runtime',
