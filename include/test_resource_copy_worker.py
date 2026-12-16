@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import zipfile
 
-from resource_copy_worker import copy_resource_candidate, copy_resource_type
+from client_res_browser import copy_resource_candidate, copy_resource_type
 
 
 class ResourceCopyWorkerTests(unittest.TestCase):

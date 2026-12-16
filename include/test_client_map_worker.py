@@ -8,9 +8,9 @@ import tempfile
 import threading
 import zipfile
 
-import client_map_worker
+import client_res_browser as client_map_worker
 
-from client_map_worker import (
+from client_res_browser import (
     scan_client, copy_local_resource, copy_package_resource,
     remove_temp_copy, build_file_type_catalog, build_resource_tree
 )
