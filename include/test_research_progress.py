@@ -129,6 +129,23 @@ class ResearchProgressTests(unittest.TestCase):
                                'ERROR')
         self.assertTrue(ledger.can_start('static_scripts', 2))
 
+    def test_layer_snapshots_are_batched_for_large_scans(self):
+        progress = ResearchProgress(self.root)
+        ledger = progress.layers
+        writes = []
+        ledger._write = lambda payload: writes.append(payload)
+        for index in range(249):
+            ledger.record({
+                'node_id': 'runtime.module:%d' % index,
+                'scope': 'runtime', 'level': 1, 'status': 'DISCOVERED'
+            })
+        self.assertEqual(len(writes), 0)
+        ledger.record({
+            'node_id': 'runtime.module:249',
+            'scope': 'runtime', 'level': 1, 'status': 'DISCOVERED'
+        })
+        self.assertEqual(len(writes), 1)
+
     def test_layer_ledger_recovers_from_append_only_journal(self):
         progress = ResearchProgress(self.root)
         progress.update('static.source:a.py', 'a.py', 'source',
