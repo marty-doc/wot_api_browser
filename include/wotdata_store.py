@@ -67,7 +67,7 @@ class WotDataStore(object):
                 '# WoT Client Knowledge\n\n'
                 'Persistent, evidence-based knowledge from static project source and the running client.\n\n'
                 '## Rules\n\n'
-                '- First analyze project res Python source, then deepen findings through read-only REPL calls.\n'
+                '- Full Scan inventories the live process/runtime, loaded modules, structural registries and VFS names through read-only REPL calls.\n'
                 '- Never close, restart, or change the game state.\n'
                 '- Store concise findings, not copies of scripts, XML or binary assets.\n'
                 '- Knowledge uses JSON and Markdown records; large collections may use JSONL shards.\n'
