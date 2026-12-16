@@ -129,7 +129,7 @@ def update_phase(wotdata_root, phase_id, status, details=None):
         if status == 'running' and not row.get('started_utc'):
             row['started_utc'] = _now()
         if status in ('complete', 'complete_with_errors', 'skipped',
-                      'blocked', 'partial'):
+                      'blocked', 'partial', 'failed'):
             row['completed_utc'] = _now()
         break
     if not found:
