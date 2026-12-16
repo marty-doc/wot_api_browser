@@ -127,6 +127,13 @@ def copy_resource_candidate(res_root, row, destination_root,
         if archive is not None:
             archive.close()
         raise ValueError('Destination path escaped project res: ' + relative)
+    # Selective client-res export is additive: never replace an existing
+    # project resource, even if its contents differ from the game copy.
+    if os.path.lexists(target):
+        if archive is not None:
+            archive.close()
+        return {'status': 'skipped_existing', 'path': relative,
+                'size': size, 'bytes': 0}
     parent = os.path.dirname(target)
     if not os.path.isdir(parent):
         os.makedirs(parent)
