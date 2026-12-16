@@ -583,26 +583,14 @@ class LiveScanner(threading.Thread):
         _atomic_write(path, _json_bytes(payload))
 
     def _load_runtime_checkpoints(self):
-        vfs_data = self._read_checkpoint('vfs_resources.json', {'inspected': []})
-        if int(vfs_data.get('version', 0) or 0) < 3:
-            self.vfs_inspected_sections = set()
-        else:
-            self.vfs_inspected_sections = set(
-                _text(item).strip('/') for item in vfs_data.get('inspected', [])
-                if item and not _is_excluded_vfs_path(item))
-        module_data = self._read_checkpoint('runtime_modules.json', {'version': 3, 'inspected': {}})
-        if int(module_data.get('version', 0) or 0) < 3:
-            self.runtime_inspected_modules = {}
-        else:
-            self.runtime_inspected_modules = dict(module_data.get('inspected', {}))
+        # Every Full Scan is a new in-memory traversal. Legacy checkpoint files
+        # are deliberately ignored and never influence the work queue.
+        self.vfs_inspected_sections = set()
+        self.runtime_inspected_modules = {}
 
     def _write_runtime_checkpoints(self):
-        self._write_checkpoint('vfs_resources.json', {'version': 3,
-         'inspected': sorted(self.vfs_inspected_sections),
-         'updated_at': now_string()})
-        self._write_checkpoint('runtime_modules.json', {'version': 3,
-         'inspected': self.runtime_inspected_modules,
-         'updated_at': now_string()})
+        # Traversal checkpoints are intentionally disabled.
+        return
 
     def emit(self, message):
         self.ui_queue.put(('log', message))
@@ -625,8 +613,8 @@ class LiveScanner(threading.Thread):
         except (socket.error, socket.timeout) as exc:
             self.client_disconnected = True
             self.emit(u'REPL transport failure; pausing research without changing the game client: %s' % to_unicode(exc))
-            # A REPL transport failure ends the runtime stage; completed static records
-            # remain checkpointed and the next Scan can resume safely.
+            # A REPL transport failure ends this Full Scan. A later Full Scan
+            # always starts again from the top-level roots.
             raise
         return self._decode_json_response(response)
 
@@ -1145,68 +1133,14 @@ print(json.dumps(_result, ensure_ascii=True))
             'scripts', 'gui', 'maps', 'vehicles', 'content', 'particles',
             'objects', 'spaces', 'text', 'audio', 'fonts', 'system',
             'shaders', 'environment', 'flora', 'res/packages')
-        state_dir = os.path.join(self.checkpoint_root, 'vfs')
-        if not os.path.isdir(state_dir):
-            os.makedirs(state_dir)
-        state_path = os.path.join(state_dir, 'scan_state.json')
+        # Never read a previous VFS queue or completed-path list. Each run
+        # starts at the VFS root and discovers its own descendants.
         completed_paths = []
         pending = list(roots)
         root_discovery_error = ''
-        self._load_runtime_checkpoints()
-        try:
-            with open(state_path, 'rb') as state_stream:
-                saved_state = json.loads(state_stream.read().decode('utf-8'))
-            if int(saved_state.get('version', 0) or 0) < 3:
-                force_full = True
-            root_discovery_error = _text(saved_state.get('root_discovery_error', ''))
-            if root_discovery_error and not force_full:
-                self.errors += 1
-            completed_paths = [
-                path for path in saved_state.get('completed', [])
-                if not _is_excluded_vfs_path(path)]
-            saved_pending = [
-                path for path in saved_state.get('pending', [])
-                if not _is_excluded_vfs_path(path)]
-            if force_full:
-                completed_paths = []
-                pending = list(roots)
-                root_discovery_error = ''
-                self.vfs_inspected_sections = set()
-                self._write_runtime_checkpoints()
-                self.emit(u'REPL: Full Scan is rebuilding the VFS inventory.')
-            elif saved_state.get('status') == 'complete':
-                saved_completed = saved_state.get('completed', list(roots))
-                completed_paths = [
-                    path for path in saved_completed
-                    if not _is_excluded_vfs_path(path)]
-                if len(completed_paths) != len(saved_completed):
-                    completed_paths = []
-                    pending = list(roots)
-                    self.vfs_inspected_sections = set()
-                    self._write_runtime_checkpoints()
-                    self.emit(u'REPL: Legacy VFS checkpoint contained excluded mod paths; rebuilding the filtered inventory.')
-                else:
-                    pending = []
-                    self.emit(u'REPL: VFS inventory is already complete for this Full Scan.')
-            elif saved_pending:
-                pending = saved_pending
-                self.emit(u'REPL: continuing the current Full Scan checkpoint.')
-        except Exception:
-            pass
-
-        completed_set = set(completed_paths)
-        # Sanitize both fresh and restored queues. This also removes entries
-        # left by older versions that explicitly scanned mods/res_mods.
-        pending = [
-            path for path in pending
-            if path not in completed_set and not _is_excluded_vfs_path(path)]
-        completed_paths = [
-            path for path in completed_paths
-            if not _is_excluded_vfs_path(path)]
-        completed_set = set(completed_paths)
-        queued = set(completed_paths)
-        queued.update(pending)
-        completed = len(completed_paths)
+        self.vfs_inspected_sections = set()
+        completed = 0
+        queued = set(pending)
         processed_this_run = 0
         failures = 0
         failed_paths = []
@@ -1220,32 +1154,12 @@ print(json.dumps(_result, ensure_ascii=True))
             parent = inspected_path.rsplit('/', 1)[0] if '/' in inspected_path else ''
             inspected_by_parent.setdefault(parent, set()).add(inspected_path)
 
-        def _save_vfs_state(status):
-            pending_checkpoint = [item[0] for item in request_buffer]
-            pending_checkpoint.extend(pending[pending_index:])
-            for failed_path in failed_paths:
-                if failed_path not in pending_checkpoint:
-                    pending_checkpoint.append(failed_path)
-            payload = {'version': 3, 'status': status,
-             'completed': completed_paths,
-             'pending': pending_checkpoint,
-             'root_discovery_error': root_discovery_error,
-             'updated_at': now_string()}
-            _atomic_write(state_path, _json_bytes(payload))
-
-        def _write_vfs_checkpoint():
-            self._write_checkpoint('vfs_resources.json', {'version': 3,
-             'inspected': sorted(self.vfs_inspected_sections),
-             'updated_at': now_string()})
-
-        def _flush_vfs_checkpoints(status):
+        def _flush_vfs_index():
             if self.wotdata_store is not None:
                 try:
                     self.wotdata_store.flush_index()
                 except Exception:
                     self.emit(u'WARNING: periodic wotdata index flush failed: %s' % to_unicode(traceback.format_exc()[-500:]))
-            _write_vfs_checkpoint()
-            _save_vfs_state(status)
 
         if self.research_progress is not None:
             for _seed_path in pending:
@@ -1259,7 +1173,7 @@ print(json.dumps(_result, ensure_ascii=True))
         self.emit(u'REPL: starting complete ResMgr VFS inventory; one directory request per REPL round trip.')
         while (pending_index < len(pending) or request_buffer) and not self.stop_event.is_set():
             if MAX_REPL_VFS_DIRECTORIES and processed_this_run >= MAX_REPL_VFS_DIRECTORIES:
-                self.emit(u'REPL: per-run VFS directory limit reached (%d); remaining paths were saved in the Full Scan checkpoint.' % MAX_REPL_VFS_DIRECTORIES)
+                self.emit(u'REPL: per-run VFS directory limit reached (%d); this run is incomplete; a later Full Scan starts over.' % MAX_REPL_VFS_DIRECTORIES)
                 break
             if not request_buffer:
                 batch_limit = 1
@@ -1290,7 +1204,7 @@ print(json.dumps(_result, ensure_ascii=True))
                     responses = self.client.request_many(commands)
                 except (socket.error, socket.timeout) as exc:
                     self.client_disconnected = True
-                    self.emit(u'REPL transport failure during VFS batch; preserving progress: %s' % to_unicode(exc))
+                    self.emit(u'REPL transport failure during VFS batch; stopping this run: %s' % to_unicode(exc))
                     raise
                 request_buffer.extend(zip(request_directories, responses))
                 pending_index += len(request_directories)
@@ -1327,7 +1241,7 @@ print(json.dumps(_result, ensure_ascii=True))
                             self.vfs_files.add(resource_path)
 
                 # Defense in depth: discard excluded paths even if a REPL
-                # response or an old checkpoint unexpectedly contains them.
+                # response unexpectedly contains them.
                 entries = [
                     item for item in entries
                     if not _is_excluded_vfs_path(item.get('path', ''))
@@ -1420,7 +1334,7 @@ print(json.dumps(_result, ensure_ascii=True))
                 self.emit(u'REPL: VFS directory failed: %s — %s' % (directory, error_text[-300:]))
 
             if processed_this_run and processed_this_run % 10 == 0:
-                _flush_vfs_checkpoints('running')
+                _flush_vfs_index()
 
             if completed % 100 == 0:
                 remaining = len(request_buffer) + max(0, len(pending) - pending_index)
@@ -1434,12 +1348,13 @@ print(json.dumps(_result, ensure_ascii=True))
             except Exception:
                 self.emit(u'WARNING: final wotdata index flush failed: %s' % to_unicode(traceback.format_exc()[-700:]))
 
-        final_status = 'stopped' if self.stop_event.is_set() else ('partial' if failed_paths else ('pending' if request_buffer or pending_index < len(pending) else 'complete'))
-        _write_vfs_checkpoint()
-        _save_vfs_state(final_status)
-        pending_count = len(request_buffer) + max(0, len(pending) - pending_index) + len(failed_paths)
-        self.emit(u'REPL: VFS inventory ended. Directories: %d; pending or failed: %d; errors: %d.%s' % (
-            completed, pending_count, failures,
+        pending_count = len(request_buffer) + max(0, len(pending) - pending_index)
+        if failed_paths or pending_count:
+            self.errors += max(1, failures)
+        final_status = ('stopped' if self.stop_event.is_set() else
+                        'partial' if failed_paths or pending_count else 'complete')
+        self.emit(u'REPL: VFS inventory ended. Directories processed: %d; not reached: %d; errors: %d.%s' % (
+            completed, pending_count + len(failed_paths), failures,
             u' Root listing unavailable; known-root fallback was used.'
             if root_discovery_error else u''))
 
@@ -1593,11 +1508,9 @@ print(json.dumps(_rows))
         else:
             self.emit(u'REPL: beginning client-side research jobs...')
             try:
-                self._load_runtime_checkpoints()
-                if self.full_scan:
-                    self.vfs_inspected_sections = set()
-                    self.runtime_inspected_modules = {}
-                    self._write_runtime_checkpoints()
+                # Ignore all legacy checkpoint files. Every run starts fresh.
+                self.vfs_inspected_sections = set()
+                self.runtime_inspected_modules = {}
                 if write_research_guidance is not None:
                     try:
                         guidance_path = write_research_guidance(WOTDATA_DIR)
@@ -2643,13 +2556,13 @@ class WoTApiBrowser(object):
                 u'[Research taxonomy unavailable: %s]' % to_unicode(exc), 'info')
 
         artifact_root = self.add_tree_item(
-            root_id, u'Artifact storage — files and checkpoints, not relationship hierarchy',
+            root_id, u'Artifact storage — files and run metadata, not relationship hierarchy',
             'artifact_storage', WOTDATA_DIR)
         self.tree_items[artifact_root]['loaded'] = True
         system_root = os.path.join(WOTDATA_DIR, '_system')
         if os.path.isdir(system_root):
-            self._add_runtime_category(artifact_root, u'Scan State and Checkpoints',
-                system_root, u'JSON-only progress, resume state and index-recovery markers.')
+            self._add_runtime_category(artifact_root, u'Run Status and Diagnostics',
+                system_root, u'Last-run status and diagnostic metadata; traversal queues are not resumed.')
         resource_root = os.path.join(WOTDATA_DIR, 'resources')
         if os.path.isdir(resource_root):
             self._add_runtime_category(artifact_root, u'Decoded Resource Artifacts',
@@ -3351,6 +3264,11 @@ class WoTApiBrowser(object):
         else:
             self.stop_button.configure(state=tk.DISABLED)
             self.scan_mode = None
+            try:
+                self.scan_progressbar.stop()
+                self.scan_progressbar.configure(mode='determinate')
+            except Exception:
+                pass
             self.refresh_scan_readiness()
         return
 
@@ -3404,6 +3322,8 @@ class WoTApiBrowser(object):
         self.scan_file_var.set(u'')
         self.scan_metrics_var.set(u'')
         self.scan_progressbar['value'] = 0
+        self.scan_progressbar.configure(mode='indeterminate')
+        self.scan_progressbar.start(12)
         self.scan_thread = threading.Thread(
             target=self.scan_coordinator, args=('full',))
         self.scan_thread.daemon = True
@@ -3477,14 +3397,16 @@ class WoTApiBrowser(object):
                 research_progress=research_progress)
             worker.run()
 
-            if self.stop_event.is_set() or worker.client_disconnected:
-                scan_status = 'paused'
+            if self.stop_event.is_set():
+                scan_status = 'stopped'
+            elif worker.client_disconnected:
+                scan_status = 'incomplete'
             elif worker.errors:
                 scan_status = 'complete_with_errors'
             else:
                 scan_status = 'complete'
 
-            phase_status = ('partial' if scan_status == 'paused' else
+            phase_status = ('partial' if scan_status in ('stopped', 'incomplete') else
                 'complete_with_errors' if scan_status == 'complete_with_errors'
                 else 'complete')
             if update_research_phase is not None:
@@ -3692,10 +3614,22 @@ class WoTApiBrowser(object):
                         self.status_var.set(u'REPL connection required.')
                         self.scan_stage_var.set(u'Waiting for client connection')
                         self.scan_detail_var.set(u'Connect to the running WoT client, then click Full Scan.')
-                    elif final_status == 'paused':
-                        self.status_var.set(u'Full Scan paused or REPL disconnected.')
+                    elif final_status == 'stopped':
+                        self.status_var.set(u'Full Scan stopped.')
+                        self.scan_stage_var.set(u'Inventory stopped — incomplete')
+                        self.scan_detail_var.set(u'The next Full Scan starts again from the VFS root; no previous traversal is resumed.')
+                    elif final_status == 'incomplete':
+                        self.status_var.set(u'Full Scan interrupted: REPL disconnected.')
                         self.scan_stage_var.set(u'Inventory incomplete')
-                        self.scan_detail_var.set(u'Completed findings were saved. Click Full Scan to run a fresh inventory.')
+                        self.scan_detail_var.set(u'Reconnect to the client and start a new Full Scan. The old traversal is not resumed.')
+                    elif final_status == 'complete_with_errors':
+                        self.status_var.set(u'Full Scan completed with errors.')
+                        self.scan_stage_var.set(u'Completed with coverage gaps')
+                        self.scan_detail_var.set(u'Inspect ERROR/PARTIAL nodes in the tree; this is not a fully successful scan.')
+                    elif final_status == 'partial':
+                        self.status_var.set(u'Full Scan incomplete: some directories were not reached.')
+                        self.scan_stage_var.set(u'Inventory incomplete')
+                        self.scan_detail_var.set(u'Start a new Full Scan to repeat discovery from the VFS root.')
                     elif final_status == 'complete':
                         self.status_var.set(u'Architecture inventory completed.')
                         self.scan_stage_var.set(u'Full Scan completed')
