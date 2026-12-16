@@ -75,7 +75,7 @@ class ResourceMapWindow(object):
         lines = []
         for row in extensions:
             extension = row.get('extension', '[no extension]')
-            if extension == '.pkg':
+            if extension.lower() == '.pkg':
                 continue
             count = int(row.get('total_count', 0) or 0)
             lines.append((extension, count))
@@ -83,7 +83,7 @@ class ResourceMapWindow(object):
         font = tkFont.nametofont('TkFixedFont')
         max_pixels = max([font.measure(u'%s - %d' % item)
                           for item in lines] or [160])
-        right_width = max(245, min(360, max_pixels + 74))
+        right_width = max(330, min(430, max_pixels + 130))
 
         outer = ttk.Frame(self.window, padding=5)
         outer.pack(fill=tk.BOTH, expand=True)
@@ -142,11 +142,15 @@ class ResourceMapWindow(object):
             row = ttk.Frame(self.type_rows)
             row.pack(fill=tk.X, padx=2, pady=1)
             button = ttk.Button(
-                row, text=u'▤↑', width=4,
+                row, text=u'Export', width=8,
                 command=lambda ext=extension: self.copy_type(ext))
-            button.pack(side=tk.LEFT, padx=(0, 5))
-            ttk.Label(row, text=u'%s - %d' % (extension, count),
-                      font='TkFixedFont').pack(side=tk.LEFT, anchor=tk.W)
+            button.pack(side=tk.LEFT, padx=(0, 8))
+            ttk.Label(row, text=extension,
+                      font='TkFixedFont', width=14).pack(
+                          side=tk.LEFT, anchor=tk.W)
+            ttk.Label(row, text=u'%d' % count,
+                      font='TkFixedFont', anchor=tk.E).pack(
+                          side=tk.RIGHT, padx=(4, 8))
 
         ttk.Separator(right, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=5)
         ttk.Label(right, textvariable=self.status_var,
