@@ -50,15 +50,11 @@ The **Full Scan** action starts a new live architecture inventory from the runti
 4. **Network contracts and resource research** process `.def`, `entities.xml`, XML/DataSection and supported binary resource families from a current **Scan res** map. Python source/bytecode remains in the static-analysis layer.
 5. **Cross-layer and signature work** links static/runtime/resource provenance and performs only the reviewed read-only native signature probes described below.
 
-- **Full Scan** re-analyzes every discovered `.py`/`.pyc` file and Python member
-  of `.pkg` archives under project-local `res/`, even when its hash and prior
-  analysis version are unchanged. It merges
-  results and does not delete existing findings, annotations, unknowns or tasks.
-- **Scan** resumes the current ordered phase from its checkpoint. Completed, unchanged source files are skipped; interrupted or not-yet-analyzed files continue from the saved state. A changed source hash is analyzed again.
-- The top-down scan waits if the REPL is not connected. Connect to the running client and press **Scan**; static source analysis does not start before runtime/native/VFS discovery.
-- If runtime/VFS or static source analysis is paused or fails fatally, later phases do not start. A later **Scan** resumes the current phase first.
-- Static per-file records are stored under `wotdata/StaticScripts/files/`.
-  The static manifest and source checkpoint are stored beside them. `.pyc` decompilation requires a compatible `uncompyle2` installation; unsupported bytecode is recorded explicitly and retained in TEMP for later diagnosis. Successful source output remains in project-local `res/` for examples and future scans.
+- **Full Scan** is the only live architecture/VFS scan action. Every click starts at the runtime and VFS roots; previous queues, inspected-path sets and phase statuses are not loaded.
+- **Stop Scan** stops the active run. A stop, REPL disconnect, traversal barrier or fatal error is never shown as a successful complete scan.
+- **Refresh Tree** manually reloads the saved knowledge hierarchy. Starting or finishing a Full Scan does not silently refresh the tree.
+- Historical knowledge records are retained as evidence, but they are not used to skip runtime modules or VFS directories on a new Full Scan.
+- Static per-file records, when produced by the separate static-analysis tools, are stored under `wotdata/StaticScripts/files/`; their source metadata is not a runtime/VFS traversal checkpoint. `.pyc` decompilation requires a compatible `uncompyle2` installation; unsupported bytecode is recorded explicitly and retained in TEMP for later diagnosis. Successful source output remains in project-local `res/` for examples and future scans.
 - Knowledge artifacts may use `.md`, `.json`, and `.jsonl`. Every
   individual file is limited to 99 MiB (103,809,024 bytes). Large collections
   are partitioned into multiple files rather than exceeding the limit.
@@ -74,7 +70,7 @@ The **Full Scan** action starts a new live architecture inventory from the runti
 
 Every research source is traversed breadth-first. At a given depth, all discovered peers are inspected before any deeper child is scheduled. The VFS worker uses an in-memory FIFO queue for the current run only; no queue is written to disk or restored by a later Full Scan. Static Python analysis sorts by source scope and then path depth, with deterministic ordering within a level. Runtime module inventory is inspected as a complete peer set before the VFS phase starts.
 
-Each node keeps its own status and provenance. The shared `research_layers.py` ledger consumes live progress events from runtime, VFS, static-source and resource workers, groups them by source scope and reported depth, and persists per-level status counts, settled/pending totals, coverage gaps and the next open level in `wotdata/_index/research_layers.json`. It rebuilds its in-memory state from the append-only progress journal after restart. This ledger provides unified progress and barrier visibility; it does not yet dispatch or pause work across the separate worker queues. Queued, discovered, inspecting, partial, failed and referenced-but-unverified nodes prevent the level from being marked settled. Explicit unknown/unavailable/unsupported outcomes are counted as coverage gaps and remain visible. The run ledger is reset at the start of each Full Scan. Historical knowledge records are retained, but pending work and prior node statuses are not restored.
+Each node keeps its own status and provenance. The shared `research_layers.py` ledger consumes live progress events from runtime, VFS, static-source and resource workers, groups them by source scope and reported depth, and persists per-level status counts, settled/pending totals, coverage gaps and the next open level in `wotdata/_index/research_layers.json`. It is rebuilt from the current run's progress events; the progress journal and layer ledger are reset at Full Scan startup. This ledger provides unified progress and barrier visibility; it does not yet dispatch or pause work across the separate worker queues. Queued, discovered, inspecting, partial, failed and referenced-but-unverified nodes prevent the level from being marked settled. Explicit unknown/unavailable/unsupported outcomes are counted as coverage gaps and remain visible. The run ledger is reset at the start of each Full Scan. Historical knowledge records are retained, but pending work and prior node statuses are not restored.
 
 The observed relationship graph is generated from typed, evidence-backed edges. It supports multiple incoming relationships and cycles; the GUI tree is a browsable projection, not a claim that every object has exactly one parent. The graph index stores per-level counts, status distributions, settled and pending totals, completion percentage, coverage gaps, the next open level and the deepest settled level. Sibling relationships are never guessed.
 
@@ -138,7 +134,7 @@ unbounded object dumping or arbitrary process-memory access.
 
 ## Clean knowledge baseline
 
-Stop the browser, then run `python reset_knowledge_base.py` with the selected Python 2.7 interpreter and type `RESET`. This clears generated knowledge, taxonomy indexes and scan checkpoints while preserving `_system/config`, `_system/logs` and `_system/client_maps`. It does not touch project-local `res/` or the installed game client. If the preserved resource map is stale or belongs to another installation, run **Scan res** again.
+Stop the browser, then run `python reset_knowledge_base.py` with the selected Python 2.7 interpreter and type `RESET`. This clears generated knowledge, taxonomy indexes and run-status metadata while preserving `_system/config`, `_system/logs` and `_system/client_maps`. It does not touch project-local `res/` or the installed game client. If the preserved resource map is stale or belongs to another installation, run **Scan res** again.
 
 ## Build
 
@@ -203,7 +199,7 @@ Structured results are stored in the `NetworkContracts` knowledge record (with J
 
 The client resource inventory is stored as compact JSONL shards. Each shard is rotated before it would exceed 80 MiB (MAX_JSONL_SHARD_BYTES). The client_map_manifest.json file lists every local_maps and virtual_maps part, byte sizes, record counts, and the shard limit. The legacy singular local_map and virtual_map fields point to the first shard for compatibility.
 
-Readers for the logical resource tree and file-type catalog process every listed shard sequentially. Paused scans retain .building shards and the checkpoint lists all parts so a later scan can resume. JSONL rows use compact separators and omit duplicate path/extension fields where the path itself is sufficient. Package members remain separate occurrences when they exist in different PKG archives.
+Readers for the logical resource tree and file-type catalog process every listed shard sequentially. Resource-map shard recovery is separate from the live runtime/VFS Full Scan; it does not restore a runtime module or VFS traversal queue. JSONL rows use compact separators and omit duplicate path/extension fields where the path itself is sufficient. Package members remain separate occurrences when they exist in different PKG archives.
 
 
 ### Complete runtime VFS discovery
