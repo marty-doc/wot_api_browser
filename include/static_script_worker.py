@@ -79,48 +79,8 @@ def _inside(root, path):
         return path == root or path.startswith(root.rstrip(os.sep) + os.sep)
 
 def _retain_decompiled_source(res_root, source_path, decoded_source):
-    """Persist decompiled .pyc source beside its bytecode without overwriting source."""
-    relative = _text(source_path).replace(chr(92), '/').strip('/')
-    if not relative.lower().endswith('.pyc'):
-        return {'status': 'not_bytecode', 'path': ''}
-    try:
-        text_type = unicode
-    except NameError:
-        text_type = str
-    raw = (decoded_source.encode('utf-8') if isinstance(decoded_source, text_type)
-           else decoded_source)
-    source_hash = _normalized_source_sha1(raw)
-    base = relative[:-4]
-    candidates = [base + '.py', base + '.decompiled.py',
-                  base + '.decompiled_' + source_hash[:8] + '.py']
-    for index, candidate in enumerate(candidates):
-        target = os.path.realpath(os.path.join(
-            res_root, *candidate.split('/')))
-        if not _inside(res_root, target):
-            return {'status': 'unsafe_path', 'path': ''}
-        if os.path.isfile(target):
-            try:
-                existing = open(target, 'rb').read(MAX_SOURCE_BYTES + 1)
-                if _normalized_source_sha1(existing) == source_hash:
-                    return {'status': 'already_present', 'path': candidate}
-            except Exception:
-                pass
-            continue
-        parent = os.path.dirname(target)
-        if not os.path.isdir(parent):
-            os.makedirs(parent)
-        temp_path = target + '.building'
-        try:
-            with open(temp_path, 'wb') as stream:
-                stream.write(raw)
-                stream.flush()
-            os.rename(temp_path, target)
-            return {'status': 'saved', 'path': candidate}
-        finally:
-            if os.path.exists(temp_path):
-                os.remove(temp_path)
-    return {'status': 'conflict', 'path': candidates[-1]}
-
+    """Compatibility shim: source trees are read-only; never persist beside .pyc."""
+    return {'status': 'disabled_read_only_source_tree', 'path': ''}
 
 def _assert_workspace_outside_client(client_root, workspace, label):
     if not workspace:
@@ -955,12 +915,9 @@ def scan_static_scripts(res_root, output_root, progress_callback=None,
                     record['bytecode_size_bytes'] = len(raw)
                     record['analysis_method'] = 'DECOMPILED_PYC_STATIC_AST'
                     record['line_number_basis'] = 'DECOMPILED_SOURCE'
-                    retained_source = _retain_decompiled_source(
-                        res_root, relative, decoded_source)
-                    record['decompiled_source_retained'] = retained_source.get(
-                        'status') in ('saved', 'already_present')
-                    record['decompiled_source_path'] = retained_source.get('path', '')
-                    record['decompiled_source_save_status'] = retained_source.get('status', 'unknown')
+                    record['decompiled_source_retained'] = False
+                    record['decompiled_source_path'] = ''
+                    record['decompiled_source_save_status'] = 'NOT_SAVED_READ_ONLY_SOURCE_TREE'
                     normalized_source_sha1 = _normalized_source_sha1(decoded_source)
                     decompiled_count += 1
                 else:
