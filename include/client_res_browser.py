@@ -31,9 +31,34 @@ try:
     import tkFileDialog
     import tkMessageBox
 except ImportError:
-    import tkinter as tk
-    from tkinter import ttk, filedialog as tkFileDialog
-    from tkinter import messagebox as tkMessageBox
+    try:
+        import tkinter as tk
+        from tkinter import ttk, filedialog as tkFileDialog
+        from tkinter import messagebox as tkMessageBox
+    except ImportError:
+        # Permit importing the scanner/export functions in headless test runs.
+        class _TkUnavailable(object):
+            Toplevel = object
+            END = 'end'
+            X = 'x'
+            Y = 'y'
+            BOTH = 'both'
+            LEFT = 'left'
+            RIGHT = 'right'
+            TOP = 'top'
+            BOTTOM = 'bottom'
+            VERTICAL = 'vertical'
+            HORIZONTAL = 'horizontal'
+            DISABLED = 'disabled'
+            NORMAL = 'normal'
+
+        class _TtkUnavailable(object):
+            LabelFrame = object
+
+        tk = _TkUnavailable()
+        ttk = _TtkUnavailable()
+        tkFileDialog = None
+        tkMessageBox = None
 
 from research_exclusions import is_excluded_vfs_path
 from app_config import AppConfig

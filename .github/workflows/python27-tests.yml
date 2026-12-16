@@ -39,18 +39,16 @@ jobs:
         run: python -m py_compile include/entity_def_worker.py
       - name: Compile resource pipeline
         run: python -m py_compile include/resource_pipeline.py
-      - name: Compile client map worker
-        run: python -m py_compile include/client_map_worker.py
+      - name: Compile integrated client resource browser
+        run: python -m py_compile include/client_res_browser.py
       - name: Compile package scanner
         run: python -m py_compile include/pkg_scanner.py
-      - name: Compile resource copy worker
-        run: python -m py_compile include/resource_copy_worker.py
       - name: Compile dictionary worker
         run: python -m py_compile include/dictionary_worker.py
       - name: Compile engine and format workers
         run: python -m py_compile include/dds_worker.py include/model_catalog_worker.py include/model_viewer_worker.py include/model_worker.py include/packed_section_worker.py include/primitives_processed_worker.py include/pyc_decompiler_worker.py include/visual_processed_worker.py
       - name: Compile browser support workers
-        run: python -m py_compile include/repl_client.py include/decompile_tool.py include/resource_map_viewer.py include/__init__.py
+        run: python -m py_compile include/repl_client.py include/decompile_tool.py include/__init__.py
       - name: Compile runtime research worker
         run: python -m py_compile include/research_workers.py
       - name: Compile static research worker
