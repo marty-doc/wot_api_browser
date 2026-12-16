@@ -2193,9 +2193,9 @@ class WoTApiBrowser(object):
                         self.scan_stage_var.set(u'Inventory stopped — incomplete')
                         self.scan_detail_var.set(u'The next Full Scan starts again from the VFS root; no previous traversal is resumed.')
                     elif final_status == 'incomplete':
-                        self.status_var.set(u'Full Scan interrupted: REPL disconnected.')
+                        self.status_var.set(u'Full Scan incomplete.')
                         self.scan_stage_var.set(u'Inventory incomplete')
-                        self.scan_detail_var.set(u'Reconnect to the client and start a new Full Scan. The old traversal is not resumed.')
+                        self.scan_detail_var.set(u'Some discovered modules or directories were not reached. Check ERROR/PARTIAL nodes and the log; if REPL disconnected, reconnect. A new Full Scan starts again from the roots.')
                     elif final_status == 'failed':
                         self.status_var.set(u'Full Scan failed.')
                         self.scan_stage_var.set(u'Full Scan failed')
