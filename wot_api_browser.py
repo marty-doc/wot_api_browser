@@ -1943,7 +1943,7 @@ class WoTApiBrowser(object):
                     u'WARNING: research plan initialization failed: %s' %
                     to_unicode(traceback.format_exc()[-500:])))
 
-            checkpoints.write_checkpoint({
+            run_status.write_status({
                 'status': 'running', 'stage': 'live_architecture_inventory',
                 'scan_mode': 'full',
                 'scope': 'process, loaded modules, structural registries, VFS directories and file names only',
