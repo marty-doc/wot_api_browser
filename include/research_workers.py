@@ -213,7 +213,6 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
         self.ui_queue = ui_queue
         self.full_scan = bool(full_scan)
         self.client_root = _text(client_root)
-        self.checkpoint_root = os.path.join(WOTDATA_DIR, '_system')
         self.wotdata_store = wotdata_store
         if self.wotdata_store is None and WotDataStore is not None:
             self.wotdata_store = WotDataStore(WOTDATA_DIR)
@@ -242,14 +241,11 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
             except Exception:
                 self.emit(u'WARNING: live progress update failed for %s.' % to_unicode(node_id))
 
-    def _checkpoint_path(self, name):
-        directory = os.path.join(self.checkpoint_root, 'checkpoints')
+    def _write_snapshot(self, name, payload):
+        directory = os.path.join(WOTDATA_DIR, '_index', 'runtime_snapshots')
         if not os.path.isdir(directory):
             os.makedirs(directory)
-        return os.path.join(directory, name)
-
-    def _write_checkpoint(self, name, payload):
-        path = self._checkpoint_path(name)
+        path = os.path.join(directory, name)
         _atomic_write(path, _json_bytes(payload))
 
     def emit(self, message):
@@ -491,7 +487,7 @@ print(json.dumps(_environment))
                 ('; path: ' + item['path']) if item['path'] else ''))
         lines.append('')
         _atomic_write(md_path, ('\n'.join(lines)).encode('utf-8'))
-        self._write_checkpoint('core_discovery.json', payload)
+        self._write_snapshot('core_discovery.json', payload)
         return json_path
 
     def _build_module_scan_script(self, module_names):
@@ -913,7 +909,7 @@ print(json.dumps(_rows))
                     if name in self.CORE_MODULE_ORDER else len(self.CORE_MODULE_ORDER),
                     name.lower()))
                 # Full Scan inspects every module already present in sys.modules.
-                # No prior findings or checkpoint files are used to skip modules.
+                # No prior findings or saved state are used to skip modules.
                 self.emit(u'REPL: modules discovered: %d; all loaded modules scheduled for fresh deep inspection.' % len(modules))
                 total_batches = (len(game_modules) + MAX_REPL_BATCH - 1) // MAX_REPL_BATCH
                 for batch_index in range(total_batches):
@@ -952,7 +948,7 @@ print(json.dumps(_rows))
                                 individual_errors[module_name] = traceback.format_exc()
 
                     # Ignore malformed or unexpected rows; only requested modules
-                    # may be checkpointed from this response.
+                    # may be recorded from this response.
                     results = [
                         row for row in results
                         if isinstance(row, dict) and row.get('module') in batch
