@@ -800,8 +800,8 @@ class WotDataStore(object):
             u'- Store concise findings, not copies of scripts, XML or binary assets.',
             u'- Knowledge uses JSON and Markdown records; large collections may use JSONL shards.',
             u'- Every individual knowledge file is limited to 99 MiB (103,809,024 bytes).',
-            u'- Full Scan re-analyzes project res Python files first, then performs REPL research; Scan resumes checkpoints.',
-            u'- Preserve findings, unknowns and pending tasks; Full Scan never clears data.',
+            u'- Full Scan starts a fresh live REPL traversal from the runtime root on every run; legacy traversal checkpoints are ignored.',
+            u'- Existing knowledge records are retained as historical evidence; the active scan queue and phase statuses are never resumed.',
             u'', u'## Modules', u'',
             u'| Module | Status | Symbols | Resources | Pending tasks |',
             u'|---|---|---:|---:|---:|']
