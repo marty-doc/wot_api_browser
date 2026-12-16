@@ -1474,21 +1474,6 @@ class WoTApiBrowser(object):
             '_children': {}, '_records': [], '_count': 0})
         leaf_node['_records'].append(record)
         leaf_node['_count'] += 1
-    def _taxonomy_group_add(self, root, record):
-        category, parts = self._taxonomy_record_parts(record)
-        node = root.setdefault(category, {
-            '_children': {}, '_records': [], '_count': 0})
-        node['_count'] += 1
-        for part in parts[:-1]:
-            node = node['_children'].setdefault(part, {
-                '_children': {}, '_records': [], '_count': 0})
-            node['_count'] += 1
-        leaf = parts[-1]
-        leaf_node = node['_children'].setdefault(leaf, {
-            '_children': {}, '_records': [], '_count': 0})
-        leaf_node['_records'].append(record)
-        leaf_node['_count'] += 1
-
     def _taxonomy_group_children(self, parent_id, node):
         """Insert one lazy level so large scans do not flood the Treeview."""
         for name in sorted(node.get('_children', {}).keys(),
