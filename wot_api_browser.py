@@ -2002,7 +2002,7 @@ class WoTApiBrowser(object):
                     u'WARNING: architecture graph finalization failed: %s' %
                     to_unicode(traceback.format_exc()[-700:])))
 
-            checkpoints.write_checkpoint({
+            run_status.write_status({
                 'status': scan_status, 'stage': 'finished',
                 'scan_mode': 'full',
                 'runtime_modules_discovered': worker.modules_seen,
@@ -2022,7 +2022,7 @@ class WoTApiBrowser(object):
             log_message(error_text)
             scan_status = 'failed'
             try:
-                checkpoints.write_checkpoint({
+                run_status.write_status({
                     'status': scan_status, 'stage': 'live_architecture_inventory',
                     'error': error_text[-4000:]})
             except Exception:
