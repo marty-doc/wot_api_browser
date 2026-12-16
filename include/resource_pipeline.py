@@ -368,9 +368,13 @@ def run_resource_pipeline(client_root, client_maps_dir, temp_root, wotdata_root,
     wotdata_root = os.path.realpath(os.path.abspath(wotdata_root))
     client_maps_dir = os.path.realpath(os.path.abspath(client_maps_dir))
     if project_res_root is None:
-        project_res_root = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res')
+        project_res_root = os.path.join(temp_root, 'resource_copies')
     project_res_root = os.path.realpath(os.path.abspath(project_res_root))
+    protected_res_root = os.path.realpath(os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'res'))
+    if (_inside(protected_res_root, project_res_root) or
+            _inside(project_res_root, protected_res_root)):
+        raise ValueError('The application res source tree is read-only; use TEMP/resource_copies for staging.')
     if not os.path.isdir(client_root):
         raise IOError('Selected game client folder does not exist: %s' % client_root)
     _assert_outside_client(client_root, temp_root, 'TEMP workspace')
