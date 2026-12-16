@@ -1980,6 +1980,7 @@ class WoTApiBrowser(object):
                 scan_status = 'complete'
 
             phase_status = ('partial' if scan_status in ('stopped', 'incomplete') else
+                'failed' if scan_status == 'failed' else
                 'complete_with_errors' if scan_status == 'complete_with_errors'
                 else 'complete')
             if update_research_phase is not None:
