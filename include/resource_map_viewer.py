@@ -49,6 +49,8 @@ class ResourceMapWindow(object):
         self.window.resizable(True, True)
         self.drag_state = None
         self._wheel_remainder = {'tree': 0, 'types': 0}
+        self._wheel_bind_tag = 'ResourceMapWheel_%s' % id(self)
+        self._wheel_class_bound = False
         self.tree_frame = None
         self.list_frame = None
         self.tree = None
@@ -147,18 +149,14 @@ class ResourceMapWindow(object):
         header = ttk.Frame(self.type_rows)
         header.pack(fill=tk.X, padx=2, pady=(0, 3))
         ttk.Label(header, text=u'').pack(side=tk.LEFT, padx=(0, 8))
-        self.file_type_header = ttk.Label(
-            header, text=u'File type', cursor='hand2',
-            font=('TkDefaultFont', 9, 'bold'))
+        self.file_type_header = ttk.Button(
+            header, text=u'File type', command=lambda: self._sort_types('extension'),
+            width=14)
         self.file_type_header.pack(side=tk.LEFT, anchor=tk.W)
-        self.file_type_header.bind(
-            '<Button-1>', lambda event: self._sort_types('extension'))
-        self.total_found_header = ttk.Label(
-            header, text=u'Total found', cursor='hand2',
-            font=('TkDefaultFont', 9, 'bold'), anchor=tk.E)
+        self.total_found_header = ttk.Button(
+            header, text=u'Total found', command=lambda: self._sort_types('count'),
+            width=14)
         self.total_found_header.pack(side=tk.RIGHT, padx=(4, 8))
-        self.total_found_header.bind(
-            '<Button-1>', lambda event: self._sort_types('count'))
         self._render_type_rows()
 
 
@@ -166,13 +164,11 @@ class ResourceMapWindow(object):
         ttk.Label(right, textvariable=self.status_var,
                   wraplength=right_width - 12).pack(fill=tk.X, anchor=tk.W)
 
-        # One global wheel handler routes exclusively to the panel under the
-        # pointer. The narrow divider is intentionally a neutral dead zone.
+        # Install a first-priority bind tag on every widget in this window.
+        # Unlike bind_all, it runs before ttk class bindings can consume wheel events.
+        self._install_wheel_bindings(self.window)
         self._bind_dragging(self.tree)
         self._bind_dragging(self.type_canvas)
-        self.window.bind_all('<MouseWheel>', self._mouse_wheel, add='+')
-        self.window.bind_all('<Button-4>', self._wheel_up, add='+')
-        self.window.bind_all('<Button-5>', self._wheel_down, add='+')
         self.window.after(100, self._poll_copy_queue)
 
     def _sort_type_items(self):
@@ -223,6 +219,7 @@ class ResourceMapWindow(object):
                           side=tk.RIGHT, padx=(4, 8))
         self.type_rows.update_idletasks()
         self.type_canvas.configure(scrollregion=self.type_canvas.bbox('all'))
+        self._install_wheel_bindings(self.type_rows)
 
     def _types_configured(self, event):
         self.type_canvas.configure(scrollregion=self.type_canvas.bbox('all'))
@@ -248,6 +245,26 @@ class ResourceMapWindow(object):
         widget.bind('<ButtonPress-1>', self._drag_start)
         widget.bind('<B1-Motion>', self._drag_motion)
         widget.bind('<ButtonRelease-1>', self._drag_end)
+
+    def _install_wheel_bindings(self, widget):
+        """Give this window's widgets a wheel handler before ttk class bindings."""
+        if not self._wheel_class_bound:
+            self.window.bind_class(
+                self._wheel_bind_tag, '<MouseWheel>', self._mouse_wheel)
+            self.window.bind_class(
+                self._wheel_bind_tag, '<Button-4>', self._wheel_up)
+            self.window.bind_class(
+                self._wheel_bind_tag, '<Button-5>', self._wheel_down)
+            self._wheel_class_bound = True
+        try:
+            tags = list(widget.bindtags())
+            if self._wheel_bind_tag not in tags:
+                tags.insert(0, self._wheel_bind_tag)
+                widget.bindtags(tuple(tags))
+            for child in widget.winfo_children():
+                self._install_wheel_bindings(child)
+        except Exception:
+            pass
 
     def _wheel_target(self, event):
         try:
