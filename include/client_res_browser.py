@@ -194,13 +194,27 @@ class ClientResBrowserFrame(ttk.LabelFrame):
             self, parent, text=u'Wot client res', padding=5)
         self.config = AppConfig(config_path)
         self.config_path = config_path
-        self.map_dir = self.config.get_path('client_map_root')
-        self.catalog_dir = self.config.get_path('file_type_catalog_root')
+        self.workspace_root = self.config.get_path(
+            'client_res_browser_root', '../client_res_browser')
+        self.map_dir = self.config.get_path(
+            'client_map_root', os.path.join(self.workspace_root, 'indexes'))
+        self.catalog_dir = self.config.get_path(
+            'file_type_catalog_root', os.path.join(self.workspace_root, 'file_types'))
+        self.logs_dir = self.config.get_path(
+            'client_res_logs', os.path.join(self.workspace_root, 'logs'))
+        self.temp_dir = self.config.get_path(
+            'client_res_temp', os.path.join(self.workspace_root, 'temp'))
         self.destination_root = self.config.get_path('project_res_root')
-        if not self.map_dir or not self.catalog_dir or not self.destination_root:
+        if (not self.workspace_root or not self.map_dir or
+                not self.catalog_dir or not self.logs_dir or
+                not self.temp_dir or not self.destination_root):
             raise ValueError(
-                'config.json must define client_map_root, '
-                'file_type_catalog_root and project_res_root.')
+                'config.json must define client_res_browser_root and '
+                'project_res_root, or their workspace subdirectories.')
+        for path in (self.workspace_root, self.map_dir, self.catalog_dir,
+                     self.logs_dir, self.temp_dir):
+            if not os.path.isdir(path):
+                os.makedirs(path)
         self.on_root_changed = on_root_changed
         user_settings = self.config.get_user_settings()
         initial_res_root = user_settings.get('wot_client_res_root', user_settings.get('res_root', ''))
