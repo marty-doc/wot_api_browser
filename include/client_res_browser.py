@@ -134,6 +134,7 @@ class ClientResViewer(tk.Toplevel):
             set(_extension(path) for path in self.browser.candidates),
             key=lambda value: value.lower())
         values = [u'All file types'] + extensions
+        values = [value for value in values if value.lower() != u'.pkg']
         self.type_box.configure(values=values)
         if self.type_var.get() not in values:
             self.type_var.set(u'All file types')
@@ -155,6 +156,9 @@ class ClientResViewer(tk.Toplevel):
             path = record.get('virtual_path') or record.get('source_path') or key
             path = _safe_relative(path)
             ext = _extension(path)
+            # PKG files are containers; show their members, not the archive itself.
+            if ext == u'.pkg':
+                continue
             if wanted != u'All file types' and ext != wanted:
                 continue
             if query and query not in path.lower():
@@ -235,12 +239,13 @@ class ClientResBrowserFrame(ttk.LabelFrame):
         path_row = ttk.Frame(self)
         path_row.pack(fill=tk.X, pady=(0, 3))
         ttk.Label(path_row, text=u'Wot client res:').pack(side=tk.LEFT)
-        ttk.Entry(
-            path_row, textvariable=self.res_root_var).pack(
-                side=tk.LEFT, fill=tk.X, expand=True, padx=5)
-        ttk.Button(
-            path_row, text=u'Browse...', command=self.choose_res).pack(
-                side=tk.LEFT, padx=2)
+        self.res_entry = ttk.Entry(
+            path_row, textvariable=self.res_root_var)
+        self.res_entry.pack(
+            side=tk.LEFT, fill=tk.X, expand=True, padx=5)
+        self.browse_button = ttk.Button(
+            path_row, text=u'Browse...', command=self.choose_res)
+        self.browse_button.pack(side=tk.LEFT, padx=2)
         self.scan_button = ttk.Button(
             path_row, text=u'Scan Wot res', command=self.start_scan)
         self.scan_button.pack(side=tk.LEFT, padx=2)
@@ -248,10 +253,6 @@ class ClientResBrowserFrame(ttk.LabelFrame):
             path_row, text=u'View Wot res', command=self.open_viewer,
             state=tk.DISABLED)
         self.view_button.pack(side=tk.LEFT, padx=2)
-        self.stop_button = ttk.Button(
-            path_row, text=u'Stop', command=self.stop_scan,
-            state=tk.DISABLED)
-        self.stop_button.pack(side=tk.LEFT, padx=2)
         ttk.Label(self, textvariable=self.status_var).pack(
             fill=tk.X, anchor=tk.W)
         ttk.Label(self, textvariable=self.progress_var).pack(
@@ -313,12 +314,13 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                 'Project res destination and original game res must be separate.')
 
     def _set_busy(self, busy):
-        self.scan_button.configure(state=tk.DISABLED if busy else tk.NORMAL)
+        """Lock every control in this panel while scanning or exporting."""
+        state = tk.DISABLED if busy else tk.NORMAL
+        self.res_entry.configure(state=state)
+        self.browse_button.configure(state=state)
+        self.scan_button.configure(state=state)
         self.view_button.configure(
             state=tk.DISABLED if busy or not self.candidates else tk.NORMAL)
-        self.stop_button.configure(
-            state=tk.NORMAL if busy and self.scan_thread and
-            self.scan_thread.is_alive() else tk.DISABLED)
 
     def is_busy(self):
         return bool(
@@ -404,6 +406,9 @@ class ClientResBrowserFrame(ttk.LabelFrame):
                         continue
                     row = json.loads(raw.decode('utf-8'))
                     relative = _safe_relative(row.get('path', ''))
+                    # The archive is a container, not a selectable resource.
+                    if _extension(relative) == u'.pkg':
+                        continue
                     row['source_type'] = 'local'
                     row['source_path'] = relative
                     row['virtual_path'] = relative
