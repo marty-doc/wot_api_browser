@@ -20,6 +20,7 @@ except ImportError:
 
 from include.repl_client import REPLClient
 from include.research_workers import LiveScanner
+from include.run_status import RunStatusStore
 from include.static_research_worker import StaticScriptScanner
 from include.research_exclusions import is_excluded_vfs_path
 try:
@@ -141,30 +142,6 @@ def _atomic_write(path, data):
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
-
-
-class RuntimeCheckpointStore(object):
-    """Small JSON-only checkpoint store; it contains no research payload shards."""
-
-    def __init__(self, root):
-        self.root = root
-        self.system_root = os.path.join(root, '_system')
-        self.checkpoint_root = os.path.join(self.system_root, 'checkpoints')
-        if not os.path.isdir(self.checkpoint_root):
-            os.makedirs(self.checkpoint_root)
-        self.checkpoint_path = os.path.join(self.checkpoint_root, 'scan_state.json')
-        self.manifest_path = os.path.join(self.system_root, 'status.json')
-
-    def write_checkpoint(self, state):
-        payload = dict(state or {})
-        payload['updated_utc'] = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
-        _atomic_write(self.checkpoint_path, _json_bytes(payload))
-
-    def flush(self, status='ready', extra=None):
-        payload = {'status': status, 'updated_utc': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')}
-        if extra:
-            payload.update(extra)
-        _atomic_write(self.manifest_path, _json_bytes(payload))
 
 
 class KnowledgeErrorReporter(object):
@@ -1933,7 +1910,7 @@ class WoTApiBrowser(object):
     def scan_coordinator(self):
         """Run live process/module/registry/VFS inventory only."""
         scan_status = 'failed'
-        checkpoints = RuntimeCheckpointStore(WOTDATA_DIR)
+        run_status = RunStatusStore(WOTDATA_DIR)
         try:
             client_root_guard = self.settings.client_root
             if client_root_guard and os.path.isdir(client_root_guard):
@@ -1947,7 +1924,7 @@ class WoTApiBrowser(object):
                 raise RuntimeError('wotdata knowledge store is unavailable: ' + self.wotdata_error)
             if not self.repl_connected:
                 scan_status = 'awaiting_repl'
-                checkpoints.write_checkpoint({
+                run_status.write_status({
                     'status': scan_status, 'stage': 'live_architecture_inventory',
                     'scan_mode': 'full',
                     'note': 'Connect to the running WoT client through REPL, then press Full Scan.'})
@@ -2055,7 +2032,7 @@ class WoTApiBrowser(object):
                 to_unicode(error_text[-1500:])))
         finally:
             try:
-                checkpoints.flush(scan_status, {
+                run_status.flush(scan_status, {
                     'last_scan_status': scan_status,
                     'scan_scope': 'architecture_and_vfs_names_only'})
             except Exception:
