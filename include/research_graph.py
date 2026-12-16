@@ -69,6 +69,7 @@ class ResearchGraph(object):
         self.edges = {}
         self.node_shards = []
         self.edge_shards = []
+        self.shard_sizes = {}
         self.outgoing_index = {}
         self.incoming_index = {}
         self._load()
@@ -131,13 +132,19 @@ class ResearchGraph(object):
         self.edge_shards = list(meta.get('edge_shards', []))
         self._load_rows(self.node_shards, self.nodes)
         self._load_rows(self.edge_shards, self.edges)
+        for name in self.node_shards + self.edge_shards:
+            path = os.path.join(self.root, _u(name))
+            try:
+                self.shard_sizes[_u(name)] = os.path.getsize(path)
+            except OSError:
+                self.shard_sizes[_u(name)] = 0
 
     def _append(self, kind, row):
         shards = self.node_shards if kind == 'nodes' else self.edge_shards
         prefix = 'nodes' if kind == 'nodes' else 'edges'
         name = shards[-1] if shards else prefix + '.0001.jsonl'
         path = os.path.join(self.root, name)
-        size = os.path.getsize(path) if os.path.isfile(path) else 0
+        size = self.shard_sizes.get(_u(name), 0)
         payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
                              separators=(',', ':')).encode('utf-8') + b'\n'
         if len(payload) > MAX_FILE_BYTES:
@@ -151,7 +158,7 @@ class ResearchGraph(object):
             shards.append(name)
         with open(path, 'ab') as stream:
             stream.write(payload)
-            stream.flush()
+        self.shard_sizes[_u(name)] = size + len(payload)
         # The shard manifest changes only when a new shard is created.
         # Avoid rewriting graph_store.json for every individual graph row.
         if new_shard:
