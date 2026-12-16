@@ -51,6 +51,8 @@ jobs:
         run: python -m py_compile include/dds_worker.py include/model_catalog_worker.py include/model_viewer_worker.py include/model_worker.py include/packed_section_worker.py include/primitives_processed_worker.py include/pyc_decompiler_worker.py include/visual_processed_worker.py
       - name: Compile browser support workers
         run: python -m py_compile include/repl_client.py include/decompile_tool.py include/resource_map_viewer.py include/__init__.py
+      - name: Compile extracted research workers
+        run: python -m py_compile include/research_workers.py include/static_research_worker.py include/vfs_inventory_worker.py include/run_status.py
       - name: Compile tests
         run: python -m compileall -q include
       - name: Test configuration
@@ -85,3 +87,5 @@ jobs:
         run: cd include && python test_wotdata_store.py
       - name: Test resource pipeline
         run: cd include && python test_resource_pipeline.py
+      - name: Test run status persistence and worker imports
+        run: cd include && python test_run_status.py
