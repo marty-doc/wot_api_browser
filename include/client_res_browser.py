@@ -158,7 +158,7 @@ class ClientResViewer(tk.Toplevel):
                 continue
             if query and query not in path.lower():
                 continue
-            source = u'Game res' if record.get('source_type') == 'local' else u'PKG archive'
+            source = u'Wot client res' if record.get('source_type') == 'local' else u'PKG archive'
             rows.append((path, source, key))
         rows.sort(key=lambda row: row[0].lower())
         for path, source, key in rows:
