@@ -163,7 +163,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WOTDATA_DIR = os.path.join(BASE_DIR, 'wotdata')
 DATA_DIR = os.path.join(WOTDATA_DIR, '_system')
 TEMP_DIR = os.path.join(BASE_DIR, 'temp')
-RES_DIR = os.path.join(BASE_DIR, 'res')
+RES_DIR = os.path.join(BASE_DIR, 'res')  # Read-only source tree; never use as an output directory.\nMODEL_RESOURCE_DIR = os.path.join(TEMP_DIR, 'model_resource_copies')\nPYTHON_EXPORT_DIR = os.path.join(TEMP_DIR, 'python_script_exports')
 PACKAGE_INDEX_PATH = os.path.join(DATA_DIR, 'packages_index.json')
 CLIENT_MAP_DIR = os.path.join(DATA_DIR, 'client_maps')
 _INCLUDE_DIR = os.path.join(BASE_DIR, 'include')
@@ -233,7 +233,7 @@ MAX_REPL_RESPONSE_SIZE = 256 * 1024 * 1024
 def ensure_directories():
     # Create application-owned working/output folders on every startup.
     # RES_DIR is separate from the original game client's configured res_root.
-    for path in [CONFIG_DIR, LOG_DIR, WOTDATA_DIR, TEMP_DIR, RES_DIR]:
+    for path in [CONFIG_DIR, LOG_DIR, WOTDATA_DIR, TEMP_DIR]:
         if not os.path.isdir(path):
             os.makedirs(path)
 
@@ -638,7 +638,7 @@ class WoTApiBrowser(object):
                 from model_viewer_worker import analyze_model_resources
                 result = analyze_model_resources(model, resources, self.settings.res_root,
                     TEMP_DIR, os.path.join(TEMP_DIR, 'model_viewer', 'analysis'),
-                    project_res_root=RES_DIR)
+                    project_res_root=MODEL_RESOURCE_DIR)
                 return {'message': result.get('message', 'Analysis finished'),
                         'lines': result.get('lines', [])}
             run_background(task, u'Analysis completed')
@@ -793,14 +793,14 @@ class WoTApiBrowser(object):
             if not self._is_valid_res_root(selected):
                 tkMessageBox.showwarning(
                     APP_TITLE,
-                    u'Select the res folder itself. It must contain a packages directory.')
+                    u'Select the existing source res folder. It must contain a packages directory; the folder is read-only.')
                 return
             self.res_root_var.set(selected)
             self.client_root_var.set(os.path.dirname(os.path.normpath(selected)))
             self.settings.client_root = os.path.dirname(os.path.normpath(selected))
             self.settings.res_root = selected
             self.settings.save()
-            self.status_var.set(u'Game res source saved. Run Scan res, then export .py/.pyc files into the project res folder.')
+            self.status_var.set(u'Game res source saved. Scanning reads it only; exports and processed resources go to TEMP.')
 
     def start_client_map_scan(self):
         if self.client_map_active or self.resource_export_active:
@@ -819,7 +819,7 @@ class WoTApiBrowser(object):
         for label, workspace in (('wotdata', WOTDATA_DIR),
                                  ('TEMP', TEMP_DIR),
                                  ('client maps', CLIENT_MAP_DIR),
-                                 ('project res copy', RES_DIR)):
+                                 ('model resource staging', MODEL_RESOURCE_DIR)):
             if _path_is_within(game_root, workspace):
                 tkMessageBox.showerror(
                     APP_TITLE,
@@ -837,7 +837,7 @@ class WoTApiBrowser(object):
         self.scan_stage_var.set(u'Scan res')
         self.scan_detail_var.set(
             u'Indexing original res paths and PKG directory tables only. '
-            u'Supported resource payloads are copied to project-local res before analysis; the game installation remains read-only.')
+            u'Supported resource payloads are staged under TEMP before analysis; source res remains read-only.')
         self.scan_progressbar['value'] = 0
         self.client_map_thread = threading.Thread(
             target=self.client_map_worker, args=(res_root,))
@@ -872,7 +872,7 @@ class WoTApiBrowser(object):
         if self.resource_export_active or self.client_map_active or self.scan_active:
             return
         source_root = self.res_root_var.get().strip()
-        destination_root = RES_DIR
+        destination_root = PYTHON_EXPORT_DIR
         if not self._client_map_matches_selected_root():
             tkMessageBox.showwarning(
                 APP_TITLE,
@@ -886,13 +886,13 @@ class WoTApiBrowser(object):
             return
         if not tkMessageBox.askyesno(
                 APP_TITLE,
-                u'Export Python sources and bytecode (.py and .pyc) from the selected game res into:\n%s\n\n'
-                u'Existing files with the same relative path will be replaced. '
-                u'The original game files remain read-only. Continue?' % destination_root):
+                u'Copy Python sources and bytecode (.py and .pyc) from the selected source res into TEMP:\n%s\n\n'
+                u'Existing files in this TEMP export folder may be replaced. '
+                u'The source res folder will not be modified. Continue?' % destination_root):
             return
         self.resource_export_active = True
         self.refresh_scan_readiness()
-        self.status_var.set(u'Exporting Python scripts from game res to project res...')
+        self.status_var.set(u'Exporting Python scripts to TEMP...')
         self.scan_stage_var.set(u'Export Python scripts')
         self.scan_detail_var.set(u'Copying loose .py/.pyc files and Python members from indexed PKG archives.')
         def worker():
@@ -2148,12 +2148,12 @@ class WoTApiBrowser(object):
                     result, error = item[1], to_unicode(item[2])
                     if result is not None:
                         self.status_var.set(
-                            u'Python source/bytecode export completed: %d copied, %d replaced, %d errors.' % (
+                            u'Python source/bytecode TEMP export completed: %d copied, %d replaced, %d errors.' % (
                                 result.get('copied', 0), result.get('replaced', 0),
                                 result.get('errors', 0)))
                         self.scan_stage_var.set(u'Python source/bytecode export completed')
                         self.scan_detail_var.set(
-                            u'Project-local res now contains exported .py/.pyc files. Press Scan to analyze them.')
+                            u'Exported .py/.pyc files are in TEMP/python_script_exports. Select that folder as the static-analysis source if needed.')
                         log_message(u'PYTHON_SCRIPT_EXPORT: %s' % to_unicode(result))
                         if result.get('errors'):
                             tkMessageBox.showwarning(APP_TITLE,
