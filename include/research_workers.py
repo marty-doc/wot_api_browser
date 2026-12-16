@@ -223,6 +223,8 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
         self.relationships_saved = 0
         self.errors = 0
         self.client_disconnected = False
+        self.coverage_incomplete = False
+        self.fatal_error = False
         self.vfs_inspected_sections = set()
         self.research_progress = research_progress
 
@@ -920,6 +922,7 @@ print(json.dumps(_rows))
                     if (self.research_progress is not None and
                             not self.research_progress.can_start_layer('runtime', 2)):
                         self.emit(u'REPL: runtime layer barrier is still open; lower-level work is blocked.')
+                        self.coverage_incomplete = True
                         break
                     for module_name in batch:
                         self._progress_node('runtime.module:' + module_name,
@@ -1066,6 +1069,7 @@ print(json.dumps(_rows))
                      self.errors))
             except Exception:
                 self.errors += 1
+                self.fatal_error = True
                 self.error_reporter.save_error('REPL', 'runtime_inventory', traceback.format_exc())
                 self.emit(u'REPL inspection error: %s' % to_unicode(traceback.format_exc()[-1200:]))
             return
