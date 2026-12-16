@@ -175,10 +175,12 @@ RES_DIR = APP_CONFIG.get_path(
     'project_res_root', os.path.join(BASE_DIR, 'res'))
 MODEL_RESOURCE_DIR = os.path.join(TEMP_DIR, 'model_resource_copies')
 PACKAGE_INDEX_PATH = os.path.join(DATA_DIR, 'packages_index.json')
+CLIENT_RES_BROWSER_DIR = APP_CONFIG.get_path(
+    'client_res_browser_root', os.path.join(BASE_DIR, 'client_res_browser'))
 CLIENT_MAP_DIR = APP_CONFIG.get_path(
-    'client_map_root', os.path.join(DATA_DIR, 'client_maps'))
+    'client_map_root', os.path.join(CLIENT_RES_BROWSER_DIR, 'indexes'))
 FILE_TYPE_CATALOG_DIR = APP_CONFIG.get_path(
-    'file_type_catalog_root', os.path.join(WOTDATA_DIR, 'FileTypes'))
+    'file_type_catalog_root', os.path.join(CLIENT_RES_BROWSER_DIR, 'file_types'))
 try:
     from wotdata_store import WotDataStore
     WOTDATA_IMPORT_ERROR = ''
@@ -233,7 +235,11 @@ MAX_REPL_RESPONSE_SIZE = 256 * 1024 * 1024
 def ensure_directories():
     # Create application-owned working/output folders on every startup.
     # RES_DIR is separate from the original game client's configured res_root.
-    for path in [CONFIG_DIR, LOG_DIR, WOTDATA_DIR, TEMP_DIR]:
+    for path in [CONFIG_DIR, LOG_DIR, WOTDATA_DIR, TEMP_DIR,
+                 CLIENT_RES_BROWSER_DIR, CLIENT_MAP_DIR,
+                 FILE_TYPE_CATALOG_DIR,
+                 APP_CONFIG.get_path('client_res_logs'),
+                 APP_CONFIG.get_path('client_res_temp')]:
         if not os.path.isdir(path):
             os.makedirs(path)
 
