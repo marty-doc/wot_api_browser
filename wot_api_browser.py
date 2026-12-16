@@ -1120,7 +1120,7 @@ print(json.dumps(_result, ensure_ascii=True))
        int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY),
        int(MAX_REPL_VFS_ENTRIES_PER_DIRECTORY))
 
-    def _run_vfs_research(self, force_full = False):
+    def _run_vfs_research(self):
         """Breadth-first VFS inventory with serialized requests; no queue is persisted."""
         # User-installed client modifications are deliberately outside the
         # research scope. Never seed mods/res_mods into the VFS work queue.
@@ -1842,7 +1842,7 @@ class WoTApiBrowser(object):
         self.connect_button.pack(side=tk.LEFT, padx=3)
         self.repl_status_label = ttk.Label(top, text=u'Disconnected')
         self.repl_status_label.pack(side=tk.LEFT, padx=5)
-        self.full_scan_button = ttk.Button(top, text=u'Full Scan', command=lambda : self.start_scan('full'), state=tk.DISABLED)
+        self.full_scan_button = ttk.Button(top, text=u'Full Scan', command=self.start_scan, state=tk.DISABLED)
         self.full_scan_button.pack(side=tk.LEFT, padx=3)
         self.stop_button = ttk.Button(top, text=u'Stop Scan', command=self.stop_scan, state=tk.DISABLED)
         self.stop_button.pack(side=tk.LEFT)
@@ -3272,7 +3272,7 @@ class WoTApiBrowser(object):
             self.refresh_scan_readiness()
         return
 
-    def start_scan(self, mode='full'):
+    def start_scan(self):
         if self.scan_active:
             return
         if not self.wotdata_ready:
@@ -3325,7 +3325,7 @@ class WoTApiBrowser(object):
         self.scan_progressbar.configure(mode='indeterminate')
         self.scan_progressbar.start(12)
         self.scan_thread = threading.Thread(
-            target=self.scan_coordinator, args=('full',))
+            target=self.scan_coordinator, args=())
         self.scan_thread.daemon = True
         self.scan_thread.start()
 
@@ -3336,7 +3336,7 @@ class WoTApiBrowser(object):
         self.stop_event.set()
         self.status_var.set(u'Stopping. The current operation may finish first.')
 
-    def scan_coordinator(self, mode='full'):
+    def scan_coordinator(self):
         """Run live process/module/registry/VFS inventory only."""
         scan_status = 'failed'
         checkpoints = RuntimeCheckpointStore(WOTDATA_DIR)
