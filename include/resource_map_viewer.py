@@ -195,13 +195,11 @@ class ResourceMapWindow(object):
         self._render_type_rows()
 
     def _render_type_rows(self):
-        for child in self.type_rows.winfo_children():
-            if child not in (self.file_type_header, self.total_found_header):
-                child.destroy()
-        # Keep the header row and recreate only resource rows.
+        # Keep the header frame in place and recreate only resource rows.
         header = self.file_type_header.master
-        header.pack_forget()
-        header.pack(fill=tk.X, padx=2, pady=(0, 3))
+        for child in self.type_rows.winfo_children():
+            if child is not header:
+                child.destroy()
         if self.sort_key == 'extension':
             file_arrow = u' ↓' if self.sort_reverse else u' ↑'
             count_arrow = u''
