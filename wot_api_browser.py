@@ -293,16 +293,28 @@ class Settings(object):
 
     def load(self):
         data = APP_CONFIG.get_user_settings()
-        # Read legacy settings once for backward compatibility. New writes go
-        # only to the shared include/config.json.
-        if not data:
-            legacy_path = APP_CONFIG.get_path(
-                'settings', os.path.join(DATA_DIR, 'config', 'settings.json'))
-            try:
-                with open(legacy_path, 'rb') as stream:
-                    data = json.loads(stream.read().decode('utf-8'))
-            except Exception:
-                data = {}
+        # Migrate previously saved GUI values from settings.json when the
+        # corresponding shared-config value is still empty or a default.
+        legacy_path = APP_CONFIG.get_path(
+            'settings', os.path.join(DATA_DIR, 'config', 'settings.json'))
+        try:
+            with open(legacy_path, 'rb') as stream:
+                legacy = json.loads(stream.read().decode('utf-8'))
+        except Exception:
+            legacy = {}
+        migration = (
+            ('host', 'repl_host', DEFAULT_HOST),
+            ('port', 'repl_port', DEFAULT_PORT),
+            ('repl_timeout', 'repl_timeout', REPL_TIMEOUT),
+            ('client_root', 'client_root', ''),
+            ('res_root', 'res_root', ''),
+            ('python27_path', 'python27_path', u'C:\\\\Python27\\\\python.exe')
+        )
+        for old_key, new_key, default_value in migration:
+            if (old_key in legacy and
+                    (not data.get(new_key) or
+                     data.get(new_key) == default_value)):
+                data[new_key] = legacy[old_key]
         self.host = data.get('repl_host', data.get('host', self.host))
         self.port = int(data.get('repl_port', data.get('port', self.port)))
         self.repl_timeout = float(data.get('repl_timeout', self.repl_timeout))
