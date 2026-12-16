@@ -128,6 +128,26 @@ class ResourceCopyWorkerTests(unittest.TestCase):
             self.res_root, loose_row, self.destination, max_bytes=2)
         self.assertEqual(limited['status'], 'skipped_size_limit')
 
+    def test_copy_one_mapped_resource_never_overwrites_different_existing_file(self):
+        target = os.path.join(self.destination, 'scripts', 'Loose.def')
+        os.makedirs(os.path.dirname(target))
+        stream = open(target, 'wb')
+        stream.write(b'keep-original-project-file')
+        stream.close()
+        loose_row = {
+            'source_type': 'local',
+            'virtual_path': 'scripts/Loose.def',
+            'source_path': 'scripts/Loose.def'
+        }
+        result = copy_resource_candidate(
+            self.res_root, loose_row, self.destination, max_bytes=1024)
+        self.assertEqual(result['status'], 'skipped_existing')
+        stream = open(target, 'rb')
+        try:
+            self.assertEqual(stream.read(), b'keep-original-project-file')
+        finally:
+            stream.close()
+
     def test_package_member_uses_internal_path_without_package_folder(self):
         result = copy_resource_type(
             self.res_root, self.map_dir, self.manifest_path,
