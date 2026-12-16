@@ -296,7 +296,7 @@ class Settings(object):
         # Migrate previously saved GUI values from settings.json when the
         # corresponding shared-config value is still empty or a default.
         legacy_path = APP_CONFIG.get_path(
-            'settings', os.path.join(DATA_DIR, 'config', 'settings.json'))
+            'legacy_settings', os.path.join(DATA_DIR, 'config', 'settings.json'))
         try:
             with open(legacy_path, 'rb') as stream:
                 legacy = json.loads(stream.read().decode('utf-8'))
