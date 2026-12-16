@@ -19,6 +19,8 @@ GAPS = set((
     'INTROSPECTION_UNSUPPORTED', 'UNSUPPORTED', 'BYTECODE_UNSUPPORTED',
     'PARSE_ERROR', 'DECODE_ERROR', 'UNSUPPORTED_FORMAT', 'ERROR', 'FAILED'
 ))
+SNAPSHOT_INTERVAL = 250
+
 TERMINAL = set((
     'INSPECTED', 'VERIFIED', 'COMPLETE', 'DECODED', 'PARSED',
     'SOURCE_PARSED', 'BUILTIN_LOADED', 'SKIPPED', 'NOT_APPLICABLE',
@@ -85,7 +87,7 @@ class ResearchLayerLedger(object):
         with self.lock:
             self.nodes[node_id] = dict(row)
             self.updates += 1
-            if self.updates >= 10:
+            if self.updates >= SNAPSHOT_INTERVAL:
                 return self.snapshot(force=True)
             return None
 
@@ -168,7 +170,7 @@ class ResearchLayerLedger(object):
             current.update(row)
             self.nodes[task_id] = current
             self.updates += 1
-            publish = self.updates >= 100
+            publish = self.updates >= SNAPSHOT_INTERVAL
         if publish:
             self.snapshot(force=True)
         return row
