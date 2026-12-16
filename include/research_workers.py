@@ -495,9 +495,377 @@ print(json.dumps(_environment))
         return json_path
 
     def _build_module_scan_script(self, module_names):
-        script = '\nimport sys, types, json\n_names = %s\n_max_objects = %d\n_sensitive = %s\n_output = []\n\ndef _safe_text(value, limit):\n    try:\n        if value is None:\n            return ""\n        if isinstance(value, unicode):\n            result = value\n        else:\n            result = unicode(value, "utf-8", "replace")\n        return result[:limit]\n    except Exception:\n        try:\n            return str(value)[:limit]\n        except Exception:\n            return "<unavailable>"\n\ndef _type_name(value):\n    try:\n        cls = type(value)\n        module_name = getattr(cls, "__module__", "") or ""\n        name = getattr(cls, "__name__", "") or str(cls)\n        return _safe_text(module_name + "." + name, 300)\n    except Exception:\n        return "unknown"\n\ndef _safe_doc(value):\n    try:\n        return _safe_text(getattr(value, "__doc__", "") or "", 2000)\n    except Exception:\n        return ""\n\ndef _safe_signature(value):\n    try:\n        target = getattr(value, "im_func", value)\n        code = getattr(target, "func_code", None)\n        if code is None:\n            code = getattr(target, "__code__", None)\n        if code is None:\n            return ""\n        names = list(code.co_varnames[:code.co_argcount])\n        flags = code.co_flags\n        pos = code.co_argcount\n        if flags & 4 and len(code.co_varnames) > pos:\n            names.append("*" + code.co_varnames[pos])\n            pos += 1\n        if flags & 8 and len(code.co_varnames) > pos:\n            names.append("**" + code.co_varnames[pos])\n        defaults = getattr(target, "func_defaults", None)\n        if defaults:\n            count = min(len(defaults), len(names))\n            start = len(names) - count\n            for index in range(start, len(names)):\n                names[index] += "=" + _safe_text(defaults[index], 80)\n        return "(" + ", ".join(names) + ")"\n    except Exception:\n        return ""\n\ndef _safe_signature_details(value):\n    """Read Python code metadata; never invoke the callable."""\n    try:\n        target = getattr(value, "im_func", value)\n        code = getattr(target, "func_code", None)\n        if code is None:\n            code = getattr(target, "__code__", None)\n        if code is None:\n            return {"kind": "native_callable",\n                    "callable_type": _type_name(value),\n                    "doc_signature": _safe_doc(value)}\n        defaults = getattr(target, "func_defaults", None)\n        if defaults is None:\n            defaults = getattr(target, "__defaults__", None)\n        safe_defaults = []\n        for default in list(defaults or ()):\n            if default is None or isinstance(default, (bool, int, float, str, unicode)):\n                safe_defaults.append(_safe_text(default, 80))\n            else:\n                safe_defaults.append("<default:" + _type_name(default) + ">")\n        result = {\n            "kind": "python_code_object",\n            "arg_count": int(code.co_argcount),\n            "argument_names": list(code.co_varnames[:code.co_argcount]),\n            "defaults": safe_defaults,\n            "varargs": bool(code.co_flags & 4),\n            "varkw": bool(code.co_flags & 8),\n            "filename": _safe_text(getattr(code, "co_filename", ""), 1000),\n            "first_line": int(getattr(code, "co_firstlineno", 0) or 0),\n            "code_flags": int(code.co_flags)\n        }\n        kwonly = getattr(code, "co_kwonlyargcount", None)\n        if kwonly is not None:\n            result["kwonly_arg_count"] = int(kwonly)\n        return result\n    except Exception:\n        return {"kind": "signature_metadata_unavailable"}\n\ndef _add(rows, qualified, name, kind, module_name, doc="", signature="",\n         repr_text="", attributes=None):\n    if _max_objects and len(rows) >= _max_objects:\n        return\n    rows.append({\n        "qualified_name": _safe_text(qualified, 1000),\n        "name": _safe_text(name, 300),\n        "kind": kind,\n        "module": _safe_text(module_name, 500),\n        "doc": _safe_text(doc, 2000),\n        "signature": _safe_text(signature, 1000),\n        "repr_text": _safe_text(repr_text, 500),\n        "attributes": attributes or {},\n        "source": "REPL",\n        "status": "INSPECTED",\n        "verification_status": "INSPECTED",\n        "evidence_type": "RUNTIME_INTROSPECTION"\n    })\n\ndef _is_class(value):\n    try:\n        return isinstance(value, type) or isinstance(value, types.ClassType)\n    except Exception:\n        return isinstance(value, type)\n\ndef _is_function(value):\n    allowed = [\n        types.FunctionType, types.BuiltinFunctionType,\n        types.BuiltinMethodType\n    ]\n    try:\n        allowed.append(types.MethodType)\n    except Exception:\n        pass\n    try:\n        allowed.append(types.UnboundMethodType)\n    except Exception:\n        pass\n    try:\n        return isinstance(value, tuple(allowed))\n    except Exception:\n        return False\n\ndef _is_sensitive(name):\n    lower = _safe_text(name, 300).lower()\n    return any(part in lower for part in _sensitive)\n\n_forbidden_objects = set()\n_bw_module = sys.modules.get("BigWorld")\nif _bw_module is not None:\n    try:\n        _bw_namespace = vars(_bw_module)\n        for _forbidden_name in ("quit", "restartGame", "disconnect", "resetEntityManager", "clearAllSpaces"):\n            if _forbidden_name in _bw_namespace:\n                _forbidden_objects.add(id(_bw_namespace[_forbidden_name]))\n    except Exception:\n        pass\n\ndef _is_forbidden_bigworld_value(module_name, name, value):\n    forbidden = ("quit", "restartgame", "disconnect", "resetentitymanager", "clearallspaces")\n    if module_name == "BigWorld" and _safe_text(name, 300).lower() in forbidden:\n        return True\n    if id(value) in _forbidden_objects:\n        return True\n    if not _is_function(value):\n        return False\n    try:\n        origin = _safe_text(getattr(value, "__module__", "") or "", 100).lower()\n        target = _safe_text(getattr(value, "__name__", "") or "", 100).lower()\n        return origin == "bigworld" and target in forbidden\n    except Exception:\n        return False\n\nfor _module_name in _names:\n    _module = sys.modules.get(_module_name)\n    if _module is None:\n        continue\n    try:\n        _namespace = vars(_module)\n    except Exception:\n        _namespace = {}\n    _rows = []\n    _rels = []\n    _module_path = _safe_text(_namespace.get("__file__", ""), 1000)\n    _module_doc = _safe_doc(_module)\n    _module_attr_names = [\n        str(key) for key, value in _namespace.items()\n        if (not str(key).startswith("__") and\n            not _is_forbidden_bigworld_value(_module_name, key, value))\n    ]\n    _module_attrs = sorted(_module_attr_names)[:300]\n    _add(\n        _rows, _module_name, _module_name, "module",\n        _module_name, _module_doc, "",\n        _module_path,\n        {"attribute_names": _module_attrs,\n         "attribute_count": len(_module_attr_names)}\n    )\n\n    for _key, _value in list(_namespace.items()):\n        _key_text = _safe_text(_key, 300)\n        if _is_forbidden_bigworld_value(_module_name, _key, _value):\n            continue\n        if _key_text.startswith("__") or _key == "__builtins__":\n            continue\n        _qualified = _module_name + "." + _key_text\n        if (_is_sensitive(_key) and\n                not isinstance(_value, types.ModuleType) and\n                not _is_class(_value) and not _is_function(_value)):\n            _add(_rows, _qualified, _key_text, "redacted_sensitive",\n                 _module_name, "", "", "",\n                 {"value_collected": False, "value_type": _type_name(_value)})\n            continue\n        if isinstance(_value, types.ModuleType):\n            _target = _safe_text(getattr(_value, "__name__", _key), 500)\n            _rels.append({\n                "source_name": _module_name,\n                "target_name": _target,\n                "relation_type": "IMPORTS",\n                "evidence": "Runtime module namespace reference",\n                "source_file": "REPL",\n                "line_number": 0\n            })\n            continue\n\n        if _is_class(_value):\n            _bases = []\n            try:\n                for _base in getattr(_value, "__bases__", ()):\n                    _base_name = getattr(_base, "__module__", "") + "." + \\\n                                 getattr(_base, "__name__", str(_base))\n                    _bases.append(_safe_text(_base_name, 500))\n                    _rels.append({\n                        "source_name": _qualified,\n                        "target_name": _base_name,\n                        "relation_type": "INHERITS",\n                        "evidence": "Runtime class __bases__",\n                        "source_file": "REPL",\n                        "line_number": 0\n                    })\n            except Exception:\n                pass\n            try:\n                _class_dict = vars(_value)\n            except Exception:\n                _class_dict = {}\n            _class_attr_names = [\n                str(key) for key, value in _class_dict.items()\n                if (not str(key).startswith("__") and\n                    not _is_forbidden_bigworld_value(_module_name, key, value))\n            ]\n            _class_attrs = sorted(_class_attr_names)[:300]\n            _add(\n                _rows, _qualified, _key, "class",\n                _module_name, _safe_doc(_value), "",\n                "", {"bases": _bases, "attribute_names": _class_attrs,\n                     "attribute_count": len(_class_attr_names)}\n            )\n\n            for _member_name, _member in list(_class_dict.items()):\n                if _is_forbidden_bigworld_value(_module_name, _member_name, _member):\n                    continue\n                if str(_member_name).startswith("__"):\n                    continue\n                if isinstance(_member, staticmethod) or isinstance(_member, classmethod):\n                    try:\n                        _member = _member.__get__(None, _value)\n                    except Exception:\n                        continue\n                _member_qname = _qualified + "." + str(_member_name)\n                if _is_function(_member):\n                    _add(\n                        _rows, _member_qname, _member_name, "method",\n                        _module_name, _safe_doc(_member),\n                        _safe_signature(_member), "",\n                        {"owner_class": _qualified, "signature_details": _safe_signature_details(_member)}\n                    )\n                    _rels.append({\n                        "source_name": _qualified,\n                        "target_name": _member_qname,\n                        "relation_type": "DECLARES_METHOD",\n                        "evidence": "Runtime class dictionary",\n                        "source_file": "REPL",\n                        "line_number": 0\n                    })\n                elif isinstance(_member, property):\n                    _add(\n                        _rows, _member_qname, _member_name, "property",\n                        _module_name, _safe_doc(_member), "", "",\n                        {"owner_class": _qualified,\n                         "has_getter": bool(_member.fget),\n                         "has_setter": bool(_member.fset),\n                         "has_deleter": bool(_member.fdel)}\n                    )\n                    _rels.append({\n                        "source_name": _qualified,\n                        "target_name": _member_qname,\n                        "relation_type": "DECLARES_PROPERTY",\n                        "evidence": "Runtime property descriptor",\n                        "source_file": "REPL",\n                        "line_number": 0\n                    })\n            continue\n\n        if _is_function(_value):\n            _add(\n                _rows, _qualified, _key, "function",\n                _module_name, _safe_doc(_value),\n                _safe_signature(_value), "",\n                {"callable": True, "signature_details": _safe_signature_details(_value)}\n            )\n            continue\n\n        if isinstance(_value, (str, int, float, bool, type(None))):\n            _simple_repr = _safe_text(_value, 200)\n            _add(\n                _rows, _qualified, _key, "constant",\n                _module_name, "", "", _simple_repr,\n                {"value_type": _type_name(_value)}\n            )\n            continue\n\n        # Inspect only an already-present module global instance. Do not\n        # invoke properties, methods, descriptors or custom repr functions.\n        _value_type = _type_name(_value)\n        if _value_type.startswith(("builtins.", "__builtin__.", "exceptions.")):\n            continue\n        try:\n            _instance_dict = object.__getattribute__(_value, "__dict__")\n        except Exception:\n            _instance_dict = None\n        if isinstance(_instance_dict, dict):\n            _instance_attr_names = []\n            for _attr_name, _attr_value in list(_instance_dict.items()):\n                if _is_sensitive(_attr_name):\n                    continue\n                _instance_attr_names.append({\n                    "name": _safe_text(_attr_name, 200),\n                    "type": _type_name(_attr_value)\n                })\n                if len(_instance_attr_names) >= 100:\n                    break\n            _add(\n                _rows, _qualified, _key, "runtime_instance",\n                _module_name, "", "", "",\n                {"class": _value_type,\n                 "attribute_names": _instance_attr_names,\n                 "attribute_count": len(_instance_dict)}\n            )\n            _rels.append({\n                "source_name": _module_name,\n                "target_name": _value_type,\n                "relation_type": "EXPOSES_RUNTIME_INSTANCE",\n                "evidence": "Instance found in module global namespace",\n                "source_file": "REPL",\n                "line_number": 0\n            })\n\n    # Full Scan is structural: no discovered runtime callable is invoked.
+        script = r'''
+import sys, types, json
+_names = %s
+_max_objects = %d
+_sensitive = %s
+_output = []
 
-    _output.append({\n        "module": _module_name,\n        "path": _module_path,\n        "objects": _rows,\n        "relationships": _rels,\n        "truncated": bool(_max_objects and len(_rows) >= _max_objects)\n    })\n\nprint(json.dumps(_output, ensure_ascii=True))\n' % (json.dumps(module_names), int(MAX_REPL_OBJECTS_PER_MODULE), repr(list(self.SENSITIVE_NAME_PARTS)))
+def _safe_text(value, limit):
+    try:
+        if value is None:
+            return ""
+        if isinstance(value, unicode):
+            result = value
+        else:
+            result = unicode(value, "utf-8", "replace")
+        return result[:limit]
+    except Exception:
+        try:
+            return str(value)[:limit]
+        except Exception:
+            return "<unavailable>"
+
+def _type_name(value):
+    try:
+        cls = type(value)
+        module_name = getattr(cls, "__module__", "") or ""
+        name = getattr(cls, "__name__", "") or str(cls)
+        return _safe_text(module_name + "." + name, 300)
+    except Exception:
+        return "unknown"
+
+def _safe_doc(value):
+    try:
+        return _safe_text(getattr(value, "__doc__", "") or "", 2000)
+    except Exception:
+        return ""
+
+def _safe_signature(value):
+    try:
+        target = getattr(value, "im_func", value)
+        code = getattr(target, "func_code", None)
+        if code is None:
+            code = getattr(target, "__code__", None)
+        if code is None:
+            return ""
+        names = list(code.co_varnames[:code.co_argcount])
+        flags = code.co_flags
+        pos = code.co_argcount
+        if flags & 4 and len(code.co_varnames) > pos:
+            names.append("*" + code.co_varnames[pos])
+            pos += 1
+        if flags & 8 and len(code.co_varnames) > pos:
+            names.append("**" + code.co_varnames[pos])
+        defaults = getattr(target, "func_defaults", None)
+        if defaults:
+            count = min(len(defaults), len(names))
+            start = len(names) - count
+            for index in range(start, len(names)):
+                names[index] += "=" + _safe_text(defaults[index], 80)
+        return "(" + ", ".join(names) + ")"
+    except Exception:
+        return ""
+
+def _safe_signature_details(value):
+    """Read Python code metadata; never invoke the callable."""
+    try:
+        target = getattr(value, "im_func", value)
+        code = getattr(target, "func_code", None)
+        if code is None:
+            code = getattr(target, "__code__", None)
+        if code is None:
+            return {"kind": "native_callable",
+                    "callable_type": _type_name(value),
+                    "doc_signature": _safe_doc(value)}
+        defaults = getattr(target, "func_defaults", None)
+        if defaults is None:
+            defaults = getattr(target, "__defaults__", None)
+        safe_defaults = []
+        for default in list(defaults or ()):
+            if default is None or isinstance(default, (bool, int, float, str, unicode)):
+                safe_defaults.append(_safe_text(default, 80))
+            else:
+                safe_defaults.append("<default:" + _type_name(default) + ">")
+        result = {
+            "kind": "python_code_object",
+            "arg_count": int(code.co_argcount),
+            "argument_names": list(code.co_varnames[:code.co_argcount]),
+            "defaults": safe_defaults,
+            "varargs": bool(code.co_flags & 4),
+            "varkw": bool(code.co_flags & 8),
+            "filename": _safe_text(getattr(code, "co_filename", ""), 1000),
+            "first_line": int(getattr(code, "co_firstlineno", 0) or 0),
+            "code_flags": int(code.co_flags)
+        }
+        kwonly = getattr(code, "co_kwonlyargcount", None)
+        if kwonly is not None:
+            result["kwonly_arg_count"] = int(kwonly)
+        return result
+    except Exception:
+        return {"kind": "signature_metadata_unavailable"}
+
+def _add(rows, qualified, name, kind, module_name, doc="", signature="",
+         repr_text="", attributes=None):
+    if _max_objects and len(rows) >= _max_objects:
+        return
+    rows.append({
+        "qualified_name": _safe_text(qualified, 1000),
+        "name": _safe_text(name, 300),
+        "kind": kind,
+        "module": _safe_text(module_name, 500),
+        "doc": _safe_text(doc, 2000),
+        "signature": _safe_text(signature, 1000),
+        "repr_text": _safe_text(repr_text, 500),
+        "attributes": attributes or {},
+        "source": "REPL",
+        "status": "INSPECTED",
+        "verification_status": "INSPECTED",
+        "evidence_type": "RUNTIME_INTROSPECTION"
+    })
+
+def _is_class(value):
+    try:
+        return isinstance(value, type) or isinstance(value, types.ClassType)
+    except Exception:
+        return isinstance(value, type)
+
+def _is_function(value):
+    allowed = [
+        types.FunctionType, types.BuiltinFunctionType,
+        types.BuiltinMethodType
+    ]
+    try:
+        allowed.append(types.MethodType)
+    except Exception:
+        pass
+    try:
+        allowed.append(types.UnboundMethodType)
+    except Exception:
+        pass
+    try:
+        return isinstance(value, tuple(allowed))
+    except Exception:
+        return False
+
+def _is_sensitive(name):
+    lower = _safe_text(name, 300).lower()
+    return any(part in lower for part in _sensitive)
+
+_forbidden_objects = set()
+_bw_module = sys.modules.get("BigWorld")
+if _bw_module is not None:
+    try:
+        _bw_namespace = vars(_bw_module)
+        for _forbidden_name in ("quit", "restartGame", "disconnect", "resetEntityManager", "clearAllSpaces"):
+            if _forbidden_name in _bw_namespace:
+                _forbidden_objects.add(id(_bw_namespace[_forbidden_name]))
+    except Exception:
+        pass
+
+def _is_forbidden_bigworld_value(module_name, name, value):
+    forbidden = ("quit", "restartgame", "disconnect", "resetentitymanager", "clearallspaces")
+    if module_name == "BigWorld" and _safe_text(name, 300).lower() in forbidden:
+        return True
+    if id(value) in _forbidden_objects:
+        return True
+    if not _is_function(value):
+        return False
+    try:
+        origin = _safe_text(getattr(value, "__module__", "") or "", 100).lower()
+        target = _safe_text(getattr(value, "__name__", "") or "", 100).lower()
+        return origin == "bigworld" and target in forbidden
+    except Exception:
+        return False
+
+for _module_name in _names:
+    _module = sys.modules.get(_module_name)
+    if _module is None:
+        continue
+    try:
+        _namespace = vars(_module)
+    except Exception:
+        _namespace = {}
+    _rows = []
+    _rels = []
+    _module_path = _safe_text(_namespace.get("__file__", ""), 1000)
+    _module_doc = _safe_doc(_module)
+    _module_attr_names = [
+        str(key) for key, value in _namespace.items()
+        if (not str(key).startswith("__") and
+            not _is_forbidden_bigworld_value(_module_name, key, value))
+    ]
+    _module_attrs = sorted(_module_attr_names)[:300]
+    _add(
+        _rows, _module_name, _module_name, "module",
+        _module_name, _module_doc, "",
+        _module_path,
+        {"attribute_names": _module_attrs,
+         "attribute_count": len(_module_attr_names)}
+    )
+
+    for _key, _value in list(_namespace.items()):
+        _key_text = _safe_text(_key, 300)
+        if _is_forbidden_bigworld_value(_module_name, _key, _value):
+            continue
+        if _key_text.startswith("__") or _key == "__builtins__":
+            continue
+        _qualified = _module_name + "." + _key_text
+        if (_is_sensitive(_key) and
+                not isinstance(_value, types.ModuleType) and
+                not _is_class(_value) and not _is_function(_value)):
+            _add(_rows, _qualified, _key_text, "redacted_sensitive",
+                 _module_name, "", "", "",
+                 {"value_collected": False, "value_type": _type_name(_value)})
+            continue
+        if isinstance(_value, types.ModuleType):
+            _target = _safe_text(getattr(_value, "__name__", _key), 500)
+            _rels.append({
+                "source_name": _module_name,
+                "target_name": _target,
+                "relation_type": "IMPORTS",
+                "evidence": "Runtime module namespace reference",
+                "source_file": "REPL",
+                "line_number": 0
+            })
+            continue
+
+        if _is_class(_value):
+            _bases = []
+            try:
+                for _base in getattr(_value, "__bases__", ()):
+                    _base_name = getattr(_base, "__module__", "") + "." + \
+                                 getattr(_base, "__name__", str(_base))
+                    _bases.append(_safe_text(_base_name, 500))
+                    _rels.append({
+                        "source_name": _qualified,
+                        "target_name": _base_name,
+                        "relation_type": "INHERITS",
+                        "evidence": "Runtime class __bases__",
+                        "source_file": "REPL",
+                        "line_number": 0
+                    })
+            except Exception:
+                pass
+            try:
+                _class_dict = vars(_value)
+            except Exception:
+                _class_dict = {}
+            _class_attr_names = [
+                str(key) for key, value in _class_dict.items()
+                if (not str(key).startswith("__") and
+                    not _is_forbidden_bigworld_value(_module_name, key, value))
+            ]
+            _class_attrs = sorted(_class_attr_names)[:300]
+            _add(
+                _rows, _qualified, _key, "class",
+                _module_name, _safe_doc(_value), "",
+                "", {"bases": _bases, "attribute_names": _class_attrs,
+                     "attribute_count": len(_class_attr_names)}
+            )
+
+            for _member_name, _member in list(_class_dict.items()):
+                if _is_forbidden_bigworld_value(_module_name, _member_name, _member):
+                    continue
+                if str(_member_name).startswith("__"):
+                    continue
+                if isinstance(_member, staticmethod) or isinstance(_member, classmethod):
+                    try:
+                        _member = _member.__get__(None, _value)
+                    except Exception:
+                        continue
+                _member_qname = _qualified + "." + str(_member_name)
+                if _is_function(_member):
+                    _add(
+                        _rows, _member_qname, _member_name, "method",
+                        _module_name, _safe_doc(_member),
+                        _safe_signature(_member), "",
+                        {"owner_class": _qualified, "signature_details": _safe_signature_details(_member)}
+                    )
+                    _rels.append({
+                        "source_name": _qualified,
+                        "target_name": _member_qname,
+                        "relation_type": "DECLARES_METHOD",
+                        "evidence": "Runtime class dictionary",
+                        "source_file": "REPL",
+                        "line_number": 0
+                    })
+                elif isinstance(_member, property):
+                    _add(
+                        _rows, _member_qname, _member_name, "property",
+                        _module_name, _safe_doc(_member), "", "",
+                        {"owner_class": _qualified,
+                         "has_getter": bool(_member.fget),
+                         "has_setter": bool(_member.fset),
+                         "has_deleter": bool(_member.fdel)}
+                    )
+                    _rels.append({
+                        "source_name": _qualified,
+                        "target_name": _member_qname,
+                        "relation_type": "DECLARES_PROPERTY",
+                        "evidence": "Runtime property descriptor",
+                        "source_file": "REPL",
+                        "line_number": 0
+                    })
+            continue
+
+        if _is_function(_value):
+            _add(
+                _rows, _qualified, _key, "function",
+                _module_name, _safe_doc(_value),
+                _safe_signature(_value), "",
+                {"callable": True, "signature_details": _safe_signature_details(_value)}
+            )
+            continue
+
+        if isinstance(_value, (str, int, float, bool, type(None))):
+            _simple_repr = _safe_text(_value, 200)
+            _add(
+                _rows, _qualified, _key, "constant",
+                _module_name, "", "", _simple_repr,
+                {"value_type": _type_name(_value)}
+            )
+            continue
+
+        # Inspect only an already-present module global instance. Do not
+        # invoke properties, methods, descriptors or custom repr functions.
+        _value_type = _type_name(_value)
+        if _value_type.startswith(("builtins.", "__builtin__.", "exceptions.")):
+            continue
+        try:
+            _instance_dict = object.__getattribute__(_value, "__dict__")
+        except Exception:
+            _instance_dict = None
+        if isinstance(_instance_dict, dict):
+            _instance_attr_names = []
+            for _attr_name, _attr_value in list(_instance_dict.items()):
+                if _is_sensitive(_attr_name):
+                    continue
+                _instance_attr_names.append({
+                    "name": _safe_text(_attr_name, 200),
+                    "type": _type_name(_attr_value)
+                })
+                if len(_instance_attr_names) >= 100:
+                    break
+            _add(
+                _rows, _qualified, _key, "runtime_instance",
+                _module_name, "", "", "",
+                {"class": _value_type,
+                 "attribute_names": _instance_attr_names,
+                 "attribute_count": len(_instance_dict)}
+            )
+            _rels.append({
+                "source_name": _module_name,
+                "target_name": _value_type,
+                "relation_type": "EXPOSES_RUNTIME_INSTANCE",
+                "evidence": "Instance found in module global namespace",
+                "source_file": "REPL",
+                "line_number": 0
+            })
+
+    # Full Scan is structural: no discovered runtime callable is invoked.
+
+_output.append({
+        "module": _module_name,
+        "path": _module_path,
+        "objects": _rows,
+        "relationships": _rels,
+        "truncated": bool(_max_objects and len(_rows) >= _max_objects)
+    })
+
+print(json.dumps(_output, ensure_ascii=True))
+'''' % (json.dumps(module_names), int(MAX_REPL_OBJECTS_PER_MODULE), repr(list(self.SENSITIVE_NAME_PARTS)))
         return script
 
     def _save_batch(self, source_path, file_type, objects, relationships, examples, raw_payload):
