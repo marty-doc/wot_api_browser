@@ -37,9 +37,9 @@ Connect to the running game client through the existing REPL TCP server before s
 
 The knowledge base is stored under `wotdata/`. Runtime module records, structural registry snapshots, VFS directory/file inventories, checkpoints and the evidence-backed graph are stored separately. Records retain source paths, indices and discovery statuses.
 
-Statuses distinguish discovered, enumerated, inspected, partial, failed, unavailable and unknown results. A failed listing is a coverage gap, not proof that an object does not exist.
+Statuses distinguish discovered, inspecting, inspected, partial, failed, stopped, unavailable and unknown results. A failed listing is a coverage gap, not proof that an object does not exist. The overall result separately reports complete, complete with errors, incomplete, stopped or failed.
 
-For a genuinely clean baseline, stop the browser and run `python reset_knowledge_base.py`, then type `RESET`. This clears generated knowledge and scan checkpoints while preserving settings, logs and existing client resource maps/project source exports.
+For a genuinely clean knowledge baseline, stop the browser and run `python reset_knowledge_base.py`, then type `RESET`. This clears generated knowledge and legacy scan files while preserving settings, logs and existing client resource maps/project source exports.
 
 ## Compatibility and safety
 
