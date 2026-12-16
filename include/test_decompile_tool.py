@@ -54,8 +54,9 @@ def run_tests():
             log_callback=messages.append,
             worker=fake_worker)
 
-        output = os.path.join(nested, 'first.py')
-        _assert(os.path.isfile(output), 'Decompiled .py was not installed beside .pyc')
+        output_root = os.path.join(temp_root, 'decompiled_res')
+        output = os.path.join(output_root, 'scripts', 'client', 'nested', 'first.py')
+        _assert(os.path.isfile(output), 'Decompiled .py was not written under TEMP')
         with open(output, 'rb') as stream:
             _assert(stream.read() == b'# decompiled output\n',
                     'Installed output content mismatch')
