@@ -308,7 +308,7 @@ class Settings(object):
             ('repl_timeout', 'repl_timeout', REPL_TIMEOUT),
             ('client_root', 'client_root', ''),
             ('res_root', 'res_root', ''),
-            ('python27_path', 'python27_path', u'C:\\\\Python27\\\\python.exe')
+            ('python27_path', 'python27_path', u'C:\\Python27\\python.exe')
         )
         for old_key, new_key, default_value in migration:
             if (old_key in legacy and
