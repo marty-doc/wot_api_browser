@@ -152,7 +152,14 @@ class KnowledgeErrorReporter(object):
 
     def save_error(self, category, target, error):
         if self.wotdata_store is not None:
-            return self.wotdata_store.save_error_record(category, target, error)
+            try:
+                return self.wotdata_store.save_error_record(
+                    category, target, error)
+            except Exception:
+                # A diagnostic failure must not hide the exception being
+                # reported or terminate the scanner's cleanup path.
+                log_message(u'DIAGNOSTIC_SAVE_FAILED: %s' %
+                            to_unicode(traceback.format_exc()[-1800:]))
         log_message(u'%s: %s: %s' % (category, target, error))
 
 

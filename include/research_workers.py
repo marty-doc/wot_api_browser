@@ -1559,14 +1559,27 @@ print(json.dumps(_rows))
                 self.fatal_error = not self.client_disconnected
                 if self.client_disconnected:
                     self.coverage_incomplete = True
-                self.error_reporter.save_error('REPL', 'runtime_inventory', error_text)
+                # Emit and preserve the original failure before attempting
+                # diagnostics. Error reporting must never replace the real cause.
+                self.emit(u'REPL inspection error: %s' % to_unicode(error_text[-1800:]))
+                try:
+                    self.error_reporter.save_error(
+                        'REPL', 'runtime_inventory', error_text)
+                except Exception:
+                    self.emit(u'REPL diagnostic save also failed: %s' %
+                              to_unicode(traceback.format_exc()[-900:]))
                 if self.current_phase_id:
                     phase_status = 'partial' if self.stop_event.is_set() or self.client_disconnected else 'failed'
-                    self._set_phase(self.current_phase_id, phase_status, {'error': _text(error_text)[-1500:]})
+                    try:
+                        self._set_phase(self.current_phase_id, phase_status, {'error': _text(error_text)[-1500:]})
+                    except Exception:
+                        self.emit(u'WARNING: could not persist failed phase status.')
                 for phase_id, status in list(self.phase_statuses.items()):
                     if status == 'pending':
-                        self._set_phase(phase_id, 'blocked', {'reason': 'An earlier Full Scan phase did not finish.'})
-                self.emit(u'REPL inspection error: %s' % to_unicode(error_text[-1200:]))
+                        try:
+                            self._set_phase(phase_id, 'blocked', {'reason': 'An earlier Full Scan phase did not finish.'})
+                        except Exception:
+                            pass
             if self.stop_event.is_set() or self.client_disconnected:
                 if self.current_phase_id and self.phase_statuses.get(
                         self.current_phase_id) == 'running':

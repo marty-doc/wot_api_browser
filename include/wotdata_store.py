@@ -9,6 +9,8 @@ from research_graph import ResearchGraph
 
 MAX_FILE_BYTES = 99 * 1024 * 1024
 MAX_RESOURCE_RECORDS = 0  # 0 means unlimited resource path records
+MAX_INDEX_FLUSH_BATCH = 64
+MAX_DIAGNOSTIC_SHARD_BYTES = 8 * 1024 * 1024
 
 def _u(value):
     try:
@@ -953,18 +955,35 @@ class WotDataStore(object):
         self._write_index(index, rows)
 
     def flush_index(self):
+        """Refresh the module index in bounded batches.
+
+        A Full Scan can dirty thousands of module records. Loading every
+        record into one updates list can exhaust memory after the scan has
+        already completed. Commit each small batch and only clear those names
+        after its index write succeeds; an interrupted flush remains recoverable.
+        """
         with self.lock:
             if not self._pending_index:
                 if os.path.isfile(self.index_dirty_path):
                     self.rebuild_index()
                 return
-            updates = []
-            for name in sorted(self._pending_index):
-                folder, jp, mp = self._paths(name)
-                if os.path.isfile(jp):
-                    updates.append((name, jp, mp, self._read(jp, {})))
-            self._index_batch(updates)
-            self._pending_index.clear()
+            pending = sorted(self._pending_index)
+            total = len(pending)
+            processed = 0
+            for offset in range(0, total, MAX_INDEX_FLUSH_BATCH):
+                batch_names = pending[offset:offset + MAX_INDEX_FLUSH_BATCH]
+                updates = []
+                for name in batch_names:
+                    folder, jp, mp = self._paths(name)
+                    if os.path.isfile(jp):
+                        updates.append((name, jp, mp, self._read(jp, {})))
+                self._index_batch(updates)
+                for name in batch_names:
+                    self._pending_index.discard(name)
+                processed += len(batch_names)
+                self._report_progress(
+                    'WOTDATA_INDEX_FLUSH_PROGRESS: %d/%d records indexed.' %
+                    (processed, total))
             if os.path.isfile(self.index_dirty_path):
                 os.remove(self.index_dirty_path)
 
@@ -1698,85 +1717,50 @@ class WotDataStore(object):
 
 
     def save_error_record(self, category, target, error):
-        name = 'ResearchErrors'
+        """Append diagnostics without hydrating an unbounded error collection.
+
+        ResearchErrors.json used to be read and merged for every failure. Once
+        that record grew large, reporting the original exception could itself
+        raise MemoryError and hide the real failure. Append-only bounded JSONL
+        shards keep diagnostics durable and cheap to write.
+        """
         with self.lock:
-            folder, jp, mp = self._paths(name)
-            data = self._read(jp, self._default(name))
+            directory = os.path.join(self.root, '_system', 'diagnostics')
+            if not os.path.isdir(directory):
+                os.makedirs(directory)
+            names = sorted(
+                name for name in os.listdir(directory)
+                if name.startswith('research_errors.') and
+                name.endswith('.jsonl'))
+            shard_name = names[-1] if names else 'research_errors.0001.jsonl'
+            shard_path = os.path.join(directory, shard_name)
+            if os.path.isfile(shard_path) and (
+                    os.path.getsize(shard_path) >= MAX_DIAGNOSTIC_SHARD_BYTES):
+                try:
+                    shard_number = int(shard_name.split('.')[1]) + 1
+                except Exception:
+                    shard_number = len(names) + 1
+                shard_name = 'research_errors.%04d.jsonl' % shard_number
+                shard_path = os.path.join(directory, shard_name)
             stamp = _now()
             detail = _u(error)[-6000:]
             record_id = _hash(_u(category) + '|' + _u(target) + '|' + detail)
-            finding = {'id': record_id,
-                'claim': 'Research operation %s failed for %s: %s' % (
-                    _u(category), _u(target), detail[-1200:]),
+            row = {
+                'id': record_id,
+                'timestamp_utc': stamp,
+                'category': _u(category),
+                'target': _u(target),
+                'error': detail,
                 'classification': 'runtime_error',
-                'source': {'type': 'browser_diagnostic', 'target': _u(target)}}
-            data['findings'] = self._merge(data.get('findings', []), [finding], 'id')
-            evidence = data.setdefault('evidence', [])
-            if not any(row.get('id') == record_id for row in evidence if isinstance(row, dict)):
-                evidence.append({
-                    'id': record_id, 'timestamp_utc': stamp,
-                    'classification': 'runtime_error',
-                    'summary': '%s failed for %s' % (_u(category), _u(target)),
-                    'source': {'type': 'browser_diagnostic'}})
-            data['status'] = 'needs_review'
-            data['last_researched_utc'] = stamp
-            data['summary'] = 'Structured diagnostics from the research browser.'
-            saved_path = self._save(name, data)
-            if self.taxonomy is not None:
-                try:
-                    artifact = os.path.relpath(jp, self.root).replace('\\', '/')
-                    self.taxonomy.register_unknown(
-                        category, target, artifact, detail[-1200:])
-                except Exception:
-                    pass
-            if self.research_graph is not None:
-                try:
-                    graph = self.research_graph
-                    category_text = _u(category).strip()
-                    target_text = _u(target).strip()
-                    error_text = _u(error)[:4000]
-                    category_upper = category_text.upper()
-                    if 'VFS' in category_upper:
-                        root_id = 'root:vfs'
-                        target_id = 'vfs.path:' + target_text.replace('\\', '/').strip('/')
-                    elif 'STATIC' in category_upper:
-                        root_id = 'root:static'
-                        target_id = 'static.source:' + target_text.replace('\\', '/').strip('/')
-                    elif 'RESOURCE' in category_upper:
-                        root_id = 'root:resources'
-                        target_id = 'resource.artifact:' + target_text
-                    elif 'CONTRACT' in category_upper or 'ENTITY' in category_upper:
-                        root_id = 'root:contracts'
-                        target_id = ''
-                    elif 'SIGNATURE' in category_upper or 'API' in category_upper:
-                        root_id = 'root:api'
-                        target_id = 'api.symbol:' + target_text
-                    else:
-                        root_id = 'root:runtime'
-                        target_id = 'runtime.module:' + target_text
-                    error_id = 'error:%s:%s:%s' % (
-                        category_text, target_text, _hash(error_text))
-                    graph.add_node(
-                        error_id, category_text + ': ' + target_text,
-                        'research_error', 'errors', 'ERROR',
-                        {'category': category_text, 'target': target_text,
-                         'message': error_text},
-                        'Error captured by the scanner; it does not establish API absence.')
-                    graph.add_edge(
-                        root_id, error_id, 'CONTAINS',
-                        'Scanner error record: %s / %s.' % (
-                            category_text, target_text),
-                        source='scanner', status='ERROR')
-                    if target_id and graph.node_id(target_id) in graph.nodes:
-                        graph.add_edge(
-                            target_id, error_id, 'HAS_ERROR',
-                            'Scanner error was associated with this discovered target.',
-                            source='scanner', status='ERROR')
-                    self._graph_dirty = True
-                except Exception:
-                    pass
-            return saved_path
-
+                'source': 'browser_diagnostic'
+            }
+            payload = _u(json.dumps(
+                row, ensure_ascii=True, sort_keys=True,
+                separators=(',', ':'))).encode('utf-8') + b'\\n'
+            with open(shard_path, 'ab') as stream:
+                stream.write(payload)
+                stream.flush()
+            return os.path.relpath(shard_path, self.root).replace('\\\\', '/')
 
     def save_resource_artifact(self, topic, record, update_index=True):
         """Index one decoded local resource while keeping its payload in wotdata/resources."""

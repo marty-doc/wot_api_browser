@@ -18,6 +18,20 @@ def run():
     try:
         store = WotDataStore(root)
 
+        # Error reporting is append-only and must not hydrate a potentially
+        # huge ResearchErrors collection into memory.
+        diagnostic_path = store.save_error_record(
+            'TEST', 'diagnostic_target', 'simulated diagnostic')
+        assert diagnostic_path.replace('\\\\', '/').startswith(
+            '_system/diagnostics/research_errors.')
+        diagnostic_full_path = os.path.join(root, *diagnostic_path.split('/'))
+        diagnostic_rows = [json.loads(line.decode('utf-8'))
+                           for line in open(diagnostic_full_path, 'rb')
+                           if line.strip()]
+        assert diagnostic_rows[-1]['category'] == 'TEST'
+        assert diagnostic_rows[-1]['target'] == 'diagnostic_target'
+        assert diagnostic_rows[-1]['error'] == 'simulated diagnostic'
+
         # Python 2.7 on a 32-bit process must not preallocate the full
         # 99 MiB safety limit when the actual JSON/JSONL file is much smaller.
         bounded_path = os.path.join(root, 'bounded-read.bin')
