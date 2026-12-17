@@ -302,6 +302,8 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
         self.phase_details[phase_id] = dict(details or {})
         if status == 'running':
             self.current_phase_id = phase_id
+        elif self.current_phase_id == phase_id:
+            self.current_phase_id = ''
 
     def _mark_batch_partial(self, module_names, reason):
         self.coverage_incomplete = True
@@ -1344,6 +1346,10 @@ print(json.dumps(_rows))
                 if inventory_truncated:
                     self.coverage_incomplete = True
                     self.errors += 1
+                    self._set_phase('runtime_baseline', 'complete_with_errors', {
+                        'loaded_modules': len(modules),
+                        'truncated': True,
+                        'errors': self.errors - baseline_errors})
                     self.error_reporter.save_error('REPL_LIMIT', 'sys.modules', 'Loaded module inventory reached MAX_REPL_MODULES=%d.' % MAX_REPL_MODULES)
                     self.emit(u'WARNING: REPL module list limit reached (%d).' % MAX_REPL_MODULES)
                 module_paths = dict(
@@ -1554,6 +1560,10 @@ print(json.dumps(_rows))
                         self._set_phase(phase_id, 'blocked', {'reason': 'An earlier Full Scan phase did not finish.'})
                 self.emit(u'REPL inspection error: %s' % to_unicode(error_text[-1200:]))
             if self.stop_event.is_set() or self.client_disconnected:
+                if self.current_phase_id and self.phase_statuses.get(
+                        self.current_phase_id) == 'running':
+                    self._set_phase(self.current_phase_id, 'partial', {
+                        'reason': 'Scan stopped or REPL disconnected.'})
                 for phase_id, status in list(self.phase_statuses.items()):
                     if status == 'pending':
                         self._set_phase(phase_id, 'blocked', {'reason': 'Scan stopped or REPL disconnected before this phase started.'})
