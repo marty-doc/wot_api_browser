@@ -145,7 +145,10 @@ except Exception:
     except Exception:
         write_research_guidance = None
 
-from .vfs_inventory_worker import VFSInventoryMixin
+try:
+    from .vfs_inventory_worker import VFSInventoryMixin
+except Exception:
+    from vfs_inventory_worker import VFSInventoryMixin
 
 class LiveScanner(VFSInventoryMixin, threading.Thread):
     """
