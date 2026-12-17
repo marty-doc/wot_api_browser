@@ -39,6 +39,25 @@ def _slug(value):
     value = re.sub(u'[^A-Za-z0-9_.-]+', u'_', _u(value)).strip(u'._')
     return value[:72] or u'unnamed'
 
+def _read_bounded(path, limit, chunk_size=1024 * 1024):
+    """Read a bounded file without asking Python 2 to preallocate the full limit."""
+    size = os.path.getsize(path)
+    if size > limit:
+        raise ValueError('File exceeds configured limit (%d bytes): %s' % (
+            limit, path))
+    chunks = []
+    remaining = size
+    with open(path, 'rb') as stream:
+        while remaining:
+            chunk = stream.read(min(chunk_size, remaining))
+            if not chunk:
+                raise IOError('Unexpected end of file while reading: ' + path)
+            chunks.append(chunk)
+            remaining -= len(chunk)
+    return b''.join(chunks)
+
+
+
 class WotDataStore(object):
     """One coherent module/topic with JSON, Markdown and optional JSONL shards."""
     def __init__(self, root, max_file_bytes=MAX_FILE_BYTES, progress_callback=None):
@@ -508,8 +527,7 @@ class WotDataStore(object):
                 shard_path = os.path.join(folder, name)
                 if not os.path.isfile(shard_path):
                     raise IOError('Knowledge JSONL shard is missing: ' + shard_path)
-                with open(shard_path, 'rb') as stream:
-                    raw = stream.read(self.limit + 1)
+                raw = _read_bounded(shard_path, self.limit)
                 if len(raw) > self.limit:
                     raise ValueError('Knowledge JSONL shard exceeds 99 MiB: ' + shard_path)
                 for line_number, line in enumerate(raw.splitlines(), 1):
@@ -529,14 +547,12 @@ class WotDataStore(object):
             os.rename(backup, path)
         if not os.path.isfile(path):
             return default
-        with open(path, 'rb') as stream:
-            raw = stream.read(self.limit + 1)
+        raw = _read_bounded(path, self.limit)
         if len(raw) > self.limit:
             if os.path.isfile(backup):
                 os.remove(path)
                 os.rename(backup, path)
-                with open(path, 'rb') as stream:
-                    raw = stream.read(self.limit + 1)
+                raw = _read_bounded(path, self.limit)
             if len(raw) > self.limit:
                 raise ValueError('Existing knowledge file exceeds 99 MB: ' + path)
         try:
@@ -546,8 +562,7 @@ class WotDataStore(object):
                 raise
             os.remove(path)
             os.rename(backup, path)
-            with open(path, 'rb') as stream:
-                recovered = stream.read(self.limit + 1)
+            recovered = _read_bounded(path, self.limit)
             if len(recovered) > self.limit:
                 raise ValueError('Backup knowledge file exceeds 99 MB: ' + path)
             data = json.loads(recovered.decode('utf-8'))
