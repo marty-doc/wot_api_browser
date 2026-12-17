@@ -26,7 +26,8 @@ class ResearchProgress(object):
             os.makedirs(parent)
         if reset:
             for target in (self.path,
-                           os.path.join(parent, 'research_layers.json')):
+                           os.path.join(parent, 'research_layers.json'),
+                           os.path.join(parent, 'research_layers.json.bak')):
                 try:
                     os.remove(target)
                 except OSError:
