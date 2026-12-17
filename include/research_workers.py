@@ -441,7 +441,7 @@ print(json.dumps(_environment))
             })
         payload = {
             'schema_version': 1,
-            'captured_at': now_string(),
+            'captured_at': datetime.datetime.now().strftime('%Y-%m-%dT%H:%M:%S'),
             'source': 'live_REPL_sys.modules',
             'inventory_truncated': bool(truncated),
             'none_module_entries': int(none_module_entries or 0),
