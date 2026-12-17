@@ -96,31 +96,57 @@ class WotDataStore(object):
                 '- Preserve historical findings and evidence; a Full Scan creates a fresh traversal and never resumes old queues.\n'
             ).encode('utf-8'))
         self.index_dirty_path = os.path.join(self.root, '_system', 'index_dirty.json')
+        self._report_progress('WOTDATA_INIT_INDEX_CHECK_START: validating index metadata.')
         needs_rebuild = os.path.isfile(self.index_dirty_path)
+        index_check_error = ''
         try:
-            current_index = self._read(self.index_json, {})
+            current_index = self._read(self.index_json, {}, hydrate_jsonl=False)
             if int(current_index.get('schema_version', 0) or 0) < 2:
                 needs_rebuild = True
             if int(current_index.get('markdown_format_version', 0) or 0) < 1:
                 needs_rebuild = True
-        except Exception:
+        except Exception as exc:
             needs_rebuild = True
+            index_check_error = _u(exc)
+        self._report_progress(
+            'WOTDATA_INIT_INDEX_CHECK_DONE: rebuild_required=%s%s' %
+            (needs_rebuild, '; error=' + index_check_error if index_check_error else ''))
         if needs_rebuild:
+            self._report_progress('WOTDATA_INIT_REBUILD_START: rebuilding knowledge index.')
+            rebuild_started = time.time()
             self.rebuild_index()
+            self._report_progress(
+                'WOTDATA_INIT_REBUILD_DONE: completed in %.1f seconds.' %
+                (time.time() - rebuild_started))
+        else:
+            self._report_progress('WOTDATA_INIT_REBUILD_SKIPPED: index is current.')
+        self._report_progress('WOTDATA_INIT_TAXONOMY_START: loading knowledge taxonomy.')
+        taxonomy_started = time.time()
         try:
             self.taxonomy = KnowledgeTaxonomy(self.root, self.limit)
             self.taxonomy_error = ''
+            self._report_progress(
+                'WOTDATA_INIT_TAXONOMY_DONE: loaded in %.1f seconds.' %
+                (time.time() - taxonomy_started))
         except Exception as exc:
             self.taxonomy = None
             self.taxonomy_error = _u(exc)
+            self._report_progress('WOTDATA_INIT_TAXONOMY_FAILED: %s' % self.taxonomy_error)
+        self._report_progress('WOTDATA_INIT_GRAPH_START: loading research graph.')
+        graph_started = time.time()
         try:
             self.research_graph = ResearchGraph(self.root)
             self.research_graph_error = ''
             self._graph_dirty = False
+            self._report_progress(
+                'WOTDATA_INIT_GRAPH_DONE: loaded in %.1f seconds.' %
+                (time.time() - graph_started))
         except Exception as exc:
             self.research_graph = None
             self.research_graph_error = _u(exc)
             self._graph_dirty = False
+            self._report_progress('WOTDATA_INIT_GRAPH_FAILED: %s' % self.research_graph_error)
+        self._report_progress('WOTDATA_INIT_READY: store constructor completed.')
 
     def _ingest_runtime_environment_graph(self):
         """Join sys.path, built-in names and import-hook registries to runtime nodes."""
