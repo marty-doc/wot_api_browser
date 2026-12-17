@@ -1774,29 +1774,44 @@ class WoTApiBrowser(object):
 
             if self.stop_event.is_set():
                 scan_status = 'stopped'
-            elif worker.client_disconnected or worker.coverage_incomplete:
+            elif worker.client_disconnected:
                 scan_status = 'incomplete'
             elif worker.fatal_error:
                 scan_status = 'failed'
+            elif worker.coverage_incomplete:
+                scan_status = 'incomplete'
             elif worker.errors:
                 scan_status = 'complete_with_errors'
             else:
                 scan_status = 'complete'
 
-            phase_status = ('partial' if scan_status in ('stopped', 'incomplete') else
-                'failed' if scan_status == 'failed' else
-                'complete_with_errors' if scan_status == 'complete_with_errors'
-                else 'complete')
+            if ResearchProgress is not None:
+                try:
+                    research_progress.flush_layers()
+                except Exception:
+                    self.ui_queue.put(('log',
+                        u'WARNING: research layer snapshot could not be flushed: %s' %
+                        to_unicode(traceback.format_exc()[-500:])))
+
             if update_research_phase is not None:
                 for phase_id in ('runtime_baseline', 'native_engine',
                                  'component_registries', 'vfs_inventory'):
                     try:
+                        phase_status = worker.phase_statuses.get(
+                            phase_id, 'pending')
+                        if phase_status == 'pending':
+                            phase_status = 'blocked'
+                        elif phase_status == 'running':
+                            phase_status = 'partial'
+                        phase_details = dict(
+                            worker.phase_details.get(phase_id, {}))
+                        phase_details.update({
+                            'loaded_modules': worker.modules_seen,
+                            'inspected_modules': worker.modules_deep_scanned,
+                            'vfs_paths': len(worker.vfs_files),
+                            'total_errors': worker.errors})
                         update_research_phase(WOTDATA_DIR, phase_id,
-                            phase_status, {
-                                'loaded_modules': worker.modules_seen,
-                                'inspected_modules': worker.modules_deep_scanned,
-                                'vfs_paths': len(worker.vfs_files),
-                                'errors': worker.errors})
+                            phase_status, phase_details)
                     except Exception:
                         pass
 
