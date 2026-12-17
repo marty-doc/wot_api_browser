@@ -23,8 +23,6 @@ MAX_REPL_VFS_DIRECTORIES = 0
 MAX_REPL_VFS_ENTRIES_PER_DIRECTORY = 0
 MAX_REPL_VFS_SECTIONS_PER_DIRECTORY = 0
 MAX_REPL_VFS_SECTION_NODES = 0
-MAX_REPL_VFS_SECTIONS_PER_DIRECTORY = 0
-MAX_REPL_VFS_SECTION_NODES = 0
 
 try:
     from .research_exclusions import is_excluded_vfs_path
@@ -73,14 +71,37 @@ def to_unicode(value):
 def _is_excluded_vfs_path(path):
     return is_excluded_vfs_path(path)
 
+def _safe_id(value):
+    """Return a readable, collision-resistant filename component (Py 2.7)."""
+    text = _text(value).replace(u'\\', u'/').strip(u'/')
+    readable = []
+    for char in text:
+        if ((char >= u'a' and char <= u'z') or
+                (char >= u'A' and char <= u'Z') or
+                (char >= u'0' and char <= u'9') or char in u'._-'):
+            readable.append(char)
+        else:
+            readable.append(u'_')
+    prefix = u''.join(readable).strip(u'._-')[:72] or u'item'
+    digest = hashlib.sha1(text.encode('utf-8', 'replace')).hexdigest()[:12]
+    return prefix + u'_' + digest
+
 def _json_bytes(value):
     return _text(json.dumps(value, ensure_ascii=False, sort_keys=True)).encode('utf-8', 'replace')
 
 def _atomic_write(path, data):
+    """Write beside the destination and preserve the previous file on failure."""
     parent = os.path.dirname(path)
     if not os.path.isdir(parent):
         os.makedirs(parent)
+    backup_path = path + '.bak'
+    # Recover a previous interrupted replacement before starting another write.
+    if os.path.exists(backup_path) and not os.path.exists(path):
+        os.rename(backup_path, path)
+    elif os.path.exists(backup_path):
+        os.remove(backup_path)
     fd, temp_path = tempfile.mkstemp(prefix='.tmp_', dir=parent)
+    moved_old = False
     try:
         stream = os.fdopen(fd, 'wb')
         try:
@@ -93,8 +114,17 @@ def _atomic_write(path, data):
         finally:
             stream.close()
         if os.path.exists(path):
-            os.remove(path)
-        os.rename(temp_path, path)
+            os.rename(path, backup_path)
+            moved_old = True
+        try:
+            os.rename(temp_path, path)
+        except Exception:
+            if moved_old and os.path.exists(backup_path) and not os.path.exists(path):
+                os.rename(backup_path, path)
+                moved_old = False
+            raise
+        if os.path.exists(backup_path):
+            os.remove(backup_path)
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
