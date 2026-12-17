@@ -22,7 +22,7 @@ def run():
         # huge ResearchErrors collection into memory.
         diagnostic_path = store.save_error_record(
             'TEST', 'diagnostic_target', 'simulated diagnostic')
-        assert diagnostic_path.replace('\\\\', '/').startswith(
+        assert diagnostic_path.replace('\\', '/').startswith(
             '_system/diagnostics/research_errors.')
         diagnostic_full_path = os.path.join(root, *diagnostic_path.split('/'))
         diagnostic_rows = [json.loads(line.decode('utf-8'))

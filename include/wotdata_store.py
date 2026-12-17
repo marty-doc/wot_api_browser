@@ -1037,7 +1037,7 @@ class WotDataStore(object):
                         try:
                             with open(md_path, 'rb') as markdown_stream:
                                 sample = markdown_stream.read(4096)
-                            literal_newline = sample.find(b'\\n')
+                            literal_newline = sample.find(b'\n')
                             actual_newline = sample.find(b'\n')
                             repair_markdown = (
                                 literal_newline >= 0 and
@@ -1428,7 +1428,7 @@ class WotDataStore(object):
             saved_path = self._save(name, data)
             if self.taxonomy is not None:
                 try:
-                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    artifact = os.path.relpath(jp, self.root).replace('\\', '/')
                     self.taxonomy.register('00_runtime_environment',
                         '01_python_runtime', {
                             'id': 'runtime-environment:' + environment_id,
