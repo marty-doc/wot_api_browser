@@ -205,6 +205,8 @@ print(json.dumps(_result, ensure_ascii=True))
                     commands.append('exec(%r)' % script)
                 try:
                     responses = self.client.request_many(commands)
+                    if not isinstance(responses, (list, tuple)) or len(responses) != len(request_directories):
+                        raise ValueError('REPL returned %d VFS responses for %d directory requests.' % (len(responses) if isinstance(responses, (list, tuple)) else -1, len(request_directories)))
                 except (socket.error, socket.timeout) as exc:
                     self.client_disconnected = True
                     self.emit(u'REPL transport failure during VFS batch; stopping this run: %s' % to_unicode(exc))
@@ -309,6 +311,9 @@ print(json.dumps(_result, ensure_ascii=True))
                     # Preserve the coverage gap, then inspect known roots.
                     root_discovery_error = _text(error)[:1000]
                     self.errors += 1
+                    failures += 1
+                    failed_paths.append(directory)
+                    self.coverage_incomplete = True
                     try:
                         self.error_reporter.save_error(
                             'VFS_ROOT_DISCOVERY', 'ResMgr.readDirectory("")',
@@ -340,6 +345,12 @@ print(json.dumps(_result, ensure_ascii=True))
                 completed += 1
                 processed_this_run += 1
                 failed_paths.append(directory)
+                self._progress_node('vfs.path:' + directory,
+                    directory or u'VFS root', 'vfs_directory',
+                    ('vfs.directories' if not directory else
+                     'vfs.path:' + (directory.rsplit('/', 1)[0] if '/' in directory else '')),
+                    'ERROR', directory.count('/') + 1 if directory else 0,
+                    {'error': error_text[-500:]})
                 self.emit(u'REPL: VFS directory failed: %s — %s' % (directory, error_text[-300:]))
 
             if processed_this_run and processed_this_run % 10 == 0:
