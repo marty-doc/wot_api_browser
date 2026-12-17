@@ -9,6 +9,9 @@ import threading
 import unittest
 
 import research_workers
+import research_plan
+import research_layers
+from research_layers import ResearchLayerLedger
 from research_workers import LiveScanner, _safe_id
 from vfs_inventory_worker import VFSInventoryMixin
 
@@ -112,6 +115,59 @@ class ResearchWorkerRegressionTests(unittest.TestCase):
             research_workers.os.rename = original_rename
         with open(target, 'rb') as stream:
             self.assertEqual(stream.read(), b'old-data')
+        self.assertFalse(os.path.exists(backup))
+
+    def test_plan_checkpoint_survives_atomic_replace_failure(self):
+        plan_root = os.path.join(self.root, 'plan')
+        path = research_plan.initialize_plan(plan_root)
+        research_plan.update_phase(
+            plan_root, 'runtime_baseline', 'complete', {'loaded_modules': 1})
+        with open(path, 'rb') as stream:
+            original = stream.read()
+        original_rename = research_plan.os.rename
+        backup = path + '.bak'
+
+        def failing_rename(source, destination):
+            if destination == path and source != backup:
+                raise IOError('simulated plan replacement failure')
+            return original_rename(source, destination)
+
+        research_plan.os.rename = failing_rename
+        try:
+            self.assertRaises(IOError, research_plan.update_phase,
+                              plan_root, 'runtime_baseline', 'failed', {})
+        finally:
+            research_plan.os.rename = original_rename
+        with open(path, 'rb') as stream:
+            self.assertEqual(stream.read(), original)
+        self.assertFalse(os.path.exists(backup))
+
+    def test_layer_snapshot_survives_atomic_replace_failure(self):
+        layer_root = os.path.join(self.root, 'layers')
+        ledger = ResearchLayerLedger(layer_root)
+        ledger.snapshot(force=True)
+        path = ledger.path
+        with open(path, 'rb') as stream:
+            original = stream.read()
+        ledger.record({
+            'node_id': 'runtime.module:Test',
+            'scope': 'runtime', 'level': 2, 'status': 'INSPECTED'
+        })
+        original_rename = research_layers.os.rename
+        backup = path + '.bak'
+
+        def failing_rename(source, destination):
+            if destination == path and source != backup:
+                raise IOError('simulated layer replacement failure')
+            return original_rename(source, destination)
+
+        research_layers.os.rename = failing_rename
+        try:
+            self.assertRaises(IOError, ledger.snapshot, True)
+        finally:
+            research_layers.os.rename = original_rename
+        with open(path, 'rb') as stream:
+            self.assertEqual(stream.read(), original)
         self.assertFalse(os.path.exists(backup))
 
     def test_transport_failure_does_not_retry_disconnected_module(self):
