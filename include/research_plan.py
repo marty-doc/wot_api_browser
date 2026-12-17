@@ -61,9 +61,24 @@ def _atomic(path, payload):
                 pass
         finally:
             stream.close()
+        backup_path = path + '.bak'
+        if os.path.exists(backup_path):
+            if not os.path.exists(path):
+                os.rename(backup_path, path)
+            else:
+                os.remove(backup_path)
+        moved_old = False
         if os.path.exists(path):
-            os.remove(path)
-        os.rename(temp_path, path)
+            os.rename(path, backup_path)
+            moved_old = True
+        try:
+            os.rename(temp_path, path)
+        except Exception:
+            if moved_old and os.path.exists(backup_path) and not os.path.exists(path):
+                os.rename(backup_path, path)
+            raise
+        if os.path.exists(backup_path):
+            os.remove(backup_path)
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
