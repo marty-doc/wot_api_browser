@@ -1013,9 +1013,14 @@ print(json.dumps(_out, ensure_ascii=True))
                 if not isinstance(result, dict):
                     raise ValueError('Unexpected structural registry response')
             except Exception:
+                error_text = traceback.format_exc()
+                # A lost REPL transport invalidates the rest of this live scan.
+                # Do not disguise it as an ordinary per-registry parse failure.
+                if self.client_disconnected:
+                    raise
                 result = {'path': registry_path, 'nodes': [],
                           'status': 'FAILED',
-                          'error': to_unicode(traceback.format_exc()[-1000:])}
+                          'error': to_unicode(error_text[-1000:])}
             json_path = os.path.join(directory, _safe_id(registry_path) + '.json')
             _atomic_write(json_path, _json_bytes(result))
             nodes = result.get('nodes', []) or []
