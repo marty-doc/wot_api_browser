@@ -470,14 +470,20 @@ print(json.dumps(_environment))
             ''
         ]
         for item in core_rows:
-            lines.append('- **%s** — %s%s' % (
-                item['name'], item['status'],
-                ('; path: ' + item['path']) if item['path'] else ''))
-        lines.extend(['', '## Python runtime modules', ''])
+            module_name = to_unicode(item.get('name', ''))
+            module_status = to_unicode(item.get('status', ''))
+            module_path = to_unicode(item.get('path', ''))
+            path_suffix = (u'; path: ' + module_path) if module_path else u''
+            lines.append(u'- **%s** — %s%s' % (
+                module_name, module_status, path_suffix))
+        lines.extend([u'', u'## Python runtime modules', u''])
         for item in runtime_rows:
-            lines.append('- **%s** — %s%s' % (
-                item['name'], item['status'],
-                ('; path: ' + item['path']) if item['path'] else ''))
+            module_name = to_unicode(item.get('name', ''))
+            module_status = to_unicode(item.get('status', ''))
+            module_path = to_unicode(item.get('path', ''))
+            path_suffix = (u'; path: ' + module_path) if module_path else u''
+            lines.append(u'- **%s** — %s%s' % (
+                module_name, module_status, path_suffix))
         lines.append('')
         _atomic_write(md_path, ('\n'.join(lines)).encode('utf-8'))
         self._write_snapshot('core_discovery.json', payload)
