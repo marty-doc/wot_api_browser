@@ -1,0 +1,239 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "future_builtins.filter|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/future_builtins", 
+      "source_name": "future_builtins.filter", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "future_builtins.map|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/future_builtins", 
+      "source_name": "future_builtins.map", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "future_builtins.zip|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/future_builtins", 
+      "source_name": "future_builtins.zip", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "bc5929070c75aa9dc07288688f65669aeb9bd165", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 7 symbols and 3 relationships.", 
+      "timestamp_utc": "2026-12-17T12:03:39Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:03:39Z", 
+  "module": "future_builtins", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 7 runtime symbols and 3 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "ascii", 
+          "filter", 
+          "hex", 
+          "map", 
+          "oct", 
+          "zip"
+        ]
+      }, 
+      "doc": "This module provides functions that will be builtins in Python 3.0,\nbut that conflict with builtins that already exist in Python 2.x.\n\nFunctions:\n\nascii(arg) -- Returns the canonical string representation of an object.\nfilter(pred, iterable) -- Returns an iterator yielding those items of \n       iterable for which pred(item) is true.\nhex(arg) -- Returns the hexadecimal representation of an integer.\nmap(func, *iterables) -- Returns an iterator that computes the function \n    using arguments from each of the iterables.\noct(arg) -- Returns the octal representation of an integer.\nzip(iter1 [,iter2 [...]]) -- Returns a zip object whose .next() method \n    returns a tuple where the i-th element comes from the i-th iterable \n    argument.\n\nThe typical usage of this module is to replace existing builtins in a\nmodule's namespace:\n \nfrom future_builtins import ascii, filter, map, hex, oct, zip\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "future_builtins", 
+      "kind": "module", 
+      "module": "future_builtins", 
+      "name": "future_builtins", 
+      "qualified_name": "future_builtins", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "future_builtins", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "ascii(object) -> string\n\nReturn the same as repr().  In Python 3.x, the repr() result will\ncontain printable characters unescaped, while the ascii() result\nwill have such characters backslash-escaped.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "ascii(object) -> string\n\nReturn the same as repr().  In Python 3.x, the repr() result will\ncontain printable characters unescaped, while the ascii() result\nwill have such characters backslash-escaped.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "future_builtins.ascii", 
+      "kind": "function", 
+      "module": "future_builtins", 
+      "name": "ascii", 
+      "qualified_name": "future_builtins.ascii", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "future_builtins", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "ifilter(function or None, sequence) --> ifilter object\n\nReturn those items of sequence for which function(item) is true.\nIf function is None, return the items that are true.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "future_builtins.filter", 
+      "kind": "class", 
+      "module": "future_builtins", 
+      "name": "filter", 
+      "qualified_name": "future_builtins.filter", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "future_builtins", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "hex(number) -> string\n\nReturn the hexadecimal representation of an integer or long integer.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "hex(number) -> string\n\nReturn the hexadecimal representation of an integer or long integer.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "future_builtins.hex", 
+      "kind": "function", 
+      "module": "future_builtins", 
+      "name": "hex", 
+      "qualified_name": "future_builtins.hex", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "future_builtins", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "imap(func, *iterables) --> imap object\n\nMake an iterator that computes the function using arguments from\neach of the iterables.  Like map() except that it returns\nan iterator instead of a list and that it stops when the shortest\niterable is exhausted instead of filling in None for shorter\niterables.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "future_builtins.map", 
+      "kind": "class", 
+      "module": "future_builtins", 
+      "name": "map", 
+      "qualified_name": "future_builtins.map", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "future_builtins", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "oct(number) -> string\n\nReturn the octal representation of an integer or long integer.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "oct(number) -> string\n\nReturn the octal representation of an integer or long integer.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "future_builtins.oct", 
+      "kind": "function", 
+      "module": "future_builtins", 
+      "name": "oct", 
+      "qualified_name": "future_builtins.oct", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "future_builtins", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "izip(iter1 [,iter2 [...]]) --> izip object\n\nReturn a izip object whose .next() method returns a tuple where\nthe i-th element comes from the i-th iterable argument.  The .next()\nmethod continues until the shortest iterable in the argument sequence\nis exhausted and then it raises StopIteration.  Works like the zip()\nfunction but consumes less memory by returning an iterator instead of\na list.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "future_builtins.zip", 
+      "kind": "class", 
+      "module": "future_builtins", 
+      "name": "zip", 
+      "qualified_name": "future_builtins.zip", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "future_builtins", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "future_builtins runtime API", 
+  "unknowns": []
+}

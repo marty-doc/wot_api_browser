@@ -1,0 +1,209 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "items.common_extras|IMPORTS|collections", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/items.common_extras", 
+      "source_name": "items.common_extras", 
+      "target_name": "collections"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "items.common_extras|IMPORTS|items._xml", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/items.common_extras", 
+      "source_name": "items.common_extras", 
+      "target_name": "items._xml"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "0b73267f01cd08aed163c8ff1aafd53e1ae4f9a2", 
+      "source": {
+        "path": "scripts/common/items/common_extras.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 6 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-17T12:57:52Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:57:52Z", 
+  "module": "items.common_extras", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 6 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          "IS_BOT", 
+          "IS_CLIENT", 
+          "IS_EDITOR", 
+          "_xml", 
+          "absolute_import", 
+          "collections", 
+          "importClass", 
+          "readExtras"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.common_extras", 
+      "kind": "module", 
+      "module": "items.common_extras", 
+      "name": "items.common_extras", 
+      "qualified_name": "items.common_extras", 
+      "representation": "scripts/common/items/common_extras.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "items.common_extras", 
+        "path": "scripts/common/items/common_extras.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.common_extras.IS_BOT", 
+      "kind": "constant", 
+      "module": "items.common_extras", 
+      "name": "IS_BOT", 
+      "qualified_name": "items.common_extras.IS_BOT", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "items.common_extras", 
+        "path": "scripts/common/items/common_extras.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.common_extras.IS_CLIENT", 
+      "kind": "constant", 
+      "module": "items.common_extras", 
+      "name": "IS_CLIENT", 
+      "qualified_name": "items.common_extras.IS_CLIENT", 
+      "representation": "True", 
+      "signature": "", 
+      "source": {
+        "module": "items.common_extras", 
+        "path": "scripts/common/items/common_extras.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.common_extras.IS_EDITOR", 
+      "kind": "constant", 
+      "module": "items.common_extras", 
+      "name": "IS_EDITOR", 
+      "qualified_name": "items.common_extras.IS_EDITOR", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "items.common_extras", 
+        "path": "scripts/common/items/common_extras.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "classPath", 
+            "defaultMod"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/extension_utils.py", 
+          "first_line": 30, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.common_extras.importClass", 
+      "kind": "function", 
+      "module": "items.common_extras", 
+      "name": "importClass", 
+      "qualified_name": "items.common_extras.importClass", 
+      "representation": "", 
+      "signature": "(classPath, defaultMod)", 
+      "source": {
+        "module": "items.common_extras", 
+        "path": "scripts/common/items/common_extras.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "xmlCtx", 
+            "section", 
+            "subsectionName", 
+            "defaultModName"
+          ], 
+          "code_flags": 16459, 
+          "defaults": [], 
+          "filename": "scripts/common/items/common_extras.py", 
+          "first_line": 11, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.common_extras.readExtras", 
+      "kind": "function", 
+      "module": "items.common_extras", 
+      "name": "readExtras", 
+      "qualified_name": "items.common_extras.readExtras", 
+      "representation": "", 
+      "signature": "(xmlCtx, section, subsectionName, defaultModName, **kwargs)", 
+      "source": {
+        "module": "items.common_extras", 
+        "path": "scripts/common/items/common_extras.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "items.common_extras runtime API", 
+  "unknowns": []
+}

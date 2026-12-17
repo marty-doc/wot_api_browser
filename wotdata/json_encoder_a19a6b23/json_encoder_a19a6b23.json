@@ -1,0 +1,511 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "json.encoder.JSONEncoder|DECLARES_METHOD|json.encoder.JSONEncoder.default", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/json.encoder", 
+      "source_name": "json.encoder.JSONEncoder", 
+      "target_name": "json.encoder.JSONEncoder.default"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "json.encoder.JSONEncoder|DECLARES_METHOD|json.encoder.JSONEncoder.encode", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/json.encoder", 
+      "source_name": "json.encoder.JSONEncoder", 
+      "target_name": "json.encoder.JSONEncoder.encode"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "json.encoder.JSONEncoder|DECLARES_METHOD|json.encoder.JSONEncoder.iterencode", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/json.encoder", 
+      "source_name": "json.encoder.JSONEncoder", 
+      "target_name": "json.encoder.JSONEncoder.iterencode"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "json.encoder.JSONEncoder|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/json.encoder", 
+      "source_name": "json.encoder.JSONEncoder", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "json.encoder.c_make_encoder|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/json.encoder", 
+      "source_name": "json.encoder.c_make_encoder", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "json.encoder|IMPORTS|re", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/json.encoder", 
+      "source_name": "json.encoder", 
+      "target_name": "re"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "b33504fb8f352ed32e7cde50f22aaf15c7752059", 
+      "source": {
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 13 symbols and 6 relationships.", 
+      "timestamp_utc": "2026-12-17T12:58:53Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:58:53Z", 
+  "module": "json.encoder", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 13 runtime symbols and 6 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 15, 
+        "attribute_names": [
+          "ESCAPE", 
+          "ESCAPE_ASCII", 
+          "ESCAPE_DCT", 
+          "FLOAT_REPR", 
+          "HAS_UTF8", 
+          "INFINITY", 
+          "JSONEncoder", 
+          "_make_iterencode", 
+          "c_encode_basestring_ascii", 
+          "c_make_encoder", 
+          "encode_basestring", 
+          "encode_basestring_ascii", 
+          "i", 
+          "py_encode_basestring_ascii", 
+          "re"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder", 
+      "kind": "module", 
+      "module": "json.encoder", 
+      "name": "json.encoder", 
+      "qualified_name": "json.encoder", 
+      "representation": "scripts/common/Lib/json/encoder.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.INFINITY", 
+      "kind": "constant", 
+      "module": "json.encoder", 
+      "name": "INFINITY", 
+      "qualified_name": "json.encoder.INFINITY", 
+      "representation": "inf", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 5, 
+        "attribute_names": [
+          "default", 
+          "encode", 
+          "item_separator", 
+          "iterencode", 
+          "key_separator"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.JSONEncoder", 
+      "kind": "class", 
+      "module": "json.encoder", 
+      "name": "JSONEncoder", 
+      "qualified_name": "json.encoder.JSONEncoder", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "json.encoder.JSONEncoder", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "o"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/json/encoder.py", 
+          "first_line": 165, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.JSONEncoder.default", 
+      "kind": "method", 
+      "module": "json.encoder", 
+      "name": "default", 
+      "qualified_name": "json.encoder.JSONEncoder.default", 
+      "representation": "", 
+      "signature": "(self, o)", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "json.encoder.JSONEncoder", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "o"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/json/encoder.py", 
+          "first_line": 186, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.JSONEncoder.encode", 
+      "kind": "method", 
+      "module": "json.encoder", 
+      "name": "encode", 
+      "qualified_name": "json.encoder.JSONEncoder.encode", 
+      "representation": "", 
+      "signature": "(self, o)", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "json.encoder.JSONEncoder", 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "self", 
+            "o", 
+            "_one_shot"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "False"
+          ], 
+          "filename": "scripts/common/Lib/json/encoder.py", 
+          "first_line": 212, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.JSONEncoder.iterencode", 
+      "kind": "method", 
+      "module": "json.encoder", 
+      "name": "iterencode", 
+      "qualified_name": "json.encoder.JSONEncoder.iterencode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 21, 
+          "argument_names": [
+            "markers", 
+            "_default", 
+            "_encoder", 
+            "_indent", 
+            "_floatstr", 
+            "_key_separator", 
+            "_item_separator", 
+            "_sort_keys", 
+            "_skipkeys", 
+            "_one_shot", 
+            "ValueError", 
+            "basestring", 
+            "dict", 
+            "float", 
+            "id", 
+            "int", 
+            "isinstance", 
+            "list", 
+            "long", 
+            "str", 
+            "tuple"
+          ], 
+          "code_flags": 3, 
+          "defaults": [
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.builtin_function_or_method>", 
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.builtin_function_or_method>", 
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.type>", 
+            "<default:__builtin__.type>"
+          ], 
+          "filename": "scripts/common/Lib/json/encoder.py", 
+          "first_line": 272, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder._make_iterencode", 
+      "kind": "function", 
+      "module": "json.encoder", 
+      "name": "_make_iterencode", 
+      "qualified_name": "json.encoder._make_iterencode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "encode_basestring_ascii(basestring) -> str\n\nReturn an ASCII-only JSON representation of a Python string", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "encode_basestring_ascii(basestring) -> str\n\nReturn an ASCII-only JSON representation of a Python string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.c_encode_basestring_ascii", 
+      "kind": "function", 
+      "module": "json.encoder", 
+      "name": "c_encode_basestring_ascii", 
+      "qualified_name": "json.encoder.c_encode_basestring_ascii", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          "default", 
+          "encoder", 
+          "indent", 
+          "item_separator", 
+          "key_separator", 
+          "markers", 
+          "skipkeys", 
+          "sort_keys"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "_iterencode(obj, _current_indent_level) -> iterable", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.c_make_encoder", 
+      "kind": "class", 
+      "module": "json.encoder", 
+      "name": "c_make_encoder", 
+      "qualified_name": "json.encoder.c_make_encoder", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/json/encoder.py", 
+          "first_line": 33, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.encode_basestring", 
+      "kind": "function", 
+      "module": "json.encoder", 
+      "name": "encode_basestring", 
+      "qualified_name": "json.encoder.encode_basestring", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "encode_basestring_ascii(basestring) -> str\n\nReturn an ASCII-only JSON representation of a Python string", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "encode_basestring_ascii(basestring) -> str\n\nReturn an ASCII-only JSON representation of a Python string", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.encode_basestring_ascii", 
+      "kind": "function", 
+      "module": "json.encoder", 
+      "name": "encode_basestring_ascii", 
+      "qualified_name": "json.encoder.encode_basestring_ascii", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.i", 
+      "kind": "constant", 
+      "module": "json.encoder", 
+      "name": "i", 
+      "qualified_name": "json.encoder.i", 
+      "representation": "31", 
+      "signature": "", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/json/encoder.py", 
+          "first_line": 42, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "json.encoder.py_encode_basestring_ascii", 
+      "kind": "function", 
+      "module": "json.encoder", 
+      "name": "py_encode_basestring_ascii", 
+      "qualified_name": "json.encoder.py_encode_basestring_ascii", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "json.encoder", 
+        "path": "scripts/common/Lib/json/encoder.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "json.encoder runtime API", 
+  "unknowns": []
+}

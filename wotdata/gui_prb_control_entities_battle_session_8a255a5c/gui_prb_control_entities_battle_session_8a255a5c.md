@@ -1,0 +1,41 @@
+# gui.prb_control.entities.battle_session runtime API
+
+- Module: gui.prb_control.entities.battle_session
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-17T12:27:08Z
+- Symbols: 1
+- Resources: 0
+
+## Runtime symbols
+
+### gui.prb_control.entities.battle_session
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 1, 
+  "attribute_names": [
+    "legacy"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.prb_control.entities.battle_session — IMPORTS → gui.prb_control.entities.battle_session.legacy (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-17T12:27:08Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 1 relationships.

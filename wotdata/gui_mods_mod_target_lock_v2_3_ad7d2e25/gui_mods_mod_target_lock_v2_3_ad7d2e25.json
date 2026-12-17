@@ -1,0 +1,3091 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "gui.mods.mod_target_lock_v2_3.TankPartIndexes|DECLARES_METHOD|gui.mods.mod_target_lock_v2_3.TankPartIndexes.getName", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3.TankPartIndexes", 
+      "target_name": "gui.mods.mod_target_lock_v2_3.TankPartIndexes.getName"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "gui.mods.mod_target_lock_v2_3.TankPartIndexes|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3.TankPartIndexes", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.mods.mod_target_lock_v2_3|IMPORTS|AvatarInputHandler", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3", 
+      "target_name": "AvatarInputHandler"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.mods.mod_target_lock_v2_3|IMPORTS|BigWorld", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.mods.mod_target_lock_v2_3|IMPORTS|Keys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3", 
+      "target_name": "Keys"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.mods.mod_target_lock_v2_3|IMPORTS|Math", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3", 
+      "target_name": "Math"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.mods.mod_target_lock_v2_3|IMPORTS|game", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3", 
+      "target_name": "game"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "gui.mods.mod_target_lock_v2_3|IMPORTS|math", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/gui.mods.mod_target_lock_v2_3", 
+      "source_name": "gui.mods.mod_target_lock_v2_3", 
+      "target_name": "math"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "20e125a331ff4c8f086d0a83e107845859177c78", 
+      "source": {
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 103 symbols and 8 relationships.", 
+      "timestamp_utc": "2026-12-17T12:26:01Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:26:01Z", 
+  "module": "gui.mods.mod_target_lock_v2_3", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 103 runtime symbols and 8 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 109, 
+        "attribute_names": [
+          "ARMOR_POINT_EPSILON", 
+          "AvatarInputHandler", 
+          "BigWorld", 
+          "Keys", 
+          "MIN_INCIDENCE_COS", 
+          "Math", 
+          "TankPartIndexes", 
+          "_PENETRATION_PROFILE_UNSET", 
+          "_acquire_target", 
+          "_battle_active", 
+          "_battle_callback_id", 
+          "_battle_tick", 
+          "_camera_center_ray", 
+          "_candidate_path_visible", 
+          "_choose_tracking_point", 
+          "_clear_target", 
+          "_clear_target_armor_data", 
+          "_clear_target_hull_data", 
+          "_clear_target_turret_data", 
+          "_collision_is_part", 
+          "_compute_piercing_at_distance", 
+          "_custom_shot_point_source", 
+          "_death_latched", 
+          "_find_best_armor_point", 
+          "_find_target", 
+          "_first_visible_penetrable_point", 
+          "_get_current_shell_piercing", 
+          "_get_current_shell_piercing_profile", 
+          "_get_gun_rotator", 
+          "_get_muzzle_world_position", 
+          "_get_player", 
+          "_get_vehicle_descriptor", 
+          "_hull_center", 
+          "_input_class_hooked", 
+          "_install_class_input_hook", 
+          "_install_shot_point_source", 
+          "_is_on_arena", 
+          "_is_own_tank_alive", 
+          "_is_target_alive", 
+          "_is_vehicle_alive", 
+          "_lifecycle_callback_id", 
+          "_lifecycle_started", 
+          "_lifecycle_tick", 
+          "_original_input_handle_key_event", 
+          "_original_shot_point_source", 
+          "_own_life_check_time", 
+          "_part_bbox_and_offset", 
+          "_poll_reset_key", 
+          "_poll_rmb", 
+          "_process_reset_key", 
+          "_process_rmb", 
+          "_read_flag", 
+          "_refresh_target_coordinates", 
+          "_refresh_target_hull_coordinates", 
+          "_refresh_target_turret_coordinates", 
+          "_reset_aiming_point", 
+          "_reset_key_event_seen", 
+          "_reset_key_was_down", 
+          "_restore_class_input_hook", 
+          "_restore_shot_point_source", 
+          "_rmb_event_seen", 
+          "_rmb_reset", 
+          "_rmb_was_down", 
+          "_rotator", 
+          "_schedule_battle_tick", 
+          "_schedule_lifecycle_tick", 
+          "_search_and_set_armor_point", 
+          "_set_target", 
+          "_start_battle", 
+          "_stop_battle", 
+          "_target", 
+          "_target_armor_point", 
+          "_target_hull_point", 
+          "_target_id", 
+          "_target_last_armor_search", 
+          "_target_last_life_check", 
+          "_target_point", 
+          "_target_tracking_local_point", 
+          "_target_tracking_mode", 
+          "_target_tracking_part", 
+          "_target_turret_enable", 
+          "_target_turret_point", 
+          "_turret_center", 
+          "_validate_tracked_armor_point", 
+          "_vehicle_local_to_world", 
+          "_vehicle_position", 
+          "_world_to_vehicle_local", 
+          "absolute_import", 
+          "aiming_point_reset_key", 
+          "aiming_point_update", 
+          "armor_scanning_grid_size", 
+          "checking_target_availability", 
+          "game", 
+          "getMatinfo", 
+          "get_target", 
+          "get_target_armor_point", 
+          "get_target_hull_point", 
+          "get_target_id", 
+          "get_target_point", 
+          "get_target_turret_point", 
+          "has_target", 
+          "is_target_turret_available", 
+          "math", 
+          "maximum_projectile_angle_to_armor", 
+          "start", 
+          "stop", 
+          "target_lock_button", 
+          "target_max_distance", 
+          "target_search_angle"
+        ]
+      }, 
+      "doc": "Target lock mod with armor-point tracking and lifecycle management.\n\nCompatible target runtime: World of Tanks client using Python 2.7.\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3", 
+      "kind": "module", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "gui.mods.mod_target_lock_v2_3", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3", 
+      "representation": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.ARMOR_POINT_EPSILON", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "ARMOR_POINT_EPSILON", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.ARMOR_POINT_EPSILON", 
+      "representation": "0.2", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.MIN_INCIDENCE_COS", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "MIN_INCIDENCE_COS", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.MIN_INCIDENCE_COS", 
+      "representation": "0.5", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "ALL", 
+          "CHASSIS", 
+          "GUN", 
+          "HULL", 
+          "TURRET", 
+          "getName"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.TankPartIndexes", 
+      "kind": "class", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "TankPartIndexes", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.TankPartIndexes", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "gui.mods.mod_target_lock_v2_3.TankPartIndexes", 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "idx"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/vehicle_systems/tankStructure.py", 
+          "first_line": 139, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.TankPartIndexes.getName", 
+      "kind": "method", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "getName", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.TankPartIndexes.getName", 
+      "representation": "", 
+      "signature": "(idx)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 999, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._acquire_target", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_acquire_target", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._acquire_target", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._battle_active", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_battle_active", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._battle_active", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._battle_callback_id", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_battle_callback_id", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._battle_callback_id", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1230, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Fast loop: RMB acquisition plus continuous tracking of a locked target.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._battle_tick", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_battle_tick", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._battle_tick", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 188, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Return normalized camera-center ray and its world origin.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._camera_center_ray", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_camera_center_ray", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._camera_center_ray", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "player", 
+            "target", 
+            "start", 
+            "end"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 512, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Check static and dynamic obstructions when client APIs are available.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._candidate_path_visible", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_candidate_path_visible", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._candidate_path_visible", 
+      "representation": "", 
+      "signature": "(player, target, start, end)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 820, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Run one tracking state machine: armor point first, hull center fallback.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._choose_tracking_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_choose_tracking_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._choose_tracking_point", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 947, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Drop the lock, clear point data, and restore normal aiming.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._clear_target", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_clear_target", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._clear_target", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 248, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Clear armor-point world/local coordinates and part metadata.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._clear_target_armor_data", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_clear_target_armor_data", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._clear_target_armor_data", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 242, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Clear the independent hull-center coordinate.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._clear_target_hull_data", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_clear_target_hull_data", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._clear_target_hull_data", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 235, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Clear turret coordinates and disable probing for the current target.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._clear_target_turret_data", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_clear_target_turret_data", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._clear_target_turret_data", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "vehicle", 
+            "part_id", 
+            "part"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 496, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._collision_is_part", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_collision_is_part", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._collision_is_part", 
+      "representation": "", 
+      "signature": "(vehicle, part_id, part)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "piercingPower", 
+            "dist", 
+            "modifiers"
+          ], 
+          "code_flags": 24643, 
+          "defaults": [
+            "<default:battle_modifiers_ext.battle_modifiers.BattleModifiers>"
+          ], 
+          "filename": "scripts/common/helpers_common.py", 
+          "first_line": 89, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._compute_piercing_at_distance", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_compute_piercing_at_distance", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._compute_piercing_at_distance", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._custom_shot_point_source", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_custom_shot_point_source", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._custom_shot_point_source", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._death_latched", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_death_latched", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._death_latched", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "player", 
+            "vehicle"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 696, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Search hull first, then turret using the currently selected shell.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._find_best_armor_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_find_best_armor_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._find_best_armor_point", 
+      "representation": "", 
+      "signature": "(player, vehicle)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 860, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "On RMB only: validate arena/own tank/team, then search a live enemy.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._find_target", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_find_target", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._find_target", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 6, 
+          "argument_names": [
+            "player", 
+            "vehicle", 
+            "part", 
+            "muzzle", 
+            "grid_size", 
+            "piercing_profile"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "", 
+            ""
+          ], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 571, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Find the thinnest visible and penetrable point on one vehicle part.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._first_visible_penetrable_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_first_visible_penetrable_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._first_visible_penetrable_point", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "player", 
+            "distance", 
+            "piercing_profile"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "<default:__builtin__.object>"
+          ], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 458, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Return current-shell penetration at the requested distance.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._get_current_shell_piercing", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_get_current_shell_piercing", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._get_current_shell_piercing", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 426, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Read penetration data for the shell selected in the battle ammo UI.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._get_current_shell_piercing_profile", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_get_current_shell_piercing_profile", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._get_current_shell_piercing_profile", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 298, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._get_gun_rotator", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_get_gun_rotator", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._get_gun_rotator", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 397, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Estimate the current gun muzzle in world coordinates.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._get_muzzle_world_position", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_get_muzzle_world_position", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._get_muzzle_world_position", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 83, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._get_player", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_get_player", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._get_player", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 390, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._get_vehicle_descriptor", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_get_vehicle_descriptor", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._get_vehicle_descriptor", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehicle"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 207, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Return the geometric center of the hull in world coordinates.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._hull_center", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_hull_center", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._hull_center", 
+      "representation": "", 
+      "signature": "(vehicle)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._input_class_hooked", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_input_class_hooked", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._input_class_hooked", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1098, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._install_class_input_hook", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_install_class_input_hook", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._install_class_input_hook", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 334, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Keep the selected point hook installed on the active gun rotator.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._install_shot_point_source", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_install_shot_point_source", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._install_shot_point_source", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 100, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._is_on_arena", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_is_on_arena", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._is_on_arena", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 134, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Micro-check: is the player's currently controlled tank alive?", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._is_own_tank_alive", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_is_own_tank_alive", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._is_own_tank_alive", 
+      "representation": "", 
+      "signature": "(player=)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "target", 
+            "target_id"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "", 
+            ""
+          ], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 157, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Micro-check target life state using arena status and live entity.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._is_target_alive", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_is_target_alive", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._is_target_alive", 
+      "representation": "", 
+      "signature": "(target=, target_id=)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehicle"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 124, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Return whether a vehicle entity exists, started, and is alive.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._is_vehicle_alive", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_is_vehicle_alive", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._is_vehicle_alive", 
+      "representation": "", 
+      "signature": "(vehicle)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._lifecycle_callback_id", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_lifecycle_callback_id", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._lifecycle_callback_id", 
+      "representation": "637534265", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._lifecycle_started", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_lifecycle_started", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._lifecycle_started", 
+      "representation": "True", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1205, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Wait for a new arena session and a living own tank.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._lifecycle_tick", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_lifecycle_tick", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._lifecycle_tick", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._original_input_handle_key_event", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_original_input_handle_key_event", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._original_input_handle_key_event", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._original_shot_point_source", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_original_shot_point_source", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._original_shot_point_source", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._own_life_check_time", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_own_life_check_time", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._own_life_check_time", 
+      "representation": "-999.0", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "vehicle", 
+            "part"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 478, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._part_bbox_and_offset", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_part_bbox_and_offset", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._part_bbox_and_offset", 
+      "representation": "", 
+      "signature": "(vehicle, part)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1044, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._poll_reset_key", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_poll_reset_key", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._poll_reset_key", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1078, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._poll_rmb", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_poll_rmb", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._poll_rmb", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "is_down", 
+            "key", 
+            "is_repeat"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1029, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._process_reset_key", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_process_reset_key", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._process_reset_key", 
+      "representation": "", 
+      "signature": "(is_down, key, is_repeat)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "is_down", 
+            "key", 
+            "is_repeat"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1064, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._process_rmb", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_process_rmb", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._process_rmb", 
+      "representation": "", 
+      "signature": "(is_down, key, is_repeat)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "obj", 
+            "name"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 90, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._read_flag", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_read_flag", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._read_flag", 
+      "representation": "", 
+      "signature": "(obj, name)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 287, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Refresh independent hull/turret center coordinates.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._refresh_target_coordinates", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_refresh_target_coordinates", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._refresh_target_coordinates", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 273, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Refresh hull-center coordinates independently; clear on failure.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._refresh_target_hull_coordinates", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_refresh_target_hull_coordinates", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._refresh_target_hull_coordinates", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 258, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Refresh turret-center coordinates on every update; clear on failure.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._refresh_target_turret_coordinates", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_refresh_target_turret_coordinates", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._refresh_target_turret_coordinates", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1006, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Clear only the selected point; keep the currently locked vehicle.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._reset_aiming_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_reset_aiming_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._reset_aiming_point", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._reset_key_event_seen", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_reset_key_event_seen", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._reset_key_event_seen", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._reset_key_was_down", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_reset_key_was_down", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._reset_key_was_down", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1130, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._restore_class_input_hook", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_restore_class_input_hook", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._restore_class_input_hook", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 317, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._restore_shot_point_source", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_restore_shot_point_source", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._restore_shot_point_source", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._rmb_event_seen", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_rmb_event_seen", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._rmb_event_seen", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1166, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._rmb_reset", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_rmb_reset", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._rmb_reset", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._rmb_was_down", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_rmb_was_down", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._rmb_was_down", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._rotator", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_rotator", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._rotator", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "delay"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1156, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._schedule_battle_tick", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_schedule_battle_tick", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._schedule_battle_tick", 
+      "representation": "", 
+      "signature": "(delay)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "delay"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1145, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._schedule_lifecycle_tick", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_schedule_lifecycle_tick", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._schedule_lifecycle_tick", 
+      "representation": "", 
+      "signature": "(delay)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 801, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Run a full hull-then-turret search and store the selected point.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._search_and_set_armor_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_search_and_set_armor_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._search_and_set_armor_point", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "vehicle", 
+            "vehicle_id"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 967, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._set_target", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_set_target", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._set_target", 
+      "representation": "", 
+      "signature": "(vehicle, vehicle_id)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1175, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Start input handling and target tracking for a living arena player.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._start_battle", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_start_battle", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._start_battle", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1188, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Stop battle work and release every hook and target-related value.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._stop_battle", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_stop_battle", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._stop_battle", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_armor_point", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_armor_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_armor_point", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_hull_point", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_hull_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_hull_point", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_id", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_id", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_id", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_last_armor_search", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_last_armor_search", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_last_armor_search", 
+      "representation": "-999.0", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_last_life_check", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_last_life_check", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_last_life_check", 
+      "representation": "-999.0", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_point", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_point", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_tracking_local_point", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_tracking_local_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_tracking_local_point", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_tracking_mode", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_tracking_mode", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_tracking_mode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_tracking_part", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_tracking_part", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_tracking_part", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_turret_enable", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_turret_enable", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_turret_enable", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._target_turret_point", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_target_turret_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._target_turret_point", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehicle"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 219, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Return the turret bounding-box center, or None when unavailable.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._turret_center", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_turret_center", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._turret_center", 
+      "representation": "", 
+      "signature": "(vehicle)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "player"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 722, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Validate the one stored armor point and refresh its world position.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._validate_tracked_armor_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_validate_tracked_armor_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._validate_tracked_armor_point", 
+      "representation": "", 
+      "signature": "(player)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "vehicle", 
+            "local_point"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 564, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._vehicle_local_to_world", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_vehicle_local_to_world", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._vehicle_local_to_world", 
+      "representation": "", 
+      "signature": "(vehicle, local_point)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehicle"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 112, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._vehicle_position", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_vehicle_position", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._vehicle_position", 
+      "representation": "", 
+      "signature": "(vehicle)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "vehicle", 
+            "world_point"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 554, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Convert a world point to vehicle-local coordinates when supported.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3._world_to_vehicle_local", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "_world_to_vehicle_local", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3._world_to_vehicle_local", 
+      "representation": "", 
+      "signature": "(vehicle, world_point)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.aiming_point_reset_key", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "aiming_point_reset_key", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.aiming_point_reset_key", 
+      "representation": "18", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.aiming_point_update", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "aiming_point_update", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.aiming_point_update", 
+      "representation": "0.025", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.armor_scanning_grid_size", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "armor_scanning_grid_size", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.armor_scanning_grid_size", 
+      "representation": "7", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.checking_target_availability", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "checking_target_availability", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.checking_target_availability", 
+      "representation": "0.25", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "vehicleEntity", 
+            "partIndex", 
+            "matKind", 
+            "isWheeledVehicle"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client_common/shared_utils/vehicle_utils.py", 
+          "first_line": 137, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.getMatinfo", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "getMatinfo", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.getMatinfo", 
+      "representation": "", 
+      "signature": "(vehicleEntity, partIndex, matKind, isWheeledVehicle)", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1281, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.get_target", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "get_target", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.get_target", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1298, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Return the independently stored armor-point world coordinate.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.get_target_armor_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "get_target_armor_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.get_target_armor_point", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1294, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.get_target_hull_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "get_target_hull_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.get_target_hull_point", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1285, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.get_target_id", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "get_target_id", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.get_target_id", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1289, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Return the current selected world-space tracking point, or None.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.get_target_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "get_target_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.get_target_point", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1303, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.get_target_turret_point", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "get_target_turret_point", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.get_target_turret_point", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1311, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.has_target", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "has_target", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.has_target", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1307, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.is_target_turret_available", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "is_target_turret_available", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.is_target_turret_available", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.maximum_projectile_angle_to_armor", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "maximum_projectile_angle_to_armor", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.maximum_projectile_angle_to_armor", 
+      "representation": "60.0", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1315, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Initialize once and wait for an arena with a living player vehicle.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.start", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "start", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.start", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "C:/Python27/Scripts/wotmod/aimbot/mod_target_lock_v2_3.py", 
+          "first_line": 1328, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "Fully stop the mod, cancel callbacks, and restore original hooks.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.stop", 
+      "kind": "function", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "stop", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.stop", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.target_lock_button", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "target_lock_button", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.target_lock_button", 
+      "representation": "257", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.target_max_distance", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "target_max_distance", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.target_max_distance", 
+      "representation": "1500.0", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.float"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "gui.mods.mod_target_lock_v2_3.target_search_angle", 
+      "kind": "constant", 
+      "module": "gui.mods.mod_target_lock_v2_3", 
+      "name": "target_search_angle", 
+      "qualified_name": "gui.mods.mod_target_lock_v2_3.target_search_angle", 
+      "representation": "7.0", 
+      "signature": "", 
+      "source": {
+        "module": "gui.mods.mod_target_lock_v2_3", 
+        "path": "scripts/client/gui/mods/mod_target_lock_v2_3.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "gui.mods.mod_target_lock_v2_3 runtime API", 
+  "unknowns": []
+}

@@ -1,0 +1,112 @@
+name: Python 2.7 compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python27-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: python:2.7.18-buster
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile main browser
+        run: python -m py_compile wot_api_browser.py
+      - name: Compile clean-reset utility
+        run: python -m py_compile reset_knowledge_base.py
+      - name: Compile research exclusions
+        run: python -m py_compile include/research_exclusions.py
+      - name: Compile ordered research plan
+        run: python -m py_compile include/research_plan.py
+      - name: Compile knowledge reset worker
+        run: python -m py_compile include/knowledge_reset_worker.py
+      - name: Compile knowledge taxonomy
+        run: python -m py_compile include/knowledge_taxonomy.py
+      - name: Compile research guidance
+        run: python -m py_compile include/research_guidance.py
+      - name: Compile evidence research graph
+        run: python -m py_compile include/research_graph.py
+      - name: Compile signature probe worker
+        run: python -m py_compile include/signature_probe_worker.py
+      - name: Compile knowledge store
+        run: python -m py_compile include/wotdata_store.py
+      - name: Compile static Python source worker
+        run: python -m py_compile include/static_script_worker.py
+      - name: Compile entity definition worker
+        run: python -m py_compile include/entity_def_worker.py
+      - name: Compile resource pipeline
+        run: python -m py_compile include/resource_pipeline.py
+      - name: Compile integrated client resource browser
+        run: python -m py_compile include/client_res_browser.py
+      - name: Compile package scanner
+        run: python -m py_compile include/pkg_scanner.py
+      - name: Compile dictionary worker
+        run: python -m py_compile include/dictionary_worker.py
+      - name: Compile engine and format workers
+        run: python -m py_compile include/dds_worker.py include/model_catalog_worker.py include/model_viewer_worker.py include/model_worker.py include/packed_section_worker.py include/primitives_processed_worker.py include/pyc_decompiler_worker.py include/visual_processed_worker.py
+      - name: Compile browser support workers
+        run: python -m py_compile include/repl_client.py include/decompile_tool.py include/__init__.py
+      - name: Compile runtime research worker
+        run: python -m py_compile include/research_workers.py
+      - name: Compile Full Scan regression tests
+        run: python -m py_compile include/test_research_workers.py
+      - name: Compile static research worker
+        run: python -m py_compile include/static_research_worker.py
+      - name: Compile VFS inventory worker
+        run: python -m py_compile include/vfs_inventory_worker.py
+      - name: Compile run status helper
+        run: python -m py_compile include/run_status.py
+      - name: Compile tests
+        run: python -m compileall -q include
+      - name: Test configuration
+        run: cd include && python test_config.py
+      - name: Test dictionary worker
+        run: cd include && python test_dictionary_worker.py
+      - name: Test client map worker
+        run: cd include && python test_client_map_worker.py
+      - name: Test resource copy worker
+        run: cd include && python test_resource_copy_worker.py
+      - name: Test model viewer worker
+        run: cd include && python test_model_viewer_worker.py
+      - name: Test evidence research graph
+        run: cd include && python test_research_graph.py
+      - name: Test live research progress
+        run: cd include && python test_research_progress.py
+      - name: Test entity definitions
+        run: cd include && python test_entity_def_worker.py
+      - name: Test static script worker
+        run: cd include && python test_static_script_worker.py
+      - name: Test signature probes
+        run: cd include && python test_signature_probe_worker.py
+      - name: Test knowledge taxonomy
+        run: cd include && python test_knowledge_taxonomy.py
+      - name: Test clean knowledge reset
+        run: cd include && python test_knowledge_reset_worker.py
+      - name: Test ordered research plan
+        run: cd include && python test_research_plan.py
+      # Bytecode decompilation is exercised by test_static_script_worker.py;
+      # this repository has no standalone test_pyc_decompiler_worker.py.
+      - name: Test knowledge store
+        run: cd include && python test_wotdata_store.py
+      - name: Test resource pipeline
+        run: cd include && python test_resource_pipeline.py
+      - name: Test run status persistence and worker imports
+        run: cd include && python test_run_status.py
+      - name: Test Full Scan transport, VFS fallback and snapshot safety
+        run: |
+          cd include
+          set +e
+          python test_research_workers.py -v > ../full_scan_regression.log 2>&1
+          result=$?
+          cat ../full_scan_regression.log
+          exit "$result"
+      - name: Upload Full Scan regression log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-scan-regression-log
+          path: full_scan_regression.log
+          if-no-files-found: warn

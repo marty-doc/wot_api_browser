@@ -1,0 +1,872 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "nation_change.nation_change_helpers.NationalGroupDataAccumulator|DECLARES_METHOD|nation_change.nation_change_helpers.NationalGroupDataAccumulator.get", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/nation_change.nation_change_helpers", 
+      "source_name": "nation_change.nation_change_helpers.NationalGroupDataAccumulator", 
+      "target_name": "nation_change.nation_change_helpers.NationalGroupDataAccumulator.get"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "nation_change.nation_change_helpers.NationalGroupDataAccumulator|INHERITS|__builtin__.dict", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/nation_change.nation_change_helpers", 
+      "source_name": "nation_change.nation_change_helpers.NationalGroupDataAccumulator", 
+      "target_name": "__builtin__.dict"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "nation_change.nation_change_helpers|IMPORTS|items.vehicles", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/nation_change.nation_change_helpers", 
+      "source_name": "nation_change.nation_change_helpers", 
+      "target_name": "items.vehicles"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "nation_change.nation_change_helpers|IMPORTS|nation_change", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/nation_change.nation_change_helpers", 
+      "source_name": "nation_change.nation_change_helpers", 
+      "target_name": "nation_change"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "nation_change.nation_change_helpers|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/nation_change.nation_change_helpers", 
+      "source_name": "nation_change.nation_change_helpers", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "fea8cf58c11f4da59f3ee231861f7be700a1e121", 
+      "source": {
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 25 symbols and 5 relationships.", 
+      "timestamp_utc": "2026-12-17T13:08:17Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:08:17Z", 
+  "module": "nation_change.nation_change_helpers", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 25 runtime symbols and 5 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 27, 
+        "attribute_names": [
+          "MAIN_VEHICLE_INDEX", 
+          "NationalGroupDataAccumulator", 
+          "VEHICLE_EXTRA_SETTING_FLAG", 
+          "absolute_import", 
+          "activeInNationGroup", 
+          "add", 
+          "contains", 
+          "getGroupByVehCompactDescr", 
+          "getGroupByVehTypeCompactDescr", 
+          "getGroupByVehicleDescr", 
+          "getGroupByVehicleType", 
+          "getMainVehicleInNationGroup", 
+          "getMainVehicleInNationGroupByVehTypeCD", 
+          "getNationGroupID", 
+          "getVehiclesInNationGroup", 
+          "hasNationGroup", 
+          "hasNationGroupByVehicleType", 
+          "isInSameGroup", 
+          "isMainInNationGroup", 
+          "isMainInNationGroupSafe", 
+          "iterInventoryVehiclesInNationGroup", 
+          "iterVehTypeCDsInNationGroup", 
+          "iterVehiclesWithNationGroupInOrder", 
+          "nation_change", 
+          "reduce", 
+          "typing", 
+          "vehicles"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers", 
+      "kind": "module", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "nation_change.nation_change_helpers", 
+      "qualified_name": "nation_change.nation_change_helpers", 
+      "representation": "scripts/common/nation_change/nation_change_helpers.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.MAIN_VEHICLE_INDEX", 
+      "kind": "constant", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "MAIN_VEHICLE_INDEX", 
+      "qualified_name": "nation_change.nation_change_helpers.MAIN_VEHICLE_INDEX", 
+      "representation": "0", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "get"
+        ], 
+        "bases": [
+          "__builtin__.dict"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.NationalGroupDataAccumulator", 
+      "kind": "class", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "NationalGroupDataAccumulator", 
+      "qualified_name": "nation_change.nation_change_helpers.NationalGroupDataAccumulator", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "nation_change.nation_change_helpers.NationalGroupDataAccumulator", 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "self", 
+            "vehTypeCD", 
+            "default"
+          ], 
+          "code_flags": 16387, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 266, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.NationalGroupDataAccumulator.get", 
+      "kind": "method", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "get", 
+      "qualified_name": "nation_change.nation_change_helpers.NationalGroupDataAccumulator.get", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [
+          "NONE", 
+          "NOT_ACTIVE_IN_NATION_GROUP", 
+          "WIPE_MASK"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.VEHICLE_EXTRA_SETTING_FLAG", 
+      "kind": "class", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "VEHICLE_EXTRA_SETTING_FLAG", 
+      "qualified_name": "nation_change.nation_change_helpers.VEHICLE_EXTRA_SETTING_FLAG", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "flag"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 15, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.activeInNationGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "activeInNationGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.activeInNationGroup", 
+      "representation": "", 
+      "signature": "(flag)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "add(a, b) -- Same as a + b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "add(a, b) -- Same as a + b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.add", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "add", 
+      "qualified_name": "nation_change.nation_change_helpers.add", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "contains(a, b) -- Same as b in a (note reversed operands).", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "contains(a, b) -- Same as b in a (note reversed operands).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.contains", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "contains", 
+      "qualified_name": "nation_change.nation_change_helpers.contains", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehCompactDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 131, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getGroupByVehCompactDescr", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getGroupByVehCompactDescr", 
+      "qualified_name": "nation_change.nation_change_helpers.getGroupByVehCompactDescr", 
+      "representation": "", 
+      "signature": "(vehCompactDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehTypeCompactDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 106, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getGroupByVehTypeCompactDescr", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getGroupByVehTypeCompactDescr", 
+      "qualified_name": "nation_change.nation_change_helpers.getGroupByVehTypeCompactDescr", 
+      "representation": "", 
+      "signature": "(vehTypeCompactDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehicleDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 119, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getGroupByVehicleDescr", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getGroupByVehicleDescr", 
+      "qualified_name": "nation_change.nation_change_helpers.getGroupByVehicleDescr", 
+      "representation": "", 
+      "signature": "(vehicleDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehicleType"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 94, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getGroupByVehicleType", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getGroupByVehicleType", 
+      "qualified_name": "nation_change.nation_change_helpers.getGroupByVehicleType", 
+      "representation": "", 
+      "signature": "(vehicleType)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "nationGroupID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 213, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getMainVehicleInNationGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getMainVehicleInNationGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.getMainVehicleInNationGroup", 
+      "representation": "", 
+      "signature": "(nationGroupID)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehTypeCD"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 223, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getMainVehicleInNationGroupByVehTypeCD", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getMainVehicleInNationGroupByVehTypeCD", 
+      "qualified_name": "nation_change.nation_change_helpers.getMainVehicleInNationGroupByVehTypeCD", 
+      "representation": "", 
+      "signature": "(vehTypeCD)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehCompDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 47, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getNationGroupID", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getNationGroupID", 
+      "qualified_name": "nation_change.nation_change_helpers.getNationGroupID", 
+      "representation": "", 
+      "signature": "(vehCompDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "groupId"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 79, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.getVehiclesInNationGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "getVehiclesInNationGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.getVehiclesInNationGroup", 
+      "representation": "", 
+      "signature": "(groupId)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehCompactDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 67, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.hasNationGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "hasNationGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.hasNationGroup", 
+      "representation": "", 
+      "signature": "(vehCompactDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehicleType"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 56, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.hasNationGroupByVehicleType", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "hasNationGroupByVehicleType", 
+      "qualified_name": "nation_change.nation_change_helpers.hasNationGroupByVehicleType", 
+      "representation": "", 
+      "signature": "(vehicleType)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "vehTypeNameFrom", 
+            "vehTypeNameTo"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 144, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.isInSameGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "isInSameGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.isInSameGroup", 
+      "representation": "", 
+      "signature": "(vehTypeNameFrom, vehTypeNameTo)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehCompDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 36, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.isMainInNationGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "isMainInNationGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.isMainInNationGroup", 
+      "representation": "", 
+      "signature": "(vehCompDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehCompDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 24, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.isMainInNationGroupSafe", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "isMainInNationGroupSafe", 
+      "qualified_name": "nation_change.nation_change_helpers.isMainInNationGroupSafe", 
+      "representation": "", 
+      "signature": "(vehCompDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "funcGetVehicleInvID", 
+            "theVehTypeCompDescr"
+          ], 
+          "code_flags": 16483, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 178, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.iterInventoryVehiclesInNationGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "iterInventoryVehiclesInNationGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.iterInventoryVehiclesInNationGroup", 
+      "representation": "", 
+      "signature": "(funcGetVehicleInvID, theVehTypeCompDescr)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "requestVehTypeCD"
+          ], 
+          "code_flags": 16483, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 162, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.iterVehTypeCDsInNationGroup", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "iterVehTypeCDsInNationGroup", 
+      "qualified_name": "nation_change.nation_change_helpers.iterVehTypeCDsInNationGroup", 
+      "representation": "", 
+      "signature": "(requestVehTypeCD)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehTypeCompDescrs"
+          ], 
+          "code_flags": 16483, 
+          "defaults": [], 
+          "filename": "scripts/common/nation_change/nation_change_helpers.py", 
+          "first_line": 197, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.iterVehiclesWithNationGroupInOrder", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "iterVehiclesWithNationGroupInOrder", 
+      "qualified_name": "nation_change.nation_change_helpers.iterVehiclesWithNationGroupInOrder", 
+      "representation": "", 
+      "signature": "(vehTypeCompDescrs)", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "reduce(function, sequence[, initial]) -> value\n\nApply a function of two arguments cumulatively to the items of a sequence,\nfrom left to right, so as to reduce the sequence to a single value.\nFor example, reduce(lambda x, y: x+y, [1, 2, 3, 4, 5]) calculates\n((((1+2)+3)+4)+5).  If initial is present, it is placed before the items\nof the sequence in the calculation, and serves as a default when the\nsequence is empty.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "reduce(function, sequence[, initial]) -> value\n\nApply a function of two arguments cumulatively to the items of a sequence,\nfrom left to right, so as to reduce the sequence to a single value.\nFor example, reduce(lambda x, y: x+y, [1, 2, 3, 4, 5]) calculates\n((((1+2)+3)+4)+5).  If initial is present, it is placed before the items\nof the sequence in the calculation, and serves as a default when the\nsequence is empty.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "nation_change.nation_change_helpers.reduce", 
+      "kind": "function", 
+      "module": "nation_change.nation_change_helpers", 
+      "name": "reduce", 
+      "qualified_name": "nation_change.nation_change_helpers.reduce", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "nation_change.nation_change_helpers", 
+        "path": "scripts/common/nation_change/nation_change_helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "nation_change.nation_change_helpers runtime API", 
+  "unknowns": []
+}

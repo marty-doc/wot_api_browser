@@ -1,0 +1,41 @@
+# comp7.skeletons runtime API
+
+- Module: comp7.skeletons
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-17T11:58:19Z
+- Symbols: 1
+- Resources: 0
+
+## Runtime symbols
+
+### comp7.skeletons
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 1, 
+  "attribute_names": [
+    "gui"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- comp7.skeletons — IMPORTS → comp7.skeletons.gui (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-17T11:58:19Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 1 relationships.

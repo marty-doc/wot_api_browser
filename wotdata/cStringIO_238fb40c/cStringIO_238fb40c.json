@@ -1,0 +1,179 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "cStringIO.InputType|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/cStringIO", 
+      "source_name": "cStringIO.InputType", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "cStringIO.OutputType|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/cStringIO", 
+      "source_name": "cStringIO.OutputType", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "dd2613aaf1e45c6140b9d72574fc27a5cc7b78c6", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 4 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-17T11:45:19Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T11:45:19Z", 
+  "module": "cStringIO", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 4 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 4, 
+        "attribute_names": [
+          "InputType", 
+          "OutputType", 
+          "StringIO", 
+          "cStringIO_CAPI"
+        ]
+      }, 
+      "doc": "A simple fast partial StringIO replacement.\n\nThis module provides a simple useful replacement for\nthe StringIO module that is written in C.  It does not provide the\nfull generality of StringIO, but it provides enough for most\napplications and is especially useful in conjunction with the\npickle module.\n\nUsage:\n\n  from cStringIO import StringIO\n\n  an_output_stream=StringIO()\n  an_output_stream.write(some_stuff)\n  ...\n  value=an_output_stream.getvalue()\n\n  an_input_stream=StringIO(a_string)\n  spam=an_input_stream.readline()\n  spam=an_input_stream.read(5)\n  an_input_stream.seek(0)           # OK, start over\n  spam=an_input_stream.read()       # and read it all\n  \nIf someone else wants to provide a more complete implementation,\ngo for it. :-)  \n\ncStringIO.c,v 1.29 1999/06/15 14:10:27 jim Exp\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cStringIO", 
+      "kind": "module", 
+      "module": "cStringIO", 
+      "name": "cStringIO", 
+      "qualified_name": "cStringIO", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cStringIO", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 13, 
+        "attribute_names": [
+          "close", 
+          "closed", 
+          "flush", 
+          "getvalue", 
+          "isatty", 
+          "next", 
+          "read", 
+          "readline", 
+          "readlines", 
+          "reset", 
+          "seek", 
+          "tell", 
+          "truncate"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Simple type for treating strings as input file streams", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cStringIO.InputType", 
+      "kind": "class", 
+      "module": "cStringIO", 
+      "name": "InputType", 
+      "qualified_name": "cStringIO.InputType", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cStringIO", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 16, 
+        "attribute_names": [
+          "close", 
+          "closed", 
+          "flush", 
+          "getvalue", 
+          "isatty", 
+          "next", 
+          "read", 
+          "readline", 
+          "readlines", 
+          "reset", 
+          "seek", 
+          "softspace", 
+          "tell", 
+          "truncate", 
+          "write", 
+          "writelines"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Simple type for output to strings.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cStringIO.OutputType", 
+      "kind": "class", 
+      "module": "cStringIO", 
+      "name": "OutputType", 
+      "qualified_name": "cStringIO.OutputType", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cStringIO", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "StringIO([s]) -- Return a StringIO-like stream for reading or writing", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "StringIO([s]) -- Return a StringIO-like stream for reading or writing", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "cStringIO.StringIO", 
+      "kind": "function", 
+      "module": "cStringIO", 
+      "name": "StringIO", 
+      "qualified_name": "cStringIO.StringIO", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "cStringIO", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "cStringIO runtime API", 
+  "unknowns": []
+}

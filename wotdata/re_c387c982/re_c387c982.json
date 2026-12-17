@@ -1,0 +1,1174 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "re.Scanner|DECLARES_METHOD|re.Scanner.scan", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re.Scanner", 
+      "target_name": "re.Scanner.scan"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "re._pattern_type|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re._pattern_type", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "re.error|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re.error", 
+      "target_name": "exceptions.Exception"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "re|IMPORTS|_locale", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re", 
+      "target_name": "_locale"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "re|IMPORTS|copy_reg", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re", 
+      "target_name": "copy_reg"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "re|IMPORTS|sre_compile", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re", 
+      "target_name": "sre_compile"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "re|IMPORTS|sre_parse", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re", 
+      "target_name": "sre_parse"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "re|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/re", 
+      "source_name": "re", 
+      "target_name": "sys"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "bf19c3c8440d33d03dde71697151af9f74f8615d", 
+      "source": {
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 37 symbols and 8 relationships.", 
+      "timestamp_utc": "2026-12-17T11:45:20Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T11:45:20Z", 
+  "module": "re", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 37 runtime symbols and 8 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 43, 
+        "attribute_names": [
+          "DEBUG", 
+          "DOTALL", 
+          "I", 
+          "IGNORECASE", 
+          "L", 
+          "LOCALE", 
+          "M", 
+          "MULTILINE", 
+          "S", 
+          "Scanner", 
+          "T", 
+          "TEMPLATE", 
+          "U", 
+          "UNICODE", 
+          "VERBOSE", 
+          "X", 
+          "_MAXCACHE", 
+          "_alphanum", 
+          "_cache", 
+          "_cache_repl", 
+          "_compile", 
+          "_compile_repl", 
+          "_expand", 
+          "_locale", 
+          "_pattern_type", 
+          "_pickle", 
+          "_subx", 
+          "compile", 
+          "copy_reg", 
+          "error", 
+          "escape", 
+          "findall", 
+          "finditer", 
+          "match", 
+          "purge", 
+          "search", 
+          "split", 
+          "sre_compile", 
+          "sre_parse", 
+          "sub", 
+          "subn", 
+          "sys", 
+          "template"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re", 
+      "kind": "module", 
+      "module": "re", 
+      "name": "re", 
+      "qualified_name": "re", 
+      "representation": "scripts/common/Lib/re.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.DEBUG", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "DEBUG", 
+      "qualified_name": "re.DEBUG", 
+      "representation": "128", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.DOTALL", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "DOTALL", 
+      "qualified_name": "re.DOTALL", 
+      "representation": "16", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.I", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "I", 
+      "qualified_name": "re.I", 
+      "representation": "2", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.IGNORECASE", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "IGNORECASE", 
+      "qualified_name": "re.IGNORECASE", 
+      "representation": "2", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.L", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "L", 
+      "qualified_name": "re.L", 
+      "representation": "4", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.LOCALE", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "LOCALE", 
+      "qualified_name": "re.LOCALE", 
+      "representation": "4", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.M", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "M", 
+      "qualified_name": "re.M", 
+      "representation": "8", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.MULTILINE", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "MULTILINE", 
+      "qualified_name": "re.MULTILINE", 
+      "representation": "8", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.S", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "S", 
+      "qualified_name": "re.S", 
+      "representation": "16", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "scan"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.Scanner", 
+      "kind": "class", 
+      "module": "re", 
+      "name": "Scanner", 
+      "qualified_name": "re.Scanner", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "re.Scanner", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "string"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 321, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.Scanner.scan", 
+      "kind": "method", 
+      "module": "re", 
+      "name": "scan", 
+      "qualified_name": "re.Scanner.scan", 
+      "representation": "", 
+      "signature": "(self, string)", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.T", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "T", 
+      "qualified_name": "re.T", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.TEMPLATE", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "TEMPLATE", 
+      "qualified_name": "re.TEMPLATE", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.U", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "U", 
+      "qualified_name": "re.U", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.UNICODE", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "UNICODE", 
+      "qualified_name": "re.UNICODE", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.VERBOSE", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "VERBOSE", 
+      "qualified_name": "re.VERBOSE", 
+      "representation": "64", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.X", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "X", 
+      "qualified_name": "re.X", 
+      "representation": "64", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re._MAXCACHE", 
+      "kind": "constant", 
+      "module": "re", 
+      "name": "_MAXCACHE", 
+      "qualified_name": "re._MAXCACHE", 
+      "representation": "100", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 71, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 230, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re._compile", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "_compile", 
+      "qualified_name": "re._compile", 
+      "representation": "", 
+      "signature": "(*key)", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 71, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 264, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re._compile_repl", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "_compile_repl", 
+      "qualified_name": "re._compile_repl", 
+      "representation": "", 
+      "signature": "(*key)", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "pattern", 
+            "match", 
+            "template"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 279, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re._expand", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "_expand", 
+      "qualified_name": "re._expand", 
+      "representation": "", 
+      "signature": "(pattern, match, template)", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 12, 
+        "attribute_names": [
+          "findall", 
+          "finditer", 
+          "flags", 
+          "groupindex", 
+          "groups", 
+          "match", 
+          "pattern", 
+          "scanner", 
+          "search", 
+          "split", 
+          "sub", 
+          "subn"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Compiled regular expression objects", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re._pattern_type", 
+      "kind": "class", 
+      "module": "re", 
+      "name": "_pattern_type", 
+      "qualified_name": "re._pattern_type", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "p"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 298, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re._pickle", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "_pickle", 
+      "qualified_name": "re._pickle", 
+      "representation": "", 
+      "signature": "(p)", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "pattern", 
+            "template"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 284, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re._subx", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "_subx", 
+      "qualified_name": "re._subx", 
+      "representation": "", 
+      "signature": "(pattern, template)", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "pattern", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 192, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.compile", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "compile", 
+      "qualified_name": "re.compile", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.error", 
+      "kind": "class", 
+      "module": "re", 
+      "name": "error", 
+      "qualified_name": "re.error", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "pattern"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 208, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.escape", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "escape", 
+      "qualified_name": "re.escape", 
+      "representation": "", 
+      "signature": "(pattern)", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "pattern", 
+            "string", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 173, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.findall", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "findall", 
+      "qualified_name": "re.findall", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "pattern", 
+            "string", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 185, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.finditer", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "finditer", 
+      "qualified_name": "re.finditer", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "pattern", 
+            "string", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 138, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.match", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "match", 
+      "qualified_name": "re.match", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 196, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.purge", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "purge", 
+      "qualified_name": "re.purge", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "pattern", 
+            "string", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 143, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.search", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "search", 
+      "qualified_name": "re.search", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "pattern", 
+            "string", 
+            "maxsplit", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0", 
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 168, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.split", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "split", 
+      "qualified_name": "re.split", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "pattern", 
+            "repl", 
+            "string", 
+            "count", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0", 
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 148, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.sub", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "sub", 
+      "qualified_name": "re.sub", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "pattern", 
+            "repl", 
+            "string", 
+            "count", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0", 
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 157, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.subn", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "subn", 
+      "qualified_name": "re.subn", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "pattern", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/re.py", 
+          "first_line": 201, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "re.template", 
+      "kind": "function", 
+      "module": "re", 
+      "name": "template", 
+      "qualified_name": "re.template", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "re", 
+        "path": "scripts/common/Lib/re.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "re runtime API", 
+  "unknowns": []
+}

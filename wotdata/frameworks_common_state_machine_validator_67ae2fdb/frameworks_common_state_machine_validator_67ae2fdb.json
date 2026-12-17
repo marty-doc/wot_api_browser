@@ -1,0 +1,258 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "frameworks_common.state_machine.validator.StateMachineError|INHERITS|soft_exception.SoftException", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/frameworks_common.state_machine.validator", 
+      "source_name": "frameworks_common.state_machine.validator.StateMachineError", 
+      "target_name": "soft_exception.SoftException"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "frameworks_common.state_machine.validator|IMPORTS|frameworks_common.state_machine.states", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/frameworks_common.state_machine.validator", 
+      "source_name": "frameworks_common.state_machine.validator", 
+      "target_name": "frameworks_common.state_machine.states"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "frameworks_common.state_machine.validator|IMPORTS|frameworks_common.state_machine.visitor", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/frameworks_common.state_machine.validator", 
+      "source_name": "frameworks_common.state_machine.validator", 
+      "target_name": "frameworks_common.state_machine.visitor"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "frameworks_common.state_machine.validator|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/frameworks_common.state_machine.validator", 
+      "source_name": "frameworks_common.state_machine.validator", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "f4050ca90649dc1f310761ed41c0be57e9ff2c92", 
+      "source": {
+        "path": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 6 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-17T12:00:59Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:00:59Z", 
+  "module": "frameworks_common.state_machine.validator", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 6 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 9, 
+        "attribute_names": [
+          "StateMachineError", 
+          "_states", 
+          "_validateInitialState", 
+          "_validateState", 
+          "_validateTransition", 
+          "absolute_import", 
+          "typing", 
+          "validate", 
+          "visitor"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frameworks_common.state_machine.validator", 
+      "kind": "module", 
+      "module": "frameworks_common.state_machine.validator", 
+      "name": "frameworks_common.state_machine.validator", 
+      "qualified_name": "frameworks_common.state_machine.validator", 
+      "representation": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "frameworks_common.state_machine.validator", 
+        "path": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "soft_exception.SoftException"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frameworks_common.state_machine.validator.StateMachineError", 
+      "kind": "class", 
+      "module": "frameworks_common.state_machine.validator", 
+      "name": "StateMachineError", 
+      "qualified_name": "frameworks_common.state_machine.validator.StateMachineError", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "frameworks_common.state_machine.validator", 
+        "path": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "state"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/frameworks_common/state_machine/validator.py", 
+          "first_line": 34, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frameworks_common.state_machine.validator._validateInitialState", 
+      "kind": "function", 
+      "module": "frameworks_common.state_machine.validator", 
+      "name": "_validateInitialState", 
+      "qualified_name": "frameworks_common.state_machine.validator._validateInitialState", 
+      "representation": "", 
+      "signature": "(state)", 
+      "source": {
+        "module": "frameworks_common.state_machine.validator", 
+        "path": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "state", 
+            "machine"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/frameworks_common/state_machine/validator.py", 
+          "first_line": 41, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frameworks_common.state_machine.validator._validateState", 
+      "kind": "function", 
+      "module": "frameworks_common.state_machine.validator", 
+      "name": "_validateState", 
+      "qualified_name": "frameworks_common.state_machine.validator._validateState", 
+      "representation": "", 
+      "signature": "(state, machine)", 
+      "source": {
+        "module": "frameworks_common.state_machine.validator", 
+        "path": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "transition", 
+            "upper"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "scripts/common/frameworks_common/state_machine/validator.py", 
+          "first_line": 14, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frameworks_common.state_machine.validator._validateTransition", 
+      "kind": "function", 
+      "module": "frameworks_common.state_machine.validator", 
+      "name": "_validateTransition", 
+      "qualified_name": "frameworks_common.state_machine.validator._validateTransition", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "frameworks_common.state_machine.validator", 
+        "path": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "machine"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/frameworks_common/state_machine/validator.py", 
+          "first_line": 62, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "frameworks_common.state_machine.validator.validate", 
+      "kind": "function", 
+      "module": "frameworks_common.state_machine.validator", 
+      "name": "validate", 
+      "qualified_name": "frameworks_common.state_machine.validator.validate", 
+      "representation": "", 
+      "signature": "(machine)", 
+      "source": {
+        "module": "frameworks_common.state_machine.validator", 
+        "path": "scripts/common/frameworks_common/state_machine/validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "frameworks_common.state_machine.validator runtime API", 
+  "unknowns": []
+}

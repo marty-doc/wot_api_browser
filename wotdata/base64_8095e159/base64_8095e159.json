@@ -1,0 +1,856 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "base64|IMPORTS|binascii", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/base64", 
+      "source_name": "base64", 
+      "target_name": "binascii"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "base64|IMPORTS|re", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/base64", 
+      "source_name": "base64", 
+      "target_name": "re"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "base64|IMPORTS|string", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/base64", 
+      "source_name": "base64", 
+      "target_name": "string"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "base64|IMPORTS|struct", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/base64", 
+      "source_name": "base64", 
+      "target_name": "struct"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "b6d4f6cac350e4d0789b3d6b5eb4c27307d66753", 
+      "source": {
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 26 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-17T11:48:24Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T11:48:24Z", 
+  "module": "base64", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 26 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 33, 
+        "attribute_names": [
+          "EMPTYSTRING", 
+          "MAXBINSIZE", 
+          "MAXLINESIZE", 
+          "_b32alphabet", 
+          "_b32rev", 
+          "_b32tab", 
+          "_translate", 
+          "_translation", 
+          "_urlsafe_decode_translation", 
+          "_urlsafe_encode_translation", 
+          "_x", 
+          "b16decode", 
+          "b16encode", 
+          "b32decode", 
+          "b32encode", 
+          "b64decode", 
+          "b64encode", 
+          "binascii", 
+          "decode", 
+          "decodestring", 
+          "encode", 
+          "encodestring", 
+          "k", 
+          "re", 
+          "standard_b64decode", 
+          "standard_b64encode", 
+          "string", 
+          "struct", 
+          "test", 
+          "test1", 
+          "urlsafe_b64decode", 
+          "urlsafe_b64encode", 
+          "v"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64", 
+      "kind": "module", 
+      "module": "base64", 
+      "name": "base64", 
+      "qualified_name": "base64", 
+      "representation": "scripts/common/Lib/base64.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.EMPTYSTRING", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "EMPTYSTRING", 
+      "qualified_name": "base64.EMPTYSTRING", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.MAXBINSIZE", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "MAXBINSIZE", 
+      "qualified_name": "base64.MAXBINSIZE", 
+      "representation": "57", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.MAXLINESIZE", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "MAXLINESIZE", 
+      "qualified_name": "base64.MAXLINESIZE", 
+      "representation": "76", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "s", 
+            "altchars"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 33, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64._translate", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "_translate", 
+      "qualified_name": "base64._translate", 
+      "representation": "", 
+      "signature": "(s, altchars)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64._urlsafe_decode_translation", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "_urlsafe_decode_translation", 
+      "qualified_name": "base64._urlsafe_decode_translation", 
+      "representation": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,+./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^/`abcdefghijklmnopqrstuvwxyz{|}~������������������������������������������������������������������������", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64._urlsafe_encode_translation", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "_urlsafe_encode_translation", 
+      "qualified_name": "base64._urlsafe_encode_translation", 
+      "representation": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*-,-._0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~������������������������������������������������������������������������", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64._x", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "_x", 
+      "qualified_name": "base64._x", 
+      "representation": "255", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "s", 
+            "casefold"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "False"
+          ], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 266, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.b16decode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "b16decode", 
+      "qualified_name": "base64.b16decode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 258, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.b16encode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "b16encode", 
+      "qualified_name": "base64.b16encode", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "s", 
+            "casefold", 
+            "map01"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "False", 
+            ""
+          ], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 184, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.b32decode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "b32decode", 
+      "qualified_name": "base64.b32decode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 142, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.b32encode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "b32encode", 
+      "qualified_name": "base64.b32encode", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "s", 
+            "altchars"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 60, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.b64decode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "b64decode", 
+      "qualified_name": "base64.b64decode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "s", 
+            "altchars"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 43, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.b64encode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "b64encode", 
+      "qualified_name": "base64.b64encode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "input", 
+            "output"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 307, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.decode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "decode", 
+      "qualified_name": "base64.decode", 
+      "representation": "", 
+      "signature": "(input, output)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 326, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.decodestring", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "decodestring", 
+      "qualified_name": "base64.decodestring", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "input", 
+            "output"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 292, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.encode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "encode", 
+      "qualified_name": "base64.encode", 
+      "representation": "", 
+      "signature": "(input, output)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 317, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.encodestring", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "encodestring", 
+      "qualified_name": "base64.encodestring", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.k", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "k", 
+      "qualified_name": "base64.k", 
+      "representation": "31", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 88, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.standard_b64decode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "standard_b64decode", 
+      "qualified_name": "base64.standard_b64decode", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 81, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.standard_b64encode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "standard_b64encode", 
+      "qualified_name": "base64.standard_b64encode", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 333, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.test", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "test", 
+      "qualified_name": "base64.test", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 359, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.test1", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "test1", 
+      "qualified_name": "base64.test1", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 109, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.urlsafe_b64decode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "urlsafe_b64decode", 
+      "qualified_name": "base64.urlsafe_b64decode", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/base64.py", 
+          "first_line": 101, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.urlsafe_b64encode", 
+      "kind": "function", 
+      "module": "base64", 
+      "name": "urlsafe_b64encode", 
+      "qualified_name": "base64.urlsafe_b64encode", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "base64.v", 
+      "kind": "constant", 
+      "module": "base64", 
+      "name": "v", 
+      "qualified_name": "base64.v", 
+      "representation": "7", 
+      "signature": "", 
+      "source": {
+        "module": "base64", 
+        "path": "scripts/common/Lib/base64.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "base64 runtime API", 
+  "unknowns": []
+}

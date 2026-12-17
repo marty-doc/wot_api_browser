@@ -1,0 +1,4463 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "dossiers2.custom.dependencies.xrange|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/dossiers2.custom.dependencies", 
+      "source_name": "dossiers2.custom.dependencies.xrange", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "dossiers2.custom.dependencies|IMPORTS|time", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/dossiers2.custom.dependencies", 
+      "source_name": "dossiers2.custom.dependencies", 
+      "target_name": "time"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "3b51c11eccd399833fc5e6ff598049b15ec3d6a8", 
+      "source": {
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 120 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-17T12:00:18Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:00:18Z", 
+  "module": "dossiers2.custom.dependencies", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 120 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 149, 
+        "attribute_names": [
+          "A15X15_STATS_DEPENDENCIES", 
+          "A30X30_STATS_DEPENDENCIES", 
+          "A7X7_STATS_DEPENDENCIES", 
+          "ACHIEVEMENT15X15_DEPENDENCIES", 
+          "ACHIEVEMENT7X7_DEPENDENCIES", 
+          "ACHIEVEMENTRATED7X7_DEPENDENCIES", 
+          "CLAN_STATS_DEPENDENCIES", 
+          "CLUB_ACHIEVEMENTS_DEPENDENCIES", 
+          "CLUB_BATTLES_STAT_DEPENDENCIES", 
+          "CUSTOMIZATION_ACHIEVEMENTS_DEPENDENCIES", 
+          "CUSTOMIZATION_ACHIEVEMENTS_POP_UPS", 
+          "EPIC_BATTLE_STATS_DEPENDENCIES", 
+          "FALLOUT_STATS_DEPENDENCIES", 
+          "FORT_ACHIEVEMENTS_DEPENDENCIES", 
+          "FORT_BATTLES_STATS_DEPENDENCIES", 
+          "FORT_SORTIES_STATS_DEPENDENCIES", 
+          "GLOBAL_MAP_STATS_DEPENDENCIES", 
+          "HISTORICAL_ACHIEVEMENTS_DEPENDENCIES", 
+          "HISTORICAL_STATS_DEPENDENCIES", 
+          "PLAYER_BADGES_DEPENDENCIES", 
+          "RANKED_STATS_DEPENDENCIES", 
+          "RECORD_CONFIGS", 
+          "SINGLE_ACHIEVEMENTS_DEPENDENCIES", 
+          "STEAM_ACHIEVEMENT_DEPENDENCIES", 
+          "TOTAL_STATS_DEPENDENCIES", 
+          "VEHICLE_ACHIEVEMENTS_DEPENDENCIES", 
+          "VEHICLE_ACHIEVEMENTS_POP_UPS", 
+          "VEH_TYPE_FRAGS_DEPENDENCIES", 
+          "_SECONDS_IN_DAY", 
+          "_processAchievementDependency", 
+          "_set_A15X15_STATS_DEPENDENCIES", 
+          "_set_A30X30_STATS_DEPENDENCIES", 
+          "_set_A7X7_STATS_DEPENDENCIES", 
+          "_set_ACHIEVEMENT15X15_DEPENDENCIES", 
+          "_set_ACHIEVEMENT7X7_DEPENDENCIES", 
+          "_set_ACHIEVEMENTRATED7X7_DEPENDENCIES", 
+          "_set_CLAN_STATS_DEPENDENCIES", 
+          "_set_CLUB_ACHIEVEMENTS_DEPENDENCIES", 
+          "_set_CLUB_BATTLES_STAT_DEPENDENCIES", 
+          "_set_EPIC_BATTLE_STATS_DEPENDENCIES", 
+          "_set_FALLOUT_STATS_DEPENDENCIES", 
+          "_set_FORT_ACHIEVEMENTS_DEPENDENCIES", 
+          "_set_FORT_BATTLES_STATS_DEPENDENCIES", 
+          "_set_FORT_SORTIES_STATS_DEPENDENCIES", 
+          "_set_GLOBAL_MAP_STATS_DEPENDENCIES", 
+          "_set_HISTORICAL_ACHIEVEMENTS_DEPENDENCIES", 
+          "_set_HISTORICAL_STATS_DEPENDENCIES", 
+          "_set_RANKED_STATS_DEPENDENCIES", 
+          "_set_SINGLE_ACHIEVEMENTS_DEPENDENCIES", 
+          "_set_STEAM_ACHIEVEMENT_DEPENDENCIES", 
+          "_set_TOTAL_STATS_DEPENDENCIES", 
+          "_set_VEH_TYPE_FRAGS_DEPENDENCIES", 
+          "_updateAimer", 
+          "_updateArmorPiercer", 
+          "_updateAwardCount", 
+          "_updateBattleHeroes", 
+          "_updateBattleTested", 
+          "_updateBeasthunter", 
+          "_updateBruteForceMedal", 
+          "_updateClubVictoryMarch", 
+          "_updateConquerorMedal", 
+          "_updateCounterblow", 
+          "_updateCrucialShotMedal", 
+          "_updateCrusher", 
+          "_updateDiehard", 
+          "_updateFightingReconnaissanceMedal", 
+          "_updateFireAndSteelMedal", 
+          "_updateFireAndSword", 
+          "_updateForTacticalOperations", 
+          "_updateGeniusForWarMedal", 
+          "_updateGuardsManMedal", 
+          "_updateGuerrillaMedal", 
+          "_updateHandOfDeath", 
+          "_updateHeavyFireMedal", 
+          "_updateInfiltratorMedal", 
+          "_updateInvincible", 
+          "_updateKampfer", 
+          "_updateLumberjack", 
+          "_updateMakerOfHistoryMedal", 
+          "_updateMaxDeathTrackWinSeries", 
+          "_updateMaxDiehardSeries", 
+          "_updateMaxEFC2016WinSeries", 
+          "_updateMaxInvincibleSeries", 
+          "_updateMaxKillingSeries", 
+          "_updateMaxPiercingSeries", 
+          "_updateMaxSniperSeries", 
+          "_updateMaxTacticalBreakthroughSeries", 
+          "_updateMaxVictoryMarchSeries", 
+          "_updateMaxWFC2014WinSeries", 
+          "_updateMedalAbrams", 
+          "_updateMedalCarius", 
+          "_updateMedalEkins", 
+          "_updateMedalKay", 
+          "_updateMedalKnispel", 
+          "_updateMedalLavrinenko", 
+          "_updateMedalLeClerc", 
+          "_updateMedalPoppel", 
+          "_updateMedalRotmistrov", 
+          "_updateMousebane", 
+          "_updatePattonValley", 
+          "_updatePrematureDetonationMedal", 
+          "_updatePromisingFighterMedal", 
+          "_updatePyromaniacMedal", 
+          "_updateRP2018sergeant", 
+          "_updateRangerMedal", 
+          "_updateRankedBadge", 
+          "_updateRankedBattlesHeroProgress", 
+          "_updateRankedDivisionFighter", 
+          "_updateRankedStayingPower", 
+          "_updateSentinelMedal", 
+          "_updateSinai", 
+          "_updateSoldierOfFortune", 
+          "_updateSteamATSPGMedal", 
+          "_updateSteamBasePoints", 
+          "_updateSteamBattleCredits", 
+          "_updateSteamBattleHeroes", 
+          "_updateSteamBattleXP", 
+          "_updateSteamBreakThroughMedal", 
+          "_updateSteamForBonecrusherMedal", 
+          "_updateSteamForSteelWallMedal", 
+          "_updateSteamForWarriorMedal", 
+          "_updateSteamFragsMedals", 
+          "_updateSteamFreeXP", 
+          "_updateSteamHardCharacterMedal", 
+          "_updateSteamMasteryMarksMedals", 
+          "_updateSteamMileageMedal", 
+          "_updateSteamOnboarding", 
+          "_updateSteamOrderMedal", 
+          "_updateSteamPotentialStunMedal", 
+          "_updateSteamReconnoiterMedal", 
+          "_updateSteamSpottedMedal", 
+          "_updateSteamStopMedal", 
+          "_updateSteamTopLeagueMedal", 
+          "_updateStormLord", 
+          "_updateStrategicOperations", 
+          "_updateTacticalBreakthrough", 
+          "_updateTankExpert", 
+          "_updateTankwomen", 
+          "_updateTitleSniper", 
+          "_updateVictoryMarch", 
+          "_updateWinnerLaurels", 
+          "_updateWolfAmongSheepMedal", 
+          "_updatesteamMediumMedal", 
+          "absolute_import", 
+          "getCache", 
+          "getVehicleNationID", 
+          "init", 
+          "time", 
+          "xrange"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies", 
+      "kind": "module", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "dossiers2.custom.dependencies", 
+      "qualified_name": "dossiers2.custom.dependencies", 
+      "representation": "scripts/common/dossiers2/custom/dependencies.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._SECONDS_IN_DAY", 
+      "kind": "constant", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_SECONDS_IN_DAY", 
+      "qualified_name": "dossiers2.custom.dependencies._SECONDS_IN_DAY", 
+      "representation": "86400", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 7, 
+          "argument_names": [
+            "achievement", 
+            "requiredAchievements", 
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16387, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1455, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._processAchievementDependency", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_processAchievementDependency", 
+      "qualified_name": "dossiers2.custom.dependencies._processAchievementDependency", 
+      "representation": "", 
+      "signature": "(achievement, requiredAchievements, dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 32, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_A15X15_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_A15X15_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_A15X15_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 50, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_A30X30_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_A30X30_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_A30X30_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 68, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_A7X7_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_A7X7_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_A7X7_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 87, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_ACHIEVEMENT15X15_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_ACHIEVEMENT15X15_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_ACHIEVEMENT15X15_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 136, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_ACHIEVEMENT7X7_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_ACHIEVEMENT7X7_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_ACHIEVEMENT7X7_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 185, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_ACHIEVEMENTRATED7X7_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_ACHIEVEMENTRATED7X7_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_ACHIEVEMENTRATED7X7_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 322, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_CLAN_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_CLAN_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_CLAN_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 344, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_CLUB_ACHIEVEMENTS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_CLUB_ACHIEVEMENTS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_CLUB_ACHIEVEMENTS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 333, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_CLUB_BATTLES_STAT_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_CLUB_BATTLES_STAT_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_CLUB_BATTLES_STAT_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 417, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_EPIC_BATTLE_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_EPIC_BATTLE_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_EPIC_BATTLE_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 374, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_FALLOUT_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_FALLOUT_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_FALLOUT_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 263, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_FORT_ACHIEVEMENTS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_FORT_ACHIEVEMENTS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_FORT_ACHIEVEMENTS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 226, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_FORT_BATTLES_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_FORT_BATTLES_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_FORT_BATTLES_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 244, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_FORT_SORTIES_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_FORT_SORTIES_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_FORT_SORTIES_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 355, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_GLOBAL_MAP_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_GLOBAL_MAP_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_GLOBAL_MAP_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 196, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_HISTORICAL_ACHIEVEMENTS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_HISTORICAL_ACHIEVEMENTS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_HISTORICAL_ACHIEVEMENTS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 208, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_HISTORICAL_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_HISTORICAL_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_HISTORICAL_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 399, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_RANKED_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_RANKED_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_RANKED_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 271, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_SINGLE_ACHIEVEMENTS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_SINGLE_ACHIEVEMENTS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_SINGLE_ACHIEVEMENTS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 282, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_STEAM_ACHIEVEMENT_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_STEAM_ACHIEVEMENT_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_STEAM_ACHIEVEMENT_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 21, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_TOTAL_STATS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_TOTAL_STATS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_TOTAL_STATS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 309, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._set_VEH_TYPE_FRAGS_DEPENDENCIES", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_set_VEH_TYPE_FRAGS_DEPENDENCIES", 
+      "qualified_name": "dossiers2.custom.dependencies._set_VEH_TYPE_FRAGS_DEPENDENCIES", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 6, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue", 
+            "block"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "singleAchievements"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 756, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateAimer", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateAimer", 
+      "qualified_name": "dossiers2.custom.dependencies._updateAimer", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 6, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue", 
+            "block"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "singleAchievements"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 748, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateArmorPiercer", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateArmorPiercer", 
+      "qualified_name": "dossiers2.custom.dependencies._updateArmorPiercer", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1182, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateAwardCount", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateAwardCount", 
+      "qualified_name": "dossiers2.custom.dependencies._updateAwardCount", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 548, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateBattleHeroes", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateBattleHeroes", 
+      "qualified_name": "dossiers2.custom.dependencies._updateBattleHeroes", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1195, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateBattleTested", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateBattleTested", 
+      "qualified_name": "dossiers2.custom.dependencies._updateBattleTested", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 657, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateBeasthunter", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateBeasthunter", 
+      "qualified_name": "dossiers2.custom.dependencies._updateBeasthunter", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 966, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateBruteForceMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateBruteForceMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateBruteForceMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1394, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateClubVictoryMarch", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateClubVictoryMarch", 
+      "qualified_name": "dossiers2.custom.dependencies._updateClubVictoryMarch", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1261, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateConquerorMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateConquerorMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateConquerorMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1353, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateCounterblow", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateCounterblow", 
+      "qualified_name": "dossiers2.custom.dependencies._updateCounterblow", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 871, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateCrucialShotMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateCrucialShotMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateCrucialShotMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1340, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateCrusher", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateCrusher", 
+      "qualified_name": "dossiers2.custom.dependencies._updateCrusher", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 6, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue", 
+            "block"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "singleAchievements"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 718, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateDiehard", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateDiehard", 
+      "qualified_name": "dossiers2.custom.dependencies._updateDiehard", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 896, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateFightingReconnaissanceMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateFightingReconnaissanceMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateFightingReconnaissanceMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 946, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateFireAndSteelMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateFireAndSteelMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateFireAndSteelMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1327, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateFireAndSword", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateFireAndSword", 
+      "qualified_name": "dossiers2.custom.dependencies._updateFireAndSword", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1243, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateForTacticalOperations", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateForTacticalOperations", 
+      "qualified_name": "dossiers2.custom.dependencies._updateForTacticalOperations", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 861, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateGeniusForWarMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateGeniusForWarMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateGeniusForWarMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1227, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateGuardsManMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateGuardsManMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateGuardsManMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 956, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateGuerrillaMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateGuerrillaMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateGuerrillaMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 6, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue", 
+            "block"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "singleAchievements"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 733, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateHandOfDeath", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateHandOfDeath", 
+      "qualified_name": "dossiers2.custom.dependencies._updateHandOfDeath", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 936, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateHeavyFireMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateHeavyFireMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateHeavyFireMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1172, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateInfiltratorMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateInfiltratorMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateInfiltratorMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 6, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue", 
+            "block"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "singleAchievements"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 703, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateInvincible", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateInvincible", 
+      "qualified_name": "dossiers2.custom.dependencies._updateInvincible", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1312, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateKampfer", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateKampfer", 
+      "qualified_name": "dossiers2.custom.dependencies._updateKampfer", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1071, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateLumberjack", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateLumberjack", 
+      "qualified_name": "dossiers2.custom.dependencies._updateLumberjack", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1211, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMakerOfHistoryMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMakerOfHistoryMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMakerOfHistoryMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 812, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxDeathTrackWinSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxDeathTrackWinSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxDeathTrackWinSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 711, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxDiehardSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxDiehardSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxDiehardSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 773, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxEFC2016WinSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxEFC2016WinSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxEFC2016WinSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 696, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxInvincibleSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxInvincibleSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxInvincibleSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 726, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxKillingSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxKillingSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxKillingSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 741, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxPiercingSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxPiercingSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxPiercingSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 681, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxSniperSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxSniperSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxSniperSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 881, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxTacticalBreakthroughSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxTacticalBreakthroughSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxTacticalBreakthroughSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1379, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxVictoryMarchSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxVictoryMarchSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxVictoryMarchSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 763, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMaxWFC2014WinSeries", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMaxWFC2014WinSeries", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMaxWFC2014WinSeries", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 609, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalAbrams", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalAbrams", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalAbrams", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 427, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalCarius", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalCarius", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalCarius", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 633, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalEkins", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalEkins", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalEkins", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 592, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalKay", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalKay", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalKay", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 451, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalKnispel", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalKnispel", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalKnispel", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 524, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalLavrinenko", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalLavrinenko", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalLavrinenko", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 500, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalLeClerc", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalLeClerc", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalLeClerc", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 476, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalPoppel", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalPoppel", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalPoppel", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1289, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMedalRotmistrov", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMedalRotmistrov", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMedalRotmistrov", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 822, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateMousebane", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateMousebane", 
+      "qualified_name": "dossiers2.custom.dependencies._updateMousebane", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 673, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updatePattonValley", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updatePattonValley", 
+      "qualified_name": "dossiers2.custom.dependencies._updatePattonValley", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 976, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updatePrematureDetonationMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updatePrematureDetonationMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updatePrematureDetonationMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 926, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updatePromisingFighterMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updatePromisingFighterMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updatePromisingFighterMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 906, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updatePyromaniacMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updatePyromaniacMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updatePyromaniacMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1424, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateRP2018sergeant", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateRP2018sergeant", 
+      "qualified_name": "dossiers2.custom.dependencies._updateRP2018sergeant", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 916, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateRangerMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateRangerMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateRangerMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 386, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateRankedBadge", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateRankedBadge", 
+      "qualified_name": "dossiers2.custom.dependencies._updateRankedBadge", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 780, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateRankedBattlesHeroProgress", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateRankedBattlesHeroProgress", 
+      "qualified_name": "dossiers2.custom.dependencies._updateRankedBattlesHeroProgress", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 790, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateRankedDivisionFighter", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateRankedDivisionFighter", 
+      "qualified_name": "dossiers2.custom.dependencies._updateRankedDivisionFighter", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 801, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateRankedStayingPower", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateRankedStayingPower", 
+      "qualified_name": "dossiers2.custom.dependencies._updateRankedStayingPower", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 986, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSentinelMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSentinelMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSentinelMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 665, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSinai", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSinai", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSinai", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1275, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSoldierOfFortune", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSoldierOfFortune", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSoldierOfFortune", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1116, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamATSPGMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamATSPGMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamATSPGMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1095, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamBasePoints", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamBasePoints", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamBasePoints", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 996, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamBattleCredits", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamBattleCredits", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamBattleCredits", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 554, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamBattleHeroes", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamBattleHeroes", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamBattleHeroes", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1007, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamBattleXP", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamBattleXP", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamBattleXP", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1123, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamBreakThroughMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamBreakThroughMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamBreakThroughMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1063, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamForBonecrusherMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamForBonecrusherMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamForBonecrusherMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1057, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamForSteelWallMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamForSteelWallMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamForSteelWallMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1051, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamForWarriorMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamForWarriorMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamForWarriorMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1029, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamFragsMedals", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamFragsMedals", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamFragsMedals", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1018, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamFreeXP", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamFreeXP", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamFreeXP", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1102, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamHardCharacterMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamHardCharacterMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamHardCharacterMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1040, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamMasteryMarksMedals", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamMasteryMarksMedals", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamMasteryMarksMedals", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1151, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamMileageMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamMileageMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamMileageMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "value", 
+            "added"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1158, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamOnboarding", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamOnboarding", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamOnboarding", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, value, added)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1081, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamOrderMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamOrderMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamOrderMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1144, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamPotentialStunMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamPotentialStunMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamPotentialStunMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1137, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamReconnoiterMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamReconnoiterMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamReconnoiterMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1088, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamSpottedMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamSpottedMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamSpottedMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1130, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamStopMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamStopMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamStopMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1165, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateSteamTopLeagueMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateSteamTopLeagueMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateSteamTopLeagueMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1402, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateStormLord", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateStormLord", 
+      "qualified_name": "dossiers2.custom.dependencies._updateStormLord", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1366, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateStrategicOperations", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateStrategicOperations", 
+      "qualified_name": "dossiers2.custom.dependencies._updateStrategicOperations", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 888, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateTacticalBreakthrough", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateTacticalBreakthrough", 
+      "qualified_name": "dossiers2.custom.dependencies._updateTacticalBreakthrough", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 830, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateTankExpert", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateTankExpert", 
+      "qualified_name": "dossiers2.custom.dependencies._updateTankExpert", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 584, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateTankwomen", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateTankwomen", 
+      "qualified_name": "dossiers2.custom.dependencies._updateTankwomen", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 6, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue", 
+            "block"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "singleAchievements"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 688, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateTitleSniper", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateTitleSniper", 
+      "qualified_name": "dossiers2.custom.dependencies._updateTitleSniper", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1386, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateVictoryMarch", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateVictoryMarch", 
+      "qualified_name": "dossiers2.custom.dependencies._updateVictoryMarch", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1414, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateWinnerLaurels", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateWinnerLaurels", 
+      "qualified_name": "dossiers2.custom.dependencies._updateWinnerLaurels", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 851, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updateWolfAmongSheepMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updateWolfAmongSheepMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updateWolfAmongSheepMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "dossierDescr", 
+            "dossierBlockDescr", 
+            "key", 
+            "value", 
+            "prevValue"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1109, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies._updatesteamMediumMedal", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "_updatesteamMediumMedal", 
+      "qualified_name": "dossiers2.custom.dependencies._updatesteamMediumMedal", 
+      "representation": "", 
+      "signature": "(dossierDescr, dossierBlockDescr, key, value, prevValue)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/cache.py", 
+          "first_line": 53, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies.getCache", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "getCache", 
+      "qualified_name": "dossiers2.custom.dependencies.getCache", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "vehTypeCompDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/utils.py", 
+          "first_line": 11, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies.getVehicleNationID", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "getVehicleNationID", 
+      "qualified_name": "dossiers2.custom.dependencies.getVehicleNationID", 
+      "representation": "", 
+      "signature": "(vehTypeCompDescr)", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/dependencies.py", 
+          "first_line": 1471, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies.init", 
+      "kind": "function", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "init", 
+      "qualified_name": "dossiers2.custom.dependencies.init", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "xrange(stop) -> xrange object\nxrange(start, stop[, step]) -> xrange object\n\nLike range(), but instead of returning a list, returns an object that\ngenerates the numbers in the range on demand.  For looping, this is \nslightly faster than range() and more memory efficient.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.dependencies.xrange", 
+      "kind": "class", 
+      "module": "dossiers2.custom.dependencies", 
+      "name": "xrange", 
+      "qualified_name": "dossiers2.custom.dependencies.xrange", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.dependencies", 
+        "path": "scripts/common/dossiers2/custom/dependencies.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "dossiers2.custom.dependencies runtime API", 
+  "unknowns": []
+}

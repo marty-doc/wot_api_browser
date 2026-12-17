@@ -1,0 +1,37 @@
+{
+  "client_version": null, 
+  "dependencies": [], 
+  "evidence": [
+    {
+      "classification": "runtime_error", 
+      "id": "1312b55f339df09a65530e32a5de798c66058b2c", 
+      "source": {
+        "type": "browser_diagnostic"
+      }, 
+      "summary": "REPL failed for runtime_inventory", 
+      "timestamp_utc": "2026-12-17T13:16:01Z"
+    }
+  ], 
+  "examples": [], 
+  "findings": [
+    {
+      "claim": "Research operation REPL failed for runtime_inventory: Traceback (most recent call last):\n  File \"D:\\Denis\\github\\wot_api_browser\\wot_api_browser\\include\\research_workers.py\", line 1417, in run\n    self._scan_structural_registries()\n  File \"D:\\Denis\\github\\wot_api_browser\\wot_api_browser\\include\\research_workers.py\", line 989, in _scan_structural_registries\n    json_path = os.path.join(directory, _safe_id(registry_path) + '.json')\nNameError: global name '_safe_id' is not defined\n", 
+      "classification": "runtime_error", 
+      "id": "1312b55f339df09a65530e32a5de798c66058b2c", 
+      "source": {
+        "target": "runtime_inventory", 
+        "type": "browser_diagnostic"
+      }
+    }
+  ], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:16:01Z", 
+  "module": "ResearchErrors", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "needs_review", 
+  "summary": "Structured diagnostics from the research browser.", 
+  "symbols": [], 
+  "title": "ResearchErrors runtime API", 
+  "unknowns": []
+}

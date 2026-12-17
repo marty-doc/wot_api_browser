@@ -1,0 +1,614 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "helpers.bots.BotNamingType|DECLARES_METHOD|helpers.bots.BotNamingType.parse", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots.BotNamingType", 
+      "target_name": "helpers.bots.BotNamingType.parse"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "helpers.bots.BotNamingType|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots.BotNamingType", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "helpers.bots.LocalizableBotName|DECLARES_METHOD|helpers.bots.LocalizableBotName.create", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots.LocalizableBotName", 
+      "target_name": "helpers.bots.LocalizableBotName.create"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "helpers.bots.LocalizableBotName|DECLARES_METHOD|helpers.bots.LocalizableBotName.parse", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots.LocalizableBotName", 
+      "target_name": "helpers.bots.LocalizableBotName.parse"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "helpers.bots.LocalizableBotName|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots.LocalizableBotName", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.bots|IMPORTS|helpers.i18n", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots", 
+      "target_name": "helpers.i18n"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.bots|IMPORTS|items.tankmen", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots", 
+      "target_name": "items.tankmen"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.bots|IMPORTS|items.vehicles", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots", 
+      "target_name": "items.vehicles"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.bots|IMPORTS|unicodedata", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.bots", 
+      "source_name": "helpers.bots", 
+      "target_name": "unicodedata"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "c014a6346e9204939f59d549c320dd4b370b9d33", 
+      "source": {
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 16 symbols and 9 relationships.", 
+      "timestamp_utc": "2026-12-17T12:50:13Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:50:13Z", 
+  "module": "helpers.bots", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 16 runtime symbols and 9 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 19, 
+        "attribute_names": [
+          "ARENA_BONUS_TYPE", 
+          "BotNamingType", 
+          "IS_DEVELOPMENT", 
+          "LocalizableBotName", 
+          "_BOT_MASTER_NAME_FORMAT", 
+          "_DEV_PREFIX_FORMAT_CREW", 
+          "_DEV_PREFIX_FORMAT_CUSTOM", 
+          "_DEV_PREFIX_FORMAT_VEHICLE", 
+          "_NAME_FORMAT_CREW", 
+          "_NAME_FORMAT_CREW_WINBACK", 
+          "_WINBACK_ENGLISH_CREW_CODES", 
+          "_removeSpecialSymbols", 
+          "absolute_import", 
+          "getLanguageCode", 
+          "i18n", 
+          "preprocessBotName", 
+          "tankmen", 
+          "unicodedata", 
+          "vehicles"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots", 
+      "kind": "module", 
+      "module": "helpers.bots", 
+      "name": "helpers.bots", 
+      "qualified_name": "helpers.bots", 
+      "representation": "scripts/client/helpers/bots.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 56, 
+        "attribute_names": [
+          "BATTLE_ROYALE_RANGE", 
+          "BATTLE_ROYALE_REGULAR_RANGE", 
+          "BATTLE_ROYALE_SOLO", 
+          "BATTLE_ROYALE_SQUAD", 
+          "BATTLE_ROYALE_SQUAD_RANGE", 
+          "BATTLE_ROYALE_TRN_SOLO", 
+          "BATTLE_ROYALE_TRN_SQUAD", 
+          "BOB", 
+          "CLAN", 
+          "COMP7", 
+          "COMP7_LIGHT", 
+          "CYBERSPORT", 
+          "EPIC_BATTLE", 
+          "EPIC_BATTLE_TRAINING", 
+          "EPIC_RANDOM", 
+          "EPIC_RANDOM_TRAINING", 
+          "EVENT_BATTLES", 
+          "EVENT_BATTLES_2", 
+          "EVENT_RANDOM", 
+          "EXTERNAL_RANGE", 
+          "FALLOUT_CLASSIC", 
+          "FALLOUT_MULTITEAM", 
+          "FALLOUT_RANGE", 
+          "FORT_BATTLE_2", 
+          "FUN_RANDOM", 
+          "GLOBAL_MAP", 
+          "GRINCH", 
+          "LAST_STAND", 
+          "LAST_STAND_HARD", 
+          "LAST_STAND_MEDIUM", 
+          "MAPBOX", 
+          "MAPS_TRAINING", 
+          "RANDOM_NP2", 
+          "RANDOM_RANGE", 
+          "RANGE", 
+          "RANKED", 
+          "REGULAR", 
+          "RTS", 
+          "RTS_1x1", 
+          "RTS_BATTLES", 
+          "RTS_BOOTCAMP", 
+          "RTS_RANGE", 
+          "SORTIE_2", 
+          "STORY_MODE_ONBOARDING", 
+          "STORY_MODE_REGULAR", 
+          "TOURNAMENT", 
+          "TOURNAMENT_CLAN", 
+          "TOURNAMENT_COMP7", 
+          "TOURNAMENT_EVENT", 
+          "TOURNAMENT_RANGE", 
+          "TOURNAMENT_REGULAR", 
+          "TRAINING", 
+          "TRAINING_COMP7", 
+          "UNKNOWN", 
+          "WEEKEND_BRAWL", 
+          "WINBACK"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.ARENA_BONUS_TYPE", 
+      "kind": "class", 
+      "module": "helpers.bots", 
+      "name": "ARENA_BONUS_TYPE", 
+      "qualified_name": "helpers.bots.ARENA_BONUS_TYPE", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 9, 
+        "attribute_names": [
+          "CONFIG_TYPE", 
+          "CREW_MEMBER", 
+          "CUSTOM", 
+          "DEFAULT", 
+          "MASTER", 
+          "VEHICLE_MODEL", 
+          "_descriptions", 
+          "_parseDict", 
+          "parse"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.BotNamingType", 
+      "kind": "class", 
+      "module": "helpers.bots", 
+      "name": "BotNamingType", 
+      "qualified_name": "helpers.bots.BotNamingType", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "helpers.bots.BotNamingType", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "cls", 
+            "typeString"
+          ], 
+          "code_flags": 24643, 
+          "defaults": [], 
+          "filename": "scripts/common/constants.py", 
+          "first_line": 4691, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.BotNamingType.parse", 
+      "kind": "method", 
+      "module": "helpers.bots", 
+      "name": "parse", 
+      "qualified_name": "helpers.bots.BotNamingType.parse", 
+      "representation": "", 
+      "signature": "(cls, typeString)", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.IS_DEVELOPMENT", 
+      "kind": "constant", 
+      "module": "helpers.bots", 
+      "name": "IS_DEVELOPMENT", 
+      "qualified_name": "helpers.bots.IS_DEVELOPMENT", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [
+          "CONFIGS", 
+          "create", 
+          "parse"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.LocalizableBotName", 
+      "kind": "class", 
+      "module": "helpers.bots", 
+      "name": "LocalizableBotName", 
+      "qualified_name": "helpers.bots.LocalizableBotName", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "helpers.bots.LocalizableBotName", 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "namingType"
+          ], 
+          "code_flags": 24647, 
+          "defaults": [], 
+          "filename": "scripts/common/constants.py", 
+          "first_line": 4728, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.LocalizableBotName.create", 
+      "kind": "method", 
+      "module": "helpers.bots", 
+      "name": "create", 
+      "qualified_name": "helpers.bots.LocalizableBotName.create", 
+      "representation": "", 
+      "signature": "(namingType, *args)", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "helpers.bots.LocalizableBotName", 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "name"
+          ], 
+          "code_flags": 24643, 
+          "defaults": [], 
+          "filename": "scripts/common/constants.py", 
+          "first_line": 4739, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.LocalizableBotName.parse", 
+      "kind": "method", 
+      "module": "helpers.bots", 
+      "name": "parse", 
+      "qualified_name": "helpers.bots.LocalizableBotName.parse", 
+      "representation": "", 
+      "signature": "(name)", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots._BOT_MASTER_NAME_FORMAT", 
+      "kind": "constant", 
+      "module": "helpers.bots", 
+      "name": "_BOT_MASTER_NAME_FORMAT", 
+      "qualified_name": "helpers.bots._BOT_MASTER_NAME_FORMAT", 
+      "representation": " ({0})", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots._DEV_PREFIX_FORMAT_CREW", 
+      "kind": "constant", 
+      "module": "helpers.bots", 
+      "name": "_DEV_PREFIX_FORMAT_CREW", 
+      "qualified_name": "helpers.bots._DEV_PREFIX_FORMAT_CREW", 
+      "representation": "{0}_{1}_{2} ", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots._DEV_PREFIX_FORMAT_CUSTOM", 
+      "kind": "constant", 
+      "module": "helpers.bots", 
+      "name": "_DEV_PREFIX_FORMAT_CUSTOM", 
+      "qualified_name": "helpers.bots._DEV_PREFIX_FORMAT_CUSTOM", 
+      "representation": "[{0}] ", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots._DEV_PREFIX_FORMAT_VEHICLE", 
+      "kind": "constant", 
+      "module": "helpers.bots", 
+      "name": "_DEV_PREFIX_FORMAT_VEHICLE", 
+      "qualified_name": "helpers.bots._DEV_PREFIX_FORMAT_VEHICLE", 
+      "representation": "[{0}] ", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots._NAME_FORMAT_CREW", 
+      "kind": "constant", 
+      "module": "helpers.bots", 
+      "name": "_NAME_FORMAT_CREW", 
+      "qualified_name": "helpers.bots._NAME_FORMAT_CREW", 
+      "representation": ":{0} {1}:", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "unicodeStr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/bots.py", 
+          "first_line": 70, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots._removeSpecialSymbols", 
+      "kind": "function", 
+      "module": "helpers.bots", 
+      "name": "_removeSpecialSymbols", 
+      "qualified_name": "helpers.bots._removeSpecialSymbols", 
+      "representation": "", 
+      "signature": "(unicodeStr)", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/__init__.py", 
+          "first_line": 50, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.getLanguageCode", 
+      "kind": "function", 
+      "module": "helpers.bots", 
+      "name": "getLanguageCode", 
+      "qualified_name": "helpers.bots.getLanguageCode", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "name", 
+            "arenaBonusType"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "1"
+          ], 
+          "filename": "scripts/client/helpers/bots.py", 
+          "first_line": 20, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.bots.preprocessBotName", 
+      "kind": "function", 
+      "module": "helpers.bots", 
+      "name": "preprocessBotName", 
+      "qualified_name": "helpers.bots.preprocessBotName", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.bots", 
+        "path": "scripts/client/helpers/bots.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "helpers.bots runtime API", 
+  "unknowns": []
+}

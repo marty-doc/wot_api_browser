@@ -1,0 +1,514 @@
+{
+  "domains": [
+    {
+      "id": "00_runtime_environment", 
+      "title": "Runtime environment and process", 
+      "topics": [
+        {
+          "id": "01_python_runtime", 
+          "path": "00_runtime_environment/01_python_runtime", 
+          "title": "Python runtime, interpreter and OS"
+        }, 
+        {
+          "id": "02_client_build", 
+          "path": "00_runtime_environment/02_client_build", 
+          "title": "Client build, executable and platform"
+        }, 
+        {
+          "id": "03_loaded_modules", 
+          "path": "00_runtime_environment/03_loaded_modules", 
+          "title": "Loaded modules, built-ins and import namespace"
+        }, 
+        {
+          "id": "04_paths_configuration", 
+          "path": "00_runtime_environment/04_paths_configuration", 
+          "title": "sys.path, working directory and configuration"
+        }, 
+        {
+          "id": "05_process_environment", 
+          "path": "00_runtime_environment/05_process_environment", 
+          "title": "Process environment and runtime capabilities"
+        }
+      ]
+    }, 
+    {
+      "id": "01_cpp_core", 
+      "title": "Native engine and C/C++ extensions", 
+      "topics": [
+        {
+          "id": "01_bigworld", 
+          "path": "01_cpp_core/01_bigworld", 
+          "title": "BigWorld: world, time, entities, callbacks and engine bridge"
+        }, 
+        {
+          "id": "02_resmgr_vfs", 
+          "path": "01_cpp_core/02_resmgr_vfs", 
+          "title": "ResMgr, DataSection and virtual filesystem API"
+        }, 
+        {
+          "id": "03_math_types", 
+          "path": "01_cpp_core/03_math_types", 
+          "title": "Math, vectors, matrices, transforms and native value types"
+        }, 
+        {
+          "id": "04_gui_render", 
+          "path": "01_cpp_core/04_gui_render", 
+          "title": "GUI roots, Scaleform, Gameface, cohtml and rendering"
+        }, 
+        {
+          "id": "05_physics_world", 
+          "path": "01_cpp_core/05_physics_world", 
+          "title": "Physics, collision queries, spaces and world services"
+        }, 
+        {
+          "id": "06_audio_input", 
+          "path": "01_cpp_core/06_audio_input", 
+          "title": "Wwise, SoundGroups, input, keys and devices"
+        }, 
+        {
+          "id": "07_native_extensions", 
+          "path": "01_cpp_core/07_native_extensions", 
+          "title": "Wargaming/Lesta native extensions (_bw, _wg and related)"
+        }, 
+        {
+          "id": "08_hidden_native_types", 
+          "path": "01_cpp_core/08_hidden_native_types", 
+          "title": "Opaque native classes, descriptors and undocumented bindings"
+        }, 
+        {
+          "id": "09_native_signatures", 
+          "path": "01_cpp_core/09_native_signatures", 
+          "title": "Native callable metadata, docstrings and overload signatures"
+        }
+      ]
+    }, 
+    {
+      "id": "02_vfs_inventory", 
+      "title": "Virtual filesystem topology and archive discovery", 
+      "topics": [
+        {
+          "id": "01_vfs_namespace", 
+          "path": "02_vfs_inventory/01_vfs_namespace", 
+          "title": "VFS roots, directories, file paths and provenance"
+        }, 
+        {
+          "id": "02_packages_archives", 
+          "path": "02_vfs_inventory/02_packages_archives", 
+          "title": "PKG containers, package members and archive relationships"
+        }, 
+        {
+          "id": "03_resource_families", 
+          "path": "02_vfs_inventory/03_resource_families", 
+          "title": "Resource families, dependency paths and ownership"
+        }, 
+        {
+          "id": "04_unknown_vfs", 
+          "path": "02_vfs_inventory/04_unknown_vfs", 
+          "title": "Unreachable roots, inaccessible paths and VFS gaps"
+        }
+      ]
+    }, 
+    {
+      "id": "03_python_scripts", 
+      "title": "Python 2.7 client architecture", 
+      "topics": [
+        {
+          "id": "01_bootstrap_lifecycle", 
+          "path": "03_python_scripts/01_bootstrap_lifecycle", 
+          "title": "Bootstrap, entry points, personality and application lifecycle"
+        }, 
+        {
+          "id": "02_packages_modules", 
+          "path": "03_python_scripts/02_packages_modules", 
+          "title": "Packages, modules, imports and module graph"
+        }, 
+        {
+          "id": "03_classes_methods", 
+          "path": "03_python_scripts/03_classes_methods", 
+          "title": "Classes, inheritance, MRO, methods and descriptors"
+        }, 
+        {
+          "id": "04_gui", 
+          "path": "03_python_scripts/04_gui", 
+          "title": "GUI screens, app loader, controllers and UI application layers"
+        }, 
+        {
+          "id": "05_gameplay", 
+          "path": "03_python_scripts/05_gameplay", 
+          "title": "Gameplay, Avatar, Vehicle, Arena and battle logic"
+        }, 
+        {
+          "id": "06_items_economy", 
+          "path": "03_python_scripts/06_items_economy", 
+          "title": "Items, vehicle definitions, modules, equipment, crew and economy"
+        }, 
+        {
+          "id": "07_account_services", 
+          "path": "03_python_scripts/07_account_services", 
+          "title": "Account, inventory, hangar, dossiers and session services"
+        }, 
+        {
+          "id": "08_messaging_events", 
+          "path": "03_python_scripts/08_messaging_events", 
+          "title": "Events, callbacks, notifications, chat and messaging"
+        }, 
+        {
+          "id": "09_dependency_injection", 
+          "path": "03_python_scripts/09_dependency_injection", 
+          "title": "Dependency injection, skeletons, interfaces and services"
+        }, 
+        {
+          "id": "10_shared_utilities", 
+          "path": "03_python_scripts/10_shared_utilities", 
+          "title": "Helpers, time, effects, collections and common utilities"
+        }, 
+        {
+          "id": "11_data_localization", 
+          "path": "03_python_scripts/11_data_localization", 
+          "title": "Client configuration, constants, localisation and dictionaries"
+        }, 
+        {
+          "id": "12_other_packages", 
+          "path": "03_python_scripts/12_other_packages", 
+          "title": "Other discovered Python packages"
+        }
+      ]
+    }, 
+    {
+      "id": "04_network_contracts", 
+      "title": "Client/server contracts and replication", 
+      "topics": [
+        {
+          "id": "01_entity_definitions", 
+          "path": "04_network_contracts/01_entity_definitions", 
+          "title": "Entity .def schemas and entity inheritance"
+        }, 
+        {
+          "id": "02_interfaces", 
+          "path": "04_network_contracts/02_interfaces", 
+          "title": "Reusable entity interfaces and Implements expansion"
+        }, 
+        {
+          "id": "03_properties", 
+          "path": "04_network_contracts/03_properties", 
+          "title": "Replicated properties, types, flags and persistence"
+        }, 
+        {
+          "id": "04_rpc_methods", 
+          "path": "04_network_contracts/04_rpc_methods", 
+          "title": "Client, cell and base RPC methods and signatures"
+        }, 
+        {
+          "id": "05_network_runtime", 
+          "path": "04_network_contracts/05_network_runtime", 
+          "title": "Runtime proxies, channels, dispatch and replication"
+        }, 
+        {
+          "id": "06_entities_xml", 
+          "path": "04_network_contracts/06_entities_xml", 
+          "title": "entities.xml registry and entity class mapping"
+        }
+      ]
+    }, 
+    {
+      "id": "05_data_resources", 
+      "title": "Static data and resource formats", 
+      "topics": [
+        {
+          "id": "01_xml_datasect", 
+          "path": "05_data_resources/01_xml_datasect", 
+          "title": "XML, DataSection, compiled XML and section schemas"
+        }, 
+        {
+          "id": "02_entity_data", 
+          "path": "05_data_resources/02_entity_data", 
+          "title": "Static entity data, shared schemas and definition references"
+        }, 
+        {
+          "id": "03_vehicles_items", 
+          "path": "05_data_resources/03_vehicles_items", 
+          "title": "Vehicle, module, ammunition, crew, equipment and item data"
+        }, 
+        {
+          "id": "04_maps_spaces", 
+          "path": "05_data_resources/04_maps_spaces", 
+          "title": "Maps, spaces, terrain, collision and world geometry"
+        }, 
+        {
+          "id": "05_models_geometry", 
+          "path": "05_data_resources/05_models_geometry", 
+          "title": "Models, visual, visual_processed and primitives_processed"
+        }, 
+        {
+          "id": "06_textures_materials", 
+          "path": "05_data_resources/06_textures_materials", 
+          "title": "DDS textures, materials, shaders and render techniques"
+        }, 
+        {
+          "id": "07_gui_assets", 
+          "path": "05_data_resources/07_gui_assets", 
+          "title": "GUI layouts, SWF, Gameface, HTML, fonts and localisation assets"
+        }, 
+        {
+          "id": "08_audio_effects", 
+          "path": "05_data_resources/08_audio_effects", 
+          "title": "Wwise banks, sound events, particles, effects and animation"
+        }, 
+        {
+          "id": "09_localization_dictionaries", 
+          "path": "05_data_resources/09_localization_dictionaries", 
+          "title": "Localisation files, dictionaries, string tables and language assets"
+        }, 
+        {
+          "id": "10_particles_effects", 
+          "path": "05_data_resources/10_particles_effects", 
+          "title": "Particles, trails, decals, hit effects and visual effects"
+        }, 
+        {
+          "id": "11_other_formats", 
+          "path": "05_data_resources/11_other_formats", 
+          "title": "Other formats and unidentified binary payloads"
+        }
+      ]
+    }, 
+    {
+      "id": "06_live_runtime", 
+      "title": "Live objects and state-dependent runtime", 
+      "topics": [
+        {
+          "id": "01_login", 
+          "path": "06_live_runtime/01_login", 
+          "title": "Login and account selection state"
+        }, 
+        {
+          "id": "02_hangar", 
+          "path": "06_live_runtime/02_hangar", 
+          "title": "Hangar and selected vehicle state"
+        }, 
+        {
+          "id": "03_battle", 
+          "path": "06_live_runtime/03_battle", 
+          "title": "Battle session and in-battle runtime state"
+        }, 
+        {
+          "id": "04_replay_observer", 
+          "path": "06_live_runtime/04_replay_observer", 
+          "title": "Replay and observer states"
+        }, 
+        {
+          "id": "05_player_session", 
+          "path": "06_live_runtime/05_player_session", 
+          "title": "Player/session object types and safe metadata only"
+        }, 
+        {
+          "id": "06_entities", 
+          "path": "06_live_runtime/06_entities", 
+          "title": "Live entity classes, proxies and structural relationships"
+        }, 
+        {
+          "id": "07_controllers_services", 
+          "path": "06_live_runtime/07_controllers_services", 
+          "title": "Live controllers, dependency instances and services"
+        }, 
+        {
+          "id": "08_ui_runtime", 
+          "path": "06_live_runtime/08_ui_runtime", 
+          "title": "Live GUI roots, views, screens and components"
+        }, 
+        {
+          "id": "09_state_differences", 
+          "path": "06_live_runtime/09_state_differences", 
+          "title": "Differences between voluntarily observed runtime states"
+        }
+      ]
+    }, 
+    {
+      "id": "07_execution_flows", 
+      "title": "Execution paths and behavior relationships", 
+      "topics": [
+        {
+          "id": "01_startup_flow", 
+          "path": "07_execution_flows/01_startup_flow", 
+          "title": "Startup, bootstrap and initialization sequences"
+        }, 
+        {
+          "id": "02_state_transitions", 
+          "path": "07_execution_flows/02_state_transitions", 
+          "title": "Login, hangar, battle and replay transitions"
+        }, 
+        {
+          "id": "03_call_graph", 
+          "path": "07_execution_flows/03_call_graph", 
+          "title": "Static call sites, callers, callees and observed relationships"
+        }, 
+        {
+          "id": "04_event_flows", 
+          "path": "07_execution_flows/04_event_flows", 
+          "title": "Event subscriptions, callbacks, timers and notifications"
+        }, 
+        {
+          "id": "05_resource_loading", 
+          "path": "07_execution_flows/05_resource_loading", 
+          "title": "Resource consumers, loaders, caches and dependency chains"
+        }, 
+        {
+          "id": "06_ui_flows", 
+          "path": "07_execution_flows/06_ui_flows", 
+          "title": "Screen navigation, UI events and controller flows"
+        }, 
+        {
+          "id": "07_network_flows", 
+          "path": "07_execution_flows/07_network_flows", 
+          "title": "RPC dispatch, property updates and replication flows"
+        }, 
+        {
+          "id": "08_update_loops", 
+          "path": "07_execution_flows/08_update_loops", 
+          "title": "Tick/update loops, scheduling and lifecycle callbacks"
+        }
+      ]
+    }, 
+    {
+      "id": "08_api_reference", 
+      "title": "Symbol-level API reference", 
+      "topics": [
+        {
+          "id": "01_modules", 
+          "path": "08_api_reference/01_modules", 
+          "title": "Module API records and namespace ownership"
+        }, 
+        {
+          "id": "02_classes_types", 
+          "path": "08_api_reference/02_classes_types", 
+          "title": "Classes, native types, bases and MRO"
+        }, 
+        {
+          "id": "03_functions_methods", 
+          "path": "08_api_reference/03_functions_methods", 
+          "title": "Functions, methods, overloads and signatures"
+        }, 
+        {
+          "id": "04_properties_descriptors", 
+          "path": "08_api_reference/04_properties_descriptors", 
+          "title": "Properties, descriptors, fields and safe access metadata"
+        }, 
+        {
+          "id": "05_constants_enums", 
+          "path": "08_api_reference/05_constants_enums", 
+          "title": "Constants, enums and exported values"
+        }, 
+        {
+          "id": "06_exceptions_errors", 
+          "path": "08_api_reference/06_exceptions_errors", 
+          "title": "Exception types, binding errors and error semantics"
+        }, 
+        {
+          "id": "07_python_code_objects", 
+          "path": "08_api_reference/07_python_code_objects", 
+          "title": "Python 2.7 code objects, argument metadata and bytecode references"
+        }
+      ]
+    }, 
+    {
+      "id": "09_memory_diagnostics", 
+      "title": "Read-only memory and diagnostics", 
+      "topics": [
+        {
+          "id": "01_stack_tracebacks", 
+          "path": "09_memory_diagnostics/01_stack_tracebacks", 
+          "title": "Tracebacks, stack frames, exceptions and call context"
+        }, 
+        {
+          "id": "02_gc_object_inventory", 
+          "path": "09_memory_diagnostics/02_gc_object_inventory", 
+          "title": "Bounded GC-tracked Python object type inventory"
+        }, 
+        {
+          "id": "03_object_graphs", 
+          "path": "09_memory_diagnostics/03_object_graphs", 
+          "title": "Bounded object ownership and reference relationships"
+        }, 
+        {
+          "id": "04_memory_limits", 
+          "path": "09_memory_diagnostics/04_memory_limits", 
+          "title": "Memory observations, scan budgets and bounded diagnostics"
+        }
+      ]
+    }, 
+    {
+      "id": "10_external_documentation", 
+      "title": "External documentation and references", 
+      "topics": [
+        {
+          "id": "01_official_docs", 
+          "path": "10_external_documentation/01_official_docs", 
+          "title": "Official Python, engine and middleware documentation"
+        }, 
+        {
+          "id": "02_wargaming_docs", 
+          "path": "10_external_documentation/02_wargaming_docs", 
+          "title": "Wargaming/Lesta documentation, SDK notes and release notes"
+        }, 
+        {
+          "id": "03_community_references", 
+          "path": "10_external_documentation/03_community_references", 
+          "title": "Community documentation, reverse-engineering notes and source references"
+        }, 
+        {
+          "id": "04_external_source_repositories", 
+          "path": "10_external_documentation/04_external_source_repositories", 
+          "title": "External source repositories, stubs and API mirrors"
+        }, 
+        {
+          "id": "05_version_differences", 
+          "path": "10_external_documentation/05_version_differences", 
+          "title": "Versioned API and client-build differences"
+        }
+      ]
+    }, 
+    {
+      "id": "11_unknowns_coverage", 
+      "title": "Unknowns, failures and coverage", 
+      "topics": [
+        {
+          "id": "01_unknown_symbols", 
+          "path": "11_unknowns_coverage/01_unknown_symbols", 
+          "title": "Discovered but not understood symbols and objects"
+        }, 
+        {
+          "id": "02_unknown_formats", 
+          "path": "11_unknowns_coverage/02_unknown_formats", 
+          "title": "Unsupported, encrypted and unidentified resource formats"
+        }, 
+        {
+          "id": "03_failed_inspections", 
+          "path": "11_unknowns_coverage/03_failed_inspections", 
+          "title": "Inspection failures, timeouts and retryable errors"
+        }, 
+        {
+          "id": "04_signature_candidates", 
+          "path": "11_unknowns_coverage/04_signature_candidates", 
+          "title": "Native signatures awaiting safe review or confirmation"
+        }, 
+        {
+          "id": "05_coverage_gaps", 
+          "path": "11_unknowns_coverage/05_coverage_gaps", 
+          "title": "Unreached namespaces, states, packages and incomplete scans"
+        }, 
+        {
+          "id": "06_hypotheses", 
+          "path": "11_unknowns_coverage/06_hypotheses", 
+          "title": "Explicitly unverified hypotheses"
+        }, 
+        {
+          "id": "07_conflicting_evidence", 
+          "path": "11_unknowns_coverage/07_conflicting_evidence", 
+          "title": "Conflicting observations and version-dependent evidence"
+        }
+      ]
+    }
+  ], 
+  "max_file_bytes": 103809024, 
+  "schema_version": 2, 
+  "updated_utc": "2026-12-17T11:44:46Z"
+}

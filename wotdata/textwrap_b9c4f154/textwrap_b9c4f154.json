@@ -1,0 +1,623 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "textwrap.TextWrapper|DECLARES_METHOD|textwrap.TextWrapper._fix_sentence_endings", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap.TextWrapper", 
+      "target_name": "textwrap.TextWrapper._fix_sentence_endings"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "textwrap.TextWrapper|DECLARES_METHOD|textwrap.TextWrapper._handle_long_word", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap.TextWrapper", 
+      "target_name": "textwrap.TextWrapper._handle_long_word"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "textwrap.TextWrapper|DECLARES_METHOD|textwrap.TextWrapper._munge_whitespace", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap.TextWrapper", 
+      "target_name": "textwrap.TextWrapper._munge_whitespace"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "textwrap.TextWrapper|DECLARES_METHOD|textwrap.TextWrapper._split", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap.TextWrapper", 
+      "target_name": "textwrap.TextWrapper._split"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "textwrap.TextWrapper|DECLARES_METHOD|textwrap.TextWrapper._wrap_chunks", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap.TextWrapper", 
+      "target_name": "textwrap.TextWrapper._wrap_chunks"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "textwrap.TextWrapper|DECLARES_METHOD|textwrap.TextWrapper.fill", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap.TextWrapper", 
+      "target_name": "textwrap.TextWrapper.fill"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "textwrap.TextWrapper|DECLARES_METHOD|textwrap.TextWrapper.wrap", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap.TextWrapper", 
+      "target_name": "textwrap.TextWrapper.wrap"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "textwrap._unicode|INHERITS|__builtin__.basestring", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap._unicode", 
+      "target_name": "__builtin__.basestring"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "textwrap|IMPORTS|re", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap", 
+      "target_name": "re"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "textwrap|IMPORTS|string", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/textwrap", 
+      "source_name": "textwrap", 
+      "target_name": "string"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "399aea7ac410f90e48e59ee5de414e5060039741", 
+      "source": {
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 14 symbols and 10 relationships.", 
+      "timestamp_utc": "2026-12-17T13:13:37Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:13:37Z", 
+  "module": "textwrap", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 14 runtime symbols and 10 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 10, 
+        "attribute_names": [
+          "TextWrapper", 
+          "_leading_whitespace_re", 
+          "_unicode", 
+          "_whitespace", 
+          "_whitespace_only_re", 
+          "dedent", 
+          "fill", 
+          "re", 
+          "string", 
+          "wrap"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap", 
+      "kind": "module", 
+      "module": "textwrap", 
+      "name": "textwrap", 
+      "qualified_name": "textwrap", 
+      "representation": "scripts/common/Lib/textwrap.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 14, 
+        "attribute_names": [
+          "_fix_sentence_endings", 
+          "_handle_long_word", 
+          "_munge_whitespace", 
+          "_split", 
+          "_wrap_chunks", 
+          "fill", 
+          "sentence_end_re", 
+          "unicode_whitespace_trans", 
+          "uspace", 
+          "whitespace_trans", 
+          "wordsep_re", 
+          "wordsep_simple_re", 
+          "wrap", 
+          "x"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper", 
+      "kind": "class", 
+      "module": "textwrap", 
+      "name": "TextWrapper", 
+      "qualified_name": "textwrap.TextWrapper", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "textwrap.TextWrapper", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "chunks"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 192, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper._fix_sentence_endings", 
+      "kind": "method", 
+      "module": "textwrap", 
+      "name": "_fix_sentence_endings", 
+      "qualified_name": "textwrap.TextWrapper._fix_sentence_endings", 
+      "representation": "", 
+      "signature": "(self, chunks)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "textwrap.TextWrapper", 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "self", 
+            "reversed_chunks", 
+            "cur_line", 
+            "cur_len", 
+            "width"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 210, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper._handle_long_word", 
+      "kind": "method", 
+      "module": "textwrap", 
+      "name": "_handle_long_word", 
+      "qualified_name": "textwrap.TextWrapper._handle_long_word", 
+      "representation": "", 
+      "signature": "(self, reversed_chunks, cur_line, cur_len, width)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "textwrap.TextWrapper", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "text"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 146, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper._munge_whitespace", 
+      "kind": "method", 
+      "module": "textwrap", 
+      "name": "_munge_whitespace", 
+      "qualified_name": "textwrap.TextWrapper._munge_whitespace", 
+      "representation": "", 
+      "signature": "(self, text)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "textwrap.TextWrapper", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "text"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 163, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper._split", 
+      "kind": "method", 
+      "module": "textwrap", 
+      "name": "_split", 
+      "qualified_name": "textwrap.TextWrapper._split", 
+      "representation": "", 
+      "signature": "(self, text)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "textwrap.TextWrapper", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "chunks"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 243, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper._wrap_chunks", 
+      "kind": "method", 
+      "module": "textwrap", 
+      "name": "_wrap_chunks", 
+      "qualified_name": "textwrap.TextWrapper._wrap_chunks", 
+      "representation": "", 
+      "signature": "(self, chunks)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "textwrap.TextWrapper", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "text"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 331, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper.fill", 
+      "kind": "method", 
+      "module": "textwrap", 
+      "name": "fill", 
+      "qualified_name": "textwrap.TextWrapper.fill", 
+      "representation": "", 
+      "signature": "(self, text)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "textwrap.TextWrapper", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "text"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 316, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.TextWrapper.wrap", 
+      "kind": "method", 
+      "module": "textwrap", 
+      "name": "wrap", 
+      "qualified_name": "textwrap.TextWrapper.wrap", 
+      "representation": "", 
+      "signature": "(self, text)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 42, 
+        "attribute_names": [
+          "_formatter_field_name_split", 
+          "_formatter_parser", 
+          "capitalize", 
+          "center", 
+          "count", 
+          "decode", 
+          "encode", 
+          "endswith", 
+          "expandtabs", 
+          "find", 
+          "format", 
+          "index", 
+          "isalnum", 
+          "isalpha", 
+          "isdecimal", 
+          "isdigit", 
+          "islower", 
+          "isnumeric", 
+          "isspace", 
+          "istitle", 
+          "isupper", 
+          "join", 
+          "ljust", 
+          "lower", 
+          "lstrip", 
+          "partition", 
+          "replace", 
+          "rfind", 
+          "rindex", 
+          "rjust", 
+          "rpartition", 
+          "rsplit", 
+          "rstrip", 
+          "split", 
+          "splitlines", 
+          "startswith", 
+          "strip", 
+          "swapcase", 
+          "title", 
+          "translate", 
+          "upper", 
+          "zfill"
+        ], 
+        "bases": [
+          "__builtin__.basestring"
+        ]
+      }, 
+      "doc": "unicode(object='') -> unicode object\nunicode(string[, encoding[, errors]]) -> unicode object\n\nCreate a new Unicode object from the given encoded string.\nencoding defaults to the current default string encoding.\nerrors can be 'strict', 'replace' or 'ignore' and defaults to 'strict'.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap._unicode", 
+      "kind": "class", 
+      "module": "textwrap", 
+      "name": "_unicode", 
+      "qualified_name": "textwrap._unicode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap._whitespace", 
+      "kind": "constant", 
+      "module": "textwrap", 
+      "name": "_whitespace", 
+      "qualified_name": "textwrap._whitespace", 
+      "representation": "\t\n\u000b\f\r ", 
+      "signature": "", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "text"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 374, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.dedent", 
+      "kind": "function", 
+      "module": "textwrap", 
+      "name": "dedent", 
+      "qualified_name": "textwrap.dedent", 
+      "representation": "", 
+      "signature": "(text)", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "text", 
+            "width"
+          ], 
+          "code_flags": 75, 
+          "defaults": [
+            "70"
+          ], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 356, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.fill", 
+      "kind": "function", 
+      "module": "textwrap", 
+      "name": "fill", 
+      "qualified_name": "textwrap.fill", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "text", 
+            "width"
+          ], 
+          "code_flags": 75, 
+          "defaults": [
+            "70"
+          ], 
+          "filename": "scripts/common/Lib/textwrap.py", 
+          "first_line": 343, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "textwrap.wrap", 
+      "kind": "function", 
+      "module": "textwrap", 
+      "name": "wrap", 
+      "qualified_name": "textwrap.wrap", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "textwrap", 
+        "path": "scripts/common/Lib/textwrap.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "textwrap runtime API", 
+  "unknowns": []
+}
