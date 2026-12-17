@@ -547,14 +547,16 @@ class WotDataStore(object):
             os.rename(backup, path)
         if not os.path.isfile(path):
             return default
-        raw = _read_bounded(path, self.limit)
-        if len(raw) > self.limit:
-            if os.path.isfile(backup):
-                os.remove(path)
-                os.rename(backup, path)
-                raw = _read_bounded(path, self.limit)
-            if len(raw) > self.limit:
-                raise ValueError('Existing knowledge file exceeds 99 MB: ' + path)
+        try:
+            raw = _read_bounded(path, self.limit)
+        except ValueError:
+            # A stale/oversized current file must not prevent recovery from
+            # the last known-good atomic-write backup.
+            if not os.path.isfile(backup):
+                raise
+            os.remove(path)
+            os.rename(backup, path)
+            raw = _read_bounded(path, self.limit)
         try:
             data = json.loads(raw.decode('utf-8'))
         except Exception:
