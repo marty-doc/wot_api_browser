@@ -96,4 +96,16 @@ jobs:
       - name: Test run status persistence and worker imports
         run: cd include && python test_run_status.py
       - name: Test Full Scan transport, VFS fallback and snapshot safety
-        run: cd include && python test_research_workers.py
+        run: |
+          cd include
+          set +e
+          python test_research_workers.py -v 2>&1 | tee ../full_scan_regression.log
+          result=${PIPESTATUS[0]}
+          exit ${result}
+      - name: Upload Full Scan regression log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-scan-regression-log
+          path: full_scan_regression.log
+          if-no-files-found: warn
