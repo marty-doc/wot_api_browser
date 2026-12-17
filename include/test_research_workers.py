@@ -1,0 +1,158 @@
+# -*- coding: utf-8 -*-
+from __future__ import print_function
+import json
+import os
+import shutil
+import socket
+import tempfile
+import threading
+import unittest
+
+import research_workers
+from research_workers import LiveScanner, _safe_id
+from vfs_inventory_worker import VFSInventoryMixin
+
+
+class QueueStub(object):
+    def __init__(self):
+        self.rows = []
+
+    def put(self, row):
+        self.rows.append(row)
+
+
+class ErrorReporterStub(object):
+    def __init__(self):
+        self.rows = []
+
+    def save_error(self, category, target, message):
+        self.rows.append((category, target, message))
+
+
+class DisconnectingClient(object):
+    def __init__(self):
+        self.calls = 0
+        self.last_error = ''
+
+    def request(self, command):
+        self.calls += 1
+        self.last_error = 'REPL server closed the connection while waiting for response'
+        raise socket.error(self.last_error)
+
+
+class EmptyRootClient(object):
+    def __init__(self):
+        self.calls = []
+
+    def request_many(self, commands):
+        self.calls.extend(commands)
+        return [json.dumps({'entries': [], 'sections': [], 'error': ''})
+                for command in commands]
+
+
+class VFSHarness(VFSInventoryMixin):
+    def __init__(self):
+        self.client = EmptyRootClient()
+        self.stop_event = threading.Event()
+        self.research_progress = None
+        self.wotdata_store = None
+        self.error_reporter = ErrorReporterStub()
+        self.vfs_files = set()
+        self.vfs_inspected_sections = set()
+        self.client_disconnected = False
+        self.coverage_incomplete = False
+        self.errors = 0
+        self.messages = []
+
+    def emit(self, message):
+        self.messages.append(message)
+
+    def emit_status(self, *args, **kwargs):
+        pass
+
+
+class ResearchWorkerRegressionTests(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix='wot_research_worker_')
+        self.old_wotdata = research_workers.WOTDATA_DIR
+        self.old_guidance = research_workers.write_research_guidance
+        research_workers.WOTDATA_DIR = self.root
+        research_workers.write_research_guidance = None
+
+    def tearDown(self):
+        research_workers.WOTDATA_DIR = self.old_wotdata
+        research_workers.write_research_guidance = self.old_guidance
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_safe_id_is_stable_and_path_safe(self):
+        first = _safe_id(u'scripts/entities.xml')
+        self.assertEqual(first, _safe_id(u'scripts/entities.xml'))
+        self.assertNotIn('/', first)
+        self.assertNotIn('\\\\', first)
+        self.assertTrue(first.startswith('scripts_entities.xml_'))
+        self.assertNotEqual(first, _safe_id(u'scripts/components.xml'))
+
+    def test_atomic_write_restores_previous_file_after_replace_failure(self):
+        target = os.path.join(self.root, 'snapshot.json')
+        with open(target, 'wb') as stream:
+            stream.write(b'old-data')
+        original_rename = research_workers.os.rename
+        backup = target + '.bak'
+
+        def failing_rename(source, destination):
+            if destination == target and source != backup:
+                raise IOError('simulated replacement failure')
+            return original_rename(source, destination)
+
+        research_workers.os.rename = failing_rename
+        try:
+            self.assertRaises(IOError, research_workers._atomic_write,
+                              target, b'new-data')
+        finally:
+            research_workers.os.rename = original_rename
+        with open(target, 'rb') as stream:
+            self.assertEqual(stream.read(), b'old-data')
+        self.assertFalse(os.path.exists(backup))
+
+    def test_transport_failure_does_not_retry_disconnected_module(self):
+        reporter = ErrorReporterStub()
+        client = DisconnectingClient()
+        scanner = LiveScanner(
+            reporter, client, threading.Event(), QueueStub(),
+            full_scan=True, wotdata_store=None, client_root='')
+        scanner._get_runtime_environment = lambda: {}
+        scanner._get_module_inventory = lambda: {
+            'modules': [{'name': 'OneModule', 'path': ''}],
+            'truncated': False, 'none_module_entries': 0}
+        scanner._save_core_discovery = lambda *args, **kwargs: None
+        scanner._save_module_inventory = lambda *args, **kwargs: None
+        scanner._build_module_scan_script = lambda names: 'pass'
+        scanner._scan_structural_registries = lambda: self.fail(
+            'structural registry phase must not run after REPL disconnect')
+        scanner._run_vfs_research = lambda: self.fail(
+            'VFS phase must not run after REPL disconnect')
+
+        scanner.run()
+
+        self.assertEqual(client.calls, 1)
+        self.assertTrue(scanner.client_disconnected)
+        self.assertTrue(scanner.coverage_incomplete)
+        self.assertEqual(scanner.phase_statuses['native_engine'], 'partial')
+        self.assertEqual(scanner.phase_statuses['component_registries'], 'blocked')
+        self.assertEqual(scanner.phase_statuses['vfs_inventory'], 'blocked')
+        self.assertTrue(reporter.rows)
+
+    def test_empty_vfs_root_uses_known_fallback_roots_and_reports_gap(self):
+        scanner = VFSHarness()
+        status = scanner._run_vfs_research()
+        # One root query plus the known fallback namespace roots.
+        self.assertEqual(len(scanner.client.calls), 17)
+        self.assertEqual(status, 'partial')
+        self.assertTrue(scanner.coverage_incomplete)
+        self.assertEqual(scanner.errors, 1)
+        self.assertTrue(any(row[0] == 'VFS_ROOT_DISCOVERY'
+                            for row in scanner.error_reporter.rows))
+
+
+if __name__ == '__main__':
+    unittest.main()
