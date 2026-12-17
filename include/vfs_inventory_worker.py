@@ -310,7 +310,6 @@ print(json.dumps(_result, ensure_ascii=True))
                     # either by raising an error or by returning no directories.
                     # Preserve the coverage gap, then inspect known roots.
                     root_discovery_error = _text(error)[:1000]
-                    self.errors += 1
                     failures += 1
                     failed_paths.append(directory)
                     self.coverage_incomplete = True
