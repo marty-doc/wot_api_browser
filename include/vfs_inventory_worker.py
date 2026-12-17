@@ -221,6 +221,12 @@ print(json.dumps(_result, ensure_ascii=True))
                 entries = result.get('entries', [])
                 sections = result.get('sections', [])
                 error = result.get('error', '')
+                root_has_directories = any(
+                    isinstance(item, dict) and item.get('kind') == 'directory'
+                    for item in entries)
+                if not directory and not error and not root_has_directories:
+                    error = ('VFS root listing returned no directories; '
+                             'known namespace roots will be checked as fallback.')
                 self._progress_node('vfs.path:' + directory,
                     directory or u'VFS root', 'vfs_directory',
                     ('vfs.directories' if not directory else
@@ -298,9 +304,9 @@ print(json.dumps(_result, ensure_ascii=True))
                         'ERROR', directory.count('/') + 1 if directory else 0,
                         {'error': u'Knowledge store could not persist this directory.'})
                 if error and not directory:
-                    # Some client builds do not expose readDirectory('') even
-                    # though their known namespaces are readable. Preserve the
-                    # warning, then continue with the fallback roots.
+                    # Some client builds do not expose a useful root listing,
+                    # either by raising an error or by returning no directories.
+                    # Preserve the coverage gap, then inspect known roots.
                     root_discovery_error = _text(error)[:1000]
                     self.errors += 1
                     try:
@@ -354,11 +360,11 @@ print(json.dumps(_result, ensure_ascii=True))
         pending_count = len(request_buffer) + max(0, len(pending) - pending_index)
         if failed_paths or pending_count:
             self.errors += max(1, failures)
-        if pending_count:
             self.coverage_incomplete = True
-        final_status = ('stopped' if self.stop_event.is_set() else
+        final_status = ('partial' if self.stop_event.is_set() else
                         'partial' if failed_paths or pending_count else 'complete')
         self.emit(u'REPL: VFS inventory ended. Directories processed: %d; not reached: %d; errors: %d.%s' % (
             completed, pending_count + len(failed_paths), failures,
             u' Root listing unavailable; known-root fallback was used.'
             if root_discovery_error else u''))
+        return final_status
