@@ -248,6 +248,9 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
         self.fatal_error = False
         self.vfs_inspected_sections = set()
         self.research_progress = research_progress
+        self.phase_statuses = {'runtime_baseline': 'pending', 'native_engine': 'pending', 'component_registries': 'pending', 'vfs_inventory': 'pending'}
+        self.phase_details = {}
+        self.current_phase_id = ''
 
     def _progress_node(self, node_id, name, kind, parent_id, status, level=0, details=None):
         if self.research_progress is not None:
@@ -285,15 +288,35 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
          workers,
          slow_count))
 
+    def _is_transport_failure(self, exc):
+        if isinstance(exc, (socket.error, socket.timeout, EOFError)):
+            return True
+        message = (to_unicode(exc) + u' ' + to_unicode(getattr(self.client, 'last_error', ''))).lower()
+        markers = ('closed the connection', 'disconnected', 'connection reset', 'connection aborted', 'broken pipe', 'timed out', 'transport endpoint', 'socket is closed', 'not connected', 'end of file')
+        return any(marker in message for marker in markers)
+
+    def _set_phase(self, phase_id, status, details=None):
+        if phase_id not in self.phase_statuses:
+            return
+        self.phase_statuses[phase_id] = status
+        self.phase_details[phase_id] = dict(details or {})
+        if status == 'running':
+            self.current_phase_id = phase_id
+
+    def _mark_batch_partial(self, module_names, reason):
+        self.coverage_incomplete = True
+        for module_name in module_names:
+            self._progress_node('runtime.module:' + _text(module_name), module_name, 'runtime_module', 'runtime.modules', 'PARTIAL', 2, {'transport_error': _text(reason)[-500:]})
+
     def _remote_exec(self, script):
         command = 'exec(%r)' % script
         try:
             response = self.client.request(command)
-        except (socket.error, socket.timeout) as exc:
-            self.client_disconnected = True
-            self.emit(u'REPL transport failure; pausing research without changing the game client: %s' % to_unicode(exc))
-            # A REPL transport failure ends this Full Scan. A later Full Scan
-            # always starts again from the top-level roots.
+        except Exception as exc:
+            if self._is_transport_failure(exc):
+                self.client_disconnected = True
+                self.coverage_incomplete = True
+                self.emit(u'REPL transport failure; ending this scan without retrying a disconnected session: %s' % to_unicode(exc))
             raise
         return self._decode_json_response(response)
 
@@ -428,7 +451,10 @@ print(json.dumps(_environment))
                 'RUNTIME_ENVIRONMENT_RESPONSE', 'python_runtime',
                 'Unexpected runtime metadata response: %r' % (result,))
         except Exception:
+            if self.client_disconnected:
+                raise
             self.errors += 1
+            self.coverage_incomplete = True
             self.error_reporter.save_error(
                 'RUNTIME_ENVIRONMENT', 'python_runtime', traceback.format_exc())
         return {}
@@ -1024,11 +1050,23 @@ print(json.dumps(_out, ensure_ascii=True))
             json_path = os.path.join(directory, _safe_id(registry_path) + '.json')
             _atomic_write(json_path, _json_bytes(result))
             nodes = result.get('nodes', []) or []
-            if result.get('status') != 'ENUMERATED':
+            registry_status = result.get('status', 'UNKNOWN')
+            progress_status = ('INSPECTED' if registry_status == 'ENUMERATED'
+                               else 'PARTIAL' if registry_status == 'PARTIAL'
+                               else 'ERROR')
+            self._progress_node(
+                'contract.registry:' + registry_path, registry_path,
+                'structural_registry', 'architecture.registries',
+                progress_status, 0,
+                {'dispatch_scope': 'contracts', 'dispatch_level': 0,
+                 'node_count': len(nodes),
+                 'error': _text(result.get('error', ''))[:500]})
+            if registry_status != 'ENUMERATED':
                 self.errors += 1
+                self.coverage_incomplete = True
                 self.error_reporter.save_error(
                     'STRUCTURAL_REGISTRY', registry_path,
-                    result.get('error') or result.get('status'))
+                    result.get('error') or registry_status)
             if graph is not None:
                 root_id = 'contract.registry:' + registry_path
                 try:
@@ -1268,7 +1306,9 @@ print(json.dumps(_rows))
                         self.emit(u'REPL: research instructions prepared: %s' % to_unicode(guidance_path))
                     except Exception:
                         self.emit(u'WARNING: could not prepare research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
-                self.emit(u'REPL: Phase 1-2/3 — runtime baseline and native engine API discovery; retrieving already-loaded modules...')
+                self._set_phase('runtime_baseline', 'running')
+                baseline_errors = self.errors
+                self.emit(u'REPL: Phase 1 — capturing process/runtime metadata and loaded-module inventory...')
                 self._get_runtime_environment()
                 inventory = self._get_module_inventory()
                 if not isinstance(inventory, dict):
@@ -1283,6 +1323,9 @@ print(json.dumps(_rows))
                 try:
                     self._save_core_discovery(modules, inventory.get('truncated', False), inventory.get('none_module_entries', 0))
                 except Exception:
+                    self.errors += 1
+                    self.coverage_incomplete = True
+                    self.error_reporter.save_error('CORE_MODULE_INVENTORY_SAVE', 'sys.modules', traceback.format_exc())
                     self.emit(u'WARNING: core module inventory could not be saved: %s' % to_unicode(traceback.format_exc()[-500:]))
                 inventory_truncated = bool(inventory.get('truncated'))
                 self.modules_seen = len(modules)
@@ -1291,8 +1334,15 @@ print(json.dumps(_rows))
                     try:
                         self.wotdata_store.save_loaded_modules(modules, inventory_truncated)
                     except Exception:
+                        self.errors += 1
+                        self.coverage_incomplete = True
+                        self.error_reporter.save_error('LOADED_MODULE_INVENTORY_SAVE', 'sys.modules', traceback.format_exc())
                         self.emit(u'WARNING: wotdata module inventory save failed: %s' % to_unicode(traceback.format_exc()[-700:]))
+                self._set_phase('runtime_baseline', 'complete_with_errors' if self.errors > baseline_errors else 'complete', {'loaded_modules': len(modules), 'none_module_entries': int(inventory.get('none_module_entries', 0) or 0), 'truncated': bool(inventory.get('truncated')), 'errors': self.errors - baseline_errors})
+                self._set_phase('native_engine', 'running')
+                native_errors = self.errors
                 if inventory_truncated:
+                    self.coverage_incomplete = True
                     self.errors += 1
                     self.error_reporter.save_error('REPL_LIMIT', 'sys.modules', 'Loaded module inventory reached MAX_REPL_MODULES=%d.' % MAX_REPL_MODULES)
                     self.emit(u'WARNING: REPL module list limit reached (%d).' % MAX_REPL_MODULES)
@@ -1335,7 +1385,10 @@ print(json.dumps(_rows))
                         results = self._remote_exec(script)
                         if not isinstance(results, list):
                             raise ValueError('Unexpected deep-scan response')
-                    except Exception:
+                    except Exception as batch_exc:
+                        if self.client_disconnected:
+                            self._mark_batch_partial(batch, batch_exc)
+                            raise
                         self.emit(u'REPL: module batch failed; retrying one by one: %s' % to_unicode(batch))
                         results = []
                         for module_name in batch:
@@ -1347,7 +1400,10 @@ print(json.dumps(_rows))
                                 if not isinstance(single, list):
                                     raise ValueError('Unexpected single-module response')
                                 results.extend(single)
-                            except Exception:
+                            except Exception as individual_exc:
+                                if self.client_disconnected:
+                                    self._mark_batch_partial(batch, individual_exc)
+                                    raise
                                 individual_errors[module_name] = traceback.format_exc()
 
                     # Ignore malformed or unexpected rows; only requested modules
@@ -1394,6 +1450,7 @@ print(json.dumps(_rows))
                     for module_name in still_missing:
                         if self.stop_event.is_set():
                             break
+                        self.coverage_incomplete = True
                         self.errors += 1
                         detail = individual_errors.get(module_name)
                         if detail:
@@ -1422,10 +1479,12 @@ print(json.dumps(_rows))
                                     2, {'truncated': bool(item.get('truncated'))})
                             self.modules_deep_scanned += 1
                             if item.get('truncated'):
+                                self.coverage_incomplete = True
                                 self.errors += 1
                                 self.error_reporter.save_error('REPL_LIMIT', item.get('module', 'unknown'), 'Module reached MAX_REPL_OBJECTS_PER_MODULE=%d.' % MAX_REPL_OBJECTS_PER_MODULE)
                         except Exception:
                             self.errors += 1
+                            self.coverage_incomplete = True
                             module_name = _text(item.get('module', 'unknown'))
                             self._progress_node('runtime.module:' + module_name,
                                 module_name, 'runtime_module', 'runtime.modules',
@@ -1448,9 +1507,20 @@ print(json.dumps(_rows))
                     if REPL_PAUSE_SECONDS > 0:
                         time.sleep(REPL_PAUSE_SECONDS)
 
+                if self.stop_event.is_set():
+                    self._set_phase('native_engine', 'partial', {'loaded_modules': self.modules_seen, 'inspected_modules': self.modules_deep_scanned})
+                elif self.client_disconnected:
+                    self._set_phase('native_engine', 'partial', {'loaded_modules': self.modules_seen, 'inspected_modules': self.modules_deep_scanned, 'reason': 'REPL disconnected'})
+                else:
+                    self._set_phase('native_engine', 'complete_with_errors' if self.errors > native_errors else 'complete', {'loaded_modules': self.modules_seen, 'inspected_modules': self.modules_deep_scanned, 'errors': self.errors - native_errors})
+
                 if not self.stop_event.is_set():
+                    self._set_phase('component_registries', 'running')
+                    registry_errors = self.errors
                     self._scan_structural_registries()
-                if not self.stop_event.is_set():
+                    if not self.stop_event.is_set() and not self.client_disconnected:
+                        self._set_phase('component_registries', 'complete_with_errors' if self.errors > registry_errors else 'complete', {'registries': 2, 'errors': self.errors - registry_errors})
+                if not self.stop_event.is_set() and not self.client_disconnected:
                     if write_research_guidance is not None:
                         try:
                             guidance_path = write_research_guidance(WOTDATA_DIR)
@@ -1458,7 +1528,9 @@ print(json.dumps(_rows))
                         except Exception:
                             self.emit(u'WARNING: could not refresh runtime-informed research instructions: %s' % to_unicode(traceback.format_exc()[-700:]))
                     self.emit(u'REPL: Core/runtime discovery stage finished; starting ResMgr directory discovery.')
-                    self._run_vfs_research()
+                    self._set_phase('vfs_inventory', 'running')
+                    vfs_status = self._run_vfs_research()
+                    self._set_phase('vfs_inventory', vfs_status, {'vfs_files': len(self.vfs_files), 'errors': self.errors})
                 if self.stop_event.is_set():
                     self.emit(u'REPL: inspection stopped by user.')
                 else:
@@ -1468,8 +1540,21 @@ print(json.dumps(_rows))
                      self.relationships_saved,
                      self.errors))
             except Exception:
+                error_text = traceback.format_exc()
                 self.errors += 1
-                self.fatal_error = True
-                self.error_reporter.save_error('REPL', 'runtime_inventory', traceback.format_exc())
-                self.emit(u'REPL inspection error: %s' % to_unicode(traceback.format_exc()[-1200:]))
+                self.fatal_error = not self.client_disconnected
+                if self.client_disconnected:
+                    self.coverage_incomplete = True
+                self.error_reporter.save_error('REPL', 'runtime_inventory', error_text)
+                if self.current_phase_id:
+                    phase_status = 'partial' if self.stop_event.is_set() or self.client_disconnected else 'failed'
+                    self._set_phase(self.current_phase_id, phase_status, {'error': _text(error_text)[-1500:]})
+                for phase_id, status in list(self.phase_statuses.items()):
+                    if status == 'pending':
+                        self._set_phase(phase_id, 'blocked', {'reason': 'An earlier Full Scan phase did not finish.'})
+                self.emit(u'REPL inspection error: %s' % to_unicode(error_text[-1200:]))
+            if self.stop_event.is_set() or self.client_disconnected:
+                for phase_id, status in list(self.phase_statuses.items()):
+                    if status == 'pending':
+                        self._set_phase(phase_id, 'blocked', {'reason': 'Scan stopped or REPL disconnected before this phase started.'})
             return
