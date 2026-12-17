@@ -1706,10 +1706,52 @@ class WoTApiBrowser(object):
         self.scan_progressbar['value'] = 0
         self.scan_progressbar.configure(mode='indeterminate')
         self.scan_progressbar.start(12)
-        self.scan_thread = threading.Thread(
-            target=self.scan_coordinator, args=())
-        self.scan_thread.daemon = True
-        self.scan_thread.start()
+        # Do not create a second coordinator while an earlier one is alive.
+        # Python 2.7 on 32-bit Windows can fail thread creation when the
+        # process/OS thread quota or address-space resources are exhausted.
+        previous_thread = self.scan_thread
+        if previous_thread is not None:
+            try:
+                if previous_thread.isAlive():
+                    self.set_scan_controls(False)
+                    self.status_var.set(
+                        u'A previous scan coordinator is still running.')
+                    log_message(u'SCAN_START_BLOCKED: previous coordinator is alive.')
+                    return
+            except Exception:
+                pass
+
+        try:
+            self.scan_thread = threading.Thread(
+                target=self.scan_coordinator, args=())
+            self.scan_thread.setDaemon(True)
+            self.scan_thread.setName('WoT-FullScan-Coordinator')
+            self.scan_thread.start()
+        except Exception:
+            error_text = traceback.format_exc()
+            active_threads = threading.activeCount()
+            self.scan_thread = None
+            self.stop_event.set()
+            self.set_scan_controls(False)
+            self.scan_stage_var.set(u'Full Scan could not start')
+            self.scan_detail_var.set(
+                u'Windows/Python could not allocate a worker thread. '
+                u'Close other scans or restart the application.')
+            self.scan_metrics_var.set(
+                u'Active Python threads: %d' % active_threads)
+            self.status_var.set(
+                u'Full Scan was not started: unable to create a thread.')
+            log_message(
+                u'SCAN_THREAD_START_FAILED: active_threads=%d\\n%s' %
+                (active_threads, to_unicode(error_text)))
+            tkMessageBox.showerror(
+                APP_TITLE,
+                u'Full Scan could not start because Python could not create '
+                u'a new thread.\\n\\nActive Python threads: %d\\n\\n'
+                u'No scan work was started. Close other running tasks or '
+                u'restart WoT API Browser, then try again.\\n\\n'
+                u'Details were written to application.log.' % active_threads)
+            return
 
 
     def stop_scan(self):
