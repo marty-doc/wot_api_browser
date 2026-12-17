@@ -256,9 +256,24 @@ class ResearchLayerLedger(object):
                     pass
             finally:
                 stream.close()
+            backup_path = self.path + '.bak'
+            if os.path.exists(backup_path):
+                if not os.path.exists(self.path):
+                    os.rename(backup_path, self.path)
+                else:
+                    os.remove(backup_path)
+            moved_old = False
             if os.path.exists(self.path):
-                os.remove(self.path)
-            os.rename(temp_path, self.path)
+                os.rename(self.path, backup_path)
+                moved_old = True
+            try:
+                os.rename(temp_path, self.path)
+            except Exception:
+                if moved_old and os.path.exists(backup_path) and not os.path.exists(self.path):
+                    os.rename(backup_path, self.path)
+                raise
+            if os.path.exists(backup_path):
+                os.remove(backup_path)
         finally:
             if os.path.exists(temp_path):
                 os.remove(temp_path)
