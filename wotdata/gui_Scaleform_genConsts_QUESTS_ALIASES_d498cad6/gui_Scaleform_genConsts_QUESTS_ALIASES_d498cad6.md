@@ -1,0 +1,102 @@
+# gui.Scaleform.genConsts.QUESTS_ALIASES runtime API
+
+- Module: gui.Scaleform.genConsts.QUESTS_ALIASES
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-17T12:42:42Z
+- Symbols: 2
+- Resources: 0
+
+## Runtime symbols
+
+### gui.Scaleform.genConsts.QUESTS_ALIASES
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 1, 
+  "attribute_names": [
+    "QUESTS_ALIASES"
+  ]
+}
+
+### gui.Scaleform.genConsts.QUESTS_ALIASES.QUESTS_ALIASES
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 46, 
+  "attribute_names": [
+    "BATTLE_MATTERS_VIEW_LINKAGE", 
+    "BATTLE_MATTERS_VIEW_PY_ALIAS", 
+    "CURRENT_VEHICLE_MISSIONS_VIEW_LINKAGE", 
+    "CURRENT_VEHICLE_MISSIONS_VIEW_PY_ALIAS", 
+    "EMPTY", 
+    "FALLOUT_TILE_CHAINS_VIEW_ALIAS", 
+    "FIRST_RUN", 
+    "FREE_SLOTS_AND_FREE_QUESTS", 
+    "LIVE_OPS_WEB_EVENTS_VIEW_LINKAGE", 
+    "LIVE_OPS_WEB_EVENTS_VIEW_PY_ALIAS", 
+    "MAPBOX_VIEW_LINKAGE", 
+    "MAPBOX_VIEW_PY_ALIAS", 
+    "MISSIONS_CATEGORIES_VIEW_LINKAGE", 
+    "MISSIONS_CATEGORIES_VIEW_PY_ALIAS", 
+    "MISSIONS_EVENT_BOARDS_BODY_LINKAGE", 
+    "MISSIONS_EVENT_BOARDS_CARD_RENDERER_LINKAGE", 
+    "MISSIONS_EVENT_BOARDS_HEADER_LINKAGE", 
+    "MISSIONS_EVENT_BOARDS_VIEW_LINKAGE", 
+    "MISSIONS_EVENT_BOARDS_VIEW_PY_ALIAS", 
+    "MISSIONS_FILTER_POPOVER_ALIAS", 
+    "MISSIONS_GOLD_HEADER_LINKAGE", 
+    "MISSIONS_GROUPED_VIEW_LINKAGE", 
+    "MISSIONS_GROUPED_VIEW_PY_ALIAS", 
+    "MISSIONS_MARATHON_VIEW_LINKAGE", 
+    "MISSIONS_MARATHON_VIEW_PY_ALIAS", 
+    "MISSIONS_PREMIUM_BODY_LINKAGE", 
+    "MISSIONS_PREMIUM_HEADER_LINKAGE", 
+    "MISSIONS_PREMIUM_VIEW_LINKAGE", 
+    "MISSIONS_PREMIUM_VIEW_PY_ALIAS", 
+    "MISSIONS_TOKEN_POPOVER_ALIAS", 
+    "MISSIONS_VEHICLE_SELECTOR_ALIAS", 
+    "MISSIONS_VEHICLE_SELECTOR_LINKAGE", 
+    "MISSIONS_VIEW_PY_ALIASES", 
+    "MISSION_CARD_RENDERER_LINKAGE", 
+    "MISSION_PACK_CATEGORY_HEADER_LINKAGE", 
+    "MISSION_PACK_CURRENT_VEHICLE_HEADER_LINKAGE", 
+    "MISSION_PACK_MARATHON_BODY_LINKAGE", 
+    "MISSION_PACK_MARATHON_HEADER_LINKAGE", 
+    "NEED_RECEIVED_AWARD", 
+    "RENDERER_TYPE_BLOCK_TITLE", 
+    "RENDERER_TYPE_QUEST", 
+    "SEASON_VIEW_TAB_FALLOUT", 
+    "SEASON_VIEW_TAB_RANDOM", 
+    "SLOTS_COUNT", 
+    "VEHICLE_SELECTOR_CAROUSEL_ALIAS", 
+    "VEHICLE_SELECTOR_CAROUSEL_LINKAGE"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.Scaleform.genConsts.QUESTS_ALIASES.QUESTS_ALIASES — INHERITS → __builtin__.object (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-17T12:42:42Z | runtime_introspection | Read-only REPL inventory: 2 symbols and 1 relationships.

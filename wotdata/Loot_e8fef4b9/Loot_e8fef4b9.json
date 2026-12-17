@@ -1,0 +1,362 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "Loot.EVENT_BUS_SCOPE|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot.EVENT_BUS_SCOPE", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "Loot.LootEvent|INHERITS|gui.shared.events.HasCtxEvent", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot.LootEvent", 
+      "target_name": "gui.shared.events.HasCtxEvent"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "Loot.Loot|DECLARES_METHOD|Loot.Loot.onEnterWorld", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot.Loot", 
+      "target_name": "Loot.Loot.onEnterWorld"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "Loot.Loot|DECLARES_METHOD|Loot.Loot.onLeaveWorld", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot.Loot", 
+      "target_name": "Loot.Loot.onLeaveWorld"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "Loot.Loot|DECLARES_METHOD|Loot.Loot.set_pickedUpBy", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot.Loot", 
+      "target_name": "Loot.Loot.set_pickedUpBy"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "Loot.Loot|INHERITS|BigWorld.Entity", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot.Loot", 
+      "target_name": "BigWorld.Entity"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "Loot|IMPORTS|BigWorld", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "Loot|IMPORTS|CGF", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot", 
+      "target_name": "CGF"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "Loot|IMPORTS|Math", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/Loot", 
+      "source_name": "Loot", 
+      "target_name": "Math"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "2527ceb779d9463e170cae6bfb1e90abf14caeaf", 
+      "source": {
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 8 symbols and 9 relationships.", 
+      "timestamp_utc": "2026-12-17T13:03:39Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:03:39Z", 
+  "module": "Loot", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 8 runtime symbols and 9 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 9, 
+        "attribute_names": [
+          "BigWorld", 
+          "CGF", 
+          "EVENT_BUS_SCOPE", 
+          "Loot", 
+          "LootEvent", 
+          "Math", 
+          "absolute_import", 
+          "g_eventBus", 
+          "loadLootById"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot", 
+      "kind": "module", 
+      "module": "Loot", 
+      "name": "Loot", 
+      "qualified_name": "Loot", 
+      "representation": "battle_royale/scripts/client/Loot.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 7, 
+        "attribute_names": [
+          "ALL", 
+          "BATTLE", 
+          "DEFAULT", 
+          "GLOBAL", 
+          "LOBBY", 
+          "STATS", 
+          "STRONGHOLD"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot.EVENT_BUS_SCOPE", 
+      "kind": "class", 
+      "module": "Loot", 
+      "name": "EVENT_BUS_SCOPE", 
+      "qualified_name": "Loot.EVENT_BUS_SCOPE", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [
+          "onEnterWorld", 
+          "onLeaveWorld", 
+          "set_pickedUpBy"
+        ], 
+        "bases": [
+          "BigWorld.Entity"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot.Loot", 
+      "kind": "class", 
+      "module": "Loot", 
+      "name": "Loot", 
+      "qualified_name": "Loot.Loot", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "Loot.Loot", 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "self"
+          ], 
+          "code_flags": 16455, 
+          "defaults": [], 
+          "filename": "battle_royale/scripts/client/Loot.py", 
+          "first_line": 20, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot.Loot.onEnterWorld", 
+      "kind": "method", 
+      "module": "Loot", 
+      "name": "onEnterWorld", 
+      "qualified_name": "Loot.Loot.onEnterWorld", 
+      "representation": "", 
+      "signature": "(self, *args)", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "Loot.Loot", 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "self"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "battle_royale/scripts/client/Loot.py", 
+          "first_line": 25, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot.Loot.onLeaveWorld", 
+      "kind": "method", 
+      "module": "Loot", 
+      "name": "onLeaveWorld", 
+      "qualified_name": "Loot.Loot.onLeaveWorld", 
+      "representation": "", 
+      "signature": "(self)", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "Loot.Loot", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "prev"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "battle_royale/scripts/client/Loot.py", 
+          "first_line": 28, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot.Loot.set_pickedUpBy", 
+      "kind": "method", 
+      "module": "Loot", 
+      "name": "set_pickedUpBy", 
+      "qualified_name": "Loot.Loot.set_pickedUpBy", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "LOOT_PICKED_UP"
+        ], 
+        "bases": [
+          "gui.shared.events.HasCtxEvent"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot.LootEvent", 
+      "kind": "class", 
+      "module": "Loot", 
+      "name": "LootEvent", 
+      "qualified_name": "Loot.LootEvent", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16415, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/dependency.py", 
+          "first_line": 148, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Loot.loadLootById", 
+      "kind": "function", 
+      "module": "Loot", 
+      "name": "loadLootById", 
+      "qualified_name": "Loot.loadLootById", 
+      "representation": "", 
+      "signature": "(*args, **kwargs)", 
+      "source": {
+        "module": "Loot", 
+        "path": "battle_royale/scripts/client/Loot.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "Loot runtime API", 
+  "unknowns": []
+}

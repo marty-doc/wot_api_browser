@@ -1,0 +1,207 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Instance found in module global namespace", 
+      "id": "items.customization_slot_tags_validator|EXPOSES_RUNTIME_INSTANCE|BWLogging.BWLogger", 
+      "line_number": 0, 
+      "relation_type": "EXPOSES_RUNTIME_INSTANCE", 
+      "source_file": "REPL://module/items.customization_slot_tags_validator", 
+      "source_name": "items.customization_slot_tags_validator", 
+      "target_name": "BWLogging.BWLogger"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "items.customization_slot_tags_validator|IMPORTS|items.components.c11n_constants", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/items.customization_slot_tags_validator", 
+      "source_name": "items.customization_slot_tags_validator", 
+      "target_name": "items.components.c11n_constants"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "items.customization_slot_tags_validator|IMPORTS|logging", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/items.customization_slot_tags_validator", 
+      "source_name": "items.customization_slot_tags_validator", 
+      "target_name": "logging"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "7cafd3de77f89ef774f57ac9f468c4b3a9c8f667", 
+      "source": {
+        "path": "scripts/common/items/customization_slot_tags_validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 4 symbols and 3 relationships.", 
+      "timestamp_utc": "2026-12-17T12:58:18Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:58:18Z", 
+  "module": "items.customization_slot_tags_validator", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 4 runtime symbols and 3 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "_logger", 
+          "absolute_import", 
+          "c11n_constants", 
+          "customizationSlotTagsValidator", 
+          "getDirectionAndFormFactorTags", 
+          "logging"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.customization_slot_tags_validator", 
+      "kind": "module", 
+      "module": "items.customization_slot_tags_validator", 
+      "name": "items.customization_slot_tags_validator", 
+      "qualified_name": "items.customization_slot_tags_validator", 
+      "representation": "scripts/common/items/customization_slot_tags_validator.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "items.customization_slot_tags_validator", 
+        "path": "scripts/common/items/customization_slot_tags_validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          {
+            "name": "disabled", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "manager", 
+            "type": "logging.Manager"
+          }, 
+          {
+            "name": "propagate", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "name", 
+            "type": "__builtin__.str"
+          }, 
+          {
+            "name": "filters", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "handlers", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "parent", 
+            "type": "logging.RootLogger"
+          }, 
+          {
+            "name": "level", 
+            "type": "__builtin__.int"
+          }
+        ], 
+        "class": "BWLogging.BWLogger"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.customization_slot_tags_validator._logger", 
+      "kind": "runtime_instance", 
+      "module": "items.customization_slot_tags_validator", 
+      "name": "_logger", 
+      "qualified_name": "items.customization_slot_tags_validator._logger", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "items.customization_slot_tags_validator", 
+        "path": "scripts/common/items/customization_slot_tags_validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "tag"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/items/customization_slot_tags_validator.py", 
+          "first_line": 9, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.customization_slot_tags_validator.customizationSlotTagsValidator", 
+      "kind": "function", 
+      "module": "items.customization_slot_tags_validator", 
+      "name": "customizationSlotTagsValidator", 
+      "qualified_name": "items.customization_slot_tags_validator.customizationSlotTagsValidator", 
+      "representation": "", 
+      "signature": "(tag)", 
+      "source": {
+        "module": "items.customization_slot_tags_validator", 
+        "path": "scripts/common/items/customization_slot_tags_validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "slotParams"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/items/customization_slot_tags_validator.py", 
+          "first_line": 17, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "items.customization_slot_tags_validator.getDirectionAndFormFactorTags", 
+      "kind": "function", 
+      "module": "items.customization_slot_tags_validator", 
+      "name": "getDirectionAndFormFactorTags", 
+      "qualified_name": "items.customization_slot_tags_validator.getDirectionAndFormFactorTags", 
+      "representation": "", 
+      "signature": "(slotParams)", 
+      "source": {
+        "module": "items.customization_slot_tags_validator", 
+        "path": "scripts/common/items/customization_slot_tags_validator.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "items.customization_slot_tags_validator runtime API", 
+  "unknowns": []
+}

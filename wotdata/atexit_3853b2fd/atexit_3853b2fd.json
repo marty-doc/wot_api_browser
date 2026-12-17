@@ -1,0 +1,130 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "atexit|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/atexit", 
+      "source_name": "atexit", 
+      "target_name": "sys"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "c216733057fd0ed2e355a84997d96f2390b762ec", 
+      "source": {
+        "path": "scripts/common/Lib/atexit.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 3 symbols and 1 relationships.", 
+      "timestamp_utc": "2026-12-17T11:47:36Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T11:47:36Z", 
+  "module": "atexit", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 3 runtime symbols and 1 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 4, 
+        "attribute_names": [
+          "_exithandlers", 
+          "_run_exitfuncs", 
+          "register", 
+          "sys"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "atexit", 
+      "kind": "module", 
+      "module": "atexit", 
+      "name": "atexit", 
+      "qualified_name": "atexit", 
+      "representation": "scripts/common/Lib/atexit.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "atexit", 
+        "path": "scripts/common/Lib/atexit.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/atexit.py", 
+          "first_line": 13, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "atexit._run_exitfuncs", 
+      "kind": "function", 
+      "module": "atexit", 
+      "name": "_run_exitfuncs", 
+      "qualified_name": "atexit._run_exitfuncs", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "atexit", 
+        "path": "scripts/common/Lib/atexit.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "func"
+          ], 
+          "code_flags": 79, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/atexit.py", 
+          "first_line": 37, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "atexit.register", 
+      "kind": "function", 
+      "module": "atexit", 
+      "name": "register", 
+      "qualified_name": "atexit.register", 
+      "representation": "", 
+      "signature": "(func, *targs, **kargs)", 
+      "source": {
+        "module": "atexit", 
+        "path": "scripts/common/Lib/atexit.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "atexit runtime API", 
+  "unknowns": []
+}

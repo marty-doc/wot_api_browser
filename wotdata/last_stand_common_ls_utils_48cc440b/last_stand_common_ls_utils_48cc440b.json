@@ -1,0 +1,220 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "last_stand_common.ls_utils|IMPORTS|items.vehicles", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/last_stand_common.ls_utils", 
+      "source_name": "last_stand_common.ls_utils", 
+      "target_name": "items.vehicles"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "last_stand_common.ls_utils|IMPORTS|last_stand_common.ls_utils.boosters", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/last_stand_common.ls_utils", 
+      "source_name": "last_stand_common.ls_utils", 
+      "target_name": "last_stand_common.ls_utils.boosters"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "last_stand_common.ls_utils|IMPORTS|nations", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/last_stand_common.ls_utils", 
+      "source_name": "last_stand_common.ls_utils", 
+      "target_name": "nations"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "last_stand_common.ls_utils|IMPORTS|re", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/last_stand_common.ls_utils", 
+      "source_name": "last_stand_common.ls_utils", 
+      "target_name": "re"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "5897fff0994c616c9b3793a22216faf9a123b7f8", 
+      "source": {
+        "path": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 5 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-17T13:03:26Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:03:26Z", 
+  "module": "last_stand_common.ls_utils", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 5 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 11, 
+        "attribute_names": [
+          "TYPE_CHECKING", 
+          "_FORMAT_REXP", 
+          "_VEH_INFO_ARGS", 
+          "absolute_import", 
+          "boosters", 
+          "formatVehicleInfoString", 
+          "getArtefactsIndex", 
+          "getShellDescrByName", 
+          "nations", 
+          "re", 
+          "vehicles"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "last_stand_common.ls_utils", 
+      "kind": "module", 
+      "module": "last_stand_common.ls_utils", 
+      "name": "last_stand_common.ls_utils", 
+      "qualified_name": "last_stand_common.ls_utils", 
+      "representation": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "last_stand_common.ls_utils", 
+        "path": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "last_stand_common.ls_utils.TYPE_CHECKING", 
+      "kind": "constant", 
+      "module": "last_stand_common.ls_utils", 
+      "name": "TYPE_CHECKING", 
+      "qualified_name": "last_stand_common.ls_utils.TYPE_CHECKING", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "last_stand_common.ls_utils", 
+        "path": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "fmtStr", 
+            "descr"
+          ], 
+          "code_flags": 16387, 
+          "defaults": [], 
+          "filename": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.py", 
+          "first_line": 28, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "last_stand_common.ls_utils.formatVehicleInfoString", 
+      "kind": "function", 
+      "module": "last_stand_common.ls_utils", 
+      "name": "formatVehicleInfoString", 
+      "qualified_name": "last_stand_common.ls_utils.formatVehicleInfoString", 
+      "representation": "", 
+      "signature": "(fmtStr, descr)", 
+      "source": {
+        "module": "last_stand_common.ls_utils", 
+        "path": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "artefactID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.py", 
+          "first_line": 50, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "last_stand_common.ls_utils.getArtefactsIndex", 
+      "kind": "function", 
+      "module": "last_stand_common.ls_utils", 
+      "name": "getArtefactsIndex", 
+      "qualified_name": "last_stand_common.ls_utils.getArtefactsIndex", 
+      "representation": "", 
+      "signature": "(artefactID)", 
+      "source": {
+        "module": "last_stand_common.ls_utils", 
+        "path": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "name"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.py", 
+          "first_line": 42, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "last_stand_common.ls_utils.getShellDescrByName", 
+      "kind": "function", 
+      "module": "last_stand_common.ls_utils", 
+      "name": "getShellDescrByName", 
+      "qualified_name": "last_stand_common.ls_utils.getShellDescrByName", 
+      "representation": "", 
+      "signature": "(name)", 
+      "source": {
+        "module": "last_stand_common.ls_utils", 
+        "path": "last_stand/scripts/common/last_stand_common/ls_utils/__init__.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "last_stand_common.ls_utils runtime API", 
+  "unknowns": []
+}

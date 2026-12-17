@@ -1,0 +1,894 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "dossiers2.custom.helpers|IMPORTS|time", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/dossiers2.custom.helpers", 
+      "source_name": "dossiers2.custom.helpers", 
+      "target_name": "time"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "dossiers2.custom.helpers|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/dossiers2.custom.helpers", 
+      "source_name": "dossiers2.custom.helpers", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "d016313b3c7fd8ab35fc74ef9575c4e90988ea8e", 
+      "source": {
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 25 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-17T12:00:19Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:00:19Z", 
+  "module": "dossiers2.custom.helpers", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 25 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 33, 
+        "attribute_names": [
+          "ALL_NATIONS_INDEX", 
+          "BONUS_MERGERS", 
+          "COLLECTOR20_BADGE_IDS", 
+          "COLLECTOR20_MEDAL_ID", 
+          "DB_ID_TO_RECORD", 
+          "INVOICE_EMITTER", 
+          "LOG_SENTRY", 
+          "RECORDS", 
+          "RECORD_DB_IDS", 
+          "RECORD_INDICES", 
+          "absolute_import", 
+          "convertDBIdToDossierPath", 
+          "convertDossierPathToDBId", 
+          "getAchievementsCache", 
+          "getAllCollectorVehicles", 
+          "getCache", 
+          "getCollector20Config", 
+          "getCollector20Requirements", 
+          "getMechanicEngineerRequirements", 
+          "getRecordMaxValue", 
+          "getTankExpertRequirements", 
+          "getVehicleCollectorRequirements", 
+          "processAchievements20", 
+          "time", 
+          "typing", 
+          "updateMechanicEngineer", 
+          "updateRareAchievements", 
+          "updateTankExpert", 
+          "updateVehicleBoughtListAchievements", 
+          "updateVehicleCollector", 
+          "updateVehicleCollector20", 
+          "viewitems", 
+          "viewvalues"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers", 
+      "kind": "module", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "dossiers2.custom.helpers", 
+      "qualified_name": "dossiers2.custom.helpers", 
+      "representation": "scripts/common/dossiers2/custom/helpers.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.ALL_NATIONS_INDEX", 
+      "kind": "constant", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "ALL_NATIONS_INDEX", 
+      "qualified_name": "dossiers2.custom.helpers.ALL_NATIONS_INDEX", 
+      "representation": "-1", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.COLLECTOR20_MEDAL_ID", 
+      "kind": "constant", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "COLLECTOR20_MEDAL_ID", 
+      "qualified_name": "dossiers2.custom.helpers.COLLECTOR20_MEDAL_ID", 
+      "representation": "twoPointZeroCollectorMedal", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 14, 
+        "attribute_names": [
+          "ACTION_APPLIER", 
+          "BACKYARD", 
+          "CN_BUY", 
+          "CN_GIFT", 
+          "COMMUNITY", 
+          "DEVELOPMENT", 
+          "NEGATIVE", 
+          "PAYMENT_SYSTEM", 
+          "PORTAL", 
+          "PSS", 
+          "RANGE", 
+          "WG", 
+          "WGCW", 
+          "WOTRP"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.INVOICE_EMITTER", 
+      "kind": "class", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "INVOICE_EMITTER", 
+      "qualified_name": "dossiers2.custom.helpers.INVOICE_EMITTER", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "msg"
+          ], 
+          "code_flags": 81991, 
+          "defaults": [], 
+          "filename": "scripts/common/debug_utils.py", 
+          "first_line": 207, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.LOG_SENTRY", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "LOG_SENTRY", 
+      "qualified_name": "dossiers2.custom.helpers.LOG_SENTRY", 
+      "representation": "", 
+      "signature": "(msg, *kargs)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "value"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 265, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.convertDBIdToDossierPath", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "convertDBIdToDossierPath", 
+      "qualified_name": "dossiers2.custom.helpers.convertDBIdToDossierPath", 
+      "representation": "", 
+      "signature": "(value)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 261, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.convertDossierPathToDBId", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "convertDossierPathToDBId", 
+      "qualified_name": "dossiers2.custom.helpers.convertDossierPathToDBId", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/achievements20/cache.py", 
+          "first_line": 96, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getAchievementsCache", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getAchievementsCache", 
+      "qualified_name": "dossiers2.custom.helpers.getAchievementsCache", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "nationID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "-1"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 99, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getAllCollectorVehicles", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getAllCollectorVehicles", 
+      "qualified_name": "dossiers2.custom.helpers.getAllCollectorVehicles", 
+      "representation": "", 
+      "signature": "(nationID=-1)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/cache.py", 
+          "first_line": 53, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getCache", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getCache", 
+      "qualified_name": "dossiers2.custom.helpers.getCache", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/collector20.py", 
+          "first_line": 54, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getCollector20Config", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getCollector20Config", 
+      "qualified_name": "dossiers2.custom.helpers.getCollector20Config", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "inventoryVehicles"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 114, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getCollector20Requirements", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getCollector20Requirements", 
+      "qualified_name": "dossiers2.custom.helpers.getCollector20Requirements", 
+      "representation": "", 
+      "signature": "(inventoryVehicles)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "defaultUnlocks", 
+            "unlocks", 
+            "nationID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "-1"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 47, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getMechanicEngineerRequirements", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getMechanicEngineerRequirements", 
+      "qualified_name": "dossiers2.custom.helpers.getMechanicEngineerRequirements", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "block", 
+            "record"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 123, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getRecordMaxValue", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getRecordMaxValue", 
+      "qualified_name": "dossiers2.custom.helpers.getRecordMaxValue", 
+      "representation": "", 
+      "signature": "(block, record)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "vehTypeFrags", 
+            "nationID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "-1"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 30, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getTankExpertRequirements", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getTankExpertRequirements", 
+      "qualified_name": "dossiers2.custom.helpers.getTankExpertRequirements", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "inventoryVehicles", 
+            "nationID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "-1"
+          ], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 74, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.getVehicleCollectorRequirements", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "getVehicleCollectorRequirements", 
+      "qualified_name": "dossiers2.custom.helpers.getVehicleCollectorRequirements", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "dossierDescr", 
+            "receivedItemCompDescrs", 
+            "item", 
+            "invoiceProcessor"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 216, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.processAchievements20", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "processAchievements20", 
+      "qualified_name": "dossiers2.custom.helpers.processAchievements20", 
+      "representation": "", 
+      "signature": "(dossierDescr, receivedItemCompDescrs, item, invoiceProcessor)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "dossierDescr", 
+            "defaultUnlocks", 
+            "unlocks", 
+            "nationID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 145, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.updateMechanicEngineer", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "updateMechanicEngineer", 
+      "qualified_name": "dossiers2.custom.helpers.updateMechanicEngineer", 
+      "representation": "", 
+      "signature": "(dossierDescr, defaultUnlocks, unlocks, nationID)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "dossierDescr", 
+            "achievements"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 203, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.updateRareAchievements", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "updateRareAchievements", 
+      "qualified_name": "dossiers2.custom.helpers.updateRareAchievements", 
+      "representation": "", 
+      "signature": "(dossierDescr, achievements)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "dossierDescr", 
+            "vehTypeFrags", 
+            "nationID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 133, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.updateTankExpert", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "updateTankExpert", 
+      "qualified_name": "dossiers2.custom.helpers.updateTankExpert", 
+      "representation": "", 
+      "signature": "(dossierDescr, vehTypeFrags, nationID)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "dossierDescr", 
+            "vehDescr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 190, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.updateVehicleBoughtListAchievements", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "updateVehicleBoughtListAchievements", 
+      "qualified_name": "dossiers2.custom.helpers.updateVehicleBoughtListAchievements", 
+      "representation": "", 
+      "signature": "(dossierDescr, vehDescr)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "dossierDescr", 
+            "inventoryVehicles", 
+            "nationID"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 157, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.updateVehicleCollector", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "updateVehicleCollector", 
+      "qualified_name": "dossiers2.custom.helpers.updateVehicleCollector", 
+      "representation": "", 
+      "signature": "(dossierDescr, inventoryVehicles, nationID)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "dossierDescr", 
+            "inventoryVehicles"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/dossiers2/custom/helpers.py", 
+          "first_line": 169, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.updateVehicleCollector20", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "updateVehicleCollector20", 
+      "qualified_name": "dossiers2.custom.helpers.updateVehicleCollector20", 
+      "representation": "", 
+      "signature": "(dossierDescr, inventoryVehicles)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "obj"
+          ], 
+          "code_flags": 75, 
+          "defaults": [], 
+          "filename": "scripts/common/site-packages/future-1.0.0/future/utils/__init__.py", 
+          "first_line": 272, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.viewitems", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "viewitems", 
+      "qualified_name": "dossiers2.custom.helpers.viewitems", 
+      "representation": "", 
+      "signature": "(obj, **kwargs)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "obj"
+          ], 
+          "code_flags": 75, 
+          "defaults": [], 
+          "filename": "scripts/common/site-packages/future-1.0.0/future/utils/__init__.py", 
+          "first_line": 296, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "dossiers2.custom.helpers.viewvalues", 
+      "kind": "function", 
+      "module": "dossiers2.custom.helpers", 
+      "name": "viewvalues", 
+      "qualified_name": "dossiers2.custom.helpers.viewvalues", 
+      "representation": "", 
+      "signature": "(obj, **kwargs)", 
+      "source": {
+        "module": "dossiers2.custom.helpers", 
+        "path": "scripts/common/dossiers2/custom/helpers.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "dossiers2.custom.helpers runtime API", 
+  "unknowns": []
+}

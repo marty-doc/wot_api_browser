@@ -1,0 +1,1741 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "operator.attrgetter|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/operator", 
+      "source_name": "operator.attrgetter", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "operator.itemgetter|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/operator", 
+      "source_name": "operator.itemgetter", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "operator.methodcaller|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/operator", 
+      "source_name": "operator.methodcaller", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "1ff550f0ab6bcdd3438d3826908e7c86da79a499", 
+      "source": {
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 65 symbols and 3 relationships.", 
+      "timestamp_utc": "2026-12-17T11:45:15Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T11:45:15Z", 
+  "module": "operator", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 65 runtime symbols and 3 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 64, 
+        "attribute_names": [
+          "_compare_digest", 
+          "abs", 
+          "add", 
+          "and_", 
+          "attrgetter", 
+          "concat", 
+          "contains", 
+          "countOf", 
+          "delitem", 
+          "delslice", 
+          "div", 
+          "eq", 
+          "floordiv", 
+          "ge", 
+          "getitem", 
+          "getslice", 
+          "gt", 
+          "iadd", 
+          "iand", 
+          "iconcat", 
+          "idiv", 
+          "ifloordiv", 
+          "ilshift", 
+          "imod", 
+          "imul", 
+          "index", 
+          "indexOf", 
+          "inv", 
+          "invert", 
+          "ior", 
+          "ipow", 
+          "irepeat", 
+          "irshift", 
+          "isCallable", 
+          "isMappingType", 
+          "isNumberType", 
+          "isSequenceType", 
+          "is_", 
+          "is_not", 
+          "isub", 
+          "itemgetter", 
+          "itruediv", 
+          "ixor", 
+          "le", 
+          "lshift", 
+          "lt", 
+          "methodcaller", 
+          "mod", 
+          "mul", 
+          "ne", 
+          "neg", 
+          "not_", 
+          "or_", 
+          "pos", 
+          "pow", 
+          "repeat", 
+          "rshift", 
+          "sequenceIncludes", 
+          "setitem", 
+          "setslice", 
+          "sub", 
+          "truediv", 
+          "truth", 
+          "xor"
+        ]
+      }, 
+      "doc": "Operator interface.\n\nThis module exports a set of functions implemented in C corresponding\nto the intrinsic operators of Python.  For example, operator.add(x, y)\nis equivalent to the expression x+y.  The function names are those\nused for special methods; variants without leading and trailing\n'__' are also provided for convenience.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator", 
+      "kind": "module", 
+      "module": "operator", 
+      "name": "operator", 
+      "qualified_name": "operator", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "compare_digest(a, b) -> bool\n\nReturn 'a == b'.  This function uses an approach designed to prevent\ntiming analysis, making it appropriate for cryptography.\na and b must both be of the same type: either str (ASCII only),\nor any type that supports the buffer protocol (e.g. bytes).\n\nNote: If a and b are of different lengths, or if an error occurs,\na timing attack could theoretically reveal information about the\ntypes and lengths of a and b--but not their values.\n", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "compare_digest(a, b) -> bool\n\nReturn 'a == b'.  This function uses an approach designed to prevent\ntiming analysis, making it appropriate for cryptography.\na and b must both be of the same type: either str (ASCII only),\nor any type that supports the buffer protocol (e.g. bytes).\n\nNote: If a and b are of different lengths, or if an error occurs,\na timing attack could theoretically reveal information about the\ntypes and lengths of a and b--but not their values.\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator._compare_digest", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "_compare_digest", 
+      "qualified_name": "operator._compare_digest", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "abs(a) -- Same as abs(a).", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "abs(a) -- Same as abs(a).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.abs", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "abs", 
+      "qualified_name": "operator.abs", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "add(a, b) -- Same as a + b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "add(a, b) -- Same as a + b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.add", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "add", 
+      "qualified_name": "operator.add", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "and_(a, b) -- Same as a & b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "and_(a, b) -- Same as a & b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.and_", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "and_", 
+      "qualified_name": "operator.and_", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "attrgetter(attr, ...) --> attrgetter object\n\nReturn a callable object that fetches the given attribute(s) from its operand.\nAfter f = attrgetter('name'), the call f(r) returns r.name.\nAfter g = attrgetter('name', 'date'), the call g(r) returns (r.name, r.date).\nAfter h = attrgetter('name.first', 'name.last'), the call h(r) returns\n(r.name.first, r.name.last).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.attrgetter", 
+      "kind": "class", 
+      "module": "operator", 
+      "name": "attrgetter", 
+      "qualified_name": "operator.attrgetter", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "concat(a, b) -- Same as a + b, for a and b sequences.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "concat(a, b) -- Same as a + b, for a and b sequences.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.concat", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "concat", 
+      "qualified_name": "operator.concat", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "contains(a, b) -- Same as b in a (note reversed operands).", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "contains(a, b) -- Same as b in a (note reversed operands).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.contains", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "contains", 
+      "qualified_name": "operator.contains", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "countOf(a, b) -- Return the number of times b occurs in a.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "countOf(a, b) -- Return the number of times b occurs in a.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.countOf", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "countOf", 
+      "qualified_name": "operator.countOf", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "delitem(a, b) -- Same as del a[b].", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "delitem(a, b) -- Same as del a[b].", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.delitem", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "delitem", 
+      "qualified_name": "operator.delitem", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "delslice(a, b, c) -- Same as del a[b:c].", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "delslice(a, b, c) -- Same as del a[b:c].", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.delslice", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "delslice", 
+      "qualified_name": "operator.delslice", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "div(a, b) -- Same as a / b when __future__.division is not in effect.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "div(a, b) -- Same as a / b when __future__.division is not in effect.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.div", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "div", 
+      "qualified_name": "operator.div", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "eq(a, b) -- Same as a==b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "eq(a, b) -- Same as a==b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.eq", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "eq", 
+      "qualified_name": "operator.eq", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "floordiv(a, b) -- Same as a // b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "floordiv(a, b) -- Same as a // b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.floordiv", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "floordiv", 
+      "qualified_name": "operator.floordiv", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "ge(a, b) -- Same as a>=b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "ge(a, b) -- Same as a>=b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.ge", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "ge", 
+      "qualified_name": "operator.ge", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "getitem(a, b) -- Same as a[b].", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "getitem(a, b) -- Same as a[b].", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.getitem", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "getitem", 
+      "qualified_name": "operator.getitem", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "getslice(a, b, c) -- Same as a[b:c].", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "getslice(a, b, c) -- Same as a[b:c].", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.getslice", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "getslice", 
+      "qualified_name": "operator.getslice", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "gt(a, b) -- Same as a>b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "gt(a, b) -- Same as a>b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.gt", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "gt", 
+      "qualified_name": "operator.gt", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = iadd(a, b) -- Same as a += b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = iadd(a, b) -- Same as a += b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.iadd", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "iadd", 
+      "qualified_name": "operator.iadd", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = iand(a, b) -- Same as a &= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = iand(a, b) -- Same as a &= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.iand", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "iand", 
+      "qualified_name": "operator.iand", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = iconcat(a, b) -- Same as a += b, for a and b sequences.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = iconcat(a, b) -- Same as a += b, for a and b sequences.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.iconcat", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "iconcat", 
+      "qualified_name": "operator.iconcat", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = idiv(a, b) -- Same as a /= b when __future__.division is not in effect.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = idiv(a, b) -- Same as a /= b when __future__.division is not in effect.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.idiv", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "idiv", 
+      "qualified_name": "operator.idiv", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = ifloordiv(a, b) -- Same as a //= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = ifloordiv(a, b) -- Same as a //= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.ifloordiv", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "ifloordiv", 
+      "qualified_name": "operator.ifloordiv", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = ilshift(a, b) -- Same as a <<= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = ilshift(a, b) -- Same as a <<= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.ilshift", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "ilshift", 
+      "qualified_name": "operator.ilshift", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = imod(a, b) -- Same as a %= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = imod(a, b) -- Same as a %= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.imod", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "imod", 
+      "qualified_name": "operator.imod", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = imul(a, b) -- Same as a *= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = imul(a, b) -- Same as a *= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.imul", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "imul", 
+      "qualified_name": "operator.imul", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "index(a) -- Same as a.__index__()", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "index(a) -- Same as a.__index__()", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.index", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "index", 
+      "qualified_name": "operator.index", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "indexOf(a, b) -- Return the first index of b in a.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "indexOf(a, b) -- Return the first index of b in a.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.indexOf", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "indexOf", 
+      "qualified_name": "operator.indexOf", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "inv(a) -- Same as ~a.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "inv(a) -- Same as ~a.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.inv", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "inv", 
+      "qualified_name": "operator.inv", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "invert(a) -- Same as ~a.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "invert(a) -- Same as ~a.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.invert", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "invert", 
+      "qualified_name": "operator.invert", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = ior(a, b) -- Same as a |= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = ior(a, b) -- Same as a |= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.ior", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "ior", 
+      "qualified_name": "operator.ior", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = ipow(a, b) -- Same as a **= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = ipow(a, b) -- Same as a **= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.ipow", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "ipow", 
+      "qualified_name": "operator.ipow", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = irepeat(a, b) -- Same as a *= b, where a is a sequence, and b is an integer.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = irepeat(a, b) -- Same as a *= b, where a is a sequence, and b is an integer.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.irepeat", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "irepeat", 
+      "qualified_name": "operator.irepeat", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = irshift(a, b) -- Same as a >>= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = irshift(a, b) -- Same as a >>= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.irshift", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "irshift", 
+      "qualified_name": "operator.irshift", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "isCallable(a) -- Same as callable(a).", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "isCallable(a) -- Same as callable(a).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.isCallable", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "isCallable", 
+      "qualified_name": "operator.isCallable", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "isMappingType(a) -- Return True if a has a mapping type, False otherwise.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "isMappingType(a) -- Return True if a has a mapping type, False otherwise.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.isMappingType", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "isMappingType", 
+      "qualified_name": "operator.isMappingType", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "isNumberType(a) -- Return True if a has a numeric type, False otherwise.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "isNumberType(a) -- Return True if a has a numeric type, False otherwise.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.isNumberType", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "isNumberType", 
+      "qualified_name": "operator.isNumberType", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "isSequenceType(a) -- Return True if a has a sequence type, False otherwise.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "isSequenceType(a) -- Return True if a has a sequence type, False otherwise.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.isSequenceType", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "isSequenceType", 
+      "qualified_name": "operator.isSequenceType", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "is_(a, b) -- Same as a is b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "is_(a, b) -- Same as a is b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.is_", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "is_", 
+      "qualified_name": "operator.is_", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "is_not(a, b) -- Same as a is not b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "is_not(a, b) -- Same as a is not b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.is_not", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "is_not", 
+      "qualified_name": "operator.is_not", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = isub(a, b) -- Same as a -= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = isub(a, b) -- Same as a -= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.isub", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "isub", 
+      "qualified_name": "operator.isub", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "itemgetter(item, ...) --> itemgetter object\n\nReturn a callable object that fetches the given item(s) from its operand.\nAfter f = itemgetter(2), the call f(r) returns r[2].\nAfter g = itemgetter(2, 5, 3), the call g(r) returns (r[2], r[5], r[3])", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.itemgetter", 
+      "kind": "class", 
+      "module": "operator", 
+      "name": "itemgetter", 
+      "qualified_name": "operator.itemgetter", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = itruediv(a, b) -- Same as a /= b when __future__.division is in effect.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = itruediv(a, b) -- Same as a /= b when __future__.division is in effect.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.itruediv", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "itruediv", 
+      "qualified_name": "operator.itruediv", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "a = ixor(a, b) -- Same as a ^= b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "a = ixor(a, b) -- Same as a ^= b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.ixor", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "ixor", 
+      "qualified_name": "operator.ixor", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "le(a, b) -- Same as a<=b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "le(a, b) -- Same as a<=b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.le", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "le", 
+      "qualified_name": "operator.le", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "lshift(a, b) -- Same as a << b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "lshift(a, b) -- Same as a << b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.lshift", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "lshift", 
+      "qualified_name": "operator.lshift", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "lt(a, b) -- Same as a<b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "lt(a, b) -- Same as a<b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.lt", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "lt", 
+      "qualified_name": "operator.lt", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "methodcaller(name, ...) --> methodcaller object\n\nReturn a callable object that calls the given method on its operand.\nAfter f = methodcaller('name'), the call f(r) returns r.name().\nAfter g = methodcaller('name', 'date', foo=1), the call g(r) returns\nr.name('date', foo=1).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.methodcaller", 
+      "kind": "class", 
+      "module": "operator", 
+      "name": "methodcaller", 
+      "qualified_name": "operator.methodcaller", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "mod(a, b) -- Same as a % b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "mod(a, b) -- Same as a % b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.mod", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "mod", 
+      "qualified_name": "operator.mod", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "mul(a, b) -- Same as a * b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "mul(a, b) -- Same as a * b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.mul", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "mul", 
+      "qualified_name": "operator.mul", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "ne(a, b) -- Same as a!=b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "ne(a, b) -- Same as a!=b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.ne", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "ne", 
+      "qualified_name": "operator.ne", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "neg(a) -- Same as -a.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "neg(a) -- Same as -a.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.neg", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "neg", 
+      "qualified_name": "operator.neg", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "not_(a) -- Same as not a.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "not_(a) -- Same as not a.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.not_", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "not_", 
+      "qualified_name": "operator.not_", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "or_(a, b) -- Same as a | b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "or_(a, b) -- Same as a | b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.or_", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "or_", 
+      "qualified_name": "operator.or_", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "pos(a) -- Same as +a.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "pos(a) -- Same as +a.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.pos", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "pos", 
+      "qualified_name": "operator.pos", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "pow(a, b) -- Same as a ** b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "pow(a, b) -- Same as a ** b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.pow", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "pow", 
+      "qualified_name": "operator.pow", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "repeat(a, b) -- Return a * b, where a is a sequence, and b is an integer.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "repeat(a, b) -- Return a * b, where a is a sequence, and b is an integer.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.repeat", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "repeat", 
+      "qualified_name": "operator.repeat", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "rshift(a, b) -- Same as a >> b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "rshift(a, b) -- Same as a >> b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.rshift", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "rshift", 
+      "qualified_name": "operator.rshift", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "sequenceIncludes(a, b) -- Same as b in a (note reversed operands; deprecated).", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "sequenceIncludes(a, b) -- Same as b in a (note reversed operands; deprecated).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.sequenceIncludes", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "sequenceIncludes", 
+      "qualified_name": "operator.sequenceIncludes", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "setitem(a, b, c) -- Same as a[b] = c.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "setitem(a, b, c) -- Same as a[b] = c.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.setitem", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "setitem", 
+      "qualified_name": "operator.setitem", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "setslice(a, b, c, d) -- Same as a[b:c] = d.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "setslice(a, b, c, d) -- Same as a[b:c] = d.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.setslice", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "setslice", 
+      "qualified_name": "operator.setslice", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "sub(a, b) -- Same as a - b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "sub(a, b) -- Same as a - b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.sub", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "sub", 
+      "qualified_name": "operator.sub", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "truediv(a, b) -- Same as a / b when __future__.division is in effect.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "truediv(a, b) -- Same as a / b when __future__.division is in effect.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.truediv", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "truediv", 
+      "qualified_name": "operator.truediv", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "truth(a) -- Return True if a is true, False otherwise.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "truth(a) -- Return True if a is true, False otherwise.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.truth", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "truth", 
+      "qualified_name": "operator.truth", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "xor(a, b) -- Same as a ^ b.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "xor(a, b) -- Same as a ^ b.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "operator.xor", 
+      "kind": "function", 
+      "module": "operator", 
+      "name": "xor", 
+      "qualified_name": "operator.xor", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "operator", 
+        "path": "", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "operator runtime API", 
+  "unknowns": []
+}

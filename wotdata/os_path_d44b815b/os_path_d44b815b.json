@@ -1,0 +1,1344 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "os.path._unicode|INHERITS|__builtin__.basestring", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/os.path", 
+      "source_name": "os.path._unicode", 
+      "target_name": "__builtin__.basestring"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "os.path|IMPORTS|genericpath", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/os.path", 
+      "source_name": "os.path", 
+      "target_name": "genericpath"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "os.path|IMPORTS|os", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/os.path", 
+      "source_name": "os.path", 
+      "target_name": "os"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "os.path|IMPORTS|stat", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/os.path", 
+      "source_name": "os.path", 
+      "target_name": "stat"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "os.path|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/os.path", 
+      "source_name": "os.path", 
+      "target_name": "sys"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "os.path|IMPORTS|warnings", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/os.path", 
+      "source_name": "os.path", 
+      "target_name": "warnings"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "fc368b603b8004b778e025093da0d805d36787ef", 
+      "source": {
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 40 symbols and 6 relationships.", 
+      "timestamp_utc": "2026-12-17T13:11:08Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:11:08Z", 
+  "module": "os.path", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 40 runtime symbols and 6 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 44, 
+        "attribute_names": [
+          "_abspath_split", 
+          "_getfullpathname", 
+          "_unicode", 
+          "abspath", 
+          "altsep", 
+          "basename", 
+          "commonprefix", 
+          "curdir", 
+          "defpath", 
+          "devnull", 
+          "dirname", 
+          "exists", 
+          "expanduser", 
+          "expandvars", 
+          "extsep", 
+          "genericpath", 
+          "getatime", 
+          "getctime", 
+          "getmtime", 
+          "getsize", 
+          "isabs", 
+          "isdir", 
+          "isfile", 
+          "islink", 
+          "ismount", 
+          "join", 
+          "lexists", 
+          "normcase", 
+          "normpath", 
+          "os", 
+          "pardir", 
+          "pathsep", 
+          "realpath", 
+          "relpath", 
+          "sep", 
+          "split", 
+          "splitdrive", 
+          "splitext", 
+          "splitunc", 
+          "stat", 
+          "supports_unicode_filenames", 
+          "sys", 
+          "walk", 
+          "warnings"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path", 
+      "kind": "module", 
+      "module": "os.path", 
+      "name": "os.path", 
+      "qualified_name": "os.path", 
+      "representation": "scripts/common/Lib/ntpath.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 503, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path._abspath_split", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "_abspath_split", 
+      "qualified_name": "os.path._abspath_split", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path._getfullpathname", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "_getfullpathname", 
+      "qualified_name": "os.path._getfullpathname", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 42, 
+        "attribute_names": [
+          "_formatter_field_name_split", 
+          "_formatter_parser", 
+          "capitalize", 
+          "center", 
+          "count", 
+          "decode", 
+          "encode", 
+          "endswith", 
+          "expandtabs", 
+          "find", 
+          "format", 
+          "index", 
+          "isalnum", 
+          "isalpha", 
+          "isdecimal", 
+          "isdigit", 
+          "islower", 
+          "isnumeric", 
+          "isspace", 
+          "istitle", 
+          "isupper", 
+          "join", 
+          "ljust", 
+          "lower", 
+          "lstrip", 
+          "partition", 
+          "replace", 
+          "rfind", 
+          "rindex", 
+          "rjust", 
+          "rpartition", 
+          "rsplit", 
+          "rstrip", 
+          "split", 
+          "splitlines", 
+          "startswith", 
+          "strip", 
+          "swapcase", 
+          "title", 
+          "translate", 
+          "upper", 
+          "zfill"
+        ], 
+        "bases": [
+          "__builtin__.basestring"
+        ]
+      }, 
+      "doc": "unicode(object='') -> unicode object\nunicode(string[, encoding[, errors]]) -> unicode object\n\nCreate a new Unicode object from the given encoded string.\nencoding defaults to the current default string encoding.\nerrors can be 'strict', 'replace' or 'ignore' and defaults to 'strict'.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path._unicode", 
+      "kind": "class", 
+      "module": "os.path", 
+      "name": "_unicode", 
+      "qualified_name": "os.path._unicode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 483, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.abspath", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "abspath", 
+      "qualified_name": "os.path.abspath", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.altsep", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "altsep", 
+      "qualified_name": "os.path.altsep", 
+      "representation": "/", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "p"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 206, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.basename", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "basename", 
+      "qualified_name": "os.path.basename", 
+      "representation": "", 
+      "signature": "(p)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "m"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 76, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.commonprefix", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "commonprefix", 
+      "qualified_name": "os.path.commonprefix", 
+      "representation": "", 
+      "signature": "(m)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.curdir", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "curdir", 
+      "qualified_name": "os.path.curdir", 
+      "representation": ".", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.defpath", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "defpath", 
+      "qualified_name": "os.path.defpath", 
+      "representation": ".;C:\\bin", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.devnull", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "devnull", 
+      "qualified_name": "os.path.devnull", 
+      "representation": "nul", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "p"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 213, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.dirname", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "dirname", 
+      "qualified_name": "os.path.dirname", 
+      "representation": "", 
+      "signature": "(p)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 23, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.exists", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "exists", 
+      "qualified_name": "os.path.exists", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 285, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.expanduser", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "expanduser", 
+      "qualified_name": "os.path.expanduser", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 3, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 327, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.expandvars", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "expandvars", 
+      "qualified_name": "os.path.expandvars", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.extsep", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "extsep", 
+      "qualified_name": "os.path.extsep", 
+      "representation": ".", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "filename"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 65, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.getatime", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "getatime", 
+      "qualified_name": "os.path.getatime", 
+      "representation": "", 
+      "signature": "(filename)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "filename"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 70, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.getctime", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "getctime", 
+      "qualified_name": "os.path.getctime", 
+      "representation": "", 
+      "signature": "(filename)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "filename"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 60, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.getmtime", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "getmtime", 
+      "qualified_name": "os.path.getmtime", 
+      "representation": "", 
+      "signature": "(filename)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "filename"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 55, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.getsize", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "getsize", 
+      "qualified_name": "os.path.getsize", 
+      "representation": "", 
+      "signature": "(filename)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 56, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.isabs", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "isabs", 
+      "qualified_name": "os.path.isabs", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Return true if the pathname refers to an existing directory.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Return true if the pathname refers to an existing directory.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.isdir", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "isdir", 
+      "qualified_name": "os.path.isdir", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 34, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.isfile", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "isfile", 
+      "qualified_name": "os.path.isfile", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 220, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.islink", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "islink", 
+      "qualified_name": "os.path.islink", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 232, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.ismount", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "ismount", 
+      "qualified_name": "os.path.ismount", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 71, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 63, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.join", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "join", 
+      "qualified_name": "os.path.join", 
+      "representation": "", 
+      "signature": "(path, *paths)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/genericpath.py", 
+          "first_line": 23, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.lexists", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "lexists", 
+      "qualified_name": "os.path.lexists", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "s"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 43, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.normcase", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "normcase", 
+      "qualified_name": "os.path.normcase", 
+      "representation": "", 
+      "signature": "(s)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 415, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.normpath", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "normpath", 
+      "qualified_name": "os.path.normpath", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.pardir", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "pardir", 
+      "qualified_name": "os.path.pardir", 
+      "representation": "..", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.pathsep", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "pathsep", 
+      "qualified_name": "os.path.pathsep", 
+      "representation": ";", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "path"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 483, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.realpath", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "realpath", 
+      "qualified_name": "os.path.realpath", 
+      "representation": "", 
+      "signature": "(path)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "path", 
+            "start"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "."
+          ], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 511, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.relpath", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "relpath", 
+      "qualified_name": "os.path.relpath", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.sep", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "sep", 
+      "qualified_name": "os.path.sep", 
+      "representation": "\\", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "p"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 174, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.split", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "split", 
+      "qualified_name": "os.path.split", 
+      "representation": "", 
+      "signature": "(p)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "p"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 96, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.splitdrive", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "splitdrive", 
+      "qualified_name": "os.path.splitdrive", 
+      "representation": "", 
+      "signature": "(p)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "p"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 199, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.splitext", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "splitext", 
+      "qualified_name": "os.path.splitext", 
+      "representation": "", 
+      "signature": "(p)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "p"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 138, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.splitunc", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "splitunc", 
+      "qualified_name": "os.path.splitunc", 
+      "representation": "", 
+      "signature": "(p)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.supports_unicode_filenames", 
+      "kind": "constant", 
+      "module": "os.path", 
+      "name": "supports_unicode_filenames", 
+      "qualified_name": "os.path.supports_unicode_filenames", 
+      "representation": "True", 
+      "signature": "", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "top", 
+            "func", 
+            "arg"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/ntpath.py", 
+          "first_line": 249, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "os.path.walk", 
+      "kind": "function", 
+      "module": "os.path", 
+      "name": "walk", 
+      "qualified_name": "os.path.walk", 
+      "representation": "", 
+      "signature": "(top, func, arg)", 
+      "source": {
+        "module": "os.path", 
+        "path": "scripts/common/Lib/ntpath.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "os.path runtime API", 
+  "unknowns": []
+}

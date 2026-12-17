@@ -1,0 +1,78 @@
+{
+  "client_version": null, 
+  "dependencies": [], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "f9a2e1245ed185ff1f0a3e1d3394651a2651a64d", 
+      "source": {
+        "path": "scripts/common/Lib/Crypto/Util/cpuid.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 2 symbols and 0 relationships.", 
+      "timestamp_utc": "2026-12-17T11:59:52Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T11:59:52Z", 
+  "module": "Crypto.Util.cpuid", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 2 runtime symbols and 0 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "have_aes_ni"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Crypto.Util.cpuid", 
+      "kind": "module", 
+      "module": "Crypto.Util.cpuid", 
+      "name": "Crypto.Util.cpuid", 
+      "qualified_name": "Crypto.Util.cpuid", 
+      "representation": "scripts/common/Lib/Crypto/Util/cpuid.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "Crypto.Util.cpuid", 
+        "path": "scripts/common/Lib/Crypto/Util/cpuid.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "have_aes_ni() -> bool\n\nReturn whether AES-NI instructions are available.\n", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "have_aes_ni() -> bool\n\nReturn whether AES-NI instructions are available.\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "Crypto.Util.cpuid.have_aes_ni", 
+      "kind": "function", 
+      "module": "Crypto.Util.cpuid", 
+      "name": "have_aes_ni", 
+      "qualified_name": "Crypto.Util.cpuid.have_aes_ni", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "Crypto.Util.cpuid", 
+        "path": "scripts/common/Lib/Crypto/Util/cpuid.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "Crypto.Util.cpuid runtime API", 
+  "unknowns": []
+}

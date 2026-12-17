@@ -1,0 +1,168 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "projectile_trajectory|IMPORTS|BigWorld", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/projectile_trajectory", 
+      "source_name": "projectile_trajectory", 
+      "target_name": "BigWorld"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "projectile_trajectory|IMPORTS|Math", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/projectile_trajectory", 
+      "source_name": "projectile_trajectory", 
+      "target_name": "Math"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "132b796c806edbf2b7699c7900f5131f1b5575e9", 
+      "source": {
+        "path": "scripts/common/projectile_trajectory.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 4 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-17T13:11:29Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:11:29Z", 
+  "module": "projectile_trajectory", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 4 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 7, 
+        "attribute_names": [
+          "BigWorld", 
+          "Math", 
+          "absolute_import", 
+          "computeProjectileTrajectory", 
+          "computeProjectileTrajectoryWithEnd", 
+          "division", 
+          "getShotAngles"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "projectile_trajectory", 
+      "kind": "module", 
+      "module": "projectile_trajectory", 
+      "name": "projectile_trajectory", 
+      "qualified_name": "projectile_trajectory", 
+      "representation": "scripts/common/projectile_trajectory.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "projectile_trajectory", 
+        "path": "scripts/common/projectile_trajectory.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "wg_computeProjectileTrajectory(arg0: Vector3, arg1: Vector3, arg2: Vector3, arg3: float, arg4: float) -> BW::ScriptList\n", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "wg_computeProjectileTrajectory(arg0: Vector3, arg1: Vector3, arg2: Vector3, arg3: float, arg4: float) -> BW::ScriptList\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "projectile_trajectory.computeProjectileTrajectory", 
+      "kind": "function", 
+      "module": "projectile_trajectory", 
+      "name": "computeProjectileTrajectory", 
+      "qualified_name": "projectile_trajectory.computeProjectileTrajectory", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "projectile_trajectory", 
+        "path": "scripts/common/projectile_trajectory.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "wg_computeProjectileTrajectoryWithEnd(arg0: Vector3, arg1: Vector3, arg2: Vector3, arg3: Vector3, arg4: float) -> BW::ScriptList\n", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "wg_computeProjectileTrajectoryWithEnd(arg0: Vector3, arg1: Vector3, arg2: Vector3, arg3: Vector3, arg4: float) -> BW::ScriptList\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "projectile_trajectory.computeProjectileTrajectoryWithEnd", 
+      "kind": "function", 
+      "module": "projectile_trajectory", 
+      "name": "computeProjectileTrajectoryWithEnd", 
+      "qualified_name": "projectile_trajectory.computeProjectileTrajectoryWithEnd", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "projectile_trajectory", 
+        "path": "scripts/common/projectile_trajectory.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "vehTypeDescr", 
+            "vehMatrix", 
+            "point", 
+            "overrideGunPosition", 
+            "overrideShotDescr"
+          ], 
+          "code_flags": 24643, 
+          "defaults": [
+            "", 
+            ""
+          ], 
+          "filename": "scripts/common/projectile_trajectory.py", 
+          "first_line": 80, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "projectile_trajectory.getShotAngles", 
+      "kind": "function", 
+      "module": "projectile_trajectory", 
+      "name": "getShotAngles", 
+      "qualified_name": "projectile_trajectory.getShotAngles", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "projectile_trajectory", 
+        "path": "scripts/common/projectile_trajectory.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "projectile_trajectory runtime API", 
+  "unknowns": []
+}

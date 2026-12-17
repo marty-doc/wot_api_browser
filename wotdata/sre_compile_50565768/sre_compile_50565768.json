@@ -1,0 +1,2207 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "sre_compile.error|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/sre_compile", 
+      "source_name": "sre_compile.error", 
+      "target_name": "exceptions.Exception"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "sre_compile|IMPORTS|_sre", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/sre_compile", 
+      "source_name": "sre_compile", 
+      "target_name": "_sre"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "sre_compile|IMPORTS|sre_parse", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/sre_compile", 
+      "source_name": "sre_compile", 
+      "target_name": "sre_parse"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "sre_compile|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/sre_compile", 
+      "source_name": "sre_compile", 
+      "target_name": "sys"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "b02b37afb739bbc508a528f1321d1ff87922af6e", 
+      "source": {
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 92 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-17T13:12:44Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:12:44Z", 
+  "module": "sre_compile", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 92 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 112, 
+        "attribute_names": [
+          "ANY", 
+          "ANY_ALL", 
+          "ASSERT", 
+          "ASSERT_NOT", 
+          "AT", 
+          "ATCODES", 
+          "AT_BEGINNING", 
+          "AT_BEGINNING_LINE", 
+          "AT_BEGINNING_STRING", 
+          "AT_BOUNDARY", 
+          "AT_END", 
+          "AT_END_LINE", 
+          "AT_END_STRING", 
+          "AT_LOCALE", 
+          "AT_LOC_BOUNDARY", 
+          "AT_LOC_NON_BOUNDARY", 
+          "AT_MULTILINE", 
+          "AT_NON_BOUNDARY", 
+          "AT_UNICODE", 
+          "AT_UNI_BOUNDARY", 
+          "AT_UNI_NON_BOUNDARY", 
+          "BIGCHARSET", 
+          "BRANCH", 
+          "CALL", 
+          "CATEGORY", 
+          "CATEGORY_DIGIT", 
+          "CATEGORY_LINEBREAK", 
+          "CATEGORY_LOC_NOT_WORD", 
+          "CATEGORY_LOC_WORD", 
+          "CATEGORY_NOT_DIGIT", 
+          "CATEGORY_NOT_LINEBREAK", 
+          "CATEGORY_NOT_SPACE", 
+          "CATEGORY_NOT_WORD", 
+          "CATEGORY_SPACE", 
+          "CATEGORY_UNI_DIGIT", 
+          "CATEGORY_UNI_LINEBREAK", 
+          "CATEGORY_UNI_NOT_DIGIT", 
+          "CATEGORY_UNI_NOT_LINEBREAK", 
+          "CATEGORY_UNI_NOT_SPACE", 
+          "CATEGORY_UNI_NOT_WORD", 
+          "CATEGORY_UNI_SPACE", 
+          "CATEGORY_UNI_WORD", 
+          "CATEGORY_WORD", 
+          "CHARSET", 
+          "CHCODES", 
+          "CH_LOCALE", 
+          "CH_UNICODE", 
+          "FAILURE", 
+          "GROUPREF", 
+          "GROUPREF_EXISTS", 
+          "GROUPREF_IGNORE", 
+          "IN", 
+          "INFO", 
+          "IN_IGNORE", 
+          "JUMP", 
+          "LITERAL", 
+          "LITERAL_IGNORE", 
+          "MAGIC", 
+          "MARK", 
+          "MAXCODE", 
+          "MAXREPEAT", 
+          "MAX_REPEAT", 
+          "MAX_UNTIL", 
+          "MIN_REPEAT", 
+          "MIN_REPEAT_ONE", 
+          "MIN_UNTIL", 
+          "NEGATE", 
+          "NOT_LITERAL", 
+          "NOT_LITERAL_IGNORE", 
+          "OPCODES", 
+          "OP_IGNORE", 
+          "RANGE", 
+          "REPEAT", 
+          "REPEAT_ONE", 
+          "SRE_FLAG_DEBUG", 
+          "SRE_FLAG_DOTALL", 
+          "SRE_FLAG_IGNORECASE", 
+          "SRE_FLAG_LOCALE", 
+          "SRE_FLAG_MULTILINE", 
+          "SRE_FLAG_TEMPLATE", 
+          "SRE_FLAG_UNICODE", 
+          "SRE_FLAG_VERBOSE", 
+          "SRE_INFO_CHARSET", 
+          "SRE_INFO_LITERAL", 
+          "SRE_INFO_PREFIX", 
+          "STRING_TYPES", 
+          "SUBPATTERN", 
+          "SUCCESS", 
+          "_ASSERT_CODES", 
+          "_BITS_TRANS", 
+          "_CODEBITS", 
+          "_LITERAL_CODES", 
+          "_REPEATING_CODES", 
+          "_SUCCESS_CODES", 
+          "_bytes_to_codes", 
+          "_code", 
+          "_compile", 
+          "_compile_charset", 
+          "_compile_info", 
+          "_equivalences", 
+          "_fixup_range", 
+          "_ignorecase_fixes", 
+          "_mk_bitmap", 
+          "_optimize_charset", 
+          "_simple", 
+          "_sre", 
+          "compile", 
+          "error", 
+          "isstring", 
+          "makedict", 
+          "sre_parse", 
+          "sys"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile", 
+      "kind": "module", 
+      "module": "sre_compile", 
+      "name": "sre_compile", 
+      "qualified_name": "sre_compile", 
+      "representation": "scripts/common/Lib/sre_compile.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.ANY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "ANY", 
+      "qualified_name": "sre_compile.ANY", 
+      "representation": "any", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.ANY_ALL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "ANY_ALL", 
+      "qualified_name": "sre_compile.ANY_ALL", 
+      "representation": "any_all", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.ASSERT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "ASSERT", 
+      "qualified_name": "sre_compile.ASSERT", 
+      "representation": "assert", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.ASSERT_NOT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "ASSERT_NOT", 
+      "qualified_name": "sre_compile.ASSERT_NOT", 
+      "representation": "assert_not", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT", 
+      "qualified_name": "sre_compile.AT", 
+      "representation": "at", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_BEGINNING", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_BEGINNING", 
+      "qualified_name": "sre_compile.AT_BEGINNING", 
+      "representation": "at_beginning", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_BEGINNING_LINE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_BEGINNING_LINE", 
+      "qualified_name": "sre_compile.AT_BEGINNING_LINE", 
+      "representation": "at_beginning_line", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_BEGINNING_STRING", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_BEGINNING_STRING", 
+      "qualified_name": "sre_compile.AT_BEGINNING_STRING", 
+      "representation": "at_beginning_string", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_BOUNDARY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_BOUNDARY", 
+      "qualified_name": "sre_compile.AT_BOUNDARY", 
+      "representation": "at_boundary", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_END", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_END", 
+      "qualified_name": "sre_compile.AT_END", 
+      "representation": "at_end", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_END_LINE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_END_LINE", 
+      "qualified_name": "sre_compile.AT_END_LINE", 
+      "representation": "at_end_line", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_END_STRING", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_END_STRING", 
+      "qualified_name": "sre_compile.AT_END_STRING", 
+      "representation": "at_end_string", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_LOC_BOUNDARY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_LOC_BOUNDARY", 
+      "qualified_name": "sre_compile.AT_LOC_BOUNDARY", 
+      "representation": "at_loc_boundary", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_LOC_NON_BOUNDARY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_LOC_NON_BOUNDARY", 
+      "qualified_name": "sre_compile.AT_LOC_NON_BOUNDARY", 
+      "representation": "at_loc_non_boundary", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_NON_BOUNDARY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_NON_BOUNDARY", 
+      "qualified_name": "sre_compile.AT_NON_BOUNDARY", 
+      "representation": "at_non_boundary", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_UNI_BOUNDARY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_UNI_BOUNDARY", 
+      "qualified_name": "sre_compile.AT_UNI_BOUNDARY", 
+      "representation": "at_uni_boundary", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.AT_UNI_NON_BOUNDARY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "AT_UNI_NON_BOUNDARY", 
+      "qualified_name": "sre_compile.AT_UNI_NON_BOUNDARY", 
+      "representation": "at_uni_non_boundary", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.BIGCHARSET", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "BIGCHARSET", 
+      "qualified_name": "sre_compile.BIGCHARSET", 
+      "representation": "bigcharset", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.BRANCH", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "BRANCH", 
+      "qualified_name": "sre_compile.BRANCH", 
+      "representation": "branch", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CALL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CALL", 
+      "qualified_name": "sre_compile.CALL", 
+      "representation": "call", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY", 
+      "qualified_name": "sre_compile.CATEGORY", 
+      "representation": "category", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_DIGIT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_DIGIT", 
+      "qualified_name": "sre_compile.CATEGORY_DIGIT", 
+      "representation": "category_digit", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_LINEBREAK", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_LINEBREAK", 
+      "qualified_name": "sre_compile.CATEGORY_LINEBREAK", 
+      "representation": "category_linebreak", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_LOC_NOT_WORD", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_LOC_NOT_WORD", 
+      "qualified_name": "sre_compile.CATEGORY_LOC_NOT_WORD", 
+      "representation": "category_loc_not_word", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_LOC_WORD", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_LOC_WORD", 
+      "qualified_name": "sre_compile.CATEGORY_LOC_WORD", 
+      "representation": "category_loc_word", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_NOT_DIGIT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_NOT_DIGIT", 
+      "qualified_name": "sre_compile.CATEGORY_NOT_DIGIT", 
+      "representation": "category_not_digit", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_NOT_LINEBREAK", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_NOT_LINEBREAK", 
+      "qualified_name": "sre_compile.CATEGORY_NOT_LINEBREAK", 
+      "representation": "category_not_linebreak", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_NOT_SPACE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_NOT_SPACE", 
+      "qualified_name": "sre_compile.CATEGORY_NOT_SPACE", 
+      "representation": "category_not_space", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_NOT_WORD", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_NOT_WORD", 
+      "qualified_name": "sre_compile.CATEGORY_NOT_WORD", 
+      "representation": "category_not_word", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_SPACE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_SPACE", 
+      "qualified_name": "sre_compile.CATEGORY_SPACE", 
+      "representation": "category_space", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_DIGIT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_DIGIT", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_DIGIT", 
+      "representation": "category_uni_digit", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_LINEBREAK", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_LINEBREAK", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_LINEBREAK", 
+      "representation": "category_uni_linebreak", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_NOT_DIGIT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_NOT_DIGIT", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_NOT_DIGIT", 
+      "representation": "category_uni_not_digit", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_NOT_LINEBREAK", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_NOT_LINEBREAK", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_NOT_LINEBREAK", 
+      "representation": "category_uni_not_linebreak", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_NOT_SPACE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_NOT_SPACE", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_NOT_SPACE", 
+      "representation": "category_uni_not_space", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_NOT_WORD", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_NOT_WORD", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_NOT_WORD", 
+      "representation": "category_uni_not_word", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_SPACE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_SPACE", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_SPACE", 
+      "representation": "category_uni_space", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_UNI_WORD", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_UNI_WORD", 
+      "qualified_name": "sre_compile.CATEGORY_UNI_WORD", 
+      "representation": "category_uni_word", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CATEGORY_WORD", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CATEGORY_WORD", 
+      "qualified_name": "sre_compile.CATEGORY_WORD", 
+      "representation": "category_word", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.CHARSET", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "CHARSET", 
+      "qualified_name": "sre_compile.CHARSET", 
+      "representation": "charset", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.FAILURE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "FAILURE", 
+      "qualified_name": "sre_compile.FAILURE", 
+      "representation": "failure", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.GROUPREF", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "GROUPREF", 
+      "qualified_name": "sre_compile.GROUPREF", 
+      "representation": "groupref", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.GROUPREF_EXISTS", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "GROUPREF_EXISTS", 
+      "qualified_name": "sre_compile.GROUPREF_EXISTS", 
+      "representation": "groupref_exists", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.GROUPREF_IGNORE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "GROUPREF_IGNORE", 
+      "qualified_name": "sre_compile.GROUPREF_IGNORE", 
+      "representation": "groupref_ignore", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.IN", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "IN", 
+      "qualified_name": "sre_compile.IN", 
+      "representation": "in", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.INFO", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "INFO", 
+      "qualified_name": "sre_compile.INFO", 
+      "representation": "info", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.IN_IGNORE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "IN_IGNORE", 
+      "qualified_name": "sre_compile.IN_IGNORE", 
+      "representation": "in_ignore", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.JUMP", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "JUMP", 
+      "qualified_name": "sre_compile.JUMP", 
+      "representation": "jump", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.LITERAL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "LITERAL", 
+      "qualified_name": "sre_compile.LITERAL", 
+      "representation": "literal", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.LITERAL_IGNORE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "LITERAL_IGNORE", 
+      "qualified_name": "sre_compile.LITERAL_IGNORE", 
+      "representation": "literal_ignore", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.MAGIC", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "MAGIC", 
+      "qualified_name": "sre_compile.MAGIC", 
+      "representation": "20031017", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.MARK", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "MARK", 
+      "qualified_name": "sre_compile.MARK", 
+      "representation": "mark", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.MAX_REPEAT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "MAX_REPEAT", 
+      "qualified_name": "sre_compile.MAX_REPEAT", 
+      "representation": "max_repeat", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.MAX_UNTIL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "MAX_UNTIL", 
+      "qualified_name": "sre_compile.MAX_UNTIL", 
+      "representation": "max_until", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.MIN_REPEAT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "MIN_REPEAT", 
+      "qualified_name": "sre_compile.MIN_REPEAT", 
+      "representation": "min_repeat", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.MIN_REPEAT_ONE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "MIN_REPEAT_ONE", 
+      "qualified_name": "sre_compile.MIN_REPEAT_ONE", 
+      "representation": "min_repeat_one", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.MIN_UNTIL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "MIN_UNTIL", 
+      "qualified_name": "sre_compile.MIN_UNTIL", 
+      "representation": "min_until", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.NEGATE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "NEGATE", 
+      "qualified_name": "sre_compile.NEGATE", 
+      "representation": "negate", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.NOT_LITERAL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "NOT_LITERAL", 
+      "qualified_name": "sre_compile.NOT_LITERAL", 
+      "representation": "not_literal", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.NOT_LITERAL_IGNORE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "NOT_LITERAL_IGNORE", 
+      "qualified_name": "sre_compile.NOT_LITERAL_IGNORE", 
+      "representation": "not_literal_ignore", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.RANGE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "RANGE", 
+      "qualified_name": "sre_compile.RANGE", 
+      "representation": "range", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.REPEAT", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "REPEAT", 
+      "qualified_name": "sre_compile.REPEAT", 
+      "representation": "repeat", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.REPEAT_ONE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "REPEAT_ONE", 
+      "qualified_name": "sre_compile.REPEAT_ONE", 
+      "representation": "repeat_one", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_DEBUG", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_DEBUG", 
+      "qualified_name": "sre_compile.SRE_FLAG_DEBUG", 
+      "representation": "128", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_DOTALL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_DOTALL", 
+      "qualified_name": "sre_compile.SRE_FLAG_DOTALL", 
+      "representation": "16", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_IGNORECASE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_IGNORECASE", 
+      "qualified_name": "sre_compile.SRE_FLAG_IGNORECASE", 
+      "representation": "2", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_LOCALE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_LOCALE", 
+      "qualified_name": "sre_compile.SRE_FLAG_LOCALE", 
+      "representation": "4", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_MULTILINE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_MULTILINE", 
+      "qualified_name": "sre_compile.SRE_FLAG_MULTILINE", 
+      "representation": "8", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_TEMPLATE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_TEMPLATE", 
+      "qualified_name": "sre_compile.SRE_FLAG_TEMPLATE", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_UNICODE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_UNICODE", 
+      "qualified_name": "sre_compile.SRE_FLAG_UNICODE", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_FLAG_VERBOSE", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_FLAG_VERBOSE", 
+      "qualified_name": "sre_compile.SRE_FLAG_VERBOSE", 
+      "representation": "64", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_INFO_CHARSET", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_INFO_CHARSET", 
+      "qualified_name": "sre_compile.SRE_INFO_CHARSET", 
+      "representation": "4", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_INFO_LITERAL", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_INFO_LITERAL", 
+      "qualified_name": "sre_compile.SRE_INFO_LITERAL", 
+      "representation": "2", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SRE_INFO_PREFIX", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SRE_INFO_PREFIX", 
+      "qualified_name": "sre_compile.SRE_INFO_PREFIX", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SUBPATTERN", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SUBPATTERN", 
+      "qualified_name": "sre_compile.SUBPATTERN", 
+      "representation": "subpattern", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.SUCCESS", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "SUCCESS", 
+      "qualified_name": "sre_compile.SUCCESS", 
+      "representation": "success", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._BITS_TRANS", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "_BITS_TRANS", 
+      "qualified_name": "sre_compile._BITS_TRANS", 
+      "representation": "01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._CODEBITS", 
+      "kind": "constant", 
+      "module": "sre_compile", 
+      "name": "_CODEBITS", 
+      "qualified_name": "sre_compile._CODEBITS", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "b"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 416, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._bytes_to_codes", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_bytes_to_codes", 
+      "qualified_name": "sre_compile._bytes_to_codes", 
+      "representation": "", 
+      "signature": "(b)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "p", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 552, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._code", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_code", 
+      "qualified_name": "sre_compile._code", 
+      "representation": "", 
+      "signature": "(p, flags)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "code", 
+            "pattern", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 64, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._compile", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_compile", 
+      "qualified_name": "sre_compile._compile", 
+      "representation": "", 
+      "signature": "(code, pattern, flags)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "charset", 
+            "flags", 
+            "code", 
+            "fixup", 
+            "fixes"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "", 
+            ""
+          ], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 228, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._compile_charset", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_compile_charset", 
+      "qualified_name": "sre_compile._compile_charset", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "code", 
+            "pattern", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 433, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._compile_info", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_compile_info", 
+      "qualified_name": "sre_compile._compile_info", 
+      "representation": "", 
+      "signature": "(code, pattern, flags)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "lo", 
+            "hi", 
+            "ranges", 
+            "fixup"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 391, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._fixup_range", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_fixup_range", 
+      "qualified_name": "sre_compile._fixup_range", 
+      "representation": "", 
+      "signature": "(lo, hi, ranges, fixup)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "bits", 
+            "_CODEBITS", 
+            "_int"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "32", 
+            "<default:__builtin__.type>"
+          ], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 411, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._mk_bitmap", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_mk_bitmap", 
+      "qualified_name": "sre_compile._mk_bitmap", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 4, 
+          "argument_names": [
+            "charset", 
+            "fixup", 
+            "fixes", 
+            "isunicode"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 256, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._optimize_charset", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_optimize_charset", 
+      "qualified_name": "sre_compile._optimize_charset", 
+      "representation": "", 
+      "signature": "(charset, fixup, fixes, isunicode)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "av"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 428, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile._simple", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "_simple", 
+      "qualified_name": "sre_compile._simple", 
+      "representation": "", 
+      "signature": "(av)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "p", 
+            "flags"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "0"
+          ], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 567, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.compile", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "compile", 
+      "qualified_name": "sre_compile.compile", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.error", 
+      "kind": "class", 
+      "module": "sre_compile", 
+      "name": "error", 
+      "qualified_name": "sre_compile.error", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "obj"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_compile.py", 
+          "first_line": 546, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.isstring", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "isstring", 
+      "qualified_name": "sre_compile.isstring", 
+      "representation": "", 
+      "signature": "(obj)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "list"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/sre_constants.py", 
+          "first_line": 149, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "sre_compile.makedict", 
+      "kind": "function", 
+      "module": "sre_compile", 
+      "name": "makedict", 
+      "qualified_name": "sre_compile.makedict", 
+      "representation": "", 
+      "signature": "(list)", 
+      "source": {
+        "module": "sre_compile", 
+        "path": "scripts/common/Lib/sre_compile.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "sre_compile runtime API", 
+  "unknowns": []
+}

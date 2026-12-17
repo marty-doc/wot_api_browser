@@ -1,0 +1,284 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "struct.Struct|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/struct", 
+      "source_name": "struct.Struct", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "struct.error|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/struct", 
+      "source_name": "struct.error", 
+      "target_name": "exceptions.Exception"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "0e6381d92751e28feed6d92ae6bd7321d06df93e", 
+      "source": {
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 9 symbols and 2 relationships.", 
+      "timestamp_utc": "2026-12-17T11:45:16Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T11:45:16Z", 
+  "module": "struct", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 9 runtime symbols and 2 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          "Struct", 
+          "_clearcache", 
+          "calcsize", 
+          "error", 
+          "pack", 
+          "pack_into", 
+          "unpack", 
+          "unpack_from"
+        ]
+      }, 
+      "doc": "Functions to convert between Python values and C structs represented\nas Python strings. It uses format strings (explained below) as compact\ndescriptions of the lay-out of the C structs and the intended conversion\nto/from Python values.\n\nThe optional first format char indicates byte order, size and alignment:\n  @: native order, size & alignment (default)\n  =: native order, std. size & alignment\n  <: little-endian, std. size & alignment\n  >: big-endian, std. size & alignment\n  !: same as >\n\nThe remaining chars indicate types of args and must match exactly;\nthese can be preceded by a decimal repeat count:\n  x: pad byte (no data); c:char; b:signed byte; B:unsigned byte;\n  ?: _Bool (requires C99; if not available, char is used instead)\n  h:short; H:unsigned short; i:int; I:unsigned int;\n  l:long; L:unsigned long; f:float; d:double.\nSpecial cases (preceding decimal count indicates length):\n  s:string (array of char); p: pascal string (with count byte).\nSpecial case (only available in native format):\n  P:an integer type that is wide enough to hold a pointer.\nSpecial case (not in native mode unless 'long long' in platform C):\n  q:long long; Q:unsigned long long\nWhitespace between formats is ignored.\n\nThe variable struct.error is an exception raised on errors.\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct", 
+      "kind": "module", 
+      "module": "struct", 
+      "name": "struct", 
+      "qualified_name": "struct", 
+      "representation": "scripts/common/Lib/struct.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "format", 
+          "pack", 
+          "pack_into", 
+          "size", 
+          "unpack", 
+          "unpack_from"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "Compiled struct object", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct.Struct", 
+      "kind": "class", 
+      "module": "struct", 
+      "name": "Struct", 
+      "qualified_name": "struct.Struct", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Clear the internal cache.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Clear the internal cache.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct._clearcache", 
+      "kind": "function", 
+      "module": "struct", 
+      "name": "_clearcache", 
+      "qualified_name": "struct._clearcache", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Return size of C struct described by format string fmt.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Return size of C struct described by format string fmt.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct.calcsize", 
+      "kind": "function", 
+      "module": "struct", 
+      "name": "calcsize", 
+      "qualified_name": "struct.calcsize", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct.error", 
+      "kind": "class", 
+      "module": "struct", 
+      "name": "error", 
+      "qualified_name": "struct.error", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Return string containing values v1, v2, ... packed according to fmt.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Return string containing values v1, v2, ... packed according to fmt.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct.pack", 
+      "kind": "function", 
+      "module": "struct", 
+      "name": "pack", 
+      "qualified_name": "struct.pack", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Pack the values v1, v2, ... according to fmt.\nWrite the packed bytes into the writable buffer buf starting at offset.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Pack the values v1, v2, ... according to fmt.\nWrite the packed bytes into the writable buffer buf starting at offset.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct.pack_into", 
+      "kind": "function", 
+      "module": "struct", 
+      "name": "pack_into", 
+      "qualified_name": "struct.pack_into", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Unpack the string containing packed C structure data, according to fmt.\nRequires len(string) == calcsize(fmt).", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Unpack the string containing packed C structure data, according to fmt.\nRequires len(string) == calcsize(fmt).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct.unpack", 
+      "kind": "function", 
+      "module": "struct", 
+      "name": "unpack", 
+      "qualified_name": "struct.unpack", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Unpack the buffer, containing packed C structure data, according to\nfmt, starting at offset. Requires len(buffer[offset:]) >= calcsize(fmt).", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Unpack the buffer, containing packed C structure data, according to\nfmt, starting at offset. Requires len(buffer[offset:]) >= calcsize(fmt).", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "struct.unpack_from", 
+      "kind": "function", 
+      "module": "struct", 
+      "name": "unpack_from", 
+      "qualified_name": "struct.unpack_from", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "struct", 
+        "path": "scripts/common/Lib/struct.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "struct runtime API", 
+  "unknowns": []
+}

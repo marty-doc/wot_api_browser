@@ -1,0 +1,425 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "realm_utils.ResMgr|DECLARES_METHOD|realm_utils.ResMgr.openSection", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/realm_utils", 
+      "source_name": "realm_utils.ResMgr", 
+      "target_name": "realm_utils.ResMgr.openSection"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "realm_utils.ResMgr|DECLARES_METHOD|realm_utils.ResMgr.purge", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/realm_utils", 
+      "source_name": "realm_utils.ResMgr", 
+      "target_name": "realm_utils.ResMgr.purge"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "realm_utils.ResMgr|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/realm_utils", 
+      "source_name": "realm_utils.ResMgr", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "realm_utils._ResMgrMeta|INHERITS|__builtin__.type", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/realm_utils", 
+      "source_name": "realm_utils._ResMgrMeta", 
+      "target_name": "__builtin__.type"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "realm_utils|IMPORTS|ResMgr", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/realm_utils", 
+      "source_name": "realm_utils", 
+      "target_name": "ResMgr"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "4b4cbce74208f027fa4c2ef8bebed9156dad6171", 
+      "source": {
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 12 symbols and 5 relationships.", 
+      "timestamp_utc": "2026-12-17T13:11:42Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:11:42Z", 
+  "module": "realm_utils", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 12 runtime symbols and 5 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 12, 
+        "attribute_names": [
+          "CURRENT_REALM", 
+          "IS_CLIENT", 
+          "IS_EDITOR", 
+          "REALMS", 
+          "ResMgr", 
+          "_ResMgrMeta", 
+          "absolute_import", 
+          "getRealmFilePath", 
+          "isFileWithCurrentRealm", 
+          "isFileWithRealm", 
+          "rmgr", 
+          "with_metaclass"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils", 
+      "kind": "module", 
+      "module": "realm_utils", 
+      "name": "realm_utils", 
+      "qualified_name": "realm_utils", 
+      "representation": "scripts/common/realm_utils.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.CURRENT_REALM", 
+      "kind": "constant", 
+      "module": "realm_utils", 
+      "name": "CURRENT_REALM", 
+      "qualified_name": "realm_utils.CURRENT_REALM", 
+      "representation": "EU", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.IS_CLIENT", 
+      "kind": "constant", 
+      "module": "realm_utils", 
+      "name": "IS_CLIENT", 
+      "qualified_name": "realm_utils.IS_CLIENT", 
+      "representation": "True", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.bool"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.IS_EDITOR", 
+      "kind": "constant", 
+      "module": "realm_utils", 
+      "name": "IS_EDITOR", 
+      "qualified_name": "realm_utils.IS_EDITOR", 
+      "representation": "False", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 2, 
+        "attribute_names": [
+          "openSection", 
+          "purge"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.ResMgr", 
+      "kind": "class", 
+      "module": "realm_utils", 
+      "name": "ResMgr", 
+      "qualified_name": "realm_utils.ResMgr", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "realm_utils.ResMgr", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "filepath", 
+            "createIfMissing"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "False"
+          ], 
+          "filename": "scripts/common/realm_utils.py", 
+          "first_line": 44, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.ResMgr.openSection", 
+      "kind": "method", 
+      "module": "realm_utils", 
+      "name": "openSection", 
+      "qualified_name": "realm_utils.ResMgr.openSection", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "realm_utils.ResMgr", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "filepath", 
+            "recursive"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [
+            "False"
+          ], 
+          "filename": "scripts/common/realm_utils.py", 
+          "first_line": 49, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.ResMgr.purge", 
+      "kind": "method", 
+      "module": "realm_utils", 
+      "name": "purge", 
+      "qualified_name": "realm_utils.ResMgr.purge", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.type"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils._ResMgrMeta", 
+      "kind": "class", 
+      "module": "realm_utils", 
+      "name": "_ResMgrMeta", 
+      "qualified_name": "realm_utils._ResMgrMeta", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "filepath"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/realm_utils.py", 
+          "first_line": 9, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.getRealmFilePath", 
+      "kind": "function", 
+      "module": "realm_utils", 
+      "name": "getRealmFilePath", 
+      "qualified_name": "realm_utils.getRealmFilePath", 
+      "representation": "", 
+      "signature": "(filepath)", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "fileName"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/realm_utils.py", 
+          "first_line": 20, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.isFileWithCurrentRealm", 
+      "kind": "function", 
+      "module": "realm_utils", 
+      "name": "isFileWithCurrentRealm", 
+      "qualified_name": "realm_utils.isFileWithCurrentRealm", 
+      "representation": "", 
+      "signature": "(fileName)", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "fileName"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/common/realm_utils.py", 
+          "first_line": 14, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.isFileWithRealm", 
+      "kind": "function", 
+      "module": "realm_utils", 
+      "name": "isFileWithRealm", 
+      "qualified_name": "realm_utils.isFileWithRealm", 
+      "representation": "", 
+      "signature": "(fileName)", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "meta"
+          ], 
+          "code_flags": 16391, 
+          "defaults": [], 
+          "filename": "scripts/common/py2to3/patched_future.py", 
+          "first_line": 9, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "realm_utils.with_metaclass", 
+      "kind": "function", 
+      "module": "realm_utils", 
+      "name": "with_metaclass", 
+      "qualified_name": "realm_utils.with_metaclass", 
+      "representation": "", 
+      "signature": "(meta, *bases)", 
+      "source": {
+        "module": "realm_utils", 
+        "path": "scripts/common/realm_utils.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "realm_utils runtime API", 
+  "unknowns": []
+}

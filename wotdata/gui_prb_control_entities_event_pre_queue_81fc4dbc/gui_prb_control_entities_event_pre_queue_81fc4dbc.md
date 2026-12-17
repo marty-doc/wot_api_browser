@@ -1,0 +1,45 @@
+# gui.prb_control.entities.event.pre_queue runtime API
+
+- Module: gui.prb_control.entities.event.pre_queue
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-17T12:27:17Z
+- Symbols: 1
+- Resources: 0
+
+## Runtime symbols
+
+### gui.prb_control.entities.event.pre_queue
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 3, 
+  "attribute_names": [
+    "ctx", 
+    "entity", 
+    "scheduler"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.prb_control.entities.event.pre_queue — IMPORTS → gui.prb_control.entities.event.pre_queue.ctx (Runtime module namespace reference)
+- gui.prb_control.entities.event.pre_queue — IMPORTS → gui.prb_control.entities.event.pre_queue.entity (Runtime module namespace reference)
+- gui.prb_control.entities.event.pre_queue — IMPORTS → gui.prb_control.entities.event.pre_queue.scheduler (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-17T12:27:17Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 3 relationships.

@@ -1,0 +1,521 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "helpers.i18n.unicode|INHERITS|__builtin__.basestring", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/helpers.i18n", 
+      "source_name": "helpers.i18n.unicode", 
+      "target_name": "__builtin__.basestring"
+    }, 
+    {
+      "evidence": "Instance found in module global namespace", 
+      "id": "helpers.i18n|EXPOSES_RUNTIME_INSTANCE|BWLogging.BWLogger", 
+      "line_number": 0, 
+      "relation_type": "EXPOSES_RUNTIME_INSTANCE", 
+      "source_file": "REPL://module/helpers.i18n", 
+      "source_name": "helpers.i18n", 
+      "target_name": "BWLogging.BWLogger"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.i18n|IMPORTS|encodings.utf_8", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.i18n", 
+      "source_name": "helpers.i18n", 
+      "target_name": "encodings.utf_8"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.i18n|IMPORTS|frameworks.wulf", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.i18n", 
+      "source_name": "helpers.i18n", 
+      "target_name": "frameworks.wulf"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.i18n|IMPORTS|json", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.i18n", 
+      "source_name": "helpers.i18n", 
+      "target_name": "json"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.i18n|IMPORTS|logging", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.i18n", 
+      "source_name": "helpers.i18n", 
+      "target_name": "logging"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "helpers.i18n|IMPORTS|typing", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/helpers.i18n", 
+      "source_name": "helpers.i18n", 
+      "target_name": "typing"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "f85d99de5ec36356d85d12a167d49e163229c896", 
+      "source": {
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 11 symbols and 7 relationships.", 
+      "timestamp_utc": "2026-12-17T12:50:35Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:50:35Z", 
+  "module": "helpers.i18n", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 11 runtime symbols and 7 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 16, 
+        "attribute_names": [
+          "_logger", 
+          "absolute_import", 
+          "convert", 
+          "doesTextExist", 
+          "encodeUtf8", 
+          "isValidKey", 
+          "json", 
+          "logging", 
+          "makePluralString", 
+          "makeString", 
+          "makeStringJSON", 
+          "typing", 
+          "unicode", 
+          "utf_8", 
+          "viewitems", 
+          "wulf"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n", 
+      "kind": "module", 
+      "module": "helpers.i18n", 
+      "name": "helpers.i18n", 
+      "qualified_name": "helpers.i18n", 
+      "representation": "scripts/client/helpers/i18n.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 8, 
+        "attribute_names": [
+          {
+            "name": "disabled", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "manager", 
+            "type": "logging.Manager"
+          }, 
+          {
+            "name": "propagate", 
+            "type": "__builtin__.int"
+          }, 
+          {
+            "name": "name", 
+            "type": "__builtin__.str"
+          }, 
+          {
+            "name": "filters", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "handlers", 
+            "type": "__builtin__.list"
+          }, 
+          {
+            "name": "parent", 
+            "type": "logging.RootLogger"
+          }, 
+          {
+            "name": "level", 
+            "type": "__builtin__.int"
+          }
+        ], 
+        "class": "BWLogging.BWLogger"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n._logger", 
+      "kind": "runtime_instance", 
+      "module": "helpers.i18n", 
+      "name": "_logger", 
+      "qualified_name": "helpers.i18n._logger", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "utf8String"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/i18n.py", 
+          "first_line": 17, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.convert", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "convert", 
+      "qualified_name": "helpers.i18n.convert", 
+      "representation": "", 
+      "signature": "(utf8String)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "key"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/i18n.py", 
+          "first_line": 33, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.doesTextExist", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "doesTextExist", 
+      "qualified_name": "helpers.i18n.doesTextExist", 
+      "representation": "", 
+      "signature": "(key)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "string"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/i18n.py", 
+          "first_line": 125, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.encodeUtf8", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "encodeUtf8", 
+      "qualified_name": "helpers.i18n.encodeUtf8", 
+      "representation": "", 
+      "signature": "(string)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "key"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/i18n.py", 
+          "first_line": 29, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.isValidKey", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "isValidKey", 
+      "qualified_name": "helpers.i18n.isValidKey", 
+      "representation": "", 
+      "signature": "(key)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "key", 
+            "pluralKey", 
+            "n"
+          ], 
+          "code_flags": 16463, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/i18n.py", 
+          "first_line": 73, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.makePluralString", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "makePluralString", 
+      "qualified_name": "helpers.i18n.makePluralString", 
+      "representation": "", 
+      "signature": "(key, pluralKey, n, *args, **kwargs)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "key"
+          ], 
+          "code_flags": 16463, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/i18n.py", 
+          "first_line": 48, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.makeString", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "makeString", 
+      "qualified_name": "helpers.i18n.makeString", 
+      "representation": "", 
+      "signature": "(key, *args, **kwargs)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "key", 
+            "argsStr"
+          ], 
+          "code_flags": 16451, 
+          "defaults": [], 
+          "filename": "scripts/client/helpers/i18n.py", 
+          "first_line": 101, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.makeStringJSON", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "makeStringJSON", 
+      "qualified_name": "helpers.i18n.makeStringJSON", 
+      "representation": "", 
+      "signature": "(key, argsStr)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 42, 
+        "attribute_names": [
+          "_formatter_field_name_split", 
+          "_formatter_parser", 
+          "capitalize", 
+          "center", 
+          "count", 
+          "decode", 
+          "encode", 
+          "endswith", 
+          "expandtabs", 
+          "find", 
+          "format", 
+          "index", 
+          "isalnum", 
+          "isalpha", 
+          "isdecimal", 
+          "isdigit", 
+          "islower", 
+          "isnumeric", 
+          "isspace", 
+          "istitle", 
+          "isupper", 
+          "join", 
+          "ljust", 
+          "lower", 
+          "lstrip", 
+          "partition", 
+          "replace", 
+          "rfind", 
+          "rindex", 
+          "rjust", 
+          "rpartition", 
+          "rsplit", 
+          "rstrip", 
+          "split", 
+          "splitlines", 
+          "startswith", 
+          "strip", 
+          "swapcase", 
+          "title", 
+          "translate", 
+          "upper", 
+          "zfill"
+        ], 
+        "bases": [
+          "__builtin__.basestring"
+        ]
+      }, 
+      "doc": "unicode(object='') -> unicode object\nunicode(string[, encoding[, errors]]) -> unicode object\n\nCreate a new Unicode object from the given encoded string.\nencoding defaults to the current default string encoding.\nerrors can be 'strict', 'replace' or 'ignore' and defaults to 'strict'.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.unicode", 
+      "kind": "class", 
+      "module": "helpers.i18n", 
+      "name": "unicode", 
+      "qualified_name": "helpers.i18n.unicode", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "obj"
+          ], 
+          "code_flags": 75, 
+          "defaults": [], 
+          "filename": "scripts/common/site-packages/future-1.0.0/future/utils/__init__.py", 
+          "first_line": 272, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": true
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "helpers.i18n.viewitems", 
+      "kind": "function", 
+      "module": "helpers.i18n", 
+      "name": "viewitems", 
+      "qualified_name": "helpers.i18n.viewitems", 
+      "representation": "", 
+      "signature": "(obj, **kwargs)", 
+      "source": {
+        "module": "helpers.i18n", 
+        "path": "scripts/client/helpers/i18n.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "helpers.i18n runtime API", 
+  "unknowns": []
+}

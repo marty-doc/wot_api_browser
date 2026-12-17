@@ -1,0 +1,172 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "whichdb._dbmerror|INHERITS|exceptions.EnvironmentError", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/whichdb", 
+      "source_name": "whichdb._dbmerror", 
+      "target_name": "exceptions.EnvironmentError"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "whichdb|IMPORTS|os", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/whichdb", 
+      "source_name": "whichdb", 
+      "target_name": "os"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "whichdb|IMPORTS|struct", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/whichdb", 
+      "source_name": "whichdb", 
+      "target_name": "struct"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "whichdb|IMPORTS|sys", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/whichdb", 
+      "source_name": "whichdb", 
+      "target_name": "sys"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "bcc0913db1d9aa184bb52ea8fd000715200b3166", 
+      "source": {
+        "path": "scripts/common/Lib/whichdb.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 4 symbols and 4 relationships.", 
+      "timestamp_utc": "2026-12-17T13:15:56Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:15:56Z", 
+  "module": "whichdb", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 4 runtime symbols and 4 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 6, 
+        "attribute_names": [
+          "_dbmerror", 
+          "dbm", 
+          "os", 
+          "struct", 
+          "sys", 
+          "whichdb"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "whichdb", 
+      "kind": "module", 
+      "module": "whichdb", 
+      "name": "whichdb", 
+      "qualified_name": "whichdb", 
+      "representation": "scripts/common/Lib/whichdb.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "whichdb", 
+        "path": "scripts/common/Lib/whichdb.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.EnvironmentError"
+        ]
+      }, 
+      "doc": "I/O operation failed.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "whichdb._dbmerror", 
+      "kind": "class", 
+      "module": "whichdb", 
+      "name": "_dbmerror", 
+      "qualified_name": "whichdb._dbmerror", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "whichdb", 
+        "path": "scripts/common/Lib/whichdb.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.NoneType"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "whichdb.dbm", 
+      "kind": "constant", 
+      "module": "whichdb", 
+      "name": "dbm", 
+      "qualified_name": "whichdb.dbm", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "whichdb", 
+        "path": "scripts/common/Lib/whichdb.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "filename"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/whichdb.py", 
+          "first_line": 17, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "whichdb.whichdb", 
+      "kind": "function", 
+      "module": "whichdb", 
+      "name": "whichdb", 
+      "qualified_name": "whichdb.whichdb", 
+      "representation": "", 
+      "signature": "(filename)", 
+      "source": {
+        "module": "whichdb", 
+        "path": "scripts/common/Lib/whichdb.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "whichdb runtime API", 
+  "unknowns": []
+}

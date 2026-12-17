@@ -1,0 +1,296 @@
+# gui.prb_control.entities.random.pre_queue.ctx runtime API
+
+- Module: gui.prb_control.entities.random.pre_queue.ctx
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-17T12:27:32Z
+- Symbols: 11
+- Resources: 0
+
+## Runtime symbols
+
+### gui.prb_control.entities.random.pre_queue.ctx
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 4, 
+  "attribute_names": [
+    "QUEUE_TYPE", 
+    "QueueCtx", 
+    "RandomQueueCtx", 
+    "ReprInjector"
+  ]
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.QUEUE_TYPE
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 36, 
+  "attribute_names": [
+    "ALL", 
+    "BASE_ON_DEQUEUE", 
+    "BATTLE_ROYALE", 
+    "BATTLE_ROYALE_TOURNAMENT", 
+    "COMP7", 
+    "COMP7_LIGHT", 
+    "COMPANIES", 
+    "EPIC", 
+    "EVENT_BATTLES", 
+    "FALLOUT", 
+    "FALLOUT_CLASSIC", 
+    "FALLOUT_MULTITEAM", 
+    "FUN_RANDOM", 
+    "FUN_RANDOM_RANGE", 
+    "GRINCH", 
+    "LAST_STAND", 
+    "LAST_STAND_HARD", 
+    "LAST_STAND_MEDIUM", 
+    "MAPBOX", 
+    "MAPS_TRAINING", 
+    "RANDOMS", 
+    "RANDOM_NP2", 
+    "RANKED", 
+    "REMOVED", 
+    "RTS", 
+    "RTS_1x1", 
+    "RTS_BOOTCAMP", 
+    "SPEC_BATTLE", 
+    "STORY_MODE", 
+    "STRONGHOLD_UNITS", 
+    "TOURNAMENT_UNITS", 
+    "UNITS", 
+    "UNIT_ASSEMBLER", 
+    "UNKNOWN", 
+    "VOLUNTEERS", 
+    "WINBACK"
+  ], 
+  "bases": []
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.QueueCtx
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 1, 
+  "attribute_names": [
+    "getRequestType"
+  ], 
+  "bases": [
+    "gui.prb_control.entities.base.pre_queue.ctx._PreQueueRequestCtx"
+  ]
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.QueueCtx.getRequestType
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.random.pre_queue.ctx.QueueCtx", 
+  "signature_details": {
+    "arg_count": 1, 
+    "argument_names": [
+      "self"
+    ], 
+    "code_flags": 67, 
+    "defaults": [], 
+    "filename": "scripts/client/gui/prb_control/entities/base/pre_queue/ctx.py", 
+    "first_line": 21, 
+    "kind": "python_code_object", 
+    "varargs": false, 
+    "varkw": false
+  }
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 3, 
+  "attribute_names": [
+    "getDemoArenaTypeID", 
+    "getGamePlayMask", 
+    "getVehicleInventoryID"
+  ], 
+  "bases": [
+    "gui.prb_control.entities.base.pre_queue.ctx.QueueCtx"
+  ]
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx.getDemoArenaTypeID
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx", 
+  "signature_details": {
+    "arg_count": 1, 
+    "argument_names": [
+      "self"
+    ], 
+    "code_flags": 67, 
+    "defaults": [], 
+    "filename": "scripts/client/gui/prb_control/entities/random/pre_queue/ctx.py", 
+    "first_line": 32, 
+    "kind": "python_code_object", 
+    "varargs": false, 
+    "varkw": false
+  }
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx.getGamePlayMask
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx", 
+  "signature_details": {
+    "arg_count": 1, 
+    "argument_names": [
+      "self"
+    ], 
+    "code_flags": 67, 
+    "defaults": [], 
+    "filename": "scripts/client/gui/prb_control/entities/random/pre_queue/ctx.py", 
+    "first_line": 39, 
+    "kind": "python_code_object", 
+    "varargs": false, 
+    "varkw": false
+  }
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx.getVehicleInventoryID
+
+- Kind: method
+- Signature: (self)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx", 
+  "signature_details": {
+    "arg_count": 1, 
+    "argument_names": [
+      "self"
+    ], 
+    "code_flags": 67, 
+    "defaults": [], 
+    "filename": "scripts/client/gui/prb_control/entities/random/pre_queue/ctx.py", 
+    "first_line": 25, 
+    "kind": "python_code_object", 
+    "varargs": false, 
+    "varkw": false
+  }
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.ReprInjector
+
+- Kind: class
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 2, 
+  "attribute_names": [
+    "simple", 
+    "withParent"
+  ], 
+  "bases": [
+    "__builtin__.object"
+  ]
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.ReprInjector.simple
+
+- Kind: method
+- Signature: (cls, *argNames)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.random.pre_queue.ctx.ReprInjector", 
+  "signature_details": {
+    "arg_count": 1, 
+    "argument_names": [
+      "cls"
+    ], 
+    "code_flags": 16455, 
+    "defaults": [], 
+    "filename": "scripts/client/gui/shared/utils/decorators.py", 
+    "first_line": 180, 
+    "kind": "python_code_object", 
+    "varargs": true, 
+    "varkw": false
+  }
+}
+
+### gui.prb_control.entities.random.pre_queue.ctx.ReprInjector.withParent
+
+- Kind: method
+- Signature: (cls, *argNames)
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "owner_class": "gui.prb_control.entities.random.pre_queue.ctx.ReprInjector", 
+  "signature_details": {
+    "arg_count": 1, 
+    "argument_names": [
+      "cls"
+    ], 
+    "code_flags": 16455, 
+    "defaults": [], 
+    "filename": "scripts/client/gui/shared/utils/decorators.py", 
+    "first_line": 174, 
+    "kind": "python_code_object", 
+    "varargs": true, 
+    "varkw": false
+  }
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- gui.prb_control.entities.random.pre_queue.ctx.QueueCtx — DECLARES_METHOD → gui.prb_control.entities.random.pre_queue.ctx.QueueCtx.getRequestType (Runtime class dictionary)
+- gui.prb_control.entities.random.pre_queue.ctx.QueueCtx — INHERITS → gui.prb_control.entities.base.pre_queue.ctx._PreQueueRequestCtx (Runtime class __bases__)
+- gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx — DECLARES_METHOD → gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx.getDemoArenaTypeID (Runtime class dictionary)
+- gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx — DECLARES_METHOD → gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx.getGamePlayMask (Runtime class dictionary)
+- gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx — DECLARES_METHOD → gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx.getVehicleInventoryID (Runtime class dictionary)
+- gui.prb_control.entities.random.pre_queue.ctx.RandomQueueCtx — INHERITS → gui.prb_control.entities.base.pre_queue.ctx.QueueCtx (Runtime class __bases__)
+- gui.prb_control.entities.random.pre_queue.ctx.ReprInjector — DECLARES_METHOD → gui.prb_control.entities.random.pre_queue.ctx.ReprInjector.simple (Runtime class dictionary)
+- gui.prb_control.entities.random.pre_queue.ctx.ReprInjector — DECLARES_METHOD → gui.prb_control.entities.random.pre_queue.ctx.ReprInjector.withParent (Runtime class dictionary)
+- gui.prb_control.entities.random.pre_queue.ctx.ReprInjector — INHERITS → __builtin__.object (Runtime class __bases__)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-17T12:27:32Z | runtime_introspection | Read-only REPL inventory: 11 symbols and 9 relationships.

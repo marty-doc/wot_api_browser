@@ -1,0 +1,41 @@
+# frontline.gui.battle_control runtime API
+
+- Module: frontline.gui.battle_control
+- Status: runtime_inspected
+- Last researched (UTC): 2026-12-17T12:01:01Z
+- Symbols: 1
+- Resources: 0
+
+## Runtime symbols
+
+### frontline.gui.battle_control
+
+- Kind: module
+- Evidence: RUNTIME_INTROSPECTION
+
+Attributes JSON:
+{
+  "attribute_count": 1, 
+  "attribute_names": [
+    "controllers"
+  ]
+}
+
+## Resource inventory
+
+No resource paths recorded yet.
+
+## Findings
+
+No separate findings recorded yet.
+
+## Relationships
+
+- frontline.gui.battle_control — IMPORTS → frontline.gui.battle_control.controllers (Runtime module namespace reference)
+
+## Unknowns and follow-up
+
+
+## Evidence
+
+- 2026-12-17T12:01:01Z | runtime_introspection | Read-only REPL inventory: 1 symbols and 1 relationships.

@@ -1,0 +1,2646 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "tokenize.StopTokenizing|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize.StopTokenizing", 
+      "target_name": "exceptions.Exception"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "tokenize.TokenError|INHERITS|exceptions.Exception", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize.TokenError", 
+      "target_name": "exceptions.Exception"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "tokenize.Untokenizer|DECLARES_METHOD|tokenize.Untokenizer.add_whitespace", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize.Untokenizer", 
+      "target_name": "tokenize.Untokenizer.add_whitespace"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "tokenize.Untokenizer|DECLARES_METHOD|tokenize.Untokenizer.compat", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize.Untokenizer", 
+      "target_name": "tokenize.Untokenizer.compat"
+    }, 
+    {
+      "evidence": "Runtime class dictionary", 
+      "id": "tokenize.Untokenizer|DECLARES_METHOD|tokenize.Untokenizer.untokenize", 
+      "line_number": 0, 
+      "relation_type": "DECLARES_METHOD", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize.Untokenizer", 
+      "target_name": "tokenize.Untokenizer.untokenize"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "tokenize.chain|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize.chain", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "tokenize|IMPORTS|re", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize", 
+      "target_name": "re"
+    }, 
+    {
+      "evidence": "Runtime module namespace reference", 
+      "id": "tokenize|IMPORTS|string", 
+      "line_number": 0, 
+      "relation_type": "IMPORTS", 
+      "source_file": "REPL://module/tokenize", 
+      "source_name": "tokenize", 
+      "target_name": "string"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "728b03432bc0dcd9c19f2752a19226f24b8c1190", 
+      "source": {
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 110 symbols and 8 relationships.", 
+      "timestamp_utc": "2026-12-17T13:13:40Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T13:13:40Z", 
+  "module": "tokenize", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 110 runtime symbols and 8 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 115, 
+        "attribute_names": [
+          "AMPER", 
+          "AMPEREQUAL", 
+          "AT", 
+          "BACKQUOTE", 
+          "Binnumber", 
+          "Bracket", 
+          "CIRCUMFLEX", 
+          "CIRCUMFLEXEQUAL", 
+          "COLON", 
+          "COMMA", 
+          "COMMENT", 
+          "Comment", 
+          "ContStr", 
+          "DEDENT", 
+          "DOT", 
+          "DOUBLESLASH", 
+          "DOUBLESLASHEQUAL", 
+          "DOUBLESTAR", 
+          "DOUBLESTAREQUAL", 
+          "Decnumber", 
+          "Double", 
+          "Double3", 
+          "ENDMARKER", 
+          "EQEQUAL", 
+          "EQUAL", 
+          "ERRORTOKEN", 
+          "Expfloat", 
+          "Exponent", 
+          "Floatnumber", 
+          "Funny", 
+          "GREATER", 
+          "GREATEREQUAL", 
+          "Hexnumber", 
+          "INDENT", 
+          "ISEOF", 
+          "ISNONTERMINAL", 
+          "ISTERMINAL", 
+          "Ignore", 
+          "Imagnumber", 
+          "Intnumber", 
+          "LBRACE", 
+          "LEFTSHIFT", 
+          "LEFTSHIFTEQUAL", 
+          "LESS", 
+          "LESSEQUAL", 
+          "LPAR", 
+          "LSQB", 
+          "MINEQUAL", 
+          "MINUS", 
+          "NAME", 
+          "NEWLINE", 
+          "NL", 
+          "NOTEQUAL", 
+          "NT_OFFSET", 
+          "NUMBER", 
+          "N_TOKENS", 
+          "Name", 
+          "Number", 
+          "OP", 
+          "Octnumber", 
+          "Operator", 
+          "PERCENT", 
+          "PERCENTEQUAL", 
+          "PLUS", 
+          "PLUSEQUAL", 
+          "PlainToken", 
+          "Pointfloat", 
+          "PseudoExtras", 
+          "PseudoToken", 
+          "RBRACE", 
+          "RIGHTSHIFT", 
+          "RIGHTSHIFTEQUAL", 
+          "RPAR", 
+          "RSQB", 
+          "SEMI", 
+          "SLASH", 
+          "SLASHEQUAL", 
+          "STAR", 
+          "STAREQUAL", 
+          "STRING", 
+          "Single", 
+          "Single3", 
+          "Special", 
+          "StopTokenizing", 
+          "String", 
+          "TILDE", 
+          "Token", 
+          "TokenError", 
+          "Triple", 
+          "Untokenizer", 
+          "VBAR", 
+          "VBAREQUAL", 
+          "Whitespace", 
+          "any", 
+          "chain", 
+          "double3prog", 
+          "endprogs", 
+          "generate_tokens", 
+          "group", 
+          "main", 
+          "maybe", 
+          "printtoken", 
+          "pseudoprog", 
+          "re", 
+          "single3prog", 
+          "single_quoted", 
+          "string", 
+          "t", 
+          "tabsize", 
+          "tok_name", 
+          "tokenize", 
+          "tokenize_loop", 
+          "tokenprog", 
+          "triple_quoted", 
+          "untokenize"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize", 
+      "kind": "module", 
+      "module": "tokenize", 
+      "name": "tokenize", 
+      "qualified_name": "tokenize", 
+      "representation": "scripts/common/Lib/tokenize.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.AMPER", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "AMPER", 
+      "qualified_name": "tokenize.AMPER", 
+      "representation": "19", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.AMPEREQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "AMPEREQUAL", 
+      "qualified_name": "tokenize.AMPEREQUAL", 
+      "representation": "42", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.AT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "AT", 
+      "qualified_name": "tokenize.AT", 
+      "representation": "50", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.BACKQUOTE", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "BACKQUOTE", 
+      "qualified_name": "tokenize.BACKQUOTE", 
+      "representation": "25", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Binnumber", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Binnumber", 
+      "qualified_name": "tokenize.Binnumber", 
+      "representation": "0[bB][01]+[lL]?", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Bracket", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Bracket", 
+      "qualified_name": "tokenize.Bracket", 
+      "representation": "[][(){}]", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.CIRCUMFLEX", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "CIRCUMFLEX", 
+      "qualified_name": "tokenize.CIRCUMFLEX", 
+      "representation": "33", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.CIRCUMFLEXEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "CIRCUMFLEXEQUAL", 
+      "qualified_name": "tokenize.CIRCUMFLEXEQUAL", 
+      "representation": "44", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.COLON", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "COLON", 
+      "qualified_name": "tokenize.COLON", 
+      "representation": "11", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.COMMA", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "COMMA", 
+      "qualified_name": "tokenize.COMMA", 
+      "representation": "12", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.COMMENT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "COMMENT", 
+      "qualified_name": "tokenize.COMMENT", 
+      "representation": "53", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Comment", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Comment", 
+      "qualified_name": "tokenize.Comment", 
+      "representation": "#[^\\r\\n]*", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.ContStr", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "ContStr", 
+      "qualified_name": "tokenize.ContStr", 
+      "representation": "([uUbB]?[rR]?'[^\\n'\\\\]*(?:\\\\.[^\\n'\\\\]*)*('|\\\\\\r?\\n)|[uUbB]?[rR]?\"[^\\n\"\\\\]*(?:\\\\.[^\\n\"\\\\]*)*(\"|\\\\\\r?\\n))", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.DEDENT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "DEDENT", 
+      "qualified_name": "tokenize.DEDENT", 
+      "representation": "6", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.DOT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "DOT", 
+      "qualified_name": "tokenize.DOT", 
+      "representation": "23", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.DOUBLESLASH", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "DOUBLESLASH", 
+      "qualified_name": "tokenize.DOUBLESLASH", 
+      "representation": "48", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.DOUBLESLASHEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "DOUBLESLASHEQUAL", 
+      "qualified_name": "tokenize.DOUBLESLASHEQUAL", 
+      "representation": "49", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.DOUBLESTAR", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "DOUBLESTAR", 
+      "qualified_name": "tokenize.DOUBLESTAR", 
+      "representation": "36", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.DOUBLESTAREQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "DOUBLESTAREQUAL", 
+      "qualified_name": "tokenize.DOUBLESTAREQUAL", 
+      "representation": "47", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Decnumber", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Decnumber", 
+      "qualified_name": "tokenize.Decnumber", 
+      "representation": "[1-9]\\d*[lL]?", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Double", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Double", 
+      "qualified_name": "tokenize.Double", 
+      "representation": "[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*\"", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Double3", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Double3", 
+      "qualified_name": "tokenize.Double3", 
+      "representation": "[^\"\\\\]*(?:(?:\\\\.|\"(?!\"\"))[^\"\\\\]*)*\"\"\"", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.ENDMARKER", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "ENDMARKER", 
+      "qualified_name": "tokenize.ENDMARKER", 
+      "representation": "0", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.EQEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "EQEQUAL", 
+      "qualified_name": "tokenize.EQEQUAL", 
+      "representation": "28", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.EQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "EQUAL", 
+      "qualified_name": "tokenize.EQUAL", 
+      "representation": "22", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_collected": false, 
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.ERRORTOKEN", 
+      "kind": "redacted_sensitive", 
+      "module": "tokenize", 
+      "name": "ERRORTOKEN", 
+      "qualified_name": "tokenize.ERRORTOKEN", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Expfloat", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Expfloat", 
+      "qualified_name": "tokenize.Expfloat", 
+      "representation": "\\d+[eE][-+]?\\d+", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Exponent", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Exponent", 
+      "qualified_name": "tokenize.Exponent", 
+      "representation": "[eE][-+]?\\d+", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Floatnumber", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Floatnumber", 
+      "qualified_name": "tokenize.Floatnumber", 
+      "representation": "((\\d+\\.\\d*|\\.\\d+)([eE][-+]?\\d+)?|\\d+[eE][-+]?\\d+)", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Funny", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Funny", 
+      "qualified_name": "tokenize.Funny", 
+      "representation": "((\\*\\*=?|>>=?|<<=?|<>|!=|//=?|[+\\-*/%&|^=<>]=?|~)|[][(){}]|(\\r?\\n|[:;.,`@]))", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.GREATER", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "GREATER", 
+      "qualified_name": "tokenize.GREATER", 
+      "representation": "21", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.GREATEREQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "GREATEREQUAL", 
+      "qualified_name": "tokenize.GREATEREQUAL", 
+      "representation": "31", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Hexnumber", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Hexnumber", 
+      "qualified_name": "tokenize.Hexnumber", 
+      "representation": "0[xX][\\da-fA-F]+[lL]?", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.INDENT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "INDENT", 
+      "qualified_name": "tokenize.INDENT", 
+      "representation": "5", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "x"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/token.py", 
+          "first_line": 81, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.ISEOF", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "ISEOF", 
+      "qualified_name": "tokenize.ISEOF", 
+      "representation": "", 
+      "signature": "(x)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "x"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/token.py", 
+          "first_line": 78, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.ISNONTERMINAL", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "ISNONTERMINAL", 
+      "qualified_name": "tokenize.ISNONTERMINAL", 
+      "representation": "", 
+      "signature": "(x)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "x"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/token.py", 
+          "first_line": 75, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.ISTERMINAL", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "ISTERMINAL", 
+      "qualified_name": "tokenize.ISTERMINAL", 
+      "representation": "", 
+      "signature": "(x)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Ignore", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Ignore", 
+      "qualified_name": "tokenize.Ignore", 
+      "representation": "[ \\f\\t]*(\\\\\\r?\\n[ \\f\\t]*)*(#[^\\r\\n]*)?", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Imagnumber", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Imagnumber", 
+      "qualified_name": "tokenize.Imagnumber", 
+      "representation": "(\\d+[jJ]|((\\d+\\.\\d*|\\.\\d+)([eE][-+]?\\d+)?|\\d+[eE][-+]?\\d+)[jJ])", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Intnumber", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Intnumber", 
+      "qualified_name": "tokenize.Intnumber", 
+      "representation": "(0[xX][\\da-fA-F]+[lL]?|0[bB][01]+[lL]?|(0[oO][0-7]+)|(0[0-7]*)[lL]?|[1-9]\\d*[lL]?)", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.LBRACE", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "LBRACE", 
+      "qualified_name": "tokenize.LBRACE", 
+      "representation": "26", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.LEFTSHIFT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "LEFTSHIFT", 
+      "qualified_name": "tokenize.LEFTSHIFT", 
+      "representation": "34", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.LEFTSHIFTEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "LEFTSHIFTEQUAL", 
+      "qualified_name": "tokenize.LEFTSHIFTEQUAL", 
+      "representation": "45", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.LESS", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "LESS", 
+      "qualified_name": "tokenize.LESS", 
+      "representation": "20", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.LESSEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "LESSEQUAL", 
+      "qualified_name": "tokenize.LESSEQUAL", 
+      "representation": "30", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.LPAR", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "LPAR", 
+      "qualified_name": "tokenize.LPAR", 
+      "representation": "7", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.LSQB", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "LSQB", 
+      "qualified_name": "tokenize.LSQB", 
+      "representation": "9", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.MINEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "MINEQUAL", 
+      "qualified_name": "tokenize.MINEQUAL", 
+      "representation": "38", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.MINUS", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "MINUS", 
+      "qualified_name": "tokenize.MINUS", 
+      "representation": "15", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.NAME", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "NAME", 
+      "qualified_name": "tokenize.NAME", 
+      "representation": "1", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.NEWLINE", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "NEWLINE", 
+      "qualified_name": "tokenize.NEWLINE", 
+      "representation": "4", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.NL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "NL", 
+      "qualified_name": "tokenize.NL", 
+      "representation": "54", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.NOTEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "NOTEQUAL", 
+      "qualified_name": "tokenize.NOTEQUAL", 
+      "representation": "29", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.NT_OFFSET", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "NT_OFFSET", 
+      "qualified_name": "tokenize.NT_OFFSET", 
+      "representation": "256", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.NUMBER", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "NUMBER", 
+      "qualified_name": "tokenize.NUMBER", 
+      "representation": "2", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_collected": false, 
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.N_TOKENS", 
+      "kind": "redacted_sensitive", 
+      "module": "tokenize", 
+      "name": "N_TOKENS", 
+      "qualified_name": "tokenize.N_TOKENS", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Name", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Name", 
+      "qualified_name": "tokenize.Name", 
+      "representation": "[a-zA-Z_]\\w*", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Number", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Number", 
+      "qualified_name": "tokenize.Number", 
+      "representation": "((\\d+[jJ]|((\\d+\\.\\d*|\\.\\d+)([eE][-+]?\\d+)?|\\d+[eE][-+]?\\d+)[jJ])|((\\d+\\.\\d*|\\.\\d+)([eE][-+]?\\d+)?|\\d+[eE][-+]?\\d+)|(0[xX][\\da-fA-F]+[lL]?|0[bB][01]+[lL]?|(0[oO][0-7]+)|(0[0-7]*)[lL]?|[1-9]\\d*[lL]?))", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.OP", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "OP", 
+      "qualified_name": "tokenize.OP", 
+      "representation": "51", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Octnumber", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Octnumber", 
+      "qualified_name": "tokenize.Octnumber", 
+      "representation": "(0[oO][0-7]+)|(0[0-7]*)[lL]?", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Operator", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Operator", 
+      "qualified_name": "tokenize.Operator", 
+      "representation": "(\\*\\*=?|>>=?|<<=?|<>|!=|//=?|[+\\-*/%&|^=<>]=?|~)", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.PERCENT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "PERCENT", 
+      "qualified_name": "tokenize.PERCENT", 
+      "representation": "24", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.PERCENTEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "PERCENTEQUAL", 
+      "qualified_name": "tokenize.PERCENTEQUAL", 
+      "representation": "41", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.PLUS", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "PLUS", 
+      "qualified_name": "tokenize.PLUS", 
+      "representation": "14", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.PLUSEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "PLUSEQUAL", 
+      "qualified_name": "tokenize.PLUSEQUAL", 
+      "representation": "37", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_collected": false, 
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.PlainToken", 
+      "kind": "redacted_sensitive", 
+      "module": "tokenize", 
+      "name": "PlainToken", 
+      "qualified_name": "tokenize.PlainToken", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Pointfloat", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Pointfloat", 
+      "qualified_name": "tokenize.Pointfloat", 
+      "representation": "(\\d+\\.\\d*|\\.\\d+)([eE][-+]?\\d+)?", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.PseudoExtras", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "PseudoExtras", 
+      "qualified_name": "tokenize.PseudoExtras", 
+      "representation": "(\\\\\\r?\\n|\\Z|#[^\\r\\n]*|([uUbB]?[rR]?'''|[uUbB]?[rR]?\"\"\"))", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_collected": false, 
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.PseudoToken", 
+      "kind": "redacted_sensitive", 
+      "module": "tokenize", 
+      "name": "PseudoToken", 
+      "qualified_name": "tokenize.PseudoToken", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.RBRACE", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "RBRACE", 
+      "qualified_name": "tokenize.RBRACE", 
+      "representation": "27", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.RIGHTSHIFT", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "RIGHTSHIFT", 
+      "qualified_name": "tokenize.RIGHTSHIFT", 
+      "representation": "35", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.RIGHTSHIFTEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "RIGHTSHIFTEQUAL", 
+      "qualified_name": "tokenize.RIGHTSHIFTEQUAL", 
+      "representation": "46", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.RPAR", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "RPAR", 
+      "qualified_name": "tokenize.RPAR", 
+      "representation": "8", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.RSQB", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "RSQB", 
+      "qualified_name": "tokenize.RSQB", 
+      "representation": "10", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.SEMI", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "SEMI", 
+      "qualified_name": "tokenize.SEMI", 
+      "representation": "13", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.SLASH", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "SLASH", 
+      "qualified_name": "tokenize.SLASH", 
+      "representation": "17", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.SLASHEQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "SLASHEQUAL", 
+      "qualified_name": "tokenize.SLASHEQUAL", 
+      "representation": "40", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.STAR", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "STAR", 
+      "qualified_name": "tokenize.STAR", 
+      "representation": "16", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.STAREQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "STAREQUAL", 
+      "qualified_name": "tokenize.STAREQUAL", 
+      "representation": "39", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.STRING", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "STRING", 
+      "qualified_name": "tokenize.STRING", 
+      "representation": "3", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Single", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Single", 
+      "qualified_name": "tokenize.Single", 
+      "representation": "[^'\\\\]*(?:\\\\.[^'\\\\]*)*'", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Single3", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Single3", 
+      "qualified_name": "tokenize.Single3", 
+      "representation": "[^'\\\\]*(?:(?:\\\\.|'(?!''))[^'\\\\]*)*'''", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Special", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Special", 
+      "qualified_name": "tokenize.Special", 
+      "representation": "(\\r?\\n|[:;.,`@])", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.StopTokenizing", 
+      "kind": "class", 
+      "module": "tokenize", 
+      "name": "StopTokenizing", 
+      "qualified_name": "tokenize.StopTokenizing", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.String", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "String", 
+      "qualified_name": "tokenize.String", 
+      "representation": "([uUbB]?[rR]?'[^\\n'\\\\]*(?:\\\\.[^\\n'\\\\]*)*'|[uUbB]?[rR]?\"[^\\n\"\\\\]*(?:\\\\.[^\\n\"\\\\]*)*\")", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.TILDE", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "TILDE", 
+      "qualified_name": "tokenize.TILDE", 
+      "representation": "32", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_collected": false, 
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Token", 
+      "kind": "redacted_sensitive", 
+      "module": "tokenize", 
+      "name": "Token", 
+      "qualified_name": "tokenize.Token", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "exceptions.Exception"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.TokenError", 
+      "kind": "class", 
+      "module": "tokenize", 
+      "name": "TokenError", 
+      "qualified_name": "tokenize.TokenError", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Triple", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Triple", 
+      "qualified_name": "tokenize.Triple", 
+      "representation": "([uUbB]?[rR]?'''|[uUbB]?[rR]?\"\"\")", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 3, 
+        "attribute_names": [
+          "add_whitespace", 
+          "compat", 
+          "untokenize"
+        ], 
+        "bases": []
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Untokenizer", 
+      "kind": "class", 
+      "module": "tokenize", 
+      "name": "Untokenizer", 
+      "qualified_name": "tokenize.Untokenizer", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "tokenize.Untokenizer", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "start"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 186, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Untokenizer.add_whitespace", 
+      "kind": "method", 
+      "module": "tokenize", 
+      "name": "add_whitespace", 
+      "qualified_name": "tokenize.Untokenizer.add_whitespace", 
+      "representation": "", 
+      "signature": "(self, start)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "tokenize.Untokenizer", 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "self", 
+            "token", 
+            "iterable"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 233, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Untokenizer.compat", 
+      "kind": "method", 
+      "module": "tokenize", 
+      "name": "compat", 
+      "qualified_name": "tokenize.Untokenizer.compat", 
+      "representation": "", 
+      "signature": "(self, token, iterable)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "owner_class": "tokenize.Untokenizer", 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "self", 
+            "iterable"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 199, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Untokenizer.untokenize", 
+      "kind": "method", 
+      "module": "tokenize", 
+      "name": "untokenize", 
+      "qualified_name": "tokenize.Untokenizer.untokenize", 
+      "representation": "", 
+      "signature": "(self, iterable)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.VBAR", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "VBAR", 
+      "qualified_name": "tokenize.VBAR", 
+      "representation": "18", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.VBAREQUAL", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "VBAREQUAL", 
+      "qualified_name": "tokenize.VBAREQUAL", 
+      "representation": "43", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.Whitespace", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "Whitespace", 
+      "qualified_name": "tokenize.Whitespace", 
+      "representation": "[ \\f\\t]*", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 71, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 46, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.any", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "any", 
+      "qualified_name": "tokenize.any", 
+      "representation": "", 
+      "signature": "(*choices)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 2, 
+        "attribute_names": [
+          "from_iterable", 
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "chain(*iterables) --> chain object\n\nReturn a chain object whose .next() method returns elements from the\nfirst iterable until it is exhausted, then elements from the next\niterable, until all of the iterables are exhausted.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.chain", 
+      "kind": "class", 
+      "module": "tokenize", 
+      "name": "chain", 
+      "qualified_name": "tokenize.chain", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "readline"
+          ], 
+          "code_flags": 99, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 287, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.generate_tokens", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "generate_tokens", 
+      "qualified_name": "tokenize.generate_tokens", 
+      "representation": "", 
+      "signature": "(readline)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 71, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 45, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.group", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "group", 
+      "qualified_name": "tokenize.group", 
+      "representation": "", 
+      "signature": "(*choices)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/token.py", 
+          "first_line": 85, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.main", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "main", 
+      "qualified_name": "tokenize.main", 
+      "representation": "", 
+      "signature": "()", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 71, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 47, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.maybe", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "maybe", 
+      "qualified_name": "tokenize.maybe", 
+      "representation": "", 
+      "signature": "(*choices)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 5, 
+          "argument_names": [
+            "type", 
+            "token", 
+            "srow_scol", 
+            "erow_ecol", 
+            "line"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 150, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.printtoken", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "printtoken", 
+      "qualified_name": "tokenize.printtoken", 
+      "representation": "", 
+      "signature": "(type, token, srow_scol, erow_ecol, line)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.str"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.t", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "t", 
+      "qualified_name": "tokenize.t", 
+      "representation": "BR\"", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_type": "__builtin__.int"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.tabsize", 
+      "kind": "constant", 
+      "module": "tokenize", 
+      "name": "tabsize", 
+      "qualified_name": "tokenize.tabsize", 
+      "representation": "8", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "readline", 
+            "tokeneater"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            "<default:__builtin__.function>"
+          ], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 156, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.tokenize", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "tokenize", 
+      "qualified_name": "tokenize.tokenize", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "readline", 
+            "tokeneater"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 175, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.tokenize_loop", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "tokenize_loop", 
+      "qualified_name": "tokenize.tokenize_loop", 
+      "representation": "", 
+      "signature": "(readline, tokeneater)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "value_collected": false, 
+        "value_type": "_sre.SRE_Pattern"
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.tokenprog", 
+      "kind": "redacted_sensitive", 
+      "module": "tokenize", 
+      "name": "tokenprog", 
+      "qualified_name": "tokenize.tokenprog", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "iterable"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/tokenize.py", 
+          "first_line": 266, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "tokenize.untokenize", 
+      "kind": "function", 
+      "module": "tokenize", 
+      "name": "untokenize", 
+      "qualified_name": "tokenize.untokenize", 
+      "representation": "", 
+      "signature": "(iterable)", 
+      "source": {
+        "module": "tokenize", 
+        "path": "scripts/common/Lib/tokenize.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "tokenize runtime API", 
+  "unknowns": []
+}

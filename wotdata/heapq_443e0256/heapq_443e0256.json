@@ -1,0 +1,830 @@
+{
+  "client_version": null, 
+  "dependencies": [
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "heapq.chain|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/heapq", 
+      "source_name": "heapq.chain", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "heapq.count|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/heapq", 
+      "source_name": "heapq.count", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "heapq.imap|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/heapq", 
+      "source_name": "heapq.imap", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "heapq.islice|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/heapq", 
+      "source_name": "heapq.islice", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "heapq.itemgetter|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/heapq", 
+      "source_name": "heapq.itemgetter", 
+      "target_name": "__builtin__.object"
+    }, 
+    {
+      "evidence": "Runtime class __bases__", 
+      "id": "heapq.izip|INHERITS|__builtin__.object", 
+      "line_number": 0, 
+      "relation_type": "INHERITS", 
+      "source_file": "REPL://module/heapq", 
+      "source_name": "heapq.izip", 
+      "target_name": "__builtin__.object"
+    }
+  ], 
+  "evidence": [
+    {
+      "classification": "runtime_introspection", 
+      "id": "1c48b1e6871806bc452ac00c15eb79c01883040c", 
+      "source": {
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "summary": "Read-only REPL inventory: 25 symbols and 6 relationships.", 
+      "timestamp_utc": "2026-12-17T12:50:08Z", 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "examples": [], 
+  "findings": [], 
+  "follow_up_tasks": [], 
+  "last_researched_utc": "2026-12-17T12:50:08Z", 
+  "module": "heapq", 
+  "resources": [], 
+  "schema_version": 2, 
+  "status": "runtime_inspected", 
+  "summary": "Merged 25 runtime symbols and 6 relationships.", 
+  "symbols": [
+    {
+      "attributes": {
+        "attribute_count": 24, 
+        "attribute_names": [
+          "_heapify_max", 
+          "_heappushpop_max", 
+          "_nlargest", 
+          "_nsmallest", 
+          "_siftdown", 
+          "_siftdown_max", 
+          "_siftup", 
+          "_siftup_max", 
+          "chain", 
+          "cmp_lt", 
+          "count", 
+          "heapify", 
+          "heappop", 
+          "heappush", 
+          "heappushpop", 
+          "heapreplace", 
+          "imap", 
+          "islice", 
+          "itemgetter", 
+          "izip", 
+          "merge", 
+          "nlargest", 
+          "nsmallest", 
+          "tee"
+        ]
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq", 
+      "kind": "module", 
+      "module": "heapq", 
+      "name": "heapq", 
+      "qualified_name": "heapq", 
+      "representation": "scripts/common/Lib/heapq.pyc", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 1, 
+          "argument_names": [
+            "x"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 197, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._heapify_max", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_heapify_max", 
+      "qualified_name": "heapq._heapify_max", 
+      "representation": "", 
+      "signature": "(x)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "heap", 
+            "item"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 190, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._heappushpop_max", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_heappushpop_max", 
+      "qualified_name": "heapq._heappushpop_max", 
+      "representation": "", 
+      "signature": "(heap, item)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Find the n largest elements in a dataset.\n\nEquivalent to:  sorted(iterable, reverse=True)[:n]\n", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Find the n largest elements in a dataset.\n\nEquivalent to:  sorted(iterable, reverse=True)[:n]\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._nlargest", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_nlargest", 
+      "qualified_name": "heapq._nlargest", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Find the n smallest elements in a dataset.\n\nEquivalent to:  sorted(iterable)[:n]\n", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Find the n smallest elements in a dataset.\n\nEquivalent to:  sorted(iterable)[:n]\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._nsmallest", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_nsmallest", 
+      "qualified_name": "heapq._nsmallest", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "heap", 
+            "startpos", 
+            "pos"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 242, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._siftdown", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_siftdown", 
+      "qualified_name": "heapq._siftdown", 
+      "representation": "", 
+      "signature": "(heap, startpos, pos)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "heap", 
+            "startpos", 
+            "pos"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 315, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._siftdown_max", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_siftdown_max", 
+      "qualified_name": "heapq._siftdown_max", 
+      "representation": "", 
+      "signature": "(heap, startpos, pos)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "heap", 
+            "pos"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 295, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._siftup", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_siftup", 
+      "qualified_name": "heapq._siftup", 
+      "representation": "", 
+      "signature": "(heap, pos)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "heap", 
+            "pos"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 330, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq._siftup_max", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "_siftup_max", 
+      "qualified_name": "heapq._siftup_max", 
+      "representation": "", 
+      "signature": "(heap, pos)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 2, 
+        "attribute_names": [
+          "from_iterable", 
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "chain(*iterables) --> chain object\n\nReturn a chain object whose .next() method returns elements from the\nfirst iterable until it is exhausted, then elements from the next\niterable, until all of the iterables are exhausted.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.chain", 
+      "kind": "class", 
+      "module": "heapq", 
+      "name": "chain", 
+      "qualified_name": "heapq.chain", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 2, 
+          "argument_names": [
+            "x", 
+            "y"
+          ], 
+          "code_flags": 67, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 135, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.cmp_lt", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "cmp_lt", 
+      "qualified_name": "heapq.cmp_lt", 
+      "representation": "", 
+      "signature": "(x, y)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "count(start=0, step=1) --> count object\n\nReturn a count object whose .next() method returns consecutive values.\nEquivalent to:\n\n    def count(firstval=0, step=1):\n        x = firstval\n        while 1:\n            yield x\n            x += step\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.count", 
+      "kind": "class", 
+      "module": "heapq", 
+      "name": "count", 
+      "qualified_name": "heapq.count", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Transform list into a heap, in-place, in O(len(heap)) time.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Transform list into a heap, in-place, in O(len(heap)) time.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.heapify", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "heapify", 
+      "qualified_name": "heapq.heapify", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "Pop the smallest item off the heap, maintaining the heap invariant.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "Pop the smallest item off the heap, maintaining the heap invariant.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.heappop", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "heappop", 
+      "qualified_name": "heapq.heappop", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "heappush(heap, item) -> None. Push item onto heap, maintaining the heap invariant.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "heappush(heap, item) -> None. Push item onto heap, maintaining the heap invariant.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.heappush", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "heappush", 
+      "qualified_name": "heapq.heappush", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "heappushpop(heap, item) -> value. Push item on the heap, then pop and return the smallest item\nfrom the heap. The combined action runs more efficiently than\nheappush() followed by a separate call to heappop().", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "heappushpop(heap, item) -> value. Push item on the heap, then pop and return the smallest item\nfrom the heap. The combined action runs more efficiently than\nheappush() followed by a separate call to heappop().", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.heappushpop", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "heappushpop", 
+      "qualified_name": "heapq.heappushpop", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "heapreplace(heap, item) -> value. Pop and return the current smallest value, and add the new item.\n\nThis is more efficient than heappop() followed by heappush(), and can be\nmore appropriate when using a fixed-size heap.  Note that the value\nreturned may be larger than item!  That constrains reasonable uses of\nthis routine unless written as part of a conditional replacement:\n\n    if item > heap[0]:\n        item = heapreplace(heap, item)\n", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "heapreplace(heap, item) -> value. Pop and return the current smallest value, and add the new item.\n\nThis is more efficient than heappop() followed by heappush(), and can be\nmore appropriate when using a fixed-size heap.  Note that the value\nreturned may be larger than item!  That constrains reasonable uses of\nthis routine unless written as part of a conditional replacement:\n\n    if item > heap[0]:\n        item = heapreplace(heap, item)\n", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.heapreplace", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "heapreplace", 
+      "qualified_name": "heapq.heapreplace", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "imap(func, *iterables) --> imap object\n\nMake an iterator that computes the function using arguments from\neach of the iterables.  Like map() except that it returns\nan iterator instead of a list and that it stops when the shortest\niterable is exhausted instead of filling in None for shorter\niterables.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.imap", 
+      "kind": "class", 
+      "module": "heapq", 
+      "name": "imap", 
+      "qualified_name": "heapq.imap", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "islice(iterable, [start,] stop [, step]) --> islice object\n\nReturn an iterator whose next() method returns selected values from an\niterable.  If start is specified, will skip all preceding elements;\notherwise, start defaults to zero.  Step defaults to one.  If\nspecified as another value, step determines how many values are \nskipped between successive calls.  Works like a slice() on a list\nbut returns an iterator.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.islice", 
+      "kind": "class", 
+      "module": "heapq", 
+      "name": "islice", 
+      "qualified_name": "heapq.islice", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 0, 
+        "attribute_names": [], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "itemgetter(item, ...) --> itemgetter object\n\nReturn a callable object that fetches the given item(s) from its operand.\nAfter f = itemgetter(2), the call f(r) returns r[2].\nAfter g = itemgetter(2, 5, 3), the call g(r) returns (r[2], r[5], r[3])", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.itemgetter", 
+      "kind": "class", 
+      "module": "heapq", 
+      "name": "itemgetter", 
+      "qualified_name": "heapq.itemgetter", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "attribute_count": 1, 
+        "attribute_names": [
+          "next"
+        ], 
+        "bases": [
+          "__builtin__.object"
+        ]
+      }, 
+      "doc": "izip(iter1 [,iter2 [...]]) --> izip object\n\nReturn a izip object whose .next() method returns a tuple where\nthe i-th element comes from the i-th iterable argument.  The .next()\nmethod continues until the shortest iterable in the argument sequence\nis exhausted and then it raises StopIteration.  Works like the zip()\nfunction but consumes less memory by returning an iterator instead of\na list.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.izip", 
+      "kind": "class", 
+      "module": "heapq", 
+      "name": "izip", 
+      "qualified_name": "heapq.izip", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 0, 
+          "argument_names": [], 
+          "code_flags": 103, 
+          "defaults": [], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 357, 
+          "kind": "python_code_object", 
+          "varargs": true, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.merge", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "merge", 
+      "qualified_name": "heapq.merge", 
+      "representation": "", 
+      "signature": "(*iterables)", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "n", 
+            "iterable", 
+            "key"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 436, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.nlargest", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "nlargest", 
+      "qualified_name": "heapq.nlargest", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "arg_count": 3, 
+          "argument_names": [
+            "n", 
+            "iterable", 
+            "key"
+          ], 
+          "code_flags": 67, 
+          "defaults": [
+            ""
+          ], 
+          "filename": "scripts/common/Lib/heapq.py", 
+          "first_line": 399, 
+          "kind": "python_code_object", 
+          "varargs": false, 
+          "varkw": false
+        }
+      }, 
+      "doc": "", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.nsmallest", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "nsmallest", 
+      "qualified_name": "heapq.nsmallest", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }, 
+    {
+      "attributes": {
+        "callable": true, 
+        "signature_details": {
+          "callable_type": "__builtin__.builtin_function_or_method", 
+          "doc_signature": "tee(iterable, n=2) --> tuple of n independent iterators.", 
+          "kind": "native_callable"
+        }
+      }, 
+      "doc": "tee(iterable, n=2) --> tuple of n independent iterators.", 
+      "evidence": "RUNTIME_INTROSPECTION", 
+      "id": "heapq.tee", 
+      "kind": "function", 
+      "module": "heapq", 
+      "name": "tee", 
+      "qualified_name": "heapq.tee", 
+      "representation": "", 
+      "signature": "", 
+      "source": {
+        "module": "heapq", 
+        "path": "scripts/common/Lib/heapq.pyc", 
+        "type": "live_repl"
+      }, 
+      "verification_status": "INSPECTED"
+    }
+  ], 
+  "title": "heapq runtime API", 
+  "unknowns": []
+}
