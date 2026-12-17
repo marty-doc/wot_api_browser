@@ -73,6 +73,9 @@ class VFSHarness(VFSInventoryMixin):
     def emit_status(self, *args, **kwargs):
         pass
 
+    def _progress_node(self, *args, **kwargs):
+        pass
+
 
 class ResearchWorkerRegressionTests(unittest.TestCase):
     def setUp(self):
