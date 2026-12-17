@@ -51,6 +51,8 @@ jobs:
         run: python -m py_compile include/repl_client.py include/decompile_tool.py include/__init__.py
       - name: Compile runtime research worker
         run: python -m py_compile include/research_workers.py
+      - name: Compile Full Scan regression tests
+        run: python -m py_compile include/test_research_workers.py
       - name: Compile static research worker
         run: python -m py_compile include/static_research_worker.py
       - name: Compile VFS inventory worker
@@ -93,3 +95,5 @@ jobs:
         run: cd include && python test_resource_pipeline.py
       - name: Test run status persistence and worker imports
         run: cd include && python test_run_status.py
+      - name: Test Full Scan transport, VFS fallback and snapshot safety
+        run: cd include && python test_research_workers.py
