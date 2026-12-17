@@ -76,6 +76,9 @@ class VFSHarness(VFSInventoryMixin):
     def _progress_node(self, *args, **kwargs):
         pass
 
+    def _decode_json_response(self, response):
+        return json.loads(response)
+
 
 class ResearchWorkerRegressionTests(unittest.TestCase):
     def setUp(self):
