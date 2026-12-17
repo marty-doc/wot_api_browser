@@ -1444,7 +1444,10 @@ print(json.dumps(_rows))
                                     if isinstance(row, dict) and
                                     row.get('module') == module_name
                                 ])
-                            except Exception:
+                            except Exception as individual_exc:
+                                if self.client_disconnected:
+                                    self._mark_batch_partial(batch, individual_exc)
+                                    raise
                                 individual_errors[module_name] = traceback.format_exc()
 
                     received_modules = set(
