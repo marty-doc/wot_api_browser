@@ -543,7 +543,7 @@ class WotDataStore(object):
             data[field] = rows
         return data
 
-    def _read(self, path, default):
+    def _read(self, path, default, hydrate_jsonl=True):
         backup = path + '.bak'
         if not os.path.isfile(path) and os.path.isfile(backup):
             os.rename(backup, path)
@@ -570,7 +570,9 @@ class WotDataStore(object):
             if len(recovered) > self.limit:
                 raise ValueError('Backup knowledge file exceeds 99 MB: ' + path)
             data = json.loads(recovered.decode('utf-8'))
-        return self._hydrate_jsonl(data, path)
+        if hydrate_jsonl:
+            return self._hydrate_jsonl(data, path)
+        return data
 
     def _atomic(self, path, payload):
         if len(payload) > self.limit:
@@ -995,6 +997,34 @@ class WotDataStore(object):
             except Exception:
                 pass
 
+    def _count_pending_tasks(self, folder, shard_names, inline_tasks):
+        """Count pending tasks without materializing JSONL shards in memory."""
+        pending = sum(
+            1 for task in (inline_tasks or [])
+            if isinstance(task, dict) and task.get('status', 'pending') == 'pending')
+        for shard_name in shard_names or []:
+            shard_name = _u(shard_name)
+            if not shard_name or os.path.basename(shard_name) != shard_name:
+                continue
+            shard_path = os.path.join(folder, shard_name)
+            try:
+                stream = open(shard_path, 'rb')
+                try:
+                    for line in stream:
+                        if not line.strip():
+                            continue
+                        try:
+                            task = json.loads(line.decode('utf-8'))
+                        except Exception:
+                            continue
+                        if isinstance(task, dict) and task.get('status', 'pending') == 'pending':
+                            pending += 1
+                finally:
+                    stream.close()
+            except Exception:
+                continue
+        return pending
+
     def rebuild_index(self):
         with self.lock:
             started = time.time()
@@ -1025,8 +1055,16 @@ class WotDataStore(object):
                 if not os.path.isfile(json_path):
                     continue
                 try:
-                    data = self._read(json_path, {})
+                    # Index rebuild needs metadata only. Hydrating JSONL here would
+                    # load every shard for every module and can exhaust 32-bit Python.
+                    data = self._read(json_path, {}, hydrate_jsonl=False)
                     name = _u(data.get('module') or folder_name)
+                    collection_counts = data.get('collection_counts', {})
+                    if not isinstance(collection_counts, dict):
+                        collection_counts = {}
+                    shard_fields = data.get('jsonl_shards', {})
+                    if not isinstance(shard_fields, dict):
+                        shard_fields = {}
                     needs_json_update = data.get('schema_version') != 2 or not data.get('module')
                     data['schema_version'] = 2
                     data['module'] = name
@@ -1053,13 +1091,13 @@ class WotDataStore(object):
                         'path': os.path.relpath(json_path, self.root).replace('\\', '/'),
                         'markdown': os.path.relpath(md_path, self.root).replace('\\', '/'),
                         'status': data.get('status'),
-                        'symbol_count': len(data.get('symbols', [])),
-                        'resource_count': len(data.get('resources', [])),
-                        'finding_count': len(data.get('findings', [])),
-                        'unknown_count': len(data.get('unknowns', [])),
-                        'pending_task_count': sum(
-                            1 for task in data.get('follow_up_tasks', [])
-                            if isinstance(task, dict) and task.get('status', 'pending') == 'pending')
+                        'symbol_count': int(collection_counts.get('symbols', len(data.get('symbols', []))) or 0),
+                        'resource_count': int(collection_counts.get('resources', len(data.get('resources', []))) or 0),
+                        'finding_count': int(collection_counts.get('findings', len(data.get('findings', []))) or 0),
+                        'unknown_count': int(collection_counts.get('unknowns', len(data.get('unknowns', []))) or 0),
+                        'pending_task_count': self._count_pending_tasks(
+                            folder, shard_fields.get('follow_up_tasks', []),
+                            data.get('follow_up_tasks', []))
                     })
                     if self._module_status_cache is not None:
                         self._module_status_cache[name] = _u(data.get('status')).lower()
