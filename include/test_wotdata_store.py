@@ -5,7 +5,7 @@ import os
 import shutil
 import tempfile
 
-from wotdata_store import WotDataStore
+from wotdata_store import WotDataStore, _read_bounded
 
 
 def _read(path):
@@ -17,6 +17,20 @@ def run():
     root = tempfile.mkdtemp(prefix='wotdata_test_')
     try:
         store = WotDataStore(root)
+
+        # Python 2.7 on a 32-bit process must not preallocate the full
+        # 99 MiB safety limit when the actual JSON/JSONL file is much smaller.
+        bounded_path = os.path.join(root, 'bounded-read.bin')
+        bounded_payload = b'x' * (3 * 1024 * 1024 + 17)
+        with open(bounded_path, 'wb') as stream:
+            stream.write(bounded_payload)
+        assert _read_bounded(bounded_path, len(bounded_payload)) == bounded_payload
+        try:
+            _read_bounded(bounded_path, len(bounded_payload) - 1)
+            raise AssertionError('oversized bounded read was accepted')
+        except ValueError:
+            pass
+        os.remove(bounded_path)
         first = {
             'module': 'TestModule',
             'path': 'scripts/test_module.pyc',
