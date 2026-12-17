@@ -1012,9 +1012,11 @@ else:
         _root = _ResMgr.openSection(_path)
         if _root is None:
             raise RuntimeError("openSection returned None")
-        _stack = [(_root, "", "", 0)]
-        while _stack:
-            _section, _parent_path, _parent_index_path, _depth = _stack.pop()
+        _queue = [(_root, "", "", 0)]
+        _cursor = 0
+        while _cursor < len(_queue):
+            _section, _parent_path, _parent_index_path, _depth = _queue[_cursor]
+            _cursor += 1
             _children = []
             for _index in range(len(_section)):
                 _child = _section.child(_index)
@@ -1032,7 +1034,7 @@ else:
                 _children.append((_child, _node_path, _index_path, _depth + 1))
                 if len(_out["nodes"]) >= %d:
                     raise RuntimeError("Structural registry node limit reached")
-            _stack.extend(reversed(_children))
+            _queue.extend(_children)
         _out["status"] = "ENUMERATED"
     except Exception as _exc:
         _out["status"] = "PARTIAL" if _out["nodes"] else "FAILED"
