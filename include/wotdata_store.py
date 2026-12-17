@@ -937,9 +937,14 @@ class WotDataStore(object):
 
     def flush_index(self):
         with self.lock:
+            # A dirty marker means that records may have been written by an
+            # earlier process or before an interrupted flush. Rebuilding from
+            # disk is required even when this instance has its own pending set;
+            # indexing only _pending_index would silently omit those records.
+            if os.path.isfile(self.index_dirty_path):
+                self.rebuild_index()
+                return
             if not self._pending_index:
-                if os.path.isfile(self.index_dirty_path):
-                    self.rebuild_index()
                 return
             updates = []
             for name in sorted(self._pending_index):
