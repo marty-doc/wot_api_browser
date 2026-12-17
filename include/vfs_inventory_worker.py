@@ -188,9 +188,11 @@ print(json.dumps(_result, ensure_ascii=True))
                 if request_directories:
                     _first = _text(request_directories[0]).strip('/')
                     _batch_depth = _first.count('/') + 1 if _first else 0
-                    request_directories = [path for path in request_directories
-                        if ((_text(path).strip('/').count('/') + 1
-                             if _text(path).strip('/') else 1) == _batch_depth)]
+                    request_directories = [
+                        path for path in request_directories
+                        if ((_text(path).strip('/').count('/') + 1)
+                            if _text(path).strip('/') else 0) == _batch_depth
+                    ]
                     if (self.research_progress is not None and
                             not self.research_progress.can_start_layer('vfs', _batch_depth)):
                         self.emit(u'REPL: VFS layer barrier blocked depth %d; preserving the queue.' % _batch_depth)
