@@ -1832,6 +1832,10 @@ class WoTApiBrowser(object):
                 'vfs_paths_discovered': len(worker.vfs_files),
                 'leaf_file_content_read': False,
                 'errors': worker.errors,
+                'coverage_incomplete': bool(worker.coverage_incomplete),
+                'client_disconnected': bool(worker.client_disconnected),
+                'phase_statuses': dict(worker.phase_statuses),
+                'phase_details': dict(worker.phase_details),
                 'graph_nodes': int(graph_index.get('node_count', 0) or 0),
                 'graph_edges': int(graph_index.get('edge_count', 0) or 0)})
             self.ui_queue.put(('log',
