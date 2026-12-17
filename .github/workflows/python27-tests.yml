@@ -99,9 +99,10 @@ jobs:
         run: |
           cd include
           set +e
-          python test_research_workers.py -v 2>&1 | tee ../full_scan_regression.log
-          result=${PIPESTATUS[0]}
-          exit ${result}
+          python test_research_workers.py -v > ../full_scan_regression.log 2>&1
+          result=$?
+          cat ../full_scan_regression.log
+          exit "$result"
       - name: Upload Full Scan regression log
         if: always()
         uses: actions/upload-artifact@v4
