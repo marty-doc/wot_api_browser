@@ -768,7 +768,7 @@ class WotDataStore(object):
             part = 1
             for value in values:
                 line = _u(json.dumps(value, ensure_ascii=False, sort_keys=True,
-                                     separators=(',', ':'))).encode('utf-8') + b'\\n'
+                                     separators=(',', ':'))).encode('utf-8') + b'\n'
                 if len(line) > self.limit:
                     raise ValueError('Single JSONL row exceeds the 99 MiB limit: %s.%s' % (name, field))
                 if chunk and chunk_bytes + len(line) > self.limit:
