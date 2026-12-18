@@ -268,7 +268,7 @@ class ResearchGraph(object):
         allowed = set(_u(value).upper() for value in relation_types or [])
         changed = 0
         rows = self.outgoing_index.get(source_id, [])
-        for position, edge in enumerate(rows):
+        for edge in rows:
             if edge.get('status') == 'SUPERSEDED':
                 continue
             if allowed and edge.get('relation_type') not in allowed:
@@ -285,7 +285,9 @@ class ResearchGraph(object):
     def supersede_outgoing_prefix(self, source_prefix):
         source_prefix = _u(source_prefix)
         changed = 0
-        for source_id in list(self.outgoing_index.keys()):
+        # The index is not mutated here; iterate its keys without allocating
+        # a second list proportional to the number of graph nodes.
+        for source_id in self.outgoing_index:
             if source_id.startswith(source_prefix):
                 changed += self.supersede_outgoing(source_id)
         return changed
