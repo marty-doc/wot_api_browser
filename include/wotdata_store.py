@@ -1820,7 +1820,7 @@ class WotDataStore(object):
             }
             payload = _u(json.dumps(
                 row, ensure_ascii=True, sort_keys=True,
-                separators=(',', ':'))).encode('utf-8') + b'\\n'
+                separators=(',', ':'))).encode('utf-8') + b'\n'
             with open(shard_path, 'ab') as stream:
                 stream.write(payload)
                 stream.flush()

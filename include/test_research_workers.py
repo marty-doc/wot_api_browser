@@ -264,14 +264,22 @@ class ResearchWorkerRegressionTests(unittest.TestCase):
             {'name': 'BigWorld', 'game': True, 'path': ''},
             {'name': 'Account', 'game': True, 'path': ''}]
         runtime_scanner = self._make_level_scanner(modules)
+        runtime_events = []
+        runtime_scanner._progress_node = lambda *args, **kwargs: runtime_events.append(args)
         runtime_result = runtime_scanner.run_level(3)
         client_scanner = self._make_level_scanner(modules)
+        client_events = []
+        client_scanner._progress_node = lambda *args, **kwargs: client_events.append(args)
         client_scanner._scan_structural_registries = lambda: True
         client_result = client_scanner.run_level(4)
         self.assertEqual(runtime_result['modules_discovered'], 2)
         self.assertEqual(client_result['modules_discovered'], 1)
         self.assertEqual(runtime_result['modules_inspected'], 2)
         self.assertEqual(client_result['modules_inspected'], 1)
+        # Progress records must be filed under the selected layer, not
+        # incorrectly grouped into the legacy runtime layer 2.
+        self.assertEqual(set(row[5] for row in runtime_events), set([3]))
+        self.assertEqual(set(row[5] for row in client_events), set([4]))
 
 
 if __name__ == '__main__':
