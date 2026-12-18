@@ -315,6 +315,17 @@ class ResearchGraphTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(self.graph.layer_root, name)))
 
     def test_new_shard_manifest_failure_rolls_back_registration(self):
+        # ResearchGraph creates root nodes during initialization, so force a
+        # deterministic shard rotation rather than assuming an empty graph.
+        original_shards = list(self.graph.node_shards)
+        self.assertTrue(original_shards)
+        previous_name = original_shards[-1]
+        previous_path = os.path.join(self.graph.root, previous_name)
+        previous_size = os.path.getsize(previous_path)
+        self.graph.shard_sizes[previous_name] = 16 * 1024 * 1024
+        new_name = 'nodes.%04d.jsonl' % (len(original_shards) + 1)
+        new_path = os.path.join(self.graph.root, new_name)
+
         original_write_json = self.graph._write_json
         def fail_manifest(path, value):
             if path.endswith('graph_store.json'):
@@ -323,13 +334,14 @@ class ResearchGraphTests(unittest.TestCase):
         self.graph._write_json = fail_manifest
         row = {'id': 'node:test', 'source_id': 'test'}
         self.assertRaises(IOError, self.graph._append, 'nodes', row)
-        self.assertEqual(self.graph.node_shards, [])
-        self.assertFalse(os.path.exists(
-            os.path.join(self.graph.root, 'nodes.0001.jsonl')))
-        self.assertEqual(self.graph.shard_sizes, {})
+        self.assertEqual(self.graph.node_shards, original_shards)
+        self.assertFalse(os.path.exists(new_path))
+        self.assertEqual(self.graph.shard_sizes[previous_name], 16 * 1024 * 1024)
+
         self.graph._write_json = original_write_json
+        self.graph.shard_sizes[previous_name] = previous_size
         self.graph._append('nodes', row)
-        self.assertEqual(self.graph.node_shards, ['nodes.0001.jsonl'])
+        self.assertEqual(self.graph.node_shards, original_shards + [new_name])
         reloaded = ResearchGraph(self.root)
         self.assertIn('node:test', reloaded.nodes)
 
