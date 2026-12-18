@@ -1913,6 +1913,27 @@ class WoTApiBrowser(object):
                     u'ERROR: architecture graph/index finalization failed; this scan cannot be marked complete: %s' %
                     graph_finalize_error[-700:]))
 
+            status_snapshot_error = ''
+            try:
+                level_result['status'] = scan_status
+                level_result['errors'] = worker.errors
+                level_result['coverage_incomplete'] = bool(worker.coverage_incomplete)
+                level_result['graph_finalized'] = not bool(graph_finalize_error)
+                level_result['graph_finalize_error'] = graph_finalize_error
+                snapshot_path = os.path.join(
+                    WOTDATA_DIR, '_index', 'runtime_snapshots',
+                    'scan_level_%d_status.json' % level)
+                _atomic_write(snapshot_path, _json_bytes(level_result))
+            except Exception:
+                status_snapshot_error = to_unicode(traceback.format_exc()[-1200:])
+                if scan_status not in ('failed', 'stopped'):
+                    scan_status = 'incomplete'
+                worker.coverage_incomplete = True
+                worker.errors += 1
+                self.ui_queue.put(('log',
+                    u'ERROR: final scan-level status snapshot could not be committed: %s' %
+                    status_snapshot_error[-500:]))
+
             run_status.write_status({
                 'status': scan_status, 'stage': 'level_%d_finished' % level,
                 'scan_mode': 'level_%d' % level,
@@ -1925,6 +1946,7 @@ class WoTApiBrowser(object):
                 'coverage_incomplete': bool(worker.coverage_incomplete),
                 'graph_finalize_error': graph_finalize_error,
                 'graph_finalized': not bool(graph_finalize_error),
+                'status_snapshot_error': status_snapshot_error,
                 'client_disconnected': bool(worker.client_disconnected),
                 'phase_statuses': dict(worker.phase_statuses),
                 'phase_details': dict(worker.phase_details),
