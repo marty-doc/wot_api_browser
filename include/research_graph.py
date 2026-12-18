@@ -64,6 +64,15 @@ class ResearchGraph(object):
         self.layer_root = os.path.join(self.root, 'layers')
         if not os.path.isdir(self.layer_root):
             os.makedirs(self.layer_root)
+        # Restore the last published layer manifest if the process stopped
+        # after moving it to .bak but before publishing its replacement.
+        index_path = os.path.join(self.root, 'graph_index.json')
+        index_backup = index_path + '.bak'
+        if not os.path.exists(index_path) and os.path.exists(index_backup):
+            try:
+                os.rename(index_backup, index_path)
+            except Exception:
+                pass
         self.lock = threading.RLock()
         self.nodes = {}
         self.edges = {}
