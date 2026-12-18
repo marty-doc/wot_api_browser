@@ -97,6 +97,11 @@ class ResearchGraph(object):
         if len(payload) > MAX_FILE_BYTES:
             raise ValueError('Research graph index exceeds 99 MiB')
         temp = path + '.tmp'
+        backup = path + '.bak'
+        if os.path.exists(backup) and not os.path.exists(path):
+            os.rename(backup, path)
+        elif os.path.exists(backup):
+            os.remove(backup)
         with open(temp, 'wb') as stream:
             stream.write(payload)
             stream.flush()
@@ -104,9 +109,18 @@ class ResearchGraph(object):
                 os.fsync(stream.fileno())
             except Exception:
                 pass
-        if os.path.exists(path):
-            os.remove(path)
-        os.rename(temp, path)
+        moved_old = False
+        try:
+            if os.path.exists(path):
+                os.rename(path, backup)
+                moved_old = True
+            os.rename(temp, path)
+        except Exception:
+            if moved_old and os.path.exists(backup) and not os.path.exists(path):
+                os.rename(backup, path)
+            raise
+        if os.path.exists(backup):
+            os.remove(backup)
 
     def _load_rows(self, names, target):
         for name in names:
@@ -335,19 +349,16 @@ class ResearchGraph(object):
                 by_level.setdefault(level, []).append(row)
             if not os.path.isdir(self.layer_root):
                 os.makedirs(self.layer_root)
+            # Keep the currently indexed generation until the replacement is complete.
             old_names = [name for name in os.listdir(self.layer_root)
                          if name.startswith('level_') and name.endswith('.jsonl')]
-            for name in old_names:
-                try:
-                    os.remove(os.path.join(self.layer_root, name))
-                except Exception:
-                    pass
+            generation = datetime.datetime.utcnow().strftime('%Y%m%d%H%M%S%f')
             layer_meta = []
             for level in sorted(by_level.keys()):
                 rows = sorted(by_level[level], key=lambda item: (
                     _u(item.get('kind')).lower(), _u(item.get('name')).lower(),
                     _u(item.get('source_id')).lower()))
-                prefix = 'level_%s' % ('unreachable' if level < 0 else '%04d' % level)
+                prefix = 'level_%s.%s' % ('unreachable' if level < 0 else '%04d' % level, generation)
                 files = []
                 current_rows = []
                 current_size = 0
@@ -425,7 +436,8 @@ class ResearchGraph(object):
                 1 for node in self.nodes.values()
                 if node.get('status') in unknown_statuses)
             unreachable_count = len(by_level.get(-1, []))
-            index = {'schema_version': 1, 'updated_utc': _now(),
+            index = {'schema_version': 2, 'updated_utc': _now(),
+                     'generation': generation,
                      'node_count': len(self.nodes), 'edge_count': len(active_edges),
                      'superseded_edge_count': len(self.edges) - len(active_edges),
                      'error_count': error_count, 'unknown_count': unknown_count,
@@ -437,7 +449,17 @@ class ResearchGraph(object):
                      'relation_types': sorted(set(
                          edge.get('relation_type') for edge in active_edges)),
                      'policy': 'Directed breadth-first layers from explicit source roots. Unreachable nodes remain level -1; no inferred edges.'}
+            # Publish the manifest last; readers keep using the old generation
+            # if any shard write or index preparation fails.
             self._write_json(os.path.join(self.root, 'graph_index.json'), index)
+            active_names = set(
+                name for layer in layer_meta for name in layer.get('files', []))
+            for name in old_names:
+                if name not in active_names:
+                    try:
+                        os.remove(os.path.join(self.layer_root, name))
+                    except OSError:
+                        pass
             return index
 
     def read_layer(self, filename):
