@@ -165,6 +165,11 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertEqual(
             self.graph.outgoing_edges('root:vfs', include_superseded=True)[0]['status'],
             'SUPERSEDED')
+        self.assertEqual(self.graph.incoming_edges('vfs.path:old'), [])
+        self.assertEqual(
+            self.graph.incoming_edges(
+                'vfs.path:old', include_superseded=True)[0]['status'],
+            'SUPERSEDED')
         self.graph.add_edge('root:vfs', 'vfs.path:new', 'CONTAINS',
                             'second directory snapshot', source='live_REPL')
         index = self.graph.rebuild_layers()
