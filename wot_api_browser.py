@@ -1888,7 +1888,7 @@ class WoTApiBrowser(object):
                 pass
             self.ui_queue.put(('log',
                 u'Scan lvl%d failed: %s' % (level,
-                to_unicode(error_text[-1500:])))
+                to_unicode(error_text[-1500:]))) )
         finally:
             try:
                 run_status.flush(scan_status, {
