@@ -287,8 +287,6 @@ class ResearchGraph(object):
     def rebuild_layers(self):
         """Recompute shortest directed BFS layers; never invent links between siblings."""
         with self.lock:
-            adjacency = {}
-            incoming = {}
             active_edge_count = 0
             relation_types = set()
             for edge in self.edges.values():
@@ -296,8 +294,6 @@ class ResearchGraph(object):
                     continue
                 active_edge_count += 1
                 relation_types.add(edge.get('relation_type'))
-                adjacency.setdefault(edge['source_id'], []).append(edge)
-                incoming.setdefault(edge['target_id'], []).append(edge)
             roots = sorted(source_id for source_id in (
                 'root:runtime', 'root:vfs', 'root:static',
                 'root:resources', 'root:contracts', 'root:api')
@@ -311,7 +307,9 @@ class ResearchGraph(object):
             while cursor < len(queue):
                 current = queue[cursor]
                 cursor += 1
-                for edge in adjacency.get(current, []):
+                for edge in self.outgoing_index.get(current, []):
+                    if edge.get('status') == 'SUPERSEDED':
+                        continue
                     target = edge['target_id']
                     if target not in levels:
                         levels[target] = levels[current] + 1
@@ -335,18 +333,36 @@ class ResearchGraph(object):
                     level = -1
                 row = dict(node)
                 row['level'] = level
-                row['incoming_count'] = len(incoming.get(canonical, []))
-                row['outgoing_count'] = len(adjacency.get(canonical, []))
-                row['incoming'] = [{
-                    'source_id': edge['source_id'],
-                    'relation_type': edge['relation_type'],
-                    'evidence': edge['evidence'],
-                    'status': edge['status']} for edge in incoming.get(canonical, [])[:12]]
-                row['outgoing'] = [{
-                    'target_id': edge['target_id'],
-                    'relation_type': edge['relation_type'],
-                    'evidence': edge['evidence'],
-                    'status': edge['status']} for edge in adjacency.get(canonical, [])[:12]]
+                incoming_rows = self.incoming_index.get(canonical, [])
+                outgoing_rows = self.outgoing_index.get(canonical, [])
+                incoming_count = 0
+                outgoing_count = 0
+                incoming_preview = []
+                outgoing_preview = []
+                for edge in incoming_rows:
+                    if edge.get('status') == 'SUPERSEDED':
+                        continue
+                    incoming_count += 1
+                    if len(incoming_preview) < 12:
+                        incoming_preview.append({
+                            'source_id': edge['source_id'],
+                            'relation_type': edge['relation_type'],
+                            'evidence': edge['evidence'],
+                            'status': edge['status']})
+                for edge in outgoing_rows:
+                    if edge.get('status') == 'SUPERSEDED':
+                        continue
+                    outgoing_count += 1
+                    if len(outgoing_preview) < 12:
+                        outgoing_preview.append({
+                            'target_id': edge['target_id'],
+                            'relation_type': edge['relation_type'],
+                            'evidence': edge['evidence'],
+                            'status': edge['status']})
+                row['incoming_count'] = incoming_count
+                row['outgoing_count'] = outgoing_count
+                row['incoming'] = incoming_preview
+                row['outgoing'] = outgoing_preview
                 by_level.setdefault(level, []).append(row)
             if not os.path.isdir(self.layer_root):
                 os.makedirs(self.layer_root)
