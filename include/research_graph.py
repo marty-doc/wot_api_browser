@@ -365,7 +365,7 @@ class ResearchGraph(object):
                 # Keep only stable node identifiers in the level buckets.
                 # Full node copies and adjacency previews are built one at a time
                 # while writing the layer shard below.
-                by_level.setdefault(level, []).append(canonical)
+                by_level.setdefault(level, []).append(source_id)
             if not os.path.isdir(self.layer_root):
                 os.makedirs(self.layer_root)
             # Publish each rebuild as a fresh generation. Keep the previous
@@ -393,13 +393,14 @@ class ResearchGraph(object):
                 coverage_gap_count = 0
                 for source_id in source_ids:
                     node = self.nodes[source_id]
+                    canonical = node.get('source_id')
                     row = dict(node)
                     row['level'] = level
                     incoming_count = 0
                     outgoing_count = 0
                     incoming_preview = []
                     outgoing_preview = []
-                    for edge in self.incoming_index.get(source_id, []):
+                    for edge in self.incoming_index.get(canonical, []):
                         if edge.get('status') == 'SUPERSEDED':
                             continue
                         incoming_count += 1
@@ -409,7 +410,7 @@ class ResearchGraph(object):
                                 'relation_type': edge['relation_type'],
                                 'evidence': edge['evidence'],
                                 'status': edge['status']})
-                    for edge in self.outgoing_index.get(source_id, []):
+                    for edge in self.outgoing_index.get(canonical, []):
                         if edge.get('status') == 'SUPERSEDED':
                             continue
                         outgoing_count += 1
