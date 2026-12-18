@@ -154,17 +154,28 @@ class ResearchGraph(object):
             path = os.path.join(self.root, name)
             size = 0
         new_shard = name not in shards
-        if new_shard:
-            shards.append(name)
+        # Persist the row before publishing a new shard in the manifest. If
+        # the manifest write fails, roll back the in-memory registration and
+        # remove the orphan shard so a later append can safely retry.
         with open(path, 'ab') as stream:
             stream.write(payload)
         self.shard_sizes[_u(name)] = size + len(payload)
-        # The shard manifest changes only when a new shard is created.
-        # Avoid rewriting graph_store.json for every individual graph row.
         if new_shard:
-            self._write_json(os.path.join(self.root, 'graph_store.json'), {
-                'schema_version': 1, 'node_shards': self.node_shards,
-                'edge_shards': self.edge_shards, 'updated_utc': _now()})
+            shards.append(name)
+            try:
+                # The manifest changes only when a shard is created; avoid
+                # rewriting it for every individual graph row.
+                self._write_json(os.path.join(self.root, 'graph_store.json'), {
+                    'schema_version': 1, 'node_shards': self.node_shards,
+                    'edge_shards': self.edge_shards, 'updated_utc': _now()})
+            except Exception:
+                shards.pop()
+                self.shard_sizes.pop(_u(name), None)
+                try:
+                    os.remove(path)
+                except Exception:
+                    pass
+                raise
 
     def add_node(self, source_id, name, kind, source, status='DISCOVERED',
                  attributes=None, evidence=''):
