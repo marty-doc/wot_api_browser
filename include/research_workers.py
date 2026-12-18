@@ -1503,12 +1503,8 @@ print(json.dumps(_rows))
             'errors': self.errors,
             'client_disconnected': bool(self.client_disconnected)})
         self._write_snapshot('scan_level_%d_status.json' % level, result)
-        if self.wotdata_store is not None:
-            try:
-                self.wotdata_store.flush_index()
-                self.wotdata_store.finalize_research_graph()
-            except Exception:
-                self.emit(u'WARNING: knowledge index finalization failed for scan lvl%d.' % level)
+        # The application coordinator owns the single final index/graph
+        # commit for this level. Do not rebuild the same graph here as well.
         self.emit(u'SCAN LVL%d finished: status=%s; modules=%d; inspected=%d; errors=%d.' % (
             level, to_unicode(result['status']), result['modules_discovered'],
             result['modules_inspected'], result['errors']))
