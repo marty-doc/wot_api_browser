@@ -67,17 +67,58 @@ class ResearchLayerLedger(object):
         self.ui_queue = ui_queue
         self.lock = threading.RLock()
         self.nodes = {}
+        # Compact counters avoid rescanning every node for barrier/state queries.
+        self.scope_levels = {}
         self.updates = 0
         self.last_snapshot = {}
         parent = os.path.dirname(self.path)
         if not os.path.isdir(parent):
             os.makedirs(parent)
 
+    def _row_scope_level(self, node_id, row):
+        details = row.get('details') or {}
+        scope = _text(row.get('scope') or details.get('dispatch_scope') or
+                      _scope(node_id))
+        try:
+            level = max(0, int(row.get('level', 0) or
+                               details.get('dispatch_level', 0) or 0))
+        except Exception:
+            level = 0
+        return scope, level
+
+    def _index_change(self, node_id, old_row, new_row):
+        """Update aggregate counters when a node changes scope, level or status."""
+        if old_row is not None:
+            old_scope, old_level = self._row_scope_level(node_id, old_row)
+            old_status = _text(old_row.get('status') or 'UNKNOWN').upper()
+            bucket = self.scope_levels.get(old_scope, {}).get(old_level)
+            if bucket is not None:
+                bucket['total'] = max(0, bucket['total'] - 1)
+                if old_status in ACTIVE:
+                    bucket['pending'] = max(0, bucket['pending'] - 1)
+                if not bucket['total']:
+                    del self.scope_levels[old_scope][old_level]
+                    if not self.scope_levels[old_scope]:
+                        del self.scope_levels[old_scope]
+        if new_row is not None:
+            new_scope, new_level = self._row_scope_level(node_id, new_row)
+            new_status = _text(new_row.get('status') or 'UNKNOWN').upper()
+            levels = self.scope_levels.setdefault(new_scope, {})
+            bucket = levels.setdefault(new_level, {'total': 0, 'pending': 0})
+            bucket['total'] += 1
+            if new_status in ACTIVE:
+                bucket['pending'] += 1
+
     def load_events(self, rows):
         with self.lock:
+            self.nodes = {}
+            self.scope_levels = {}
             for row in rows or []:
                 if isinstance(row, dict) and row.get('node_id'):
-                    self.nodes[_text(row.get('node_id'))] = dict(row)
+                    node_id = _text(row.get('node_id'))
+                    old_row = self.nodes.get(node_id)
+                    self._index_change(node_id, old_row, row)
+                    self.nodes[node_id] = dict(row)
         return self.snapshot()
 
     def record(self, row):
@@ -85,6 +126,8 @@ class ResearchLayerLedger(object):
         if not node_id:
             return None
         with self.lock:
+            old_row = self.nodes.get(node_id)
+            self._index_change(node_id, old_row, row)
             self.nodes[node_id] = dict(row)
             self.updates += 1
             if self.updates >= SNAPSHOT_INTERVAL:
@@ -166,9 +209,11 @@ class ResearchLayerLedger(object):
                'scope': _text(scope), 'level': max(0, int(level or 0)),
                'details': dict(details or {})}
         with self.lock:
-            current = self.nodes.get(task_id, {})
-            current.update(row)
-            self.nodes[task_id] = current
+            current = dict(self.nodes.get(task_id, {}))
+            merged = dict(current)
+            merged.update(row)
+            self._index_change(task_id, current if current else None, merged)
+            self.nodes[task_id] = merged
             self.updates += 1
             publish = self.updates >= SNAPSHOT_INTERVAL
         if publish:
@@ -180,65 +225,36 @@ class ResearchLayerLedger(object):
         scope = _text(scope)
         level = max(0, int(level or 0))
         with self.lock:
-            for row in self.nodes.values():
-                row_scope = _text(row.get('scope') or
-                    row.get('details', {}).get('dispatch_scope') or
-                    _scope(row.get('node_id')))
-                try:
-                    row_level = int(row.get('level', 0) or
-                        row.get('details', {}).get('dispatch_level', 0) or 0)
-                except Exception:
-                    row_level = 0
-                if row_scope == scope and row_level < level:
-                    if _text(row.get('status') or 'UNKNOWN').upper() in ACTIVE:
-                        return False
+            for row_level, counts in self.scope_levels.get(scope, {}).items():
+                if row_level < level and counts['pending']:
+                    return False
             if scope == 'resources' and level > 0:
-                for row in self.nodes.values():
-                    row_scope = _text(row.get('scope') or
-                        row.get('details', {}).get('dispatch_scope') or
-                        _scope(row.get('node_id')))
-                    if row_scope == 'contracts' and _text(
-                            row.get('status') or 'UNKNOWN').upper() in ACTIVE:
+                for counts in self.scope_levels.get('contracts', {}).values():
+                    if counts['pending']:
                         return False
             return True
 
     def layer_state(self, scope, level):
         scope = _text(scope)
         level = max(0, int(level or 0))
-        rows = []
         with self.lock:
-            for row in self.nodes.values():
-                row_scope = _text(row.get('scope') or
-                    row.get('details', {}).get('dispatch_scope') or
-                    _scope(row.get('node_id')))
-                try:
-                    row_level = int(row.get('level', 0) or
-                        row.get('details', {}).get('dispatch_level', 0) or 0)
-                except Exception:
-                    row_level = 0
-                if row_scope == scope and row_level == level:
-                    rows.append(row)
-        pending = [row for row in rows
-                   if _text(row.get('status') or 'UNKNOWN').upper() in ACTIVE]
-        return {'scope': scope, 'level': level, 'total': len(rows),
-                'pending': len(pending), 'complete': bool(rows) and not pending,
+            counts = self.scope_levels.get(scope, {}).get(
+                level, {'total': 0, 'pending': 0})
+            total = counts['total']
+            pending = counts['pending']
+        return {'scope': scope, 'level': level, 'total': total,
+                'pending': pending, 'complete': bool(total) and not pending,
                 'advance_allowed': not pending}
 
     def scope_state(self, scope):
         scope = _text(scope)
-        rows = []
         with self.lock:
-            for row in self.nodes.values():
-                row_scope = _text(row.get('scope') or
-                    row.get('details', {}).get('dispatch_scope') or
-                    _scope(row.get('node_id')))
-                if row_scope == scope:
-                    rows.append(row)
-        pending = [row for row in rows
-                   if _text(row.get('status') or 'UNKNOWN').upper() in ACTIVE]
-        return {'scope': scope, 'total': len(rows), 'pending': len(pending),
-                'settled': len(rows) - len(pending),
-                'complete': bool(rows) and not pending}
+            levels = self.scope_levels.get(scope, {})
+            total = sum(item['total'] for item in levels.values())
+            pending = sum(item['pending'] for item in levels.values())
+        return {'scope': scope, 'total': total, 'pending': pending,
+                'settled': total - pending,
+                'complete': bool(total) and not pending}
 
     def _write(self, payload):
         raw = json.dumps(payload, ensure_ascii=True, sort_keys=True,
