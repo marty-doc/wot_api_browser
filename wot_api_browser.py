@@ -376,6 +376,8 @@ class WoTApiBrowser(object):
         self.scan_thread = None
         self.scan_active = False
         self.scan_mode = None
+        self.scan_level = None
+        self.scan_level_buttons = []
         self.closing = False
         self.wotdata_store = None
         self.wotdata_ready = False
@@ -440,10 +442,22 @@ class WoTApiBrowser(object):
         self.connect_button.pack(side=tk.LEFT, padx=3)
         self.repl_status_label = ttk.Label(top, text=u'Disconnected')
         self.repl_status_label.pack(side=tk.LEFT, padx=5)
-        self.full_scan_button = ttk.Button(top, text=u'Full Scan', command=self.start_scan, state=tk.DISABLED)
-        self.full_scan_button.pack(side=tk.LEFT, padx=3)
         self.stop_button = ttk.Button(top, text=u'Stop Scan', command=self.stop_scan, state=tk.DISABLED)
         self.stop_button.pack(side=tk.LEFT)
+        level_frame = ttk.LabelFrame(self.root, text=u'Architecture Scan — five independent levels', padding=5)
+        level_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
+        level_specs = [
+            (1, u'Scan lvl1 — WorldOfTanks.exe'),
+            (2, u'Scan lvl2 — Native Engine'),
+            (3, u'Scan lvl3 — Embedded Python Runtime'),
+            (4, u'Scan lvl4 — Python Client'),
+            (5, u'Scan lvl5 — Data / Resources')]
+        for level, label in level_specs:
+            button = ttk.Button(level_frame, text=label,
+                command=lambda selected=level: self.start_scan(selected),
+                state=tk.DISABLED)
+            button.pack(side=tk.LEFT, padx=3, pady=2)
+            self.scan_level_buttons.append(button)
         self.tool_button = ttk.Button(top, text=u'Tool', command=self.open_tools)
         self.tool_button.pack(side=tk.RIGHT, padx=6)
         self.model_viewer_button = ttk.Button(top, text=u'Model Viewer / Extractor', command=self.open_model_viewer)
@@ -455,7 +469,7 @@ class WoTApiBrowser(object):
         search_entry.pack(side=tk.LEFT, padx=5)
         self.search_after_id = None
         ttk.Button(second, text=u'Refresh Tree', command=self.load_tree).pack(side=tk.LEFT, padx=5)
-        self.scan_readiness_label = ttk.Label(self.root, text=u'Full Scan uses the connected live client; no local resource export is required.')
+        self.scan_readiness_label = ttk.Label(self.root, text=u'Each level runs separately through the connected live client. Leaf resource contents are not read by lvl5 inventory.')
         self.scan_readiness_label.pack(anchor=tk.W, padx=8, pady=(0, 3))
         scan_status = ttk.LabelFrame(self.root, text=u'Scan Status', padding=6)
         scan_status.pack(fill=tk.X, padx=5, pady=(0, 4))
@@ -770,11 +784,11 @@ class WoTApiBrowser(object):
         enabled = (not self.scan_active and self.wotdata_ready and
                    self.wotdata_store is not None)
         state = tk.NORMAL if enabled else tk.DISABLED
-        if hasattr(self, 'full_scan_button'):
-            self.full_scan_button.configure(state=state)
+        for button in getattr(self, 'scan_level_buttons', []):
+            button.configure(state=state)
         if hasattr(self, 'scan_readiness_label'):
             self.scan_readiness_label.configure(
-                text=u'Full Scan inventories the connected live client; the res map is a separate local-client tool.')
+                text=u'Connect to the running WoT client through REPL. Each level is saved independently; lvl5 inventories paths only, not resource contents.')
 
     def connect_repl(self):
         if self.repl_connecting or self.closing:
@@ -1640,7 +1654,8 @@ class WoTApiBrowser(object):
     def set_scan_controls(self, active):
         self.scan_active = active
         if active:
-            self.full_scan_button.configure(state=tk.DISABLED)
+            for button in self.scan_level_buttons:
+                button.configure(state=tk.DISABLED)
             self.stop_button.configure(state=tk.NORMAL)
         else:
             self.stop_button.configure(state=tk.DISABLED)
@@ -1653,7 +1668,10 @@ class WoTApiBrowser(object):
             self.refresh_scan_readiness()
         return
 
-    def start_scan(self):
+    def start_scan(self, level):
+        level = int(level)
+        if level < 1 or level > 5:
+            return
         if self.scan_active:
             return
         if not self.wotdata_ready:
@@ -1666,10 +1684,10 @@ class WoTApiBrowser(object):
             return
         if not self.repl_connected:
             tkMessageBox.showinfo(APP_TITLE,
-                u'Connect to the running World of Tanks client through REPL before starting Full Scan.')
+                u'Connect to the running World of Tanks client through REPL before starting this scan level.')
             return
         if not tkMessageBox.askyesno(APP_TITLE,
-                u'Full Scan inventories the live process/runtime, already-loaded modules and their exported names, the component/entity registries, and VFS directories/file paths. It does not open or read leaf resource files, import unloaded client modules, or invoke arbitrary client functions. Existing knowledge is preserved. For a clean knowledge base, run reset_knowledge_base.py first. Continue?'):
+                u'This starts only the selected scan level. It inspects already-loaded client state through REPL, does not import unloaded modules, invoke arbitrary game functions, or read leaf resource contents. Existing knowledge is preserved. Continue?'):
             return
         try:
             self.settings.host = self.host_var.get().strip()
@@ -1693,14 +1711,16 @@ class WoTApiBrowser(object):
                     return
         self.settings.save()
         self.repl_client.set_endpoint(self.settings.host, self.settings.port)
-        self.scan_mode = 'full'
+        self.scan_mode = 'level_%d' % level
+        self.scan_level = level
         self.stop_event.clear()
         self.set_scan_controls(True)
-        self.status_var.set(u'Starting Full Scan...')
+        level_names = {1: u'WorldOfTanks.exe', 2: u'Native Engine — C++ / BigWorld Core', 3: u'Embedded Python Runtime', 4: u'Python Client', 5: u'Data / Resources'}
+        level_name = level_names[level]
+        self.status_var.set(u'Starting Scan lvl%d — %s...' % (level, level_name))
         self.progress_var.set('')
-        self.scan_stage_var.set(u'Preparing live architecture inventory')
-        self.scan_detail_var.set(
-            u'Process/runtime → modules and members → component/entity registries → VFS directories and files. Leaf file contents are not read.')
+        self.scan_stage_var.set(u'Preparing Scan lvl%d — %s' % (level, level_name))
+        self.scan_detail_var.set({1: u'Process and executable metadata reported by embedded Python.', 2: u'Already-loaded native BigWorld engine modules only.', 3: u'Already-loaded embedded Python runtime modules only.', 4: u'Already-loaded WoT client Python modules and structural registries.', 5: u'ResMgr VFS paths, file names, extensions and archive names; no leaf file contents.'}[level])
         self.scan_file_var.set(u'')
         self.scan_metrics_var.set(u'')
         self.scan_progressbar['value'] = 0
@@ -1723,9 +1743,9 @@ class WoTApiBrowser(object):
 
         try:
             self.scan_thread = threading.Thread(
-                target=self.scan_coordinator, args=())
+                target=self.scan_coordinator, args=(level,))
             self.scan_thread.setDaemon(True)
-            self.scan_thread.setName('WoT-FullScan-Coordinator')
+            self.scan_thread.setName('WoT-Scan-Lvl%d-Coordinator' % level)
             self.scan_thread.start()
         except Exception:
             error_text = traceback.format_exc()
@@ -1733,21 +1753,21 @@ class WoTApiBrowser(object):
             self.scan_thread = None
             self.stop_event.set()
             self.set_scan_controls(False)
-            self.scan_stage_var.set(u'Full Scan could not start')
+            self.scan_stage_var.set(u'Scan lvl%d could not start' % level)
             self.scan_detail_var.set(
                 u'Windows/Python could not allocate a worker thread. '
                 u'Close other scans or restart the application.')
             self.scan_metrics_var.set(
                 u'Active Python threads: %d' % active_threads)
             self.status_var.set(
-                u'Full Scan was not started: unable to create a thread.')
+                u'Scan lvl%d was not started: unable to create a thread.' % level)
             log_message(
                 u'SCAN_THREAD_START_FAILED: active_threads=%d\\n%s' %
                 (active_threads, to_unicode(error_text)))
             tkMessageBox.showerror(
                 APP_TITLE,
-                u'Full Scan could not start because Python could not create '
-                u'a new thread.\\n\\nActive Python threads: %d\\n\\n'
+                u'Scan lvl%d could not start because Python could not create '
+                u'a new thread.\\n\\nActive Python threads: %d\\n\\n' % level
                 u'No scan work was started. Close other running tasks or '
                 u'restart WoT API Browser, then try again.\\n\\n'
                 u'Details were written to application.log.' % active_threads)
@@ -1760,8 +1780,8 @@ class WoTApiBrowser(object):
         self.stop_event.set()
         self.status_var.set(u'Stopping. The current operation may finish first.')
 
-    def scan_coordinator(self):
-        """Run live process/module/registry/VFS inventory only."""
+    def scan_coordinator(self, level):
+        """Coordinate one independent live architecture scan level."""
         scan_status = 'failed'
         run_status = RunStatusStore(WOTDATA_DIR)
         try:
@@ -1778,28 +1798,25 @@ class WoTApiBrowser(object):
             if not self.repl_connected:
                 scan_status = 'awaiting_repl'
                 run_status.write_status({
-                    'status': scan_status, 'stage': 'live_architecture_inventory',
-                    'scan_mode': 'full',
-                    'note': 'Connect to the running WoT client through REPL, then press Full Scan.'})
+                    'status': scan_status, 'stage': 'level_%d' % level,
+                    'scan_mode': 'level_%d' % level,
+                    'note': 'Connect to the running WoT client through REPL, then start this level.'})
                 self.ui_queue.put(('log',
-                    u'Full Scan is waiting for the live client. Connect through REPL, then click Full Scan.'))
+                    u'Scan lvl%d is waiting for the live client. Connect through REPL, then start this level.' % level))
                 return
 
             try:
                 if initialize_research_plan is not None:
-                    initialize_research_plan(WOTDATA_DIR, 'full')
-                    if update_research_phase is not None:
-                        update_research_phase(WOTDATA_DIR, 'runtime_baseline',
-                            'running', {'method': 'read-only live REPL inventory'})
+                    initialize_research_plan(WOTDATA_DIR, 'level_%d' % level)
             except Exception:
                 self.ui_queue.put(('log',
                     u'WARNING: research plan initialization failed: %s' %
                     to_unicode(traceback.format_exc()[-500:])))
 
             run_status.write_status({
-                'status': 'running', 'stage': 'live_architecture_inventory',
-                'scan_mode': 'full',
-                'scope': 'process, loaded modules, structural registries, VFS directories and file names only',
+                'status': 'running', 'stage': 'level_%d' % level,
+                'scan_mode': 'level_%d' % level,
+                'scope': 'single selected architecture level; no leaf resource content reads',
                 'leaf_file_content_read': False,
                 'unloaded_modules_imported': False,
                 'arbitrary_client_callables_invoked': False})
@@ -1809,8 +1826,8 @@ class WoTApiBrowser(object):
                 if ResearchProgress is not None else None)
             error_reporter = KnowledgeErrorReporter(self.wotdata_store)
             self.ui_queue.put(('scan_status',
-                u'Live Architecture Inventory',
-                u'Process/runtime → loaded modules and members → component/entity registries → VFS directories and file names. Leaf file contents are not read.',
+                u'Scan lvl%d — %s' % (level, level_names[level]),
+                u'Running only the selected level.',
                 0, 0, u'', 0.0, 1, 0))
 
             worker = LiveScanner(
@@ -1819,7 +1836,8 @@ class WoTApiBrowser(object):
                 wotdata_store=self.wotdata_store,
                 client_root=self.settings.client_root,
                 research_progress=research_progress)
-            worker.run()
+            level_result = worker.run_level(level)
+            scan_status = level_result.get('status', 'failed')
 
             if self.stop_event.is_set():
                 scan_status = 'stopped'
@@ -1842,27 +1860,6 @@ class WoTApiBrowser(object):
                         u'WARNING: research layer snapshot could not be flushed: %s' %
                         to_unicode(traceback.format_exc()[-500:])))
 
-            if update_research_phase is not None:
-                for phase_id in ('runtime_baseline', 'native_engine',
-                                 'component_registries', 'vfs_inventory'):
-                    try:
-                        phase_status = worker.phase_statuses.get(
-                            phase_id, 'pending')
-                        if phase_status == 'pending':
-                            phase_status = 'blocked'
-                        elif phase_status == 'running':
-                            phase_status = 'partial'
-                        phase_details = dict(
-                            worker.phase_details.get(phase_id, {}))
-                        phase_details.update({
-                            'loaded_modules': worker.modules_seen,
-                            'inspected_modules': worker.modules_deep_scanned,
-                            'vfs_paths': len(worker.vfs_files),
-                            'total_errors': worker.errors})
-                        update_research_phase(WOTDATA_DIR, phase_id,
-                            phase_status, phase_details)
-                    except Exception:
-                        pass
 
             try:
                 self.wotdata_store.flush_index()
@@ -1874,8 +1871,9 @@ class WoTApiBrowser(object):
                     to_unicode(traceback.format_exc()[-700:])))
 
             run_status.write_status({
-                'status': scan_status, 'stage': 'finished',
-                'scan_mode': 'full',
+                'status': scan_status, 'stage': 'level_%d_finished' % level,
+                'scan_mode': 'level_%d' % level,
+                'scan_level': level,
                 'runtime_modules_discovered': worker.modules_seen,
                 'runtime_modules_inspected': worker.modules_deep_scanned,
                 'vfs_paths_discovered': len(worker.vfs_files),
@@ -1888,7 +1886,7 @@ class WoTApiBrowser(object):
                 'graph_nodes': int(graph_index.get('node_count', 0) or 0),
                 'graph_edges': int(graph_index.get('edge_count', 0) or 0)})
             self.ui_queue.put(('log',
-                u'Architecture inventory finished: modules=%d; inspected=%d; VFS files=%d; runtime objects=%d; relationships=%d; errors=%d. Click Refresh Tree to load the saved hierarchy.' % (
+                u'Scan lvl%d finished: modules=%d; inspected=%d; VFS files=%d; runtime objects=%d; relationships=%d; errors=%d. Click Refresh Tree to load the saved hierarchy.' % (level,
                     worker.modules_seen, worker.modules_deep_scanned,
                     len(worker.vfs_files), worker.objects_saved,
                     worker.relationships_saved, worker.errors)))
@@ -1898,18 +1896,18 @@ class WoTApiBrowser(object):
             scan_status = 'failed'
             try:
                 run_status.write_status({
-                    'status': scan_status, 'stage': 'live_architecture_inventory',
-                    'error': error_text[-4000:]})
+                    'status': scan_status, 'stage': 'level_%d' % level,
+                    'scan_level': level, 'error': error_text[-4000:]})
             except Exception:
                 pass
             self.ui_queue.put(('log',
-                u'Architecture Full Scan failed: %s' %
+                u'Scan lvl%d failed: %s' % (level,
                 to_unicode(error_text[-1500:])))
         finally:
             try:
                 run_status.flush(scan_status, {
                     'last_scan_status': scan_status,
-                    'scan_scope': 'architecture_and_vfs_names_only'})
+                    'scan_scope': 'single_level_%d' % level})
             except Exception:
                 pass
             self.ui_queue.put(('scan_finished', scan_status))
@@ -1989,7 +1987,7 @@ class WoTApiBrowser(object):
                     self.wotdata_error = to_unicode(item[2])
                     self.wotdata_ready = True
                     if self.wotdata_store is not None:
-                        self.status_var.set(u'Knowledge store ready. Connect to the running client and click Full Scan to inventory its architecture and VFS paths.')
+                        self.status_var.set(u'Knowledge store ready. Connect to the running client and choose one of the five Scan lvl buttons.')
                     else:
                         self.status_var.set(u'Knowledge store maintenance failed: %s' % self.wotdata_error[-300:])
                     self.refresh_scan_readiness()
@@ -2002,21 +2000,21 @@ class WoTApiBrowser(object):
                     if final_status == 'awaiting_repl':
                         self.status_var.set(u'REPL connection required.')
                         self.scan_stage_var.set(u'Waiting for client connection')
-                        self.scan_detail_var.set(u'Connect to the running WoT client, then click Full Scan.')
+                        self.scan_detail_var.set(u'Connect to the running WoT client, then start the selected scan level.')
                     elif final_status == 'stopped':
-                        self.status_var.set(u'Full Scan stopped.')
-                        self.scan_stage_var.set(u'Inventory stopped — incomplete')
-                        self.scan_detail_var.set(u'The next Full Scan starts again from the VFS root; no previous traversal is resumed.')
+                        self.status_var.set(u'Scan lvl%d stopped.' % (self.scan_level or 0))
+                        self.scan_stage_var.set(u'Scan level stopped — incomplete')
+                        self.scan_detail_var.set(u'Restart this level to repeat its discovery; other levels remain separate.')
                     elif final_status == 'incomplete':
-                        self.status_var.set(u'Full Scan incomplete.')
-                        self.scan_stage_var.set(u'Inventory incomplete')
-                        self.scan_detail_var.set(u'Some discovered modules or directories were not reached. Check ERROR/PARTIAL nodes and the log; if REPL disconnected, reconnect. A new Full Scan starts again from the roots.')
+                        self.status_var.set(u'Scan lvl%d incomplete.' % (self.scan_level or 0))
+                        self.scan_stage_var.set(u'Scan level incomplete')
+                        self.scan_detail_var.set(u'Some items were not reached. Check ERROR/PARTIAL nodes and the log, then rerun this level.')
                     elif final_status == 'failed':
-                        self.status_var.set(u'Full Scan failed.')
-                        self.scan_stage_var.set(u'Full Scan failed')
+                        self.status_var.set(u'Scan lvl%d failed.' % (self.scan_level or 0))
+                        self.scan_stage_var.set(u'Scan level failed')
                         self.scan_detail_var.set(u'A fatal error stopped the inventory. Check application.log before starting a new Full Scan.')
                     elif final_status == 'complete_with_errors':
-                        self.status_var.set(u'Full Scan completed with errors.')
+                        self.status_var.set(u'Scan lvl%d completed with errors.' % (self.scan_level or 0))
                         self.scan_stage_var.set(u'Completed with coverage gaps')
                         self.scan_detail_var.set(u'Inspect ERROR/PARTIAL nodes in the tree; this is not a fully successful scan.')
                     elif final_status == 'partial':
@@ -2024,8 +2022,8 @@ class WoTApiBrowser(object):
                         self.scan_stage_var.set(u'Inventory incomplete')
                         self.scan_detail_var.set(u'Start a new Full Scan to repeat discovery from the VFS root.')
                     elif final_status == 'complete':
-                        self.status_var.set(u'Architecture inventory completed.')
-                        self.scan_stage_var.set(u'Full Scan completed')
+                        self.status_var.set(u'Scan lvl%d completed.' % (self.scan_level or 0))
+                        self.scan_stage_var.set(u'Scan level completed')
                         self.scan_detail_var.set(u'Click Refresh Tree to load the saved architecture hierarchy.')
                     else:
                         self.status_var.set(u'Full Scan ended: %s' % to_unicode(final_status))
