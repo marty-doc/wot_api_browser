@@ -753,7 +753,39 @@ class WotDataStore(object):
         # they must not hydrate or rewrite the complete resource collection.
         shards = dict(data.get('jsonl_shards', {}) or {})
         collection_counts = dict(data.get('collection_counts', {}) or {})
-        for field in shards:
+        # If a caller adds rows to a collection that already has shards,
+        # append those rows as a new immutable shard instead of allowing
+        # _hydrate_jsonl to hide the inline additions on the next read.
+        for field in list(shards.keys()):
+            values = stored.get(field)
+            if not isinstance(values, list) or not values:
+                stored[field] = []
+                continue
+            generation = _hash(_now() + field + self._dump(values))[:10]
+            names = list(shards.get(field, []) or [])
+            chunk = []
+            chunk_bytes = 0
+            part = 1
+            for value in values:
+                line = _u(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':'))).encode('utf-8') + b'\\n'
+                if len(line) > self.limit:
+                    raise ValueError('Single JSONL row exceeds the 99 MiB limit: %s.%s' % (name, field))
+                if chunk and chunk_bytes + len(line) > self.limit:
+                    shard_name = os.path.basename(jp)[:-5] + '.' + field + '.append.%s.%04d.jsonl' % (generation, part)
+                    self._atomic(os.path.join(folder, shard_name), b''.join(chunk))
+                    names.append(shard_name)
+                    part += 1
+                    chunk, chunk_bytes = [], 0
+                chunk.append(line)
+                chunk_bytes += len(line)
+            if chunk:
+                shard_name = os.path.basename(jp)[:-5] + '.' + field + '.append.%s.%04d.jsonl' % (generation, part)
+                self._atomic(os.path.join(folder, shard_name), b''.join(chunk))
+                names.append(shard_name)
+            shards[field] = names
+            collection_counts[field] = (
+                int(collection_counts.get(field, 0) or 0) + len(values))
             stored[field] = []
         stored['jsonl_shards'] = shards
         stored['collection_counts'] = collection_counts
