@@ -362,39 +362,10 @@ class ResearchGraph(object):
                 level = levels.get(canonical)
                 if level is None:
                     level = -1
-                row = dict(node)
-                row['level'] = level
-                incoming_rows = self.incoming_index.get(canonical, [])
-                outgoing_rows = self.outgoing_index.get(canonical, [])
-                incoming_count = 0
-                outgoing_count = 0
-                incoming_preview = []
-                outgoing_preview = []
-                for edge in incoming_rows:
-                    if edge.get('status') == 'SUPERSEDED':
-                        continue
-                    incoming_count += 1
-                    if len(incoming_preview) < 12:
-                        incoming_preview.append({
-                            'source_id': edge['source_id'],
-                            'relation_type': edge['relation_type'],
-                            'evidence': edge['evidence'],
-                            'status': edge['status']})
-                for edge in outgoing_rows:
-                    if edge.get('status') == 'SUPERSEDED':
-                        continue
-                    outgoing_count += 1
-                    if len(outgoing_preview) < 12:
-                        outgoing_preview.append({
-                            'target_id': edge['target_id'],
-                            'relation_type': edge['relation_type'],
-                            'evidence': edge['evidence'],
-                            'status': edge['status']})
-                row['incoming_count'] = incoming_count
-                row['outgoing_count'] = outgoing_count
-                row['incoming'] = incoming_preview
-                row['outgoing'] = outgoing_preview
-                by_level.setdefault(level, []).append(row)
+                # Keep only stable node identifiers in the level buckets.
+                # Full node copies and adjacency previews are built one at a time
+                # while writing the layer shard below.
+                by_level.setdefault(level, []).append(canonical)
             if not os.path.isdir(self.layer_root):
                 os.makedirs(self.layer_root)
             # Publish each rebuild as a fresh generation. Keep the previous
@@ -406,50 +377,78 @@ class ResearchGraph(object):
                 str(len(self.nodes)) + str(len(self.edges)))[:10]
             layer_meta = []
             for level in sorted(by_level.keys()):
-                rows = sorted(by_level[level], key=lambda item: (
-                    _u(item.get('kind')).lower(), _u(item.get('name')).lower(),
-                    _u(item.get('source_id')).lower()))
+                source_ids = sorted(by_level[level], key=lambda source_id: (
+                    _u(self.nodes[source_id].get('kind')).lower(),
+                    _u(self.nodes[source_id].get('name')).lower(),
+                    _u(self.nodes[source_id].get('source_id')).lower()))
                 prefix = 'level_%s.%s' % (
                     'unreachable' if level < 0 else '%04d' % level,
                     generation)
                 files = []
-                current_rows = []
                 current_size = 0
                 shard_index = 1
-                for row in rows:
-                    payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
-                                         separators=(',', ':')).encode('utf-8') + b'\n'
-                    if len(payload) > MAX_FILE_BYTES:
-                        raise ValueError('Research graph layer row exceeds 99 MiB')
-                    if current_rows and current_size + len(payload) > SHARD_BYTES:
-                        filename = '%s.%04d.jsonl' % (prefix, shard_index)
-                        path = os.path.join(self.layer_root, filename)
-                        with open(path, 'wb') as stream:
-                            stream.writelines(current_rows)
-                        files.append(filename)
-                        shard_index += 1
-                        current_rows = []
-                        current_size = 0
-                    current_rows.append(payload)
-                    current_size += len(payload)
-                if current_rows:
-                    filename = '%s.%04d.jsonl' % (prefix, shard_index)
-                    path = os.path.join(self.layer_root, filename)
-                    with open(path, 'wb') as stream:
-                        stream.writelines(current_rows)
-                    files.append(filename)
+                stream = None
                 status_counts = {}
                 pending_count = 0
                 coverage_gap_count = 0
-                for row in rows:
+                for source_id in source_ids:
+                    node = self.nodes[source_id]
+                    row = dict(node)
+                    row['level'] = level
+                    incoming_count = 0
+                    outgoing_count = 0
+                    incoming_preview = []
+                    outgoing_preview = []
+                    for edge in self.incoming_index.get(source_id, []):
+                        if edge.get('status') == 'SUPERSEDED':
+                            continue
+                        incoming_count += 1
+                        if len(incoming_preview) < 12:
+                            incoming_preview.append({
+                                'source_id': edge['source_id'],
+                                'relation_type': edge['relation_type'],
+                                'evidence': edge['evidence'],
+                                'status': edge['status']})
+                    for edge in self.outgoing_index.get(source_id, []):
+                        if edge.get('status') == 'SUPERSEDED':
+                            continue
+                        outgoing_count += 1
+                        if len(outgoing_preview) < 12:
+                            outgoing_preview.append({
+                                'target_id': edge['target_id'],
+                                'relation_type': edge['relation_type'],
+                                'evidence': edge['evidence'],
+                                'status': edge['status']})
+                    row['incoming_count'] = incoming_count
+                    row['outgoing_count'] = outgoing_count
+                    row['incoming'] = incoming_preview
+                    row['outgoing'] = outgoing_preview
+                    payload = json.dumps(row, ensure_ascii=True, sort_keys=True,
+                                         separators=(',', ':')).encode('utf-8') + b'\\n'
+                    if len(payload) > MAX_FILE_BYTES:
+                        raise ValueError('Research graph layer row exceeds 99 MiB')
+                    if stream is None or (current_size and
+                                          current_size + len(payload) > SHARD_BYTES):
+                        if stream is not None:
+                            stream.close()
+                        filename = '%s.%04d.jsonl' % (prefix, shard_index)
+                        path = os.path.join(self.layer_root, filename)
+                        stream = open(path, 'wb')
+                        files.append(filename)
+                        shard_index += 1
+                        current_size = 0
+                    stream.write(payload)
+                    current_size += len(payload)
                     status = _u(row.get('status') or 'UNKNOWN').upper()
                     status_counts[status] = status_counts.get(status, 0) + 1
                     if status in ACTIVE_NODE_STATUSES:
                         pending_count += 1
                     if status in COVERAGE_GAP_STATUSES:
                         coverage_gap_count += 1
-                settled_count = max(0, len(rows) - pending_count)
-                completion = (100.0 * settled_count / len(rows)) if rows else 100.0
+                if stream is not None:
+                    stream.close()
+                settled_count = max(0, len(source_ids) - pending_count)
+                completion = (100.0 * settled_count / len(source_ids)) if source_ids else 100.0
                 if pending_count:
                     layer_state = 'IN_PROGRESS'
                 elif coverage_gap_count:
@@ -459,7 +458,7 @@ class ResearchGraph(object):
                 layer_meta.append({
                     'level': level, 'files': files,
                     'file': files[0] if files else '',
-                    'node_count': len(rows),
+                    'node_count': len(source_ids),
                     'status_counts': status_counts,
                     'settled_count': settled_count,
                     'pending_count': pending_count,
