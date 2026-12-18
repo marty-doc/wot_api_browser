@@ -1020,13 +1020,17 @@ class WotDataStore(object):
                 row = {'id': name}
                 rows.append(row)
                 row_by_id[name] = row
+            collection_counts = data.get('collection_counts', {})
+            shard_fields = data.get('jsonl_shards', {})
             row.update({'path': relj, 'markdown': relm, 'status': data.get('status'),
-                'symbol_count': len(data.get('symbols', [])),
-                'resource_count': int(data.get('collection_counts', {}).get('resources', len(data.get('resources', []))) or 0),
-                'finding_count': len(data.get('findings', [])),
-                'unknown_count': len(data.get('unknowns', [])),
-                'pending_task_count': sum(1 for task in data.get('follow_up_tasks', [])
-                    if isinstance(task, dict) and task.get('status', 'pending') == 'pending')})
+                'symbol_count': int(collection_counts.get('symbols', len(data.get('symbols', []))) or 0),
+                'resource_count': int(collection_counts.get('resources', len(data.get('resources', []))) or 0),
+                'finding_count': int(collection_counts.get('findings', len(data.get('findings', []))) or 0),
+                'unknown_count': int(collection_counts.get('unknowns', len(data.get('unknowns', []))) or 0),
+                'pending_task_count': self._count_pending_tasks(
+                    os.path.dirname(jp),
+                    shard_fields.get('follow_up_tasks', []),
+                    data.get('follow_up_tasks', []))})
             if self._module_status_cache is not None:
                 self._module_status_cache[name] = _u(data.get('status')).lower()
         self._write_index(index, rows)
@@ -1053,7 +1057,7 @@ class WotDataStore(object):
                 for name in batch_names:
                     folder, jp, mp = self._paths(name)
                     if os.path.isfile(jp):
-                        updates.append((name, jp, mp, self._read(jp, {})))
+                        updates.append((name, jp, mp, self._read(jp, {}, hydrate_jsonl=False)))
                 self._index_batch(updates)
                 for name in batch_names:
                     self._pending_index.discard(name)
