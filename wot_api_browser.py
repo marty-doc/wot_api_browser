@@ -1933,7 +1933,7 @@ class WoTApiBrowser(object):
             self.ui_queue.put(('log',
                 u'Scan lvl%d finished: modules=%d; inspected=%d; VFS files=%d; runtime objects=%d; relationships=%d; errors=%d. Click Refresh Tree to load the saved hierarchy.' % (level,
                     worker.modules_seen, worker.modules_deep_scanned,
-                    len(worker.vfs_files), worker.objects_saved,
+                    worker.vfs_file_count, worker.objects_saved,
                     worker.relationships_saved, worker.errors)))
         except Exception:
             error_text = traceback.format_exc()
