@@ -408,7 +408,7 @@ class WoTApiBrowser(object):
         maintenance_thread = threading.Thread(target=self.initialize_wotdata_store)
         maintenance_thread.daemon = True
         maintenance_thread.start()
-        self.show_text(u'WoT API Browser is ready.\n\nFull Scan inventories the live process/runtime, already-loaded modules and exported names, structural component/entity registries, and VFS directories and file paths. It does not open or read leaf resource files, import unloaded modules, or invoke client functions. The installed game client remains read-only. Use Refresh Tree to load saved knowledge when you choose.')
+        self.show_text(u'WoT API Browser is ready.\n\nFive independent scan levels inventory the executable/process context, native BigWorld engine, embedded Python runtime, WoT client modules and VFS resource paths. The installed game client remains read-only; lvl5 does not open leaf resource files. Use Refresh Tree to load saved knowledge when you choose.')
         self.root.after(100, self.process_queue)
         self.root.protocol('WM_DELETE_WINDOW', self.on_close)
         return
@@ -921,7 +921,7 @@ class WoTApiBrowser(object):
             graph_id = self.add_tree_item(
                 root_id, u'Observed Research Graph — not populated yet',
                 'info',
-                u'Run a REPL Full Scan to build runtime and VFS evidence.')
+                u'Run Scan lvl1–lvl5 through REPL to build evidence for each architecture layer.')
         taxonomy_index = os.path.join(WOTDATA_DIR, '_index', 'tree.json')
         taxonomy_md = os.path.join(WOTDATA_DIR, '_index', 'tree_overview.md')
         try:
