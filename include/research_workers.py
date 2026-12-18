@@ -1421,7 +1421,7 @@ print(json.dumps(_rows))
                     if not module_name:
                         continue
                     self._progress_node('runtime.module:' + module_name, module_name,
-                        'runtime_module', 'runtime.modules', 'INSPECTING', 2,
+                        'runtime_module', 'runtime.modules', 'INSPECTING', level,
                         {'scan_level': level})
                     try:
                         rows = self._remote_exec(self._build_module_scan_script([module_name]))
@@ -1432,7 +1432,7 @@ print(json.dumps(_rows))
                         self.modules_deep_scanned += 1
                         result['modules_inspected'] += 1
                         self._progress_node('runtime.module:' + module_name, module_name,
-                            'runtime_module', 'runtime.modules', 'INSPECTED', 2,
+                            'runtime_module', 'runtime.modules', 'INSPECTED', level,
                             {'scan_level': level, 'object_count': len(item.get('objects', []))})
                     except Exception as exc:
                         if self.client_disconnected:
@@ -1440,7 +1440,7 @@ print(json.dumps(_rows))
                         self.errors += 1
                         self.coverage_incomplete = True
                         self._progress_node('runtime.module:' + module_name, module_name,
-                            'runtime_module', 'runtime.modules', 'ERROR', 2,
+                            'runtime_module', 'runtime.modules', 'ERROR', level,
                             {'scan_level': level, 'error': _text(exc)[:500]})
                         self.error_reporter.save_error('LEVEL%d_MODULE' % level,
                             module_name, traceback.format_exc())
