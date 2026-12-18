@@ -411,6 +411,7 @@ def run():
                 {'name': 'window.xml', 'path': 'scripts/gui/window.xml',
                  'kind': 'file', 'extension': '.xml'}
             ], [], update_index=False)
+            store.flush_index()
         finally:
             store._read = original_read
         assert metadata_read_modes
@@ -425,6 +426,10 @@ def run():
         assert 'scripts/second.py' in resource_paths
         assert 'scripts/gui/window.xml' in resource_paths
         assert len(resource_paths) == 3
+        resmgr_index_row = next(
+            row for row in _read(store.index_json).get('modules', [])
+            if row.get('id') == 'ResMgr')
+        assert resmgr_index_row.get('resource_count') == 3
 
         store.save_resource_batch('scripts', [
             {'name': 'replacement.py', 'path': 'scripts/replacement.py',
