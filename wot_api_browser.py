@@ -1898,14 +1898,20 @@ class WoTApiBrowser(object):
                         to_unicode(traceback.format_exc()[-500:])))
 
 
+            graph_index = {}
+            graph_finalize_error = ''
             try:
                 self.wotdata_store.flush_index()
-                graph_index = self.wotdata_store.finalize_research_graph()
+                graph_index = self.wotdata_store.finalize_research_graph() or {}
             except Exception:
-                graph_index = {}
+                graph_finalize_error = to_unicode(traceback.format_exc()[-2000:])
+                if scan_status not in ('failed', 'stopped'):
+                    scan_status = 'incomplete'
+                worker.coverage_incomplete = True
+                worker.errors += 1
                 self.ui_queue.put(('log',
-                    u'WARNING: architecture graph finalization failed: %s' %
-                    to_unicode(traceback.format_exc()[-700:])))
+                    u'ERROR: architecture graph/index finalization failed; this scan cannot be marked complete: %s' %
+                    graph_finalize_error[-700:]))
 
             run_status.write_status({
                 'status': scan_status, 'stage': 'level_%d_finished' % level,
@@ -1917,6 +1923,8 @@ class WoTApiBrowser(object):
                 'leaf_file_content_read': False,
                 'errors': worker.errors,
                 'coverage_incomplete': bool(worker.coverage_incomplete),
+                'graph_finalize_error': graph_finalize_error,
+                'graph_finalized': not bool(graph_finalize_error),
                 'client_disconnected': bool(worker.client_disconnected),
                 'phase_statuses': dict(worker.phase_statuses),
                 'phase_details': dict(worker.phase_details),
