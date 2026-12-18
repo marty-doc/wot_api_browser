@@ -388,6 +388,57 @@ def run():
         assert any(row.get('path') == 'scripts/client/gui/mods/stock_mod.py'
                    for row in resmgr.get('resources', []))
 
+        # VFS persistence is incremental: each directory owns replaceable
+        # JSONL shards, and a directory update must not hydrate prior shards.
+        original_read = store._read
+        metadata_read_modes = []
+
+        def tracked_read(path, default, hydrate_jsonl=True):
+            if path == resmgr_path:
+                metadata_read_modes.append(hydrate_jsonl)
+            return original_read(path, default, hydrate_jsonl)
+
+        store._read = tracked_read
+        try:
+            store.save_resource_batch('scripts', [
+                {'name': 'stock_mod.py',
+                 'path': 'scripts/client/gui/mods/stock_mod.py',
+                 'kind': 'file', 'extension': '.py'},
+                {'name': 'second.py', 'path': 'scripts/second.py',
+                 'kind': 'file', 'extension': '.py'}
+            ], [], update_index=False)
+            store.save_resource_batch('scripts/gui', [
+                {'name': 'window.xml', 'path': 'scripts/gui/window.xml',
+                 'kind': 'file', 'extension': '.xml'}
+            ], [], update_index=False)
+        finally:
+            store._read = original_read
+        assert metadata_read_modes
+        assert all(mode is False for mode in metadata_read_modes)
+        resmgr_meta = store._read(resmgr_path, {}, hydrate_jsonl=False)
+        assert resmgr_meta.get('resources') == []
+        assert resmgr_meta.get('collection_counts', {}).get('resources') == 3
+        assert len(resmgr_meta.get('jsonl_shards', {}).get('resources', [])) == 2
+        resmgr = _read(resmgr_path)
+        resource_paths = [row.get('path') for row in resmgr.get('resources', [])]
+        assert resource_paths.count('scripts/client/gui/mods/stock_mod.py') == 1
+        assert 'scripts/second.py' in resource_paths
+        assert 'scripts/gui/window.xml' in resource_paths
+        assert len(resource_paths) == 3
+
+        store.save_resource_batch('scripts', [
+            {'name': 'replacement.py', 'path': 'scripts/replacement.py',
+             'kind': 'file', 'extension': '.py'}
+        ], [], update_index=False)
+        resmgr_meta = store._read(resmgr_path, {}, hydrate_jsonl=False)
+        assert resmgr_meta.get('collection_counts', {}).get('resources') == 2
+        resmgr = _read(resmgr_path)
+        resource_paths = [row.get('path') for row in resmgr.get('resources', [])]
+        assert 'scripts/second.py' not in resource_paths
+        assert 'scripts/replacement.py' in resource_paths
+        assert 'scripts/gui/window.xml' in resource_paths
+        assert len(resource_paths) == 2
+
         # Generic resource decoding must not retain Python code artifacts;
         # Python source and bytecode belong exclusively to filtered AST analysis.
         store.save_resource_artifact('Resources.py.test', {
