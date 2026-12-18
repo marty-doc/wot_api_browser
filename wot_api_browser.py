@@ -1919,7 +1919,7 @@ class WoTApiBrowser(object):
                 'scan_level': level,
                 'runtime_modules_discovered': worker.modules_seen,
                 'runtime_modules_inspected': worker.modules_deep_scanned,
-                'vfs_paths_discovered': len(worker.vfs_files),
+                'vfs_paths_discovered': worker.vfs_file_count,
                 'leaf_file_content_read': False,
                 'errors': worker.errors,
                 'coverage_incomplete': bool(worker.coverage_incomplete),
