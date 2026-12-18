@@ -231,6 +231,29 @@ class ResearchWorkerRegressionTests(unittest.TestCase):
             'truncated': False}]
         return scanner
 
+    def test_level_worker_leaves_final_index_commit_to_coordinator(self):
+        class StoreSpy(object):
+            def __init__(self):
+                self.flush_calls = 0
+                self.finalize_calls = 0
+
+            def flush_index(self):
+                self.flush_calls += 1
+
+            def finalize_research_graph(self):
+                self.finalize_calls += 1
+
+        scanner = self._make_level_scanner([])
+        scanner.wotdata_store = StoreSpy()
+        scanner.runtime_environment = {
+            'executable': 'C:/Games/WorldOfTanks.exe',
+            'process_id': 321, 'python_version': '2.7.18'}
+        scanner._get_runtime_environment = lambda: scanner.runtime_environment
+        result = scanner.run_level(1)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(scanner.wotdata_store.flush_calls, 0)
+        self.assertEqual(scanner.wotdata_store.finalize_calls, 0)
+
     def test_level1_only_captures_executable_runtime_baseline(self):
         scanner = self._make_level_scanner([])
         scanner._get_module_inventory = lambda: self.fail(
