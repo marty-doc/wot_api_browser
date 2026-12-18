@@ -1367,9 +1367,8 @@ class WoTApiBrowser(object):
                                   'taxonomy_record', record)
 
     def load_taxonomy_topic(self, parent_id, data):
-        """Load topic JSONL records and arrange them by kind and path hierarchy."""
+        """Create a lazy first-page node; do not read all topic shards at once."""
         topic_path = data.get('path', '')
-        query = to_unicode(data.get('query', '')).strip().lower()
         meta_path = os.path.join(topic_path, 'topic.json')
         try:
             with open(meta_path, 'rb') as stream:
@@ -1378,19 +1377,66 @@ class WoTApiBrowser(object):
             self.add_tree_item(parent_id,
                 u'[Topic metadata unavailable: %s]' % to_unicode(exc), 'info')
             return
+        shards = []
+        for shard_name in meta.get('jsonl_shards', []) or []:
+            shard_name = to_unicode(shard_name)
+            if shard_name and os.path.basename(shard_name) == shard_name:
+                shards.append(shard_name)
+        if not shards:
+            self.add_tree_item(parent_id,
+                u'No indexed records. This topic remains a research target.',
+                'info')
+            return
+        page_data = {
+            'path': topic_path,
+            'shards': shards,
+            'query': to_unicode(data.get('query', '')).strip().lower(),
+            'shard_index': 0,
+            'byte_offset': 0,
+            'page_number': 1
+        }
+        page_id = self.add_tree_item(
+            parent_id, u'Open first 200 matching records',
+            'taxonomy_topic_page', page_data)
+        self.tree.insert(page_id, tk.END, text=u'Load this page...')
+        self.tree_items[page_id]['loaded'] = False
+
+    def load_taxonomy_topic_page(self, parent_id, data):
+        """Read at most 200 matching JSONL rows and retain a byte cursor."""
+        page_size = 200
+        page_byte_limit = 4 * 1024 * 1024
+        page_bytes = 0
+        topic_path = data.get('path', '')
+        shards = data.get('shards', []) or []
+        query = to_unicode(data.get('query', '')).strip().lower()
+        shard_index = int(data.get('shard_index', 0) or 0)
+        byte_offset = int(data.get('byte_offset', 0) or 0)
+        page_number = int(data.get('page_number', 1) or 1)
         grouped = {}
         loaded = 0
         malformed = 0
-        for shard_name in meta.get('jsonl_shards', []) or []:
-            shard_name = to_unicode(shard_name)
+        next_cursor = None
+        while shard_index < len(shards) and loaded < page_size:
+            shard_name = to_unicode(shards[shard_index])
             if not shard_name or os.path.basename(shard_name) != shard_name:
+                shard_index += 1
+                byte_offset = 0
                 continue
             shard_path = os.path.join(topic_path, shard_name)
             if not os.path.isfile(shard_path):
+                shard_index += 1
+                byte_offset = 0
                 continue
             try:
-                with open(shard_path, 'rb') as stream:
-                    for line in stream:
+                stream = open(shard_path, 'rb')
+                try:
+                    if byte_offset:
+                        stream.seek(byte_offset)
+                    while loaded < page_size:
+                        line_start = stream.tell()
+                        line = stream.readline()
+                        if not line:
+                            break
                         if not line.strip():
                             continue
                         try:
@@ -1405,30 +1451,63 @@ class WoTApiBrowser(object):
                                 record, ensure_ascii=False)).lower()
                             if query not in searchable:
                                 continue
+                        if loaded and page_bytes + len(line) > page_byte_limit:
+                            stream.seek(line_start)
+                            next_cursor = (shard_index, line_start)
+                            break
                         self._taxonomy_group_add(grouped, record)
                         loaded += 1
+                        page_bytes += len(line)
+                    if loaded >= page_size and next_cursor is None:
+                        position = stream.tell()
+                        probe = stream.readline()
+                        if probe:
+                            next_cursor = (shard_index, position)
+                        elif shard_index + 1 < len(shards):
+                            next_cursor = (shard_index + 1, 0)
+                        break
+                    if next_cursor is not None:
+                        break
+                finally:
+                    stream.close()
             except Exception:
                 malformed += 1
+            if next_cursor is not None:
+                break
+            if loaded < page_size:
+                shard_index += 1
+                byte_offset = 0
         if not loaded:
             message = (u'No records match: %s' % query if query else
                 u'No indexed records. This topic remains a research target.')
             self.add_tree_item(parent_id, message, 'info')
-            if malformed:
-                self.add_tree_item(parent_id,
-                    u'Malformed/unreadable JSONL rows: %d' % malformed, 'info')
-            return
-        for category in sorted(grouped.keys(),
-                               key=lambda value: value.lower()):
-            node = grouped[category]
-            label = u'%s (%d)' % (category,
-                                  int(node.get('_count', 0) or 0))
-            item_id = self.add_tree_item(parent_id, label,
-                                         'taxonomy_group', node)
-            self.tree.insert(item_id, tk.END, text=u'Expand...')
-            self.tree_items[item_id]['loaded'] = False
+        else:
+            for category in sorted(grouped.keys(),
+                                   key=lambda value: value.lower()):
+                node = grouped[category]
+                label = u'%s (%d)' % (
+                    category, int(node.get('_count', 0) or 0))
+                item_id = self.add_tree_item(
+                    parent_id, label, 'taxonomy_group', node)
+                self.tree.insert(item_id, tk.END, text=u'Expand...')
+                self.tree_items[item_id]['loaded'] = False
         if malformed:
             self.add_tree_item(parent_id,
-                u'Malformed/unreadable JSONL rows: %d' % malformed, 'info')
+                u'Malformed/unreadable JSONL rows in this page: %d' %
+                malformed, 'info')
+        if next_cursor is not None:
+            next_index, next_offset = next_cursor
+            next_data = {
+                'path': topic_path, 'shards': shards, 'query': query,
+                'shard_index': next_index, 'byte_offset': next_offset,
+                'page_number': page_number + 1
+            }
+            next_id = self.add_tree_item(
+                parent_id,
+                u'Next 200 matching records (page %d)' % (page_number + 1),
+                'taxonomy_topic_page', next_data)
+            self.tree.insert(next_id, tk.END, text=u'Load next page...')
+            self.tree_items[next_id]['loaded'] = False
 
     def show_taxonomy_record(self, record):
         """Open the canonical artifact referenced by a taxonomy row."""
@@ -1583,6 +1662,8 @@ class WoTApiBrowser(object):
             self.load_taxonomy_domain(item_id, info.get('data') or {})
         elif kind == 'taxonomy_topic':
             self.load_taxonomy_topic(item_id, info.get('data') or {})
+        elif kind == 'taxonomy_topic_page':
+            self.load_taxonomy_topic_page(item_id, info.get('data') or {})
         elif kind == 'taxonomy_group':
             self._taxonomy_group_children(item_id, info.get('data') or {})
 
