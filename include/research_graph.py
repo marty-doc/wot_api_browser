@@ -85,11 +85,29 @@ class ResearchGraph(object):
 
     def _read_meta(self):
         path = os.path.join(self.root, 'graph_store.json')
-        try:
-            with open(path, 'rb') as stream:
-                return json.loads(stream.read().decode('utf-8'))
-        except Exception:
-            return {}
+        backup = path + '.bak'
+        if not os.path.exists(path) and os.path.exists(backup):
+            try:
+                os.rename(backup, path)
+            except Exception:
+                pass
+        candidates = [path]
+        if os.path.exists(backup):
+            candidates.append(backup)
+        for candidate in candidates:
+            try:
+                with open(candidate, 'rb') as stream:
+                    value = json.loads(stream.read().decode('utf-8'))
+                if isinstance(value, dict):
+                    if candidate == backup and not os.path.exists(path):
+                        try:
+                            os.rename(backup, path)
+                        except Exception:
+                            pass
+                    return value
+            except Exception:
+                continue
+        return {}
 
     def _write_json(self, path, value):
         payload = json.dumps(value, ensure_ascii=True, sort_keys=True,
