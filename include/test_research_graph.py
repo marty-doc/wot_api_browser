@@ -283,6 +283,20 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertEqual(index['static_ingestion']['sources'], 2)
         self.assertEqual(index['static_ingestion']['symbols'], 2)
 
+    def test_new_shard_manifest_failure_rolls_back_registration(self):
+        original_write_json = self.graph._write_json
+        def fail_manifest(path, value):
+            if path.endswith('graph_store.json'):
+                raise IOError('simulated manifest write failure')
+            return original_write_json(path, value)
+        self.graph._write_json = fail_manifest
+        row = {'id': 'node:test', 'source_id': 'test'}
+        self.assertRaises(IOError, self.graph._append, 'nodes', row)
+        self.assertEqual(self.graph.node_shards, [])
+        self.assertFalse(os.path.exists(
+            os.path.join(self.graph.root, 'nodes.0001.jsonl')))
+        self.assertEqual(self.graph.shard_sizes, {})
+
     def test_unproven_edge_rejected_and_reload(self):
         self.assertIsNone(self.graph.add_edge(
             'a', 'b', 'GUESSED', ''))
