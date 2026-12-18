@@ -71,7 +71,9 @@ class ResearchGraph(object):
         self.edge_shards = []
         self.shard_sizes = {}
         self.outgoing_index = {}
-        self.incoming_index = {}
+        # Incoming relationships are rarely needed by the GUI. Build this
+        # secondary index only if incoming_edges() is actually requested.
+        self.incoming_index = None
         self._load()
         self._reindex_edges()
         self._ensure_roots()
@@ -214,7 +216,8 @@ class ResearchGraph(object):
                     return edge_id
             self.edges[edge_id] = row
             self.outgoing_index.setdefault(source_id, []).append(row)
-            self.incoming_index.setdefault(target_id, []).append(row)
+            if self.incoming_index is not None:
+                self.incoming_index.setdefault(target_id, []).append(row)
             self._append('edges', row)
             if self.node_id(source_id) not in self.nodes:
                 self.add_node(source_id, source_id, source_kind, source,
@@ -226,11 +229,12 @@ class ResearchGraph(object):
         return edge_id
 
     def _reindex_edges(self):
+        # The outgoing index is required for graph traversal. Avoid building
+        # the equally large reverse index until a caller needs it.
         self.outgoing_index = {}
-        self.incoming_index = {}
+        self.incoming_index = None
         for edge in self.edges.values():
             self.outgoing_index.setdefault(edge.get('source_id'), []).append(edge)
-            self.incoming_index.setdefault(edge.get('target_id'), []).append(edge)
 
     def outgoing_edges(self, source_id, include_superseded=False):
         rows = self.outgoing_index.get(_u(source_id), [])
@@ -239,6 +243,13 @@ class ResearchGraph(object):
         return [row for row in rows if row.get('status') != 'SUPERSEDED']
 
     def incoming_edges(self, target_id, include_superseded=False):
+        if self.incoming_index is None:
+            with self.lock:
+                if self.incoming_index is None:
+                    index = {}
+                    for edge in self.edges.values():
+                        index.setdefault(edge.get('target_id'), []).append(edge)
+                    self.incoming_index = index
         rows = self.incoming_index.get(_u(target_id), [])
         if include_superseded:
             return list(rows)
