@@ -1354,20 +1354,31 @@ print(json.dumps(_rows))
                 if not isinstance(inventory, dict):
                     raise ValueError('Unexpected loaded-module inventory response.')
                 runtime_names = set((
-                    '__builtin__', 'builtins', 'exceptions', 'sys', 'types', 'gc',
-                    'inspect', 'operator', 'collections', 'weakref', 'copy',
-                    'math', 'struct', 'itertools', 'functools', 'thread',
-                    'threading', 'Queue', 'queue', 'marshal', 'imp', 'new',
-                    'array', 'StringIO', 'cStringIO', 'time', 'datetime', 're',
-                    'os', 'io', 'json', 'logging', 'traceback', 'platform',
-                    'errno', 'socket', 'hashlib'))
+                    '__builtin__', 'builtins', 'exceptions', 'sys', 'types',
+                    'gc', 'inspect', 'dis', 'opcode', 'operator', 'collections',
+                    'weakref', 'copy', 'copy_reg', 'math', 'cmath', 'struct',
+                    'itertools', 'functools', 'thread', 'threading', 'Queue',
+                    'queue', 'marshal', 'imp', 'new', 'array', 'StringIO',
+                    'cStringIO', 'time', 'datetime', 'calendar', 'locale',
+                    're', 'sre', 'sre_compile', 'sre_parse', 'string', 'os',
+                    'nt', 'posix', 'ntpath', 'posixpath', 'stat', 'shutil',
+                    'tempfile', 'glob', 'fnmatch', 'io', 'codecs', 'encodings',
+                    'json', 'simplejson', 'logging', 'traceback', 'warnings',
+                    'linecache', 'token', 'tokenize', 'platform', 'errno',
+                    'socket', 'select', 'ssl', 'urlparse', 'urllib', 'urllib2',
+                    'httplib', 'hashlib', 'md5', 'sha', 'hmac', 'random',
+                    'zlib', 'gzip', 'zipfile', 'tarfile', 'binascii',
+                    'pickle', 'cPickle', 'zipimport', 'pkgutil', 'site',
+                    'sitecustomize', 'UserDict', 'UserList', 'UserString',
+                    'xml', 'email', 'csv', 'ConfigParser', 'subprocess',
+                    'multiprocessing', 'platform', 'sysconfig', 'errno'))
                 native_names = set(('BigWorld', 'ResMgr', 'Math', 'GUI', 'Keys', 'Physics', 'SoundGroups', 'PlayerEvents'))
                 modules = inventory.get('modules', [])
                 if level == 2:
                     selected = [row for row in modules if row.get('name') in native_names]
                 elif level == 3:
                     selected = [row for row in modules
-                                if not row.get('game')
+                                if row.get('name') in runtime_names
                                 and row.get('name') not in native_names]
                 else:
                     selected = [row for row in modules
