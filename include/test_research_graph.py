@@ -278,6 +278,42 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertEqual(index['static_ingestion']['sources'], 2)
         self.assertEqual(index['static_ingestion']['symbols'], 2)
 
+    def test_reverse_edge_index_is_built_only_when_requested(self):
+        self.assertIsNone(self.graph.incoming_index)
+        self.graph.add_edge('root:runtime', 'module:reverse', 'CONTAINS',
+                            'reverse index lazy test', source='test')
+        self.assertIsNone(self.graph.incoming_index)
+        rows = self.graph.incoming_edges('module:reverse')
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['source_id'], 'root:runtime')
+        self.assertIsNotNone(self.graph.incoming_index)
+
+    def test_layer_rebuild_bounds_edge_samples_and_preserves_counts(self):
+        target = 'module:high_fan_in'
+        self.graph.add_node(target, 'high fan in', 'module', 'runtime', 'INSPECTED')
+        for index in range(20):
+            source = 'module:source_%02d' % index
+            self.graph.add_node(source, source, 'module', 'runtime', 'INSPECTED')
+            self.graph.add_edge(source, target, 'REFERENCES',
+                                'incoming evidence %02d' % index, source='test')
+            self.graph.add_edge('root:runtime', source, 'CONTAINS',
+                                'outgoing evidence %02d' % index, source='test')
+        index = self.graph.rebuild_layers()
+        target_row = None
+        root_row = None
+        for layer in index.get('layers', []):
+            for row in self.graph.iter_layer(layer):
+                if row.get('source_id') == target:
+                    target_row = row
+                elif row.get('source_id') == 'root:runtime':
+                    root_row = row
+        self.assertIsNotNone(target_row)
+        self.assertIsNotNone(root_row)
+        self.assertEqual(target_row['incoming_count'], 20)
+        self.assertEqual(len(target_row['incoming']), 12)
+        self.assertEqual(root_row['outgoing_count'], 20)
+        self.assertEqual(len(root_row['outgoing']), 12)
+
     def test_unproven_edge_rejected_and_reload(self):
         self.assertIsNone(self.graph.add_edge(
             'a', 'b', 'GUESSED', ''))
