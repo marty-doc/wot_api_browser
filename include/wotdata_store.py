@@ -860,6 +860,12 @@ class WotDataStore(object):
                         os.remove(os.path.join(folder, filename))
                     except Exception:
                         pass
+        # Keep the caller's metadata view consistent with the committed
+        # shard manifest; index updates must use shard counts, not empty lists.
+        data['jsonl_shards'] = shards
+        data['collection_counts'] = collection_counts
+        for field in shards:
+            data[field] = []
         if update_index:
             self._index(name, jp, mp, data)
         else:
