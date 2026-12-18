@@ -238,7 +238,9 @@ MAX_REPL_VFS_DIRECTORIES = 0  # 0 means unlimited per run
 MAX_REPL_VFS_ENTRIES_PER_DIRECTORY = 0  # 0 means all entries
 MAX_REPL_VFS_SECTIONS_PER_DIRECTORY = 0  # legacy setting; all candidates are inspected
 MAX_REPL_VFS_SECTION_NODES = 0  # 0 means all nodes (depth remains bounded)
-MAX_REPL_RESPONSE_SIZE = 256 * 1024 * 1024
+# Must match include.repl_client.REPLClient.MAX_RESPONSE_SIZE.
+# A 32 MiB cap avoids extreme temporary allocations in 32-bit Python 2.7.
+MAX_REPL_RESPONSE_SIZE = 32 * 1024 * 1024
 def ensure_directories():
     # Create application-owned working/output folders on every startup.
     # RES_DIR is separate from the original game client's configured res_root.
