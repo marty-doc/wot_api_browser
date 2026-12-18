@@ -258,11 +258,17 @@ class ResearchGraph(object):
         return [row for row in rows if row.get('status') != 'SUPERSEDED']
 
     def supersede_outgoing(self, source_id, relation_types=None):
-        """Mark prior observed links inactive before replacing a source snapshot."""
+        """Mark prior observed links inactive before replacing a source snapshot.
+
+        Update the two affected adjacency buckets in-place. Rebuilding every
+        edge index after each source snapshot made bulk refreshes unnecessarily
+        expensive on large graphs.
+        """
         source_id = _u(source_id)
         allowed = set(_u(value).upper() for value in relation_types or [])
         changed = 0
-        for edge in list(self.outgoing_index.get(source_id, [])):
+        rows = self.outgoing_index.get(source_id, [])
+        for position, edge in enumerate(rows):
             if edge.get('status') == 'SUPERSEDED':
                 continue
             if allowed and edge.get('relation_type') not in allowed:
@@ -271,10 +277,12 @@ class ResearchGraph(object):
             updated['status'] = 'SUPERSEDED'
             updated['superseded_utc'] = _now()
             self.edges[updated['id']] = updated
+            rows[position] = updated
+            self._replace_indexed_edge(
+                self.incoming_index, updated.get('target_id'),
+                updated['id'], updated)
             self._append('edges', updated)
             changed += 1
-        if changed:
-            self._reindex_edges()
         return changed
 
     def supersede_outgoing_prefix(self, source_prefix):
