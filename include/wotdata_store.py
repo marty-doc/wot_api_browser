@@ -759,7 +759,7 @@ class WotDataStore(object):
         stored['collection_counts'] = collection_counts
         fields = ('symbols', 'resources', 'findings', 'examples',
                   'dependencies', 'unknowns', 'evidence', 'follow_up_tasks')
-        jb, mb = self._dump(stored), self._markdown(data)
+        jb, mb = self._dump(stored), self._markdown(stored)
         shard_paths = []
         for names in shards.values():
             for shard_name in names or []:
@@ -805,7 +805,7 @@ class WotDataStore(object):
                 stored[field] = []
             stored['jsonl_shards'] = shards
             stored['collection_counts'] = collection_counts
-            jb, mb = self._dump(stored), self._markdown(data)
+            jb, mb = self._dump(stored), self._markdown(stored)
         if len(jb) > self.limit or len(mb) > self.limit:
             raise ValueError('Module metadata/Markdown exceeds the 99 MiB limit after JSONL partitioning: ' + name)
         if not update_index:
@@ -990,7 +990,7 @@ class WotDataStore(object):
                 row_by_id[name] = row
             row.update({'path': relj, 'markdown': relm, 'status': data.get('status'),
                 'symbol_count': len(data.get('symbols', [])),
-                'resource_count': len(data.get('resources', [])),
+                'resource_count': int(data.get('collection_counts', {}).get('resources', len(data.get('resources', []))) or 0),
                 'finding_count': len(data.get('findings', [])),
                 'unknown_count': len(data.get('unknowns', [])),
                 'pending_task_count': sum(1 for task in data.get('follow_up_tasks', [])
@@ -1668,7 +1668,7 @@ class WotDataStore(object):
             saved_path = self._save(name, data)
             if self.taxonomy is not None:
                 try:
-                    artifact = os.path.relpath(jp, self.root).replace('\\\\', '/')
+                    artifact = os.path.relpath(jp, self.root).replace('\\', '/')
                     self.taxonomy.register(domain_id, topic_id, {
                         'id': 'network-contract:' + contract_id,
                         'kind': contract_type,
@@ -1837,7 +1837,7 @@ class WotDataStore(object):
             }
             payload = _u(json.dumps(
                 row, ensure_ascii=True, sort_keys=True,
-                separators=(',', ':'))).encode('utf-8') + b'\\n'
+                separators=(',', ':'))).encode('utf-8') + b'\n'
             with open(shard_path, 'ab') as stream:
                 stream.write(payload)
                 stream.flush()
@@ -2011,7 +2011,7 @@ class WotDataStore(object):
                     self._dump(legacy_resources))[:16]
                 legacy_payload = b''.join(
                     _u(json.dumps(row, ensure_ascii=False, sort_keys=True,
-                                  separators=(',', ':'))).encode('utf-8') + b'\\n'
+                                  separators=(',', ':'))).encode('utf-8') + b'\n'
                     for row in legacy_resources)
                 if len(legacy_payload) > self.limit:
                     raise ValueError('Legacy VFS resource migration exceeds the per-file size limit')
@@ -2039,7 +2039,7 @@ class WotDataStore(object):
             part = 1
             for row in incoming:
                 line = _u(json.dumps(row, ensure_ascii=False, sort_keys=True,
-                                     separators=(',', ':'))).encode('utf-8') + b'\\n'
+                                     separators=(',', ':'))).encode('utf-8') + b'\n'
                 if len(line) > self.limit:
                     raise ValueError('Single VFS resource row exceeds the per-file size limit')
                 if chunk and chunk_bytes + len(line) > self.limit:
