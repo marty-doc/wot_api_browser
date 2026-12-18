@@ -330,7 +330,6 @@ print(json.dumps(_result, ensure_ascii=True))
                 elif error or section_errors or store_error:
                     failures += 1
                     failed_paths.append(directory)
-                else:
                 completed += 1
                 processed_this_run += 1
             except Exception:
