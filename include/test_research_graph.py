@@ -339,7 +339,8 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertEqual(self.graph.shard_sizes[previous_name], 16 * 1024 * 1024)
 
         self.graph._write_json = original_write_json
-        self.graph.shard_sizes[previous_name] = previous_size
+        # Keep the simulated full-size marker so the retry also creates a
+        # fresh shard and exercises successful manifest publication.
         self.graph._append('nodes', row)
         self.assertEqual(self.graph.node_shards, original_shards + [new_name])
         reloaded = ResearchGraph(self.root)
