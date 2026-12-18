@@ -444,6 +444,18 @@ def run():
         assert 'scripts/gui/window.xml' in resource_paths
         assert len(resource_paths) == 2
 
+        # A failed directory request must not replace a previous successful
+        # snapshot with a partial or empty response.
+        store.save_resource_batch('scripts', [
+            {'name': 'untrusted.py', 'path': 'scripts/untrusted.py',
+             'kind': 'file', 'extension': '.py'}
+        ], [], error='simulated REPL read failure', update_index=False)
+        resmgr = _read(resmgr_path)
+        resource_paths = [row.get('path') for row in resmgr.get('resources', [])]
+        assert 'scripts/replacement.py' in resource_paths
+        assert 'scripts/untrusted.py' not in resource_paths
+        assert len(resource_paths) == 2
+
         # Generic resource decoding must not retain Python code artifacts;
         # Python source and bytecode belong exclusively to filtered AST analysis.
         store.save_resource_artifact('Resources.py.test', {
