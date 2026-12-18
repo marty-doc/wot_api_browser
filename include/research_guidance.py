@@ -13,7 +13,7 @@ import tempfile
 import datetime
 
 
-GUIDANCE_VERSION = 19
+GUIDANCE_VERSION = 20
 
 GUIDANCE = {
     'schema_version': GUIDANCE_VERSION,
@@ -24,7 +24,7 @@ GUIDANCE = {
         'Separate static source findings, runtime REPL observations, documentation, and hypotheses.',
         'Full Scan uses the already-running client to inventory process/runtime, loaded modules, structural registries and VFS paths only.',
         'Full Scan does not analyze Python source files or resource contents. It records names, paths, runtime types, structural registry nodes and observed relationships only.',
-        'There is one scan action: Full Scan. Refresh Tree is a separate user-triggered action that loads saved knowledge.',
+        'The GUI exposes five independent scan actions: lvl1 executable/process baseline, lvl2 native BigWorld engine, lvl3 embedded Python runtime, lvl4 WoT client Python modules and structural registries, and lvl5 VFS/resource-path inventory. Each action writes its own status snapshot; no level silently runs the other levels. Refresh Tree is a separate user-triggered action that loads saved knowledge.',
         'Within every phase, traverse breadth-first by hierarchy depth: discover and inspect every sibling at the current level before descending into any child level. Do not finish one branch deeply while peer nodes at the same level remain uninspected.',
         'The current level is settled only when each discovered node has a terminal inspection result or an explicit coverage-gap classification. Interrupted, queued, inspecting, failed, partial, and referenced-but-unverified nodes prevent the current run from being marked complete. A later Full Scan starts from the roots and re-discovers them; it does not resume a saved queue.',
         'Expand the relationship tree dynamically only from observed evidence. Preserve multiple incoming links, cycles, provenance, and unresolved references; do not fabricate parent/child or sibling relationships to make the tree look complete.',
