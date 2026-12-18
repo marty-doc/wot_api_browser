@@ -1766,11 +1766,12 @@ class WoTApiBrowser(object):
                 (active_threads, to_unicode(error_text)))
             tkMessageBox.showerror(
                 APP_TITLE,
-                u'Scan lvl%d could not start because Python could not create '
-                u'a new thread.\\n\\nActive Python threads: %d\\n\\n' % level
-                u'No scan work was started. Close other running tasks or '
-                u'restart WoT API Browser, then try again.\\n\\n'
-                u'Details were written to application.log.' % active_threads)
+                (u'Scan lvl%d could not start because Python could not create '
+                 u'a new thread.\\n\\nActive Python threads: %d\\n\\n'
+                 u'No scan work was started. Close other running tasks or '
+                 u'restart WoT API Browser, then try again.\\n\\n'
+                 u'Details were written to application.log.') %
+                (level, active_threads))
             return
 
 
