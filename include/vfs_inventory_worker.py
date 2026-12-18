@@ -5,6 +5,7 @@ import os
 import socket
 import traceback
 import time
+from collections import deque
 
 MAX_REPL_VFS_DIRECTORIES = 0
 REPL_PAUSE_SECONDS = 0.0
@@ -138,8 +139,7 @@ print(json.dumps(_result, ensure_ascii=True))
             'shaders', 'environment', 'flora', 'res/packages')
         # Never read a previous VFS queue or completed-path list. Each run
         # starts at the VFS root and discovers its own descendants.
-        completed_paths = []
-        pending = list(roots)
+        pending = deque(roots)
         root_discovery_error = ''
         self.vfs_inspected_sections = set()
         completed = 0
@@ -147,7 +147,6 @@ print(json.dumps(_result, ensure_ascii=True))
         processed_this_run = 0
         failures = 0
         failed_paths = []
-        pending_index = 0
         request_buffer = []
 
         # Index inspected files by their immediate parent once. This avoids
@@ -174,7 +173,7 @@ print(json.dumps(_result, ensure_ascii=True))
                     {'dispatch_scope': 'vfs',
                      'dispatch_level': _seed_depth})
         self.emit(u'REPL: starting complete ResMgr VFS inventory; one directory request per REPL round trip.')
-        while (pending_index < len(pending) or request_buffer) and not self.stop_event.is_set():
+        while (pending or request_buffer) and not self.stop_event.is_set():
             if MAX_REPL_VFS_DIRECTORIES and processed_this_run >= MAX_REPL_VFS_DIRECTORIES:
                 self.emit(u'REPL: per-run VFS directory limit reached (%d); this run is incomplete; a later Full Scan starts over.' % MAX_REPL_VFS_DIRECTORIES)
                 break
@@ -184,7 +183,7 @@ print(json.dumps(_result, ensure_ascii=True))
                     batch_limit = min(
                         batch_limit,
                         max(0, MAX_REPL_VFS_DIRECTORIES - processed_this_run))
-                request_directories = pending[pending_index:pending_index + batch_limit]
+                request_directories = [pending[0]] if pending else []
                 if request_directories:
                     _first = _text(request_directories[0]).strip('/')
                     _batch_depth = _first.count('/') + 1 if _first else 0
@@ -214,7 +213,8 @@ print(json.dumps(_result, ensure_ascii=True))
                     self.emit(u'REPL transport failure during VFS batch; stopping this run: %s' % to_unicode(exc))
                     raise
                 request_buffer.extend(zip(request_directories, responses))
-                pending_index += len(request_directories)
+                for unused_directory in request_directories:
+                    pending.popleft()
 
             directory, response = request_buffer.pop(0)
             try:
@@ -331,7 +331,6 @@ print(json.dumps(_result, ensure_ascii=True))
                     failures += 1
                     failed_paths.append(directory)
                 else:
-                    completed_paths.append(directory)
                 completed += 1
                 processed_this_run += 1
             except Exception:
@@ -358,7 +357,7 @@ print(json.dumps(_result, ensure_ascii=True))
                 _flush_vfs_index()
 
             if completed % 100 == 0:
-                remaining = len(request_buffer) + max(0, len(pending) - pending_index)
+                remaining = len(request_buffer) + len(pending)
                 self.emit_status(u'REPL: ResMgr VFS inventory', u'This run: %d; cumulative processed: %d; queued: %d; errors: %d' % (processed_this_run, completed, remaining, failures), processed_this_run, MAX_REPL_VFS_DIRECTORIES, current_file=directory, elapsed=0.0, workers=1, slow_count=failures)
             if REPL_PAUSE_SECONDS > 0:
                 time.sleep(REPL_PAUSE_SECONDS)
@@ -369,7 +368,7 @@ print(json.dumps(_result, ensure_ascii=True))
             except Exception:
                 self.emit(u'WARNING: final wotdata index flush failed: %s' % to_unicode(traceback.format_exc()[-700:]))
 
-        pending_count = len(request_buffer) + max(0, len(pending) - pending_index)
+        pending_count = len(request_buffer) + len(pending)
         if failed_paths or pending_count:
             self.errors += max(1, failures)
             self.coverage_incomplete = True
