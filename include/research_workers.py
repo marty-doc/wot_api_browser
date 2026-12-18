@@ -1499,7 +1499,7 @@ print(json.dumps(_rows))
             'elapsed_seconds': round(time.time() - started, 2),
             'modules_discovered': result.get('modules_discovered', self.modules_seen),
             'modules_inspected': result.get('modules_inspected', self.modules_deep_scanned),
-            'vfs_files': result.get('vfs_files', len(self.vfs_files)),
+            'vfs_files': result.get('vfs_files', self.vfs_file_count),
             'errors': self.errors,
             'client_disconnected': bool(self.client_disconnected)})
         self._write_snapshot('scan_level_%d_status.json' % level, result)
@@ -1756,7 +1756,7 @@ print(json.dumps(_rows))
                     self.emit(u'REPL: Core/runtime discovery stage finished; starting ResMgr directory discovery.')
                     self._set_phase('vfs_inventory', 'running')
                     vfs_status = self._run_vfs_research()
-                    self._set_phase('vfs_inventory', vfs_status, {'vfs_files': len(self.vfs_files), 'errors': self.errors})
+                    self._set_phase('vfs_inventory', vfs_status, {'vfs_files': self.vfs_file_count, 'errors': self.errors})
                 if self.stop_event.is_set():
                     self.emit(u'REPL: inspection stopped by user.')
                 else:
