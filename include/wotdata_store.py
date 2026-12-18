@@ -748,15 +748,26 @@ class WotDataStore(object):
         data['schema_version'] = 2
         data['module'] = name
         stored = dict(data)
-        stored.pop('jsonl_shards', None)
-        stored.pop('collection_counts', None)
+        # Preserve collections that were already written as external JSONL
+        # shards. VFS inventory updates replace one directory shard at a time;
+        # they must not hydrate or rewrite the complete resource collection.
+        shards = dict(data.get('jsonl_shards', {}) or {})
+        collection_counts = dict(data.get('collection_counts', {}) or {})
+        for field in shards:
+            stored[field] = []
+        stored['jsonl_shards'] = shards
+        stored['collection_counts'] = collection_counts
         fields = ('symbols', 'resources', 'findings', 'examples',
                   'dependencies', 'unknowns', 'evidence', 'follow_up_tasks')
-        jb, mb = self._dump(stored), self._markdown(stored)
+        jb, mb = self._dump(stored), self._markdown(data)
         shard_paths = []
+        for names in shards.values():
+            for shard_name in names or []:
+                if shard_name and os.path.basename(shard_name) == shard_name:
+                    shard_paths.append(os.path.join(folder, shard_name))
         if len(jb) > self.limit or len(mb) > self.limit:
-            shards = {}
-            collection_counts = {}
+            shards = dict(shards)
+            collection_counts = dict(collection_counts)
             for field in fields:
                 values = stored.get(field)
                 if not isinstance(values, list) or not values:
@@ -787,11 +798,14 @@ class WotDataStore(object):
                     self._atomic(shard_path, b''.join(chunk))
                     names.append(shard_name)
                     shard_paths.append(shard_path)
-                shards[field] = names
+                if names:
+                    shards[field] = list(shards.get(field, [])) + names
+                    collection_counts[field] = (
+                        int(collection_counts.get(field, 0) or 0) + len(values))
                 stored[field] = []
             stored['jsonl_shards'] = shards
             stored['collection_counts'] = collection_counts
-            jb, mb = self._dump(stored), self._markdown(stored)
+            jb, mb = self._dump(stored), self._markdown(data)
         if len(jb) > self.limit or len(mb) > self.limit:
             raise ValueError('Module metadata/Markdown exceeds the 99 MiB limit after JSONL partitioning: ' + name)
         if not update_index:
@@ -803,6 +817,9 @@ class WotDataStore(object):
         self._atomic(jp, jb)
         self._atomic(mp, mb)
         keep = set(os.path.basename(path) for path in shard_paths)
+        for names in shards.values():
+            for shard_name in names or []:
+                keep.add(_u(shard_name))
         prefix = os.path.basename(jp)[:-5] + '.'
         if os.path.isdir(folder):
             for filename in os.listdir(folder):
@@ -1959,7 +1976,7 @@ class WotDataStore(object):
         name = 'ResMgr'
         with self.lock:
             folder, jp, mp = self._paths(name)
-            data = self._read(jp, self._default(name))
+            data = self._read(jp, self._default(name), hydrate_jsonl=False)
             incoming = []
             for entry in entries or []:
                 if isinstance(entry, dict):
@@ -1979,12 +1996,80 @@ class WotDataStore(object):
                                 'python_bytecode' if extension == '.pyc' else
                                 'native_or_extension_binary')
                         incoming.append(row)
-            data['resources'] = [row for row in data.get('resources', [])
-                                 if not is_excluded_vfs_path(row.get('path') or row.get('id'))]
-            data['resources'] = self._merge(data.get('resources', []), incoming, 'path')
-            resource_cap_reached = bool(MAX_RESOURCE_RECORDS and len(data['resources']) > MAX_RESOURCE_RECORDS)
+            # Keep VFS resources in immutable per-directory JSONL shards.
+            # Re-scanning a directory replaces only that directory's shard;
+            # it never loads or rewrites every previously discovered path.
+            resource_shards = data.setdefault('jsonl_shards', {})
+            resource_counts = data.setdefault('collection_counts', {})
+            resource_shard_names = list(resource_shards.get('resources', []) or [])
+            legacy_resources = [
+                row for row in data.get('resources', [])
+                if isinstance(row, dict) and
+                not is_excluded_vfs_path(row.get('path') or row.get('id'))]
+            if legacy_resources:
+                legacy_name = 'ResMgr.resources.legacy.%s.jsonl' % _hash(
+                    self._dump(legacy_resources))[:16]
+                legacy_payload = b''.join(
+                    _u(json.dumps(row, ensure_ascii=False, sort_keys=True,
+                                  separators=(',', ':'))).encode('utf-8') + b'\\n'
+                    for row in legacy_resources)
+                if len(legacy_payload) > self.limit:
+                    raise ValueError('Legacy VFS resource migration exceeds the per-file size limit')
+                self._atomic(os.path.join(folder, legacy_name), legacy_payload)
+                if legacy_name not in resource_shard_names:
+                    resource_shard_names.append(legacy_name)
+                resource_counts['resources'] = (
+                    int(resource_counts.get('resources', 0) or 0) +
+                    len(legacy_resources))
+            data['resources'] = []
+            directory_key = _hash(_u(directory).replace('\\\\', '/').strip('/'))[:20]
+            directory_counts = data.setdefault('vfs_directory_counts', {})
+            previous_count = int(directory_counts.get(directory_key, 0) or 0)
+            old_prefix = 'ResMgr.vfs.%s.' % directory_key
+            old_directory_shards = [
+                shard_name for shard_name in resource_shard_names
+                if _u(shard_name).startswith(old_prefix)]
+            resource_shard_names = [
+                shard_name for shard_name in resource_shard_names
+                if shard_name not in old_directory_shards]
+            generation = _hash(_now() + directory_key + self._dump(incoming))[:10]
+            new_directory_shards = []
+            chunk = []
+            chunk_bytes = 0
+            part = 1
+            for row in incoming:
+                line = _u(json.dumps(row, ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':'))).encode('utf-8') + b'\\n'
+                if len(line) > self.limit:
+                    raise ValueError('Single VFS resource row exceeds the per-file size limit')
+                if chunk and chunk_bytes + len(line) > self.limit:
+                    shard_name = '%s%s.%s.%04d.jsonl' % (
+                        old_prefix, generation, 'resources', part)
+                    self._atomic(os.path.join(folder, shard_name), b''.join(chunk))
+                    new_directory_shards.append(shard_name)
+                    part += 1
+                    chunk, chunk_bytes = [], 0
+                chunk.append(line)
+                chunk_bytes += len(line)
+            if chunk:
+                shard_name = '%s%s.%s.%04d.jsonl' % (
+                    old_prefix, generation, 'resources', part)
+                self._atomic(os.path.join(folder, shard_name), b''.join(chunk))
+                new_directory_shards.append(shard_name)
+            resource_shard_names.extend(new_directory_shards)
+            resource_shards['resources'] = resource_shard_names
+            directory_counts[directory_key] = len(incoming)
+            resource_total = max(
+                0, int(resource_counts.get('resources', 0) or 0) -
+                previous_count + len(incoming))
+            resource_counts['resources'] = resource_total
+            resource_cap_reached = bool(
+                MAX_RESOURCE_RECORDS and resource_total > MAX_RESOURCE_RECORDS)
             if resource_cap_reached:
-                data['resources'] = data['resources'][:MAX_RESOURCE_RECORDS]
+                # Never silently truncate a VFS directory snapshot.
+                raise ValueError(
+                    'VFS resource inventory exceeds the configured record cap; '
+                    'increase capacity or partition the inventory before scanning.')
             stamp = _now()
             pending_tasks = data.setdefault('follow_up_tasks', [])
             unresolved = []
@@ -2080,7 +2165,7 @@ class WotDataStore(object):
                     'source': {'type': 'ResMgr.readDirectory', 'directory': _u(directory)}})
             data['status'] = 'partial' if (error or unresolved) else 'runtime_inspected'
             data['last_researched_utc'] = stamp
-            data['summary'] = 'VFS inventory contains %d unique resource paths.' % len(data['resources'])
+            data['summary'] = 'VFS inventory contains %d resource paths across per-directory JSONL shards.' % resource_total
             saved_path = self._save(name, data, update_index)
             if self.taxonomy is not None:
                 try:
