@@ -33,9 +33,19 @@ The separate resource-map, export, model and format tools are not called by Full
 
 Connect to the running game client through the existing REPL TCP server before starting Full Scan. REPL requests are serialized: one command and one response at a time.
 
-## Knowledge storage
+## Knowledge storage and five-level navigation
 
 The knowledge base is stored under `wotdata/`. Runtime module records, structural registry snapshots, VFS directory/file inventories, run diagnostics and the evidence-backed graph are stored separately. Records retain source paths, indices and discovery statuses.
+
+The `wotdata/lvl1_*` through `wotdata/lvl5_*` folders are level-specific navigation and summary entry points. The existing evidence taxonomy remains the canonical, deduplicated store: level folders link to topic domains rather than copying records into a second competing database. This preserves existing scan results and avoids duplicate or conflicting evidence. The topic domains continue to group records by data type.
+
+- `lvl1_world_of_tanks_exe`: executable/process identity and build evidence (the executable itself is not independently parsed by the live REPL scan).
+- `lvl2_native_engine`: native BigWorld modules, ResMgr, native types and engine subsystems.
+- `lvl3_embedded_python_runtime`: Python runtime, built-ins, import system and runtime configuration.
+- `lvl4_python_client`: client Python modules, entity/network contracts, runtime services and execution relationships.
+- `lvl5_data_resources`: VFS inventory, packages, resource families, XML/DataSection and asset formats.
+
+The project-level `res/` folder is the user-managed workspace for exported/decompiled client files such as `.py` and `.xml`. Add files there progressively when requested. It is not the installed game's original `res` directory. The separate **WoT Client res** GUI module continues to scan the original client and perform manual selective export; its implementation and behavior are intentionally unchanged.
 
 Statuses distinguish discovered, inspecting, inspected, partial, failed, stopped, unavailable and unknown results. A failed listing is a coverage gap, not proof that an object does not exist. The overall result separately reports complete, complete with errors, incomplete, stopped or failed.
 
