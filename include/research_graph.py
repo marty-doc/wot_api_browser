@@ -397,19 +397,20 @@ class ResearchGraph(object):
                 by_level.setdefault(level, []).append(row)
             if not os.path.isdir(self.layer_root):
                 os.makedirs(self.layer_root)
+            # Publish each rebuild as a fresh generation. Keep the previous
+            # generation intact until the new index has been written successfully.
             old_names = [name for name in os.listdir(self.layer_root)
                          if name.startswith('level_') and name.endswith('.jsonl')]
-            for name in old_names:
-                try:
-                    os.remove(os.path.join(self.layer_root, name))
-                except Exception:
-                    pass
+            generation = _hash(_now() + str(len(self.nodes)) +
+                               str(len(self.edges)))[:10]
             layer_meta = []
             for level in sorted(by_level.keys()):
                 rows = sorted(by_level[level], key=lambda item: (
                     _u(item.get('kind')).lower(), _u(item.get('name')).lower(),
                     _u(item.get('source_id')).lower()))
-                prefix = 'level_%s' % ('unreachable' if level < 0 else '%04d' % level)
+                prefix = 'level_%s.%s' % (
+                    'unreachable' if level < 0 else '%04d' % level,
+                    generation)
                 files = []
                 current_rows = []
                 current_size = 0
@@ -486,6 +487,18 @@ class ResearchGraph(object):
                      'relation_types': sorted(relation_types),
                      'policy': 'Directed breadth-first layers from explicit source roots. Unreachable nodes remain level -1; no inferred edges.'}
             self._write_json(os.path.join(self.root, 'graph_index.json'), index)
+            # The new index now points only at the completed generation.
+            # Old files can be removed without risking the last valid index.
+            active_files = set()
+            for layer_row in layer_meta:
+                active_files.update(layer_row.get('files', []))
+            for name in old_names:
+                if name in active_files:
+                    continue
+                try:
+                    os.remove(os.path.join(self.layer_root, name))
+                except Exception:
+                    pass
             return index
 
     def read_layer(self, filename):
