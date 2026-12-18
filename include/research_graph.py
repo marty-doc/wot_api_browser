@@ -208,13 +208,14 @@ class ResearchGraph(object):
                'source': _u(source), 'status': _u(status),
                'updated_utc': _now()}
         with self.lock:
-            if edge_id in self.edges:
-                existing = self.edges[edge_id]
-                if existing.get('status') != 'SUPERSEDED':
-                    return edge_id
+            existing = self.edges.get(edge_id)
+            if existing and existing.get('status') != 'SUPERSEDED':
+                return edge_id
             self.edges[edge_id] = row
-            self.outgoing_index.setdefault(source_id, []).append(row)
-            self.incoming_index.setdefault(target_id, []).append(row)
+            self._replace_indexed_edge(
+                self.outgoing_index, source_id, edge_id, row)
+            self._replace_indexed_edge(
+                self.incoming_index, target_id, edge_id, row)
             self._append('edges', row)
             if self.node_id(source_id) not in self.nodes:
                 self.add_node(source_id, source_id, source_kind, source,
@@ -231,6 +232,18 @@ class ResearchGraph(object):
         for edge in self.edges.values():
             self.outgoing_index.setdefault(edge.get('source_id'), []).append(edge)
             self.incoming_index.setdefault(edge.get('target_id'), []).append(edge)
+
+    def _replace_indexed_edge(self, index, key, edge_id, row):
+        """Replace a reactivated edge in-place instead of accumulating duplicates."""
+        rows = index.get(key)
+        if rows is None:
+            index[key] = [row]
+            return
+        for position, existing in enumerate(rows):
+            if existing.get('id') == edge_id:
+                rows[position] = row
+                return
+        rows.append(row)
 
     def outgoing_edges(self, source_id, include_superseded=False):
         rows = self.outgoing_index.get(_u(source_id), [])
