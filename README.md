@@ -51,7 +51,7 @@ Statuses distinguish discovered, inspecting, inspected, partial, failed, stopped
 
 Every Full Scan starts a fresh traversal from the runtime and VFS roots. Legacy pending queues and traversal checkpoint files are ignored; stopping or disconnecting never creates a resumable scan. Historical findings remain available as evidence, but they do not cause old modules or directories to be skipped.
 
-For a genuinely clean knowledge baseline, stop the browser and run `python reset_knowledge_base.py`, then type `RESET`. This clears generated knowledge and legacy scan files while preserving settings, logs and existing client resource maps/project source exports.
+For a genuinely clean knowledge baseline, stop the browser and run `python reset_knowledge_base.py`, then type `RESET`. The existing `wotdata/` folder is renamed to a timestamped sibling backup (for example, `wotdata_backup_YYYYMMDD_HHMMSS`), and a new empty `wotdata/` is created. Only `_system/config`, `_system/logs` and `_system/client_maps` are moved back into the clean database. The backup retains the previous research records and indexes for recovery. Project `res/`, the installed game client and the separate **WoT Client res** component are not modified.
 
 ## Compatibility and safety
 
