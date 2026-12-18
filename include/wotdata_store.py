@@ -2068,18 +2068,21 @@ class WotDataStore(object):
             directory_counts = data.setdefault('vfs_directory_counts', {})
             previous_count = int(directory_counts.get(directory_key, 0) or 0)
             old_prefix = 'ResMgr.vfs.%s.' % directory_key
-            old_directory_shards = [
-                shard_name for shard_name in resource_shard_names
-                if _u(shard_name).startswith(old_prefix)]
-            resource_shard_names = [
-                shard_name for shard_name in resource_shard_names
-                if shard_name not in old_directory_shards]
+            old_directory_shards = []
+            if not error:
+                old_directory_shards = [
+                    shard_name for shard_name in resource_shard_names
+                    if _u(shard_name).startswith(old_prefix)]
+                resource_shard_names = [
+                    shard_name for shard_name in resource_shard_names
+                    if shard_name not in old_directory_shards]
             generation = _hash(_now() + directory_key + self._dump(incoming))[:10]
             new_directory_shards = []
             chunk = []
             chunk_bytes = 0
             part = 1
-            for row in incoming:
+            rows_to_write = [] if error else incoming
+            for row in rows_to_write:
                 line = _u(json.dumps(row, ensure_ascii=False, sort_keys=True,
                                      separators=(',', ':'))).encode('utf-8') + b'\n'
                 if len(line) > self.limit:
@@ -2100,10 +2103,12 @@ class WotDataStore(object):
                 new_directory_shards.append(shard_name)
             resource_shard_names.extend(new_directory_shards)
             resource_shards['resources'] = resource_shard_names
-            directory_counts[directory_key] = len(incoming)
+            if not error:
+                directory_counts[directory_key] = len(incoming)
+            replacement_count = previous_count if error else len(incoming)
             resource_total = max(
                 0, int(resource_counts.get('resources', 0) or 0) -
-                previous_count + len(incoming))
+                previous_count + replacement_count)
             resource_counts['resources'] = resource_total
             resource_cap_reached = bool(
                 MAX_RESOURCE_RECORDS and resource_total > MAX_RESOURCE_RECORDS)
