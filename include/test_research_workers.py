@@ -216,5 +216,63 @@ class ResearchWorkerRegressionTests(unittest.TestCase):
                             for row in scanner.error_reporter.rows))
 
 
+    def _make_level_scanner(self, modules):
+        scanner = LiveScanner(
+            ErrorReporterStub(), object(), threading.Event(), QueueStub(),
+            full_scan=True, wotdata_store=None, client_root='')
+        scanner._get_module_inventory = lambda: {
+            'modules': list(modules), 'truncated': False,
+            'none_module_entries': 0}
+        scanner._save_module_inventory = lambda rows: None
+        scanner._save_module_result = lambda item: None
+        scanner._build_module_scan_script = lambda names: names[0]
+        scanner._remote_exec = lambda name: [{
+            'module': name, 'objects': [], 'relationships': [],
+            'truncated': False}]
+        return scanner
+
+    def test_level1_only_captures_executable_runtime_baseline(self):
+        scanner = self._make_level_scanner([])
+        scanner._get_module_inventory = lambda: self.fail(
+            'lvl1 must not enumerate or inspect modules')
+        scanner.runtime_environment = {
+            'executable': 'C:/Games/WorldOfTanks.exe',
+            'process_id': 123, 'python_version': '2.7.18'}
+        scanner._get_runtime_environment = lambda: scanner.runtime_environment
+        result = scanner.run_level(1)
+        self.assertEqual(result['status'], 'complete')
+        self.assertTrue(os.path.isfile(os.path.join(
+            self.root, '_index', 'runtime_snapshots',
+            'scan_level_1_executable.json')))
+
+    def test_level2_inspects_only_native_engine_modules(self):
+        modules = [
+            {'name': 'BigWorld', 'game': True, 'path': ''},
+            {'name': 'ResMgr', 'game': True, 'path': ''},
+            {'name': 'sys', 'game': False, 'path': ''},
+            {'name': 'Account', 'game': True, 'path': ''}]
+        scanner = self._make_level_scanner(modules)
+        result = scanner.run_level(2)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['modules_discovered'], 2)
+        self.assertEqual(result['modules_inspected'], 2)
+
+    def test_level3_and_level4_have_disjoint_module_scopes(self):
+        modules = [
+            {'name': 'sys', 'game': False, 'path': ''},
+            {'name': 'json', 'game': False, 'path': ''},
+            {'name': 'BigWorld', 'game': True, 'path': ''},
+            {'name': 'Account', 'game': True, 'path': ''}]
+        runtime_scanner = self._make_level_scanner(modules)
+        runtime_result = runtime_scanner.run_level(3)
+        client_scanner = self._make_level_scanner(modules)
+        client_scanner._scan_structural_registries = lambda: True
+        client_result = client_scanner.run_level(4)
+        self.assertEqual(runtime_result['modules_discovered'], 2)
+        self.assertEqual(client_result['modules_discovered'], 1)
+        self.assertEqual(runtime_result['modules_inspected'], 2)
+        self.assertEqual(client_result['modules_inspected'], 1)
+
+
 if __name__ == '__main__':
     unittest.main()
