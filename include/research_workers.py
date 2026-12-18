@@ -1335,7 +1335,15 @@ print(json.dumps(_rows))
             elif level == 5:
                 if write_research_guidance is not None:
                     write_research_guidance(WOTDATA_DIR)
-                vfs_status = self._run_vfs_research()
+                # A standalone lvl5 pass starts at the VFS roots. Do not let
+                # stale per-depth ledger entries from an earlier interrupted run
+                # block this independent discovery pass.
+                previous_progress = self.research_progress
+                self.research_progress = None
+                try:
+                    vfs_status = self._run_vfs_research()
+                finally:
+                    self.research_progress = previous_progress
                 result['vfs_files'] = len(self.vfs_files)
                 if vfs_status not in ('complete', 'complete_with_errors'):
                     result['status'] = 'incomplete'
@@ -1370,8 +1378,17 @@ print(json.dumps(_rows))
                 result['modules_discovered'] = len(selected)
                 self.modules_seen = len(selected)
                 self._save_module_inventory(selected)
-                if self.wotdata_store is not None:
-                    self.wotdata_store.save_loaded_modules(selected, bool(inventory.get('truncated')))
+                self._write_snapshot('scan_level_%d_module_inventory.json' % level, {
+                    'schema_version': 1, 'level': level,
+                    'captured_at': result['started_at'],
+                    'inventory_truncated': bool(inventory.get('truncated')),
+                    'modules': selected,
+                    'classification_note': (
+                        'Level 2 is an explicit native BigWorld module allowlist; '
+                        'level 3 uses modules not classified as game modules; '
+                        'level 4 uses game/client modules. Classification is '
+                        'based on observed module names and paths, not a claim '
+                        'that every module was loaded.')})
                 for index, row in enumerate(selected):
                     if self.stop_event.is_set() or self.client_disconnected:
                         break
