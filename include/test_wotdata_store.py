@@ -221,9 +221,23 @@ def run():
         assert len(rehydrated.get('symbols', [])) == 41
 
         store.save_error_record('TEST', 'selftest', 'expected test diagnostic')
-        error_path = store._paths('ResearchErrors')[1]
-        errors = _read(error_path)
-        assert any('expected test diagnostic' in row.get('claim', '') for row in errors['findings'])
+        diagnostics_dir = os.path.join(root, '_system', 'diagnostics')
+        error_shards = sorted(
+            name for name in os.listdir(diagnostics_dir)
+            if name.startswith('research_errors.') and name.endswith('.jsonl'))
+        assert error_shards
+        diagnostic_rows = []
+        for shard_name in error_shards:
+            shard_path = os.path.join(diagnostics_dir, shard_name)
+            with open(shard_path, 'rb') as stream:
+                for raw_line in stream:
+                    if raw_line.strip():
+                        diagnostic_rows.append(json.loads(raw_line.decode('utf-8')))
+        assert any(
+            row.get('category') == 'TEST' and
+            row.get('target') == 'selftest' and
+            'expected test diagnostic' in row.get('error', '')
+            for row in diagnostic_rows)
 
         index_path = os.path.join(root, 'index.json')
         legacy_index = _read(index_path)
