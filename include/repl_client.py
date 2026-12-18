@@ -39,7 +39,9 @@ class REPLClient(object):
 
     MAX_HEADER_SIZE = 128
     MAX_COMMAND_SIZE = 1024 * 1024
-    MAX_RESPONSE_SIZE = 256 * 1024 * 1024
+    # Keep peak response memory bounded on the supported 32-bit Python 2.7 runtime.
+    # A response is temporarily held as frame chunks, joined bytes and Unicode.
+    MAX_RESPONSE_SIZE = 32 * 1024 * 1024
 
     def __init__(self, host=DEFAULT_HOST, port=DEFAULT_PORT, timeout=REPL_TIMEOUT):
         self.host = host
@@ -205,6 +207,7 @@ class REPLClient(object):
                     sequences.append(sequence)
 
                 responses = []
+                batch_response_size = 0
                 for sequence in sequences:
                     response = []
                     response_size = 0
@@ -216,8 +219,11 @@ class REPLClient(object):
                                 (sequence, command_id))
                         if frame_type in ('RESULT', 'ERROR'):
                             response_size += len(frame_payload)
+                            batch_response_size += len(frame_payload)
                             if response_size > self.MAX_RESPONSE_SIZE:
                                 raise ValueError('REPL response exceeded the configured size limit.')
+                            if batch_response_size > self.MAX_RESPONSE_SIZE:
+                                raise ValueError('REPL batch exceeded the total response memory limit.')
                             response.append(frame_payload)
                         elif frame_type == 'END':
                             if frame_payload:
