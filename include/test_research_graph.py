@@ -296,6 +296,11 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertFalse(os.path.exists(
             os.path.join(self.graph.root, 'nodes.0001.jsonl')))
         self.assertEqual(self.graph.shard_sizes, {})
+        self.graph._write_json = original_write_json
+        self.graph._append('nodes', row)
+        self.assertEqual(self.graph.node_shards, ['nodes.0001.jsonl'])
+        reloaded = ResearchGraph(self.root)
+        self.assertIn('node:test', reloaded.nodes)
 
     def test_unproven_edge_rejected_and_reload(self):
         self.assertIsNone(self.graph.add_edge(
