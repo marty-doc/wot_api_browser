@@ -283,6 +283,37 @@ class ResearchGraphTests(unittest.TestCase):
         self.assertEqual(index['static_ingestion']['sources'], 2)
         self.assertEqual(index['static_ingestion']['symbols'], 2)
 
+    def test_layer_rebuild_keeps_previous_generation_on_publish_failure(self):
+        first = self.graph.rebuild_layers()
+        old_files = set()
+        for layer in first['layers']:
+            old_files.update(layer.get('files', []))
+        self.assertTrue(old_files)
+        index_path = os.path.join(self.graph.root, 'graph_index.json')
+        with open(index_path, 'rb') as stream:
+            old_index = stream.read()
+        self.graph.add_node('unreachable:test', 'test', 'test', 'unit')
+        original_write_json = self.graph._write_json
+        def fail_index(path, value):
+            if path.endswith('graph_index.json'):
+                raise IOError('simulated layer index publish failure')
+            return original_write_json(path, value)
+        self.graph._write_json = fail_index
+        self.assertRaises(IOError, self.graph.rebuild_layers)
+        self.graph._write_json = original_write_json
+        with open(index_path, 'rb') as stream:
+            self.assertEqual(stream.read(), old_index)
+        for name in old_files:
+            self.assertTrue(os.path.isfile(os.path.join(self.graph.layer_root, name)))
+        second = self.graph.rebuild_layers()
+        new_files = set()
+        for layer in second['layers']:
+            new_files.update(layer.get('files', []))
+        self.assertTrue(new_files)
+        self.assertTrue(old_files.isdisjoint(new_files))
+        for name in old_files:
+            self.assertFalse(os.path.exists(os.path.join(self.graph.layer_root, name)))
+
     def test_new_shard_manifest_failure_rolls_back_registration(self):
         original_write_json = self.graph._write_json
         def fail_manifest(path, value):
