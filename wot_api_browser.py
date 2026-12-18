@@ -1805,14 +1805,7 @@ class WoTApiBrowser(object):
                     u'Scan lvl%d is waiting for the live client. Connect through REPL, then start this level.' % level))
                 return
 
-            try:
-                if initialize_research_plan is not None:
-                    initialize_research_plan(WOTDATA_DIR, 'level_%d' % level)
-            except Exception:
-                self.ui_queue.put(('log',
-                    u'WARNING: research plan initialization failed: %s' %
-                    to_unicode(traceback.format_exc()[-500:])))
-
+            # Per-level scans do not reset the shared research plan or other level results.
             run_status.write_status({
                 'status': 'running', 'stage': 'level_%d' % level,
                 'scan_mode': 'level_%d' % level,
@@ -1822,9 +1815,10 @@ class WoTApiBrowser(object):
                 'arbitrary_client_callables_invoked': False})
 
             research_progress = (ResearchProgress(
-                WOTDATA_DIR, self.ui_queue, reset=True)
+                WOTDATA_DIR, self.ui_queue, reset=False)
                 if ResearchProgress is not None else None)
             error_reporter = KnowledgeErrorReporter(self.wotdata_store)
+            level_names = {1: u'WorldOfTanks.exe', 2: u'Native Engine — C++ / BigWorld Core', 3: u'Embedded Python Runtime', 4: u'Python Client', 5: u'Data / Resources'}
             self.ui_queue.put(('scan_status',
                 u'Scan lvl%d — %s' % (level, level_names[level]),
                 u'Running only the selected level.',
@@ -1839,18 +1833,11 @@ class WoTApiBrowser(object):
             level_result = worker.run_level(level)
             scan_status = level_result.get('status', 'failed')
 
+            scan_status = level_result.get('status', 'failed')
             if self.stop_event.is_set():
                 scan_status = 'stopped'
             elif worker.client_disconnected:
                 scan_status = 'incomplete'
-            elif worker.fatal_error:
-                scan_status = 'failed'
-            elif worker.coverage_incomplete:
-                scan_status = 'incomplete'
-            elif worker.errors:
-                scan_status = 'complete_with_errors'
-            else:
-                scan_status = 'complete'
 
             if ResearchProgress is not None:
                 try:
@@ -2012,22 +1999,22 @@ class WoTApiBrowser(object):
                     elif final_status == 'failed':
                         self.status_var.set(u'Scan lvl%d failed.' % (self.scan_level or 0))
                         self.scan_stage_var.set(u'Scan level failed')
-                        self.scan_detail_var.set(u'A fatal error stopped the inventory. Check application.log before starting a new Full Scan.')
+                        self.scan_detail_var.set(u'A fatal error stopped this level. Check application.log before retrying it.')
                     elif final_status == 'complete_with_errors':
                         self.status_var.set(u'Scan lvl%d completed with errors.' % (self.scan_level or 0))
                         self.scan_stage_var.set(u'Completed with coverage gaps')
                         self.scan_detail_var.set(u'Inspect ERROR/PARTIAL nodes in the tree; this is not a fully successful scan.')
                     elif final_status == 'partial':
-                        self.status_var.set(u'Full Scan incomplete: some directories were not reached.')
-                        self.scan_stage_var.set(u'Inventory incomplete')
-                        self.scan_detail_var.set(u'Start a new Full Scan to repeat discovery from the VFS root.')
+                        self.status_var.set(u'Scan lvl%d incomplete.' % (self.scan_level or 0))
+                        self.scan_stage_var.set(u'Scan level incomplete')
+                        self.scan_detail_var.set(u'Restart this level to repeat its discovery.')
                     elif final_status == 'complete':
                         self.status_var.set(u'Scan lvl%d completed.' % (self.scan_level or 0))
                         self.scan_stage_var.set(u'Scan level completed')
                         self.scan_detail_var.set(u'Click Refresh Tree to load the saved architecture hierarchy.')
                     else:
-                        self.status_var.set(u'Full Scan ended: %s' % to_unicode(final_status))
-                        self.scan_stage_var.set(u'Full Scan ended')
+                        self.status_var.set(u'Scan lvl%d ended: %s' % (self.scan_level or 0, to_unicode(final_status)))
+                        self.scan_stage_var.set(u'Scan level ended')
                         self.scan_detail_var.set(u'Check the scan log and saved architecture inventory.')
 
         except Queue.Empty:
