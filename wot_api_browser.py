@@ -378,6 +378,8 @@ class WoTApiBrowser(object):
         self.scan_mode = None
         self.scan_level = None
         self.scan_level_buttons = []
+        self.level_progress_bars = {}
+        self.level_status_vars = {}
         self.closing = False
         self.wotdata_store = None
         self.wotdata_ready = False
@@ -479,6 +481,29 @@ class WoTApiBrowser(object):
         ttk.Label(scan_status, textvariable=self.scan_metrics_var).pack(anchor=tk.W, pady=(2, 0))
         self.scan_progressbar = ttk.Progressbar(scan_status, orient=tk.HORIZONTAL, mode='determinate', maximum=100)
         self.scan_progressbar.pack(fill=tk.X, pady=(5, 0))
+        level_progress_frame = ttk.LabelFrame(
+            self.root, text=u'Individual Level Status', padding=5)
+        level_progress_frame.pack(fill=tk.X, padx=5, pady=(0, 4))
+        level_progress_names = {
+            1: u'lvl1 — WorldOfTanks.exe',
+            2: u'lvl2 — Native Engine / BigWorld Core',
+            3: u'lvl3 — Embedded Python Runtime',
+            4: u'lvl4 — Python Client',
+            5: u'lvl5 — Data / Resources'}
+        for level in range(1, 6):
+            level_row = ttk.Frame(level_progress_frame)
+            level_row.pack(fill=tk.X, pady=1)
+            ttk.Label(level_row, text=level_progress_names[level],
+                      width=34, anchor=tk.W).pack(side=tk.LEFT)
+            level_status = tk.StringVar(value=u'Not scanned')
+            self.level_status_vars[level] = level_status
+            ttk.Label(level_row, textvariable=level_status,
+                      width=22, anchor=tk.W).pack(side=tk.LEFT, padx=(4, 8))
+            level_bar = ttk.Progressbar(
+                level_row, orient=tk.HORIZONTAL, mode='determinate',
+                maximum=100)
+            level_bar.pack(side=tk.LEFT, fill=tk.X, expand=True)
+            self.level_progress_bars[level] = level_bar
         if ClientResBrowserFrame is not None:
             self.client_res_panel = ClientResBrowserFrame(
                 self.root, CONFIG_PATH,
@@ -1668,6 +1693,29 @@ class WoTApiBrowser(object):
             self.refresh_scan_readiness()
         return
 
+    def _set_level_status(self, level, status, percent=None, running=False):
+        """Update one level's independent status and progress indicator."""
+        try:
+            level = int(level)
+            bar = self.level_progress_bars.get(level)
+            status_var = self.level_status_vars.get(level)
+            if status_var is not None:
+                status_var.set(_text(status))
+            if bar is not None:
+                if running and percent is None:
+                    bar.configure(mode='indeterminate')
+                    bar.start(12)
+                else:
+                    try:
+                        bar.stop()
+                    except Exception:
+                        pass
+                    bar.configure(mode='determinate', maximum=100)
+                    if percent is not None:
+                        bar['value'] = max(0, min(100, float(percent)))
+        except Exception:
+            log_message(u'LEVEL_PROGRESS_UI_ERROR: %s' % to_unicode(traceback.format_exc()[-500:]))
+
     def start_scan(self, level):
         level = int(level)
         if level < 1 or level > 5:
@@ -1726,6 +1774,7 @@ class WoTApiBrowser(object):
         self.scan_progressbar['value'] = 0
         self.scan_progressbar.configure(mode='indeterminate')
         self.scan_progressbar.start(12)
+        self._set_level_status(level, u'Running — preparing', running=True)
         # Do not create a second coordinator while an earlier one is alive.
         # Python 2.7 on 32-bit Windows can fail thread creation when the
         # process/OS thread quota or address-space resources are exhausted.
@@ -1939,9 +1988,18 @@ class WoTApiBrowser(object):
                             percent = min(100.0, completed * 100.0 / total)
                             self.scan_progressbar.configure(maximum=100)
                             self.scan_progressbar['value'] = percent
+                            if self.scan_level:
+                                self._set_level_status(
+                                    self.scan_level,
+                                    u'Running — %d / %d (%.1f%%)' % (completed, total, percent),
+                                    percent=percent)
                             self.scan_metrics_var.set(u'Progress: %d / %d (%.1f%%) | Elapsed: %.1f s | REPL workers: %d | Errors: %d' % (completed,
                              total, percent, elapsed, workers, slow_count))
                         else:
+                            if self.scan_level:
+                                self._set_level_status(
+                                    self.scan_level, u'Running — ' + detail,
+                                    running=True)
                             self.scan_metrics_var.set(u'Stage time: %.1f s' % elapsed)
                 elif kind == 'research_reset':
                     self.live_progress_items = {}
@@ -1984,6 +2042,19 @@ class WoTApiBrowser(object):
                 elif kind == 'scan_finished':
                     self.set_scan_controls(False)
                     final_status = item[1] if len(item) > 1 else 'complete'
+                    level_status_text = {
+                        'awaiting_repl': u'Waiting for REPL',
+                        'stopped': u'Stopped — partial',
+                        'incomplete': u'Incomplete — coverage gaps',
+                        'failed': u'Failed',
+                        'complete_with_errors': u'Completed with errors',
+                        'partial': u'Partial',
+                        'complete': u'Completed'} .get(final_status, _text(final_status))
+                    if self.scan_level:
+                        final_percent = 100 if final_status == 'complete' else None
+                        self._set_level_status(
+                            self.scan_level, level_status_text,
+                            percent=final_percent)
                     self.progress_var.set('')
                     if final_status == 'awaiting_repl':
                         self.status_var.set(u'REPL connection required.')
