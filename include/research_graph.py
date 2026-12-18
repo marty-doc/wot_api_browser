@@ -440,11 +440,10 @@ class ResearchGraph(object):
             self._write_json(os.path.join(self.root, 'graph_index.json'), index)
             return index
 
-    def read_layer(self, filename):
-        """Read one layer shard or all shards described by a layer metadata row."""
+    def iter_layer(self, filename):
+        """Yield layer rows incrementally without retaining a full layer list."""
         names = (filename.get('files', []) if isinstance(filename, dict)
                  else [filename])
-        rows = []
         for name in names:
             name = _u(name)
             if os.path.basename(name) != name:
@@ -456,8 +455,11 @@ class ResearchGraph(object):
                 for line in stream:
                     try:
                         row = json.loads(line.decode('utf-8'))
-                        if isinstance(row, dict):
-                            rows.append(row)
                     except Exception:
                         continue
-        return rows
+                    if isinstance(row, dict):
+                        yield row
+
+    def read_layer(self, filename):
+        """Compatibility wrapper for callers that explicitly need a list."""
+        return list(self.iter_layer(filename))
