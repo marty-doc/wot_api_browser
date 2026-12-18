@@ -2022,7 +2022,7 @@ class WotDataStore(object):
                     int(resource_counts.get('resources', 0) or 0) +
                     len(legacy_resources))
             data['resources'] = []
-            directory_key = _hash(_u(directory).replace('\\\\', '/').strip('/'))[:20]
+            directory_key = _hash(_u(directory).replace('\\', '/').strip('/'))[:20]
             directory_counts = data.setdefault('vfs_directory_counts', {})
             previous_count = int(directory_counts.get(directory_key, 0) or 0)
             old_prefix = 'ResMgr.vfs.%s.' % directory_key
