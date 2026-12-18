@@ -241,6 +241,7 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
         if self.wotdata_store is None and WotDataStore is not None:
             self.wotdata_store = WotDataStore(WOTDATA_DIR)
         self.vfs_files = set()
+        self.runtime_environment = {}
         self.modules_seen = 0
         self.modules_deep_scanned = 0
         self.objects_saved = 0
@@ -1352,7 +1353,7 @@ print(json.dumps(_rows))
                     'array', 'StringIO', 'cStringIO', 'time', 'datetime', 're',
                     'os', 'io', 'json', 'logging', 'traceback', 'platform',
                     'errno', 'socket', 'hashlib'))
-                native_names = set(self.CORE_ENGINE_MODULES)
+                native_names = set(('BigWorld', 'ResMgr', 'Math', 'GUI', 'Keys', 'Physics', 'SoundGroups', 'PlayerEvents'))
                 modules = inventory.get('modules', [])
                 if level == 2:
                     selected = [row for row in modules if row.get('name') in native_names]
