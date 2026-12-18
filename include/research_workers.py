@@ -1401,8 +1401,10 @@ print(json.dumps(_rows))
                     loaded_native = set(row.get('name') for row in selected)
                     result['expected_native_modules'] = [
                         {'name': name,
-                         'status': ('LOADED' if name in loaded_native
-                                    else 'NOT_LOADED_AT_SCAN')}
+                         'status': ('LOADED' if name in loaded_native else
+                                    'UNKNOWN_INCOMPLETE_INVENTORY'
+                                    if inventory.get('truncated') else
+                                    'NOT_LOADED_AT_SCAN')}
                         for name in sorted(native_names)]
                     if not selected:
                         self.coverage_incomplete = True
