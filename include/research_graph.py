@@ -298,13 +298,22 @@ class ResearchGraph(object):
     def rebuild_layers(self):
         """Recompute shortest directed BFS layers; never invent links between siblings."""
         with self.lock:
-            adjacency = {}
-            incoming = {}
+            # Reuse the persistent outgoing index instead of allocating a
+            # second adjacency map containing another list for every source.
+            adjacency = self.outgoing_index
+            incoming_counts = {}
+            incoming_samples = {}
             for edge in self.edges.values():
                 if edge.get('status') == 'SUPERSEDED':
                     continue
-                adjacency.setdefault(edge['source_id'], []).append(edge)
-                incoming.setdefault(edge['target_id'], []).append(edge)
+                target_id = edge.get('target_id')
+                incoming_counts[target_id] = incoming_counts.get(target_id, 0) + 1
+                sample = incoming_samples.get(target_id)
+                if sample is None:
+                    sample = []
+                    incoming_samples[target_id] = sample
+                if len(sample) < 12:
+                    sample.append(edge)
             roots = sorted(source_id for source_id in (
                 'root:runtime', 'root:vfs', 'root:static',
                 'root:resources', 'root:contracts', 'root:api')
@@ -319,6 +328,8 @@ class ResearchGraph(object):
                 current = queue[cursor]
                 cursor += 1
                 for edge in adjacency.get(current, []):
+                    if edge.get('status') == 'SUPERSEDED':
+                        continue
                     target = edge['target_id']
                     if target not in levels:
                         levels[target] = levels[current] + 1
@@ -329,20 +340,26 @@ class ResearchGraph(object):
                 level = levels.get(canonical)
                 if level is None:
                     level = -1
+                outgoing_rows = adjacency.get(canonical, [])
                 row = dict(node)
                 row['level'] = level
-                row['incoming_count'] = len(incoming.get(canonical, []))
-                row['outgoing_count'] = len(adjacency.get(canonical, []))
+                row['incoming_count'] = incoming_counts.get(canonical, 0)
+                row['outgoing_count'] = sum(
+                    1 for edge in outgoing_rows
+                    if edge.get('status') != 'SUPERSEDED')
                 row['incoming'] = [{
                     'source_id': edge['source_id'],
                     'relation_type': edge['relation_type'],
                     'evidence': edge['evidence'],
-                    'status': edge['status']} for edge in incoming.get(canonical, [])[:12]]
+                    'status': edge['status']}
+                    for edge in incoming_samples.get(canonical, [])]
                 row['outgoing'] = [{
                     'target_id': edge['target_id'],
                     'relation_type': edge['relation_type'],
                     'evidence': edge['evidence'],
-                    'status': edge['status']} for edge in adjacency.get(canonical, [])[:12]]
+                    'status': edge['status']}
+                    for edge in outgoing_rows
+                    if edge.get('status') != 'SUPERSEDED'][:12]
                 by_level.setdefault(level, []).append(row)
             if not os.path.isdir(self.layer_root):
                 os.makedirs(self.layer_root)
