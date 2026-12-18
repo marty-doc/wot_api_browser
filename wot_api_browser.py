@@ -1404,6 +1404,8 @@ class WoTApiBrowser(object):
     def load_taxonomy_topic_page(self, parent_id, data):
         """Read at most 200 matching JSONL rows and retain a byte cursor."""
         page_size = 200
+        page_byte_limit = 4 * 1024 * 1024
+        page_bytes = 0
         topic_path = data.get('path', '')
         shards = data.get('shards', []) or []
         query = to_unicode(data.get('query', '')).strip().lower()
@@ -1431,6 +1433,7 @@ class WoTApiBrowser(object):
                     if byte_offset:
                         stream.seek(byte_offset)
                     while loaded < page_size:
+                        line_start = stream.tell()
                         line = stream.readline()
                         if not line:
                             break
@@ -1449,10 +1452,22 @@ class WoTApiBrowser(object):
                                 record, ensure_ascii=False)).lower()
                             if query not in searchable:
                                 continue
+                        if loaded and page_bytes + len(line) > page_byte_limit:
+                            stream.seek(line_start)
+                            next_cursor = (shard_index, line_start)
+                            break
                         self._taxonomy_group_add(grouped, record)
                         loaded += 1
-                    if loaded >= page_size:
-                        next_cursor = (shard_index, stream.tell())
+                        page_bytes += len(line)
+                    if loaded >= page_size and next_cursor is None:
+                        position = stream.tell()
+                        probe = stream.readline()
+                        if probe:
+                            next_cursor = (shard_index, position)
+                        elif shard_index + 1 < len(shards):
+                            next_cursor = (shard_index + 1, 0)
+                        break
+                    if next_cursor is not None:
                         break
                 finally:
                     stream.close()
