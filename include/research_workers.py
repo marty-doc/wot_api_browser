@@ -1298,6 +1298,151 @@ print(json.dumps(_rows))
         return {'attempted': attempted, 'parsed': parsed_count,
                 'errors': errors, 'targets': len(rows)}
 
+    def run_level(self, level):
+        """Run one explicitly selected research level without the other levels."""
+        started = time.time()
+        level = int(level)
+        names = {1: 'WorldOfTanks.exe',
+                 2: 'Native Engine - C++ / BigWorld Core',
+                 3: 'Embedded Python Runtime',
+                 4: 'Python Client',
+                 5: 'Data / Resources'}
+        if level not in names:
+            raise ValueError('Unknown scan level: %s' % level)
+        result = {'level': level, 'name': names[level], 'status': 'running',
+                  'started_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+                  'modules_discovered': 0, 'modules_inspected': 0,
+                  'vfs_files': 0, 'errors': 0}
+        self.emit(u'SCAN LVL%d: %s — starting.' % (level, to_unicode(names[level])))
+        try:
+            if level == 1:
+                self._get_runtime_environment()
+                if not self.runtime_environment:
+                    raise RuntimeError('Runtime metadata was not returned by REPL.')
+                self._write_snapshot('scan_level_1_executable.json', {
+                    'schema_version': 1, 'level': 1,
+                    'captured_at': result['started_at'],
+                    'evidence_source': 'live_REPL_sys_and_os_metadata',
+                    'executable_reported_by_python': self.runtime_environment.get('executable', ''),
+                    'process_id': self.runtime_environment.get('process_id'),
+                    'python_version': self.runtime_environment.get('python_version', ''),
+                    'platform': self.runtime_environment.get('platform', ''),
+                    'working_directory': self.runtime_environment.get('current_working_directory', ''),
+                    'bigworld_version_constants': self.runtime_environment.get('bigworld_version_constants', {}),
+                    'limitations': ['sys.executable is reported by embedded Python, not an independent Windows process-image query.',
+                                    'The executable binary is not opened or parsed.']})
+            elif level == 5:
+                if write_research_guidance is not None:
+                    write_research_guidance(WOTDATA_DIR)
+                vfs_status = self._run_vfs_research()
+                result['vfs_files'] = len(self.vfs_files)
+                if vfs_status not in ('complete', 'complete_with_errors'):
+                    result['status'] = 'incomplete'
+                elif vfs_status == 'complete_with_errors':
+                    result['status'] = 'complete_with_errors'
+            else:
+                inventory = self._get_module_inventory()
+                if not isinstance(inventory, dict):
+                    raise ValueError('Unexpected loaded-module inventory response.')
+                runtime_names = set((
+                    '__builtin__', 'builtins', 'exceptions', 'sys', 'types', 'gc',
+                    'inspect', 'operator', 'collections', 'weakref', 'copy',
+                    'math', 'struct', 'itertools', 'functools', 'thread',
+                    'threading', 'Queue', 'queue', 'marshal', 'imp', 'new',
+                    'array', 'StringIO', 'cStringIO', 'time', 'datetime', 're',
+                    'os', 'io', 'json', 'logging', 'traceback', 'platform',
+                    'errno', 'socket', 'hashlib'))
+                native_names = set(self.CORE_ENGINE_MODULES)
+                modules = inventory.get('modules', [])
+                if level == 2:
+                    selected = [row for row in modules if row.get('name') in native_names]
+                elif level == 3:
+                    selected = [row for row in modules if row.get('name') in runtime_names]
+                else:
+                    selected = [row for row in modules
+                                if row.get('name') not in runtime_names
+                                and row.get('name') not in native_names]
+                selected.sort(key=lambda row: _text(row.get('name')).lower())
+                result['modules_discovered'] = len(selected)
+                self.modules_seen = len(selected)
+                self._save_module_inventory(selected)
+                if self.wotdata_store is not None:
+                    self.wotdata_store.save_loaded_modules(selected, bool(inventory.get('truncated')))
+                for index, row in enumerate(selected):
+                    if self.stop_event.is_set() or self.client_disconnected:
+                        break
+                    module_name = _text(row.get('name', ''))
+                    if not module_name:
+                        continue
+                    self._progress_node('runtime.module:' + module_name, module_name,
+                        'runtime_module', 'runtime.modules', 'INSPECTING', 2,
+                        {'scan_level': level})
+                    try:
+                        rows = self._remote_exec(self._build_module_scan_script([module_name]))
+                        if not isinstance(rows, list) or not rows or rows[0].get('module') != module_name:
+                            raise ValueError('Missing or mismatched module inspection result.')
+                        item = rows[0]
+                        self._save_module_result(item)
+                        self.modules_deep_scanned += 1
+                        result['modules_inspected'] += 1
+                        self._progress_node('runtime.module:' + module_name, module_name,
+                            'runtime_module', 'runtime.modules', 'INSPECTED', 2,
+                            {'scan_level': level, 'object_count': len(item.get('objects', []))})
+                    except Exception as exc:
+                        if self.client_disconnected:
+                            raise
+                        self.errors += 1
+                        self.coverage_incomplete = True
+                        self._progress_node('runtime.module:' + module_name, module_name,
+                            'runtime_module', 'runtime.modules', 'ERROR', 2,
+                            {'scan_level': level, 'error': _text(exc)[:500]})
+                        self.error_reporter.save_error('LEVEL%d_MODULE' % level,
+                            module_name, traceback.format_exc())
+                    if index % 10 == 0:
+                        self.emit_status(u'Scan lvl%d — %s' % (level, to_unicode(names[level])),
+                            u'Modules: %d / %d; inspected: %d; errors: %d' % (
+                                index + 1, len(selected), result['modules_inspected'], self.errors),
+                            index + 1, len(selected), module_name,
+                            time.time() - started, 1, self.errors)
+                if level == 4 and not self.stop_event.is_set() and not self.client_disconnected:
+                    self._scan_structural_registries()
+            if self.stop_event.is_set():
+                result['status'] = 'stopped'
+            elif self.client_disconnected:
+                result['status'] = 'incomplete'
+            elif self.fatal_error:
+                result['status'] = 'failed'
+            elif self.coverage_incomplete:
+                result['status'] = 'incomplete'
+            elif self.errors and result['status'] == 'running':
+                result['status'] = 'complete_with_errors'
+            elif result['status'] == 'running':
+                result['status'] = 'complete'
+        except Exception:
+            result['status'] = 'incomplete' if self.client_disconnected else 'failed'
+            result['error'] = _text(traceback.format_exc())[-4000:]
+            self.fatal_error = not self.client_disconnected
+            self.emit(u'SCAN LVL%d ERROR: %s' % (level, to_unicode(result['error'][-1200:])))
+        result.update({
+            'finished_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'elapsed_seconds': round(time.time() - started, 2),
+            'modules_discovered': result.get('modules_discovered', self.modules_seen),
+            'modules_inspected': result.get('modules_inspected', self.modules_deep_scanned),
+            'vfs_files': result.get('vfs_files', len(self.vfs_files)),
+            'errors': self.errors,
+            'client_disconnected': bool(self.client_disconnected)})
+        self._write_snapshot('scan_level_%d_status.json' % level, result)
+        if self.wotdata_store is not None:
+            try:
+                self.wotdata_store.flush_index()
+                self.wotdata_store.finalize_research_graph()
+            except Exception:
+                self.emit(u'WARNING: knowledge index finalization failed for scan lvl%d.' % level)
+        self.emit(u'SCAN LVL%d finished: status=%s; modules=%d; inspected=%d; errors=%d.' % (
+            level, to_unicode(result['status']), result['modules_discovered'],
+            result['modules_inspected'], result['errors']))
+        return result
+
     def run(self):
         started = time.time()
         if self.stop_event.is_set():
