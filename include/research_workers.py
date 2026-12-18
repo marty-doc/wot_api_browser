@@ -1358,11 +1358,14 @@ print(json.dumps(_rows))
                 if level == 2:
                     selected = [row for row in modules if row.get('name') in native_names]
                 elif level == 3:
-                    selected = [row for row in modules if row.get('name') in runtime_names]
+                    selected = [row for row in modules
+                                if not row.get('game')
+                                and row.get('name') not in native_names]
                 else:
                     selected = [row for row in modules
-                                if row.get('name') not in runtime_names
-                                and row.get('name') not in native_names]
+                                if row.get('game')
+                                and row.get('name') not in native_names
+                                and row.get('name') not in runtime_names]
                 selected.sort(key=lambda row: _text(row.get('name')).lower())
                 result['modules_discovered'] = len(selected)
                 self.modules_seen = len(selected)
