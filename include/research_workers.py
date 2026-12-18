@@ -1374,6 +1374,17 @@ print(json.dumps(_rows))
                     'multiprocessing', 'platform', 'sysconfig', 'errno'))
                 native_names = set(('BigWorld', 'ResMgr', 'Math', 'GUI', 'Keys', 'Physics', 'SoundGroups', 'PlayerEvents'))
                 modules = inventory.get('modules', [])
+                result['inventory_truncated'] = bool(inventory.get('truncated'))
+                if inventory.get('truncated'):
+                    self.coverage_incomplete = True
+                    self.errors += 1
+                    truncation_message = (
+                        'sys.modules inventory was truncated before all loaded '
+                        'modules could be classified; this level cannot be '
+                        'reported as a complete scan.')
+                    self.error_reporter.save_error(
+                        'REPL_LIMIT', 'sys.modules', truncation_message)
+                    self.emit(u'SCAN LVL%d WARNING: loaded-module inventory was truncated; results are incomplete.' % level)
                 if level == 2:
                     selected = [row for row in modules if row.get('name') in native_names]
                 elif level == 3:
@@ -1401,6 +1412,18 @@ print(json.dumps(_rows))
                             'APIs are absent; their bindings may be exposed '
                             'through another mechanism or loaded lazily.')
                 result['modules_discovered'] = len(selected)
+                if level in (3, 4) and not selected:
+                    self.coverage_incomplete = True
+                    self.errors += 1
+                    empty_message = (
+                        'No loaded modules matched the expected classification '
+                        'for this level. This is a coverage gap, not proof that '
+                        'the runtime or client layer is absent.')
+                    result['note'] = empty_message
+                    self.error_reporter.save_error(
+                        'LEVEL%d_EMPTY_INVENTORY' % level,
+                        'sys.modules', empty_message)
+                    self.emit(u'SCAN LVL%d WARNING: no matching modules were discovered; marking this level incomplete.' % level)
                 self.modules_seen = len(selected)
                 self._save_module_inventory(selected)
                 self._write_snapshot('scan_level_%d_module_inventory.json' % level, {
