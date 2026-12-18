@@ -51,7 +51,7 @@ class Scanner(VFSInventoryMixin):
         self.wotdata_store = FakeStore()
         self.error_reporter = FakeErrors()
         self.stop_event = threading.Event()
-        self.vfs_files = set()
+        self.vfs_file_count = 0
         self.vfs_inspected_sections = set()
         self.coverage_incomplete = False
         self.client_disconnected = False
@@ -93,9 +93,7 @@ class VFSInventoryTests(unittest.TestCase):
         status = scanner._run_vfs_research()
         self.assertEqual(status, 'complete')
         self.assertEqual(scanner.client.calls, ['', 'scripts', 'scripts/gui'])
-        self.assertEqual(scanner.vfs_files, set((
-            'root.xml', 'scripts/components.xml',
-            'scripts/gui/window.xml')))
+        self.assertEqual(scanner.vfs_file_count, 3)
         self.assertFalse(scanner.coverage_incomplete)
         self.assertEqual(scanner.wotdata_store.flushes, 1)
 
