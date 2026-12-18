@@ -13,6 +13,7 @@ import traceback
 import datetime
 import subprocess
 import shutil
+from collections import deque
 try:
     import Queue
 except ImportError:
@@ -1086,28 +1087,28 @@ class WoTApiBrowser(object):
                 continue
             self._add_research_graph_node(parent_id, node, [], None)
         reachable = set(root_ids)
-        queue = list(root_ids)
-        cursor = 0
-        while cursor < len(queue):
-            current = queue[cursor]
-            cursor += 1
+        queue = deque(root_ids)
+        while queue:
+            current = queue.popleft()
             for edge in graph.outgoing_edges(current):
                 target = edge.get('target_id')
                 if target not in reachable:
                     reachable.add(target)
                     queue.append(target)
-        orphan_nodes = [
-            node for node in graph.nodes.values()
+        # Keep only source IDs, not a second list of full node dictionaries.
+        # Tree items are materialized in small pages only when the user opens
+        # this section or requests the next page.
+        orphan_ids = sorted(
+            node.get('source_id') for node in graph.nodes.values()
             if node.get('source_id') not in reachable and
-               not node.get('source_id', '').startswith('root:')
-        ]
-        if orphan_nodes:
+               not node.get('source_id', '').startswith('root:'))
+        if orphan_ids:
             orphan_id = self.add_tree_item(
                 parent_id,
-                u'Unlinked / unresolved nodes (%d)' % len(orphan_nodes),
-                'research_graph_orphans',
-                {'nodes': orphan_nodes})
-            self.tree.insert(orphan_id, tk.END, text=u'Expand...')
+                u'Unlinked / unresolved nodes (%d)' % len(orphan_ids),
+                'research_graph_orphans_page',
+                {'source_ids': orphan_ids, 'offset': 0})
+            self.tree.insert(orphan_id, tk.END, text=u'Expand first page...')
             self.tree_items[orphan_id]['loaded'] = False
 
     def _add_research_graph_node(self, parent_id, node, ancestors, edge):
@@ -1173,17 +1174,30 @@ class WoTApiBrowser(object):
             self._add_research_graph_node(
                 parent_id, target_node, next_ancestors, edge)
 
-    def load_research_graph_orphans(self, parent_id, data):
+    def load_research_graph_orphans_page(self, parent_id, data):
+        """Materialize at most 200 unresolved graph nodes in the Tk tree."""
         graph = getattr(self, 'research_graph', None)
         if graph is None:
             return
-        rows = (data or {}).get('nodes', [])
-        rows = sorted(rows, key=lambda row: (
-            to_unicode(row.get('source')).lower(),
-            to_unicode(row.get('kind')).lower(),
-            to_unicode(row.get('name')).lower()))
-        for node in rows:
-            self._add_research_graph_node(parent_id, node, [], None)
+        data = data or {}
+        source_ids = data.get('source_ids', [])
+        offset = max(0, int(data.get('offset', 0)))
+        page_size = 200
+        end = min(len(source_ids), offset + page_size)
+        for source_id in source_ids[offset:end]:
+            node = graph.nodes.get(graph.node_id(source_id))
+            if node is not None:
+                self._add_research_graph_node(parent_id, node, [], None)
+        if end < len(source_ids):
+            next_id = self.add_tree_item(
+                parent_id,
+                u'Next unresolved nodes (%d–%d of %d)' % (
+                    end + 1, min(len(source_ids), end + page_size),
+                    len(source_ids)),
+                'research_graph_orphans_page',
+                {'source_ids': source_ids, 'offset': end})
+            self.tree.insert(next_id, tk.END, text=u'Load next page...')
+            self.tree_items[next_id]['loaded'] = False
 
     def show_research_graph_node(self, data):
         graph = getattr(self, 'research_graph', None)
@@ -1575,8 +1589,8 @@ class WoTApiBrowser(object):
             self.load_research_graph_roots(item_id)
         elif kind == 'research_graph_node':
             self.load_research_graph_node(item_id, info.get('data') or {})
-        elif kind == 'research_graph_orphans':
-            self.load_research_graph_orphans(item_id, info.get('data') or {})
+        elif kind == 'research_graph_orphans_page':
+            self.load_research_graph_orphans_page(item_id, info.get('data') or {})
         elif kind in ('live_progress_root', 'live_progress_group'):
             pass
         elif kind == 'taxonomy_index':
