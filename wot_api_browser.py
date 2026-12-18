@@ -1815,8 +1815,10 @@ class WoTApiBrowser(object):
                 'unloaded_modules_imported': False,
                 'arbitrary_client_callables_invoked': False})
 
+            level_progress_root = os.path.join(
+                WOTDATA_DIR, '_level_progress', 'level_%d' % level)
             research_progress = (ResearchProgress(
-                WOTDATA_DIR, self.ui_queue, reset=False)
+                level_progress_root, self.ui_queue, reset=True)
                 if ResearchProgress is not None else None)
             error_reporter = KnowledgeErrorReporter(self.wotdata_store)
             level_names = {1: u'WorldOfTanks.exe', 2: u'Native Engine — C++ / BigWorld Core', 3: u'Embedded Python Runtime', 4: u'Python Client', 5: u'Data / Resources'}
