@@ -1386,6 +1386,20 @@ print(json.dumps(_rows))
                                 and row.get('name') not in native_names
                                 and row.get('name') not in runtime_names]
                 selected.sort(key=lambda row: _text(row.get('name')).lower())
+                if level == 2:
+                    loaded_native = set(row.get('name') for row in selected)
+                    result['expected_native_modules'] = [
+                        {'name': name,
+                         'status': ('LOADED' if name in loaded_native
+                                    else 'NOT_LOADED_AT_SCAN')}
+                        for name in sorted(native_names)]
+                    if not selected:
+                        self.coverage_incomplete = True
+                        result['note'] = (
+                            'No allowlisted native engine module appeared in '
+                            'sys.modules. This is NOT proof that native engine '
+                            'APIs are absent; their bindings may be exposed '
+                            'through another mechanism or loaded lazily.')
                 result['modules_discovered'] = len(selected)
                 self.modules_seen = len(selected)
                 self._save_module_inventory(selected)
