@@ -1115,7 +1115,7 @@ class WoTApiBrowser(object):
         name = to_unicode(node.get('name') or source_id)
         kind = to_unicode(node.get('kind') or 'unknown')
         status = to_unicode(node.get('status') or 'UNKNOWN')
-        layer = int(node.get('level', -1) or -1)
+        layer = int(node.get('level', -1))
         layer_label = (u'Level %d' % layer if layer >= 0
                        else u'Unlinked level')
         outgoing_count = len(self.research_graph.outgoing_edges(source_id))
