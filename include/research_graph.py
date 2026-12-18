@@ -401,8 +401,9 @@ class ResearchGraph(object):
             # generation intact until the new index has been written successfully.
             old_names = [name for name in os.listdir(self.layer_root)
                          if name.startswith('level_') and name.endswith('.jsonl')]
-            generation = _hash(_now() + str(len(self.nodes)) +
-                               str(len(self.edges)))[:10]
+            generation = _hash(
+                datetime.datetime.utcnow().strftime('%Y%m%d%H%M%S%f') +
+                str(len(self.nodes)) + str(len(self.edges)))[:10]
             layer_meta = []
             for level in sorted(by_level.keys()):
                 rows = sorted(by_level[level], key=lambda item: (
