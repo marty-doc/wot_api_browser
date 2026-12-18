@@ -273,15 +273,12 @@ class ResearchGraph(object):
                 continue
             if allowed and edge.get('relation_type') not in allowed:
                 continue
-            updated = dict(edge)
-            updated['status'] = 'SUPERSEDED'
-            updated['superseded_utc'] = _now()
-            self.edges[updated['id']] = updated
-            rows[position] = updated
-            self._replace_indexed_edge(
-                self.incoming_index, updated.get('target_id'),
-                updated['id'], updated)
-            self._append('edges', updated)
+            # Both adjacency indexes and self.edges reference this same row
+            # object. Mutating it updates all three views without a degree-sized
+            # lookup, a replacement dict, or another index-list scan.
+            edge['status'] = 'SUPERSEDED'
+            edge['superseded_utc'] = _now()
+            self._append('edges', edge)
             changed += 1
         return changed
 
