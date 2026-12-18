@@ -25,7 +25,7 @@ if errorlevel 1 (
 )
 
 echo Compiling browser and helper bytecode...
-"%PYTHON_EXE%" -c "import py_compile; files=[r'wot_api_browser.py',r'reset_knowledge_base.py',r'include\repl_client.py',r'include\research_workers.py',r'include\run_status.py',r'include\research_exclusions.py',r'include\vfs_inventory_worker.py',r'include\test_vfs_inventory_worker.py',r'include\research_layers.py',r'include\research_graph.py',r'include\research_progress.py',r'include\test_research_graph.py',r'include\research_plan.py',r'include\research_guidance.py',r'include\knowledge_reset_worker.py',r'include\knowledge_taxonomy.py',r'include\signature_probe_worker.py',r'include\entity_def_worker.py',r'include\wotdata_store.py',r'include\pkg_scanner.py',r'include\client_res_browser.py',r'include\resource_pipeline.py',r'include\model_catalog_worker.py',r'include\model_viewer_worker.py',r'include\packed_section_worker.py',r'include\model_worker.py',r'include\visual_processed_worker.py',r'include\primitives_processed_worker.py',r'include\dds_worker.py',r'include\pyc_decompiler_worker.py',r'include\static_script_worker.py',r'include\dictionary_worker.py',r'include\test_static_script_worker.py',r'include\decompile_tool.py',r'include\test_decompile_tool.py',r'include\test_resource_copy_worker.py']; [py_compile.compile(p,cfile=p+'c',doraise=True) for p in files]"
+"%PYTHON_EXE%" -c "import py_compile; files=[r'wot_api_browser.py',r'reset_knowledge_base.py',r'include\repl_client.py',r'include\research_workers.py',r'include\run_status.py',r'include\research_exclusions.py',r'include\vfs_inventory_worker.py',r'include\test_vfs_inventory_worker.py',r'include\test_research_workers.py',r'include\research_layers.py',r'include\research_graph.py',r'include\research_progress.py',r'include\test_research_graph.py',r'include\research_plan.py',r'include\research_guidance.py',r'include\knowledge_reset_worker.py',r'include\knowledge_taxonomy.py',r'include\signature_probe_worker.py',r'include\entity_def_worker.py',r'include\wotdata_store.py',r'include\pkg_scanner.py',r'include\client_res_browser.py',r'include\resource_pipeline.py',r'include\model_catalog_worker.py',r'include\model_viewer_worker.py',r'include\packed_section_worker.py',r'include\model_worker.py',r'include\visual_processed_worker.py',r'include\primitives_processed_worker.py',r'include\dds_worker.py',r'include\pyc_decompiler_worker.py',r'include\static_script_worker.py',r'include\dictionary_worker.py',r'include\test_static_script_worker.py',r'include\decompile_tool.py',r'include\test_decompile_tool.py',r'include\test_resource_copy_worker.py']; [py_compile.compile(p,cfile=p+'c',doraise=True) for p in files]"
 if errorlevel 1 (
     echo ERROR: Compilation failed. Use the same Python version required by the WoT client/browser.
     exit /b 1
@@ -59,6 +59,12 @@ if errorlevel 1 (
 "%PYTHON_EXE%" "include\test_vfs_inventory_worker.py"
 if errorlevel 1 (
     echo ERROR: REPL VFS breadth-first inventory self-tests failed.
+    exit /b 1
+)
+
+"%PYTHON_EXE%" "include\test_research_workers.py"
+if errorlevel 1 (
+    echo ERROR: Live REPL research worker self-tests failed.
     exit /b 1
 )
 
