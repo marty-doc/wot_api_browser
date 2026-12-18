@@ -140,6 +140,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo SUCCESS: Browser and helpers compiled; storage, live layer ledger, research plan, taxonomy, clean reset, signature parser, entity contracts, REPL, PKG scanner, client map, resource pipeline, resource copy, configuration, dictionary, static script and batch decompiler self-tests passed.
+echo SUCCESS: Browser and helpers compiled; storage, live layer ledger, research plan, evidence graph, taxonomy, clean reset, signature parser, entity contracts, REPL, PKG scanner, client map, resource pipeline, resource copy, configuration, dictionary, static script and batch decompiler self-tests passed.
 echo Start the browser and connect to the already-running client before scanning.
 exit /b 0
