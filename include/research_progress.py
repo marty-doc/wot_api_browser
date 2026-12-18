@@ -35,7 +35,10 @@ class ResearchProgress(object):
         self.layers = (ResearchLayerLedger(self.root, ui_queue)
                        if ResearchLayerLedger is not None else None)
         if self.layers is not None and not reset:
-            self.layers.load_events(self.read_events())
+            # Stream the append-only journal directly into the latest-state
+            # ledger. Building a second list of every event briefly duplicates
+            # the journal in memory and can exhaust 32-bit Python 2.7 clients.
+            self.layers.load_events(self.iter_events())
 
     def update(self, node_id, name, kind, parent_id, status,
                level=0, details=None):
@@ -71,23 +74,27 @@ class ResearchProgress(object):
             self.ui_queue.put(('research_node', row))
         return row
 
-    def read_events(self):
-        rows = []
+    def iter_events(self):
+        """Yield valid journal rows one at a time without retaining the file."""
         try:
             stream = open(self.path, 'rb')
-            try:
-                for line in stream:
-                    try:
-                        row = json.loads(line.decode('utf-8'))
-                        if isinstance(row, dict) and row.get('node_id'):
-                            rows.append(row)
-                    except Exception:
-                        continue
-            finally:
-                stream.close()
         except IOError:
-            pass
-        return rows
+            return
+        try:
+            for line in stream:
+                try:
+                    row = json.loads(line.decode('utf-8'))
+                    if isinstance(row, dict) and row.get('node_id'):
+                        yield row
+                except Exception:
+                    # A damaged/partial JSONL row must not hide later records.
+                    continue
+        finally:
+            stream.close()
+
+    def read_events(self):
+        """Compatibility helper for callers that explicitly need a list."""
+        return list(self.iter_events())
 
     def can_start_layer(self, scope, level):
         return (self.layers.can_start(scope, level)
