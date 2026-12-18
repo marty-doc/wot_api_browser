@@ -240,7 +240,7 @@ class LiveScanner(VFSInventoryMixin, threading.Thread):
         self.wotdata_store = wotdata_store
         if self.wotdata_store is None and WotDataStore is not None:
             self.wotdata_store = WotDataStore(WOTDATA_DIR)
-        self.vfs_files = set()
+        self.vfs_file_count = 0
         self.runtime_environment = {}
         self.modules_seen = 0
         self.modules_deep_scanned = 0
@@ -1344,7 +1344,7 @@ print(json.dumps(_rows))
                     vfs_status = self._run_vfs_research()
                 finally:
                     self.research_progress = previous_progress
-                result['vfs_files'] = len(self.vfs_files)
+                result['vfs_files'] = self.vfs_file_count
                 if vfs_status not in ('complete', 'complete_with_errors'):
                     result['status'] = 'incomplete'
                 elif vfs_status == 'complete_with_errors':
