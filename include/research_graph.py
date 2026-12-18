@@ -436,7 +436,7 @@ class ResearchGraph(object):
                 1 for node in self.nodes.values()
                 if node.get('status') in unknown_statuses)
             unreachable_count = len(by_level.get(-1, []))
-            index = {'schema_version': 2, 'updated_utc': _now(),
+            index = {'schema_version': 1, 'updated_utc': _now(),
                      'generation': generation,
                      'node_count': len(self.nodes), 'edge_count': len(active_edges),
                      'superseded_edge_count': len(self.edges) - len(active_edges),
