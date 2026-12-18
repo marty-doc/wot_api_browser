@@ -910,46 +910,25 @@ class WoTApiBrowser(object):
         index_md = os.path.join(WOTDATA_DIR, 'index.md')
         if os.path.isfile(index_md):
             self.add_tree_item(root_id, u'index.md', 'runtime_file', index_md)
+        # Keep the potentially large graph out of memory while the user
+        # browses ordinary taxonomy and runtime knowledge. It is loaded only
+        # when the Research Graph tree node is expanded.
         self.research_graph = None
+        self.research_graph_index = None
         graph_store_path = os.path.join(
             WOTDATA_DIR, '_index', 'research_graph', 'graph_store.json')
         if ResearchGraph is not None and os.path.isfile(graph_store_path):
-            try:
-                self.research_graph = ResearchGraph(WOTDATA_DIR)
-                graph_index_path = os.path.join(
-                    WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
-                try:
-                    with open(graph_index_path, 'rb') as graph_stream:
-                        graph_index = json.loads(graph_stream.read().decode('utf-8'))
-                    if not graph_index.get('layers'):
-                        graph_index = self.research_graph.rebuild_layers()
-                except Exception:
-                    graph_index = self.research_graph.rebuild_layers()
-                # Attach level metadata to existing node dictionaries. Do not
-                # build a second source_id -> level dictionary or materialize
-                # each complete layer as a temporary list.
-                for layer in graph_index.get('layers', []):
-                    try:
-                        layer_number = int(layer.get('level', -1))
-                        for graph_node in self.research_graph.iter_layer(layer):
-                            source_id = to_unicode(graph_node.get('source_id'))
-                            if source_id:
-                                stored_node = self.research_graph.nodes.get(
-                                    self.research_graph.node_id(source_id))
-                                if stored_node is not None:
-                                    stored_node['level'] = layer_number
-                    except Exception:
-                        continue
-                graph_id = self.add_tree_item(
-                    root_id, u'Observed Research Graph — evidence-backed BFS',
-                    'research_graph_index', graph_index_path)
-                self.tree.insert(graph_id, tk.END, text=u'Expand level by level through observed relationships...')
-                self.tree_items[graph_id]['loaded'] = False
-            except Exception as exc:
-                self.add_tree_item(root_id,
-                    u'[Research graph unavailable: %s]' % to_unicode(exc), 'info')
-        elif ResearchGraph is not None:
+            graph_index_path = os.path.join(
+                WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
             graph_id = self.add_tree_item(
+                root_id, u'Observed Research Graph — evidence-backed BFS',
+                'research_graph_index', graph_index_path)
+            self.tree.insert(
+                graph_id, tk.END,
+                text=u'Expand to load observed relationships...')
+            self.tree_items[graph_id]['loaded'] = False
+        elif ResearchGraph is not None:
+            self.add_tree_item(
                 root_id, u'Observed Research Graph — not populated yet',
                 'info',
                 u'Run Scan lvl1–lvl5 through REPL to build evidence for each architecture layer.')
@@ -1074,11 +1053,49 @@ class WoTApiBrowser(object):
         except Exception:
             pass
 
+    def _ensure_research_graph_loaded(self):
+        """Load the large evidence graph on first use, not during tree refresh."""
+        graph = getattr(self, 'research_graph', None)
+        if graph is not None:
+            return graph
+        if ResearchGraph is None:
+            raise RuntimeError('Research graph support is unavailable')
+        graph = ResearchGraph(WOTDATA_DIR)
+        graph_index_path = os.path.join(
+            WOTDATA_DIR, '_index', 'research_graph', 'graph_index.json')
+        try:
+            with open(graph_index_path, 'rb') as graph_stream:
+                graph_index = json.loads(
+                    graph_stream.read().decode('utf-8'))
+            if not graph_index.get('layers'):
+                graph_index = graph.rebuild_layers()
+        except Exception:
+            graph_index = graph.rebuild_layers()
+        # Attach levels directly to the existing node rows. This avoids a
+        # second source_id -> level mapping and avoids materializing layers.
+        for layer in graph_index.get('layers', []):
+            try:
+                layer_number = int(layer.get('level', -1))
+                for graph_node in graph.iter_layer(layer):
+                    source_id = to_unicode(graph_node.get('source_id'))
+                    if source_id:
+                        stored_node = graph.nodes.get(graph.node_id(source_id))
+                        if stored_node is not None:
+                            stored_node['level'] = layer_number
+            except Exception:
+                continue
+        self.research_graph_index = graph_index
+        self.research_graph = graph
+        return graph
+
     def load_research_graph_roots(self, parent_id):
         """Show source scopes, then expand only relationships observed in evidence."""
-        graph = getattr(self, 'research_graph', None)
-        if graph is None:
-            self.add_tree_item(parent_id, u'Research graph is unavailable.', 'info')
+        try:
+            graph = self._ensure_research_graph_loaded()
+        except Exception as exc:
+            self.add_tree_item(
+                parent_id,
+                u'Research graph unavailable: %s' % to_unicode(exc), 'info')
             return
         root_ids = ('root:runtime', 'root:contracts', 'root:vfs')
         for source_id in root_ids:
