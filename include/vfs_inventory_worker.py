@@ -251,7 +251,7 @@ print(json.dumps(_result, ensure_ascii=True))
                     elif item.get('kind') == 'file':
                         resource_path = _text(item.get('path', '')).strip('/')
                         if resource_path and not _is_excluded_vfs_path(resource_path):
-                            self.vfs_files.add(resource_path)
+                            self.vfs_file_count += 1
 
                 # Defense in depth: discard excluded paths even if a REPL
                 # response unexpectedly contains them.
@@ -267,7 +267,7 @@ print(json.dumps(_result, ensure_ascii=True))
                 for section in sections:
                     if not section.get('error') and section.get('path'):
                         section_path = _text(section.get('path')).strip('/')
-                        self.vfs_files.add(section_path)
+                        self.vfs_file_count += 1
                         successful_section_paths.append(section_path)
 
                 # Persist each directory's findings immediately; defer the
