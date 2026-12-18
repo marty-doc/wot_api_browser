@@ -1437,7 +1437,6 @@ class WoTApiBrowser(object):
                         line = stream.readline()
                         if not line:
                             break
-                        line_offset = stream.tell()
                         if not line.strip():
                             continue
                         try:
@@ -1473,6 +1472,8 @@ class WoTApiBrowser(object):
                     stream.close()
             except Exception:
                 malformed += 1
+            if next_cursor is not None:
+                break
             if loaded < page_size:
                 shard_index += 1
                 byte_offset = 0
