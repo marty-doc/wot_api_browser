@@ -1833,8 +1833,6 @@ class WoTApiBrowser(object):
                 research_progress=research_progress)
             level_result = worker.run_level(level)
             scan_status = level_result.get('status', 'failed')
-
-            scan_status = level_result.get('status', 'failed')
             if self.stop_event.is_set():
                 scan_status = 'stopped'
             elif worker.client_disconnected:
